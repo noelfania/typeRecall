@@ -13,8 +13,8 @@ parts:
     title: Promise 기본 생성[basic construction]
     display: |-
       /* Promise 기본 생성[basic construction] */
-      var pBasic = new Promise((resolve, reject) => {
-        setTimeout(() => resolve('완료'), 100);
+      var pBasic = new Promise((resolve, reject) => { // 나중에 끝날 작업을 감쌈
+        setTimeout(() => resolve('완료'), 100); // 100ms 뒤 성공 값 '완료'로 이행
       });
       pBasic.then(v => console.log(v));   // '완료'
     typing: |-
@@ -35,9 +35,9 @@ parts:
     title: then / catch / finally 체인[chain]
     display: |-
       /* then / catch / finally 체인[chain] */
-      Promise.resolve(1)
+      Promise.resolve(1) // 바로 1로 이행된 Promise
         .then(v => v + 1)           // 2
-        .then(v => { if (v > 1) throw new Error('too big'); return v; })
+        .then(v => { if (v > 1) throw new Error('too big'); return v; }) // 2 > 1 → throw → 아래 catch로 건너뜀
         .catch(e => { console.error(e.message); return 0; })  // 'too big' → 0
         .finally(() => console.log('정리 완료'));              // 항상 실행[always runs]
     typing: |-
@@ -50,10 +50,10 @@ parts:
     title: Promise.all - 전체 성공 대기[wait for all] (병렬[parallel])
     display: |-
       /* Promise.all - 전체 성공 대기[wait for all] (병렬[parallel]) */
-      Promise.all([
-        Promise.resolve(1),
-        Promise.resolve(2),
-        new Promise(r => setTimeout(() => r(3), 50)),
+      Promise.all([ // 모두 이행되면 결과 배열 (순서 유지)
+        Promise.resolve(1), // 즉시 1
+        Promise.resolve(2), // 즉시 2
+        new Promise(r => setTimeout(() => r(3), 50)), // 50ms 뒤 3 → 이것까지 기다림
       ]).then(values => console.log(values));
       // [1, 2, 3]
     typing: |-
@@ -66,9 +66,9 @@ parts:
     title: 하나라도 reject → 즉시 거부[short-circuit rejection]
     display: |-
       // 하나라도 reject → 즉시 거부[short-circuit rejection]
-      Promise.all([
-        Promise.resolve('ok'),
-        Promise.reject(new Error('fail')),
+      Promise.all([ // 하나라도 실패하면 전체 실패
+        Promise.resolve('ok'), // 성공
+        Promise.reject(new Error('fail')), // 실패 → 즉시 catch로
       ]).catch(e => console.error(e.message));  // 'fail'
     typing: |-
       Promise.all([
@@ -79,9 +79,9 @@ parts:
     title: Promise.allSettled - 전부 완료 후 결과 수집[settle all]
     display: |-
       /* Promise.allSettled - 전부 완료 후 결과 수집[settle all] */
-      Promise.allSettled([
-        Promise.resolve(1),
-        Promise.reject(new Error('oops')),
+      Promise.allSettled([ // 실패해도 끝까지 기다림
+        Promise.resolve(1), // fulfilled
+        Promise.reject(new Error('oops')), // rejected
       ]).then(results => console.log(results));
       // [
       //   { status:'fulfilled', value: 1 },
@@ -96,10 +96,10 @@ parts:
     title: Promise.any - 가장 먼저 이행[first fulfilled]
     display: |-
       /* Promise.any - 가장 먼저 이행[first fulfilled] */
-      Promise.any([
-        Promise.reject('a'),
-        new Promise(r => setTimeout(() => r('b'), 100)),
-        new Promise(r => setTimeout(() => r('c'), 50)),
+      Promise.any([ // 처음 성공한 값 하나
+        Promise.reject('a'), // 실패는 무시
+        new Promise(r => setTimeout(() => r('b'), 100)), // 100ms 뒤 성공
+        new Promise(r => setTimeout(() => r('c'), 50)), // 50ms → 가장 먼저 성공
       ]).then(v => console.log(v));  // 'c'
     typing: |-
       Promise.any([
@@ -111,7 +111,7 @@ parts:
     title: 전부 reject → AggregateError
     display: |-
       // 전부 reject → AggregateError
-      Promise.any([Promise.reject('x'), Promise.reject('y')])
+      Promise.any([Promise.reject('x'), Promise.reject('y')]) // 성공이 하나도 없음
         .catch(e => console.log(e.constructor.name));  // 'AggregateError'
     typing: |-
       Promise.any([Promise.reject('x'), Promise.reject('y')])
@@ -120,9 +120,9 @@ parts:
     title: Promise.race - 가장 먼저 정산[first settled] (resolve or reject)
     display: |-
       /* Promise.race - 가장 먼저 정산[first settled] (resolve or reject) */
-      Promise.race([
-        new Promise(r => setTimeout(() => r('slow'), 200)),
-        new Promise(r => setTimeout(() => r('fast'), 50)),
+      Promise.race([ // 성공·실패 상관없이 가장 먼저 끝난 것
+        new Promise(r => setTimeout(() => r('slow'), 200)), // 200ms
+        new Promise(r => setTimeout(() => r('fast'), 50)), // 50ms → 승자
       ]).then(v => console.log(v));  // 'fast'
     typing: |-
       Promise.race([
@@ -133,9 +133,9 @@ parts:
     title: async / await 기본
     display: |-
       /* async / await 기본 */
-      async function fetchData(id) {
+      async function fetchData(id) { // async → 항상 Promise 반환
         var data = await Promise.resolve({ id, name: 'kim' });  // 비동기 대기[async await]
-        return data;
+        return data; // Promise로 감싸져 반환
       }
       fetchData(1).then(d => console.log(d));  // { id:1, name:'kim' }
     typing: |-
@@ -148,18 +148,18 @@ parts:
     title: async / await - try/catch 에러 처리[error handling]
     display: |-
       /* async / await - try/catch 에러 처리[error handling] */
-      async function safeFetch(url) {
-        try {
-          var res = await Promise.reject(new Error('네트워크 오류'));
-          return res;
-        } catch (err) {
+      async function safeFetch(url) { // 실패해도 null로 끝나는 함수
+        try { // await 실패를 잡는 영역
+          var res = await Promise.reject(new Error('네트워크 오류')); // reject → 예외로 throw됨
+          return res; // 실행 안 됨
+        } catch (err) { // reject 이유가 err로
           console.error('에러:', err.message);  // '에러: 네트워크 오류'
-          return null;
-        } finally {
+          return null; // 실패 시 대체값
+        } finally { // 성공·실패 모두
           console.log('요청 종료');  // 항상 실행[always runs]
         }
       }
-      safeFetch('/api/data');
+      safeFetch('/api/data'); // 호출 → 에러 로그 후 종료 로그
     typing: |-
       async function safeFetch(url) {
         try {
@@ -177,11 +177,11 @@ parts:
     title: 순차 실행[sequential execution]
     display: |-
       /* 순차 실행[sequential execution] */
-      async function sequential() {
-        var a = await Promise.resolve(1);
+      async function sequential() { // 한 줄씩 기다림 → 총 시간 = 합
+        var a = await Promise.resolve(1); // 1이 될 때까지 대기
         var b = await Promise.resolve(2);  // a 완료 후 실행[after a resolves]
         var c = await Promise.resolve(3);  // b 완료 후 실행[after b resolves]
-        return a + b + c;
+        return a + b + c; // 6
       }
       sequential().then(v => console.log(v));  // 6
     typing: |-
@@ -196,13 +196,13 @@ parts:
     title: 병렬 실행[parallel execution] - Promise.all + await
     display: |-
       /* 병렬 실행[parallel execution] - Promise.all + await */
-      async function parallel() {
-        var [a, b, c] = await Promise.all([
-          Promise.resolve(10),
-          Promise.resolve(20),
-          Promise.resolve(30),
+      async function parallel() { // 동시에 시작 → 총 시간 = 가장 느린 것
+        var [a, b, c] = await Promise.all([ // 결과 배열을 바로 구조분해
+          Promise.resolve(10), // a
+          Promise.resolve(20), // b
+          Promise.resolve(30), // c
         ]);
-        return a + b + c;
+        return a + b + c; // 60
       }
       parallel().then(v => console.log(v));  // 60
     typing: |-
@@ -219,16 +219,16 @@ parts:
     title: 비동기 이터레이터[async iterator] (for await...of)
     display: |-
       /* 비동기 이터레이터[async iterator] (for await...of) */
-      async function* asyncCounter(start, end) {
-        for (var i = start; i <= end; i++) {
+      async function* asyncCounter(start, end) { // await와 yield를 함께 쓰는 제너레이터
+        for (var i = start; i <= end; i++) { // start부터 end까지
           await new Promise(r => setTimeout(r, 10));  // 딜레이[delay] 10ms
-          yield i;
+          yield i; // 값을 하나 내줌
         }
       }
 
-      async function runCounter() {
-        for await (var num of asyncCounter(1, 3)) {
-          console.log(num);
+      async function runCounter() { // 소비하는 쪽
+        for await (var num of asyncCounter(1, 3)) { // 값이 준비될 때마다 하나씩
+          console.log(num); // 1, 2, 3
         }
       }
       runCounter();
@@ -253,12 +253,12 @@ parts:
     title: 에러를 값으로 처리하는 패턴[error-as-value pattern]
     display: |-
       /* 에러를 값으로 처리하는 패턴[error-as-value pattern] */
-      async function safeAll() {
-        var results = await Promise.all([
-          Promise.resolve('ok').catch(e => e),
-          Promise.reject(new Error('fail')).catch(e => e),
+      async function safeAll() { // 하나 실패해도 전체를 받기
+        var results = await Promise.all([ // 모두 이행으로 바뀌었으니 성공
+          Promise.resolve('ok').catch(e => e), // 성공은 그대로 'ok'
+          Promise.reject(new Error('fail')).catch(e => e), // 실패를 에러 객체 값으로 바꿈
         ]);
-        console.log(results);
+        console.log(results); // 에러도 배열 요소로 들어옴
       }
       safeAll();
       // ['ok', Error: fail]

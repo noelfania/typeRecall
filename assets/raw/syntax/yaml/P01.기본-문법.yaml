@@ -16,7 +16,7 @@ parts:
       # 키와 값[key-value]
       name: kim # 콜론 뒤 공백은 필수. 문자열은 따옴표 없이도 됨
       age: 30 # 숫자로 해석
-      ratio: 0.5
+      ratio: 0.5 # 소수도 숫자
       active: true # 불리언으로 해석
       memo: null # 값 없음. 비워 두어도 null
     typing: |-
@@ -29,10 +29,10 @@ parts:
     title: 중첩[nesting]
     display: |-
       # 중첩[nesting]
-      server:
+      server: # 값 없이 콜론 → 아래가 자식
         port: 8080 # 들여쓰기로 계층을 나타냄. 탭은 금지, 공백만 허용
-        ssl:
-          enabled: false
+        ssl: # server.ssl
+          enabled: false # server.ssl.enabled = false
     typing: |-
       server:
         port: 8080
@@ -42,9 +42,9 @@ parts:
     title: 목록[list]
     display: |-
       # 목록[list]
-      ports:
+      ports: # 아래 - 항목들이 배열 → [80, 443]
         - 80 # - 뒤 공백 필수. 순서가 있는 값
-        - 443
+        - 443 # 두 번째 항목
     typing: |-
       ports:
         - 80
@@ -53,11 +53,11 @@ parts:
     title: 객체 목록[list of objects]
     display: |-
       # 객체 목록[list of objects]
-      steps:
+      steps: # 객체 배열
         - name: build # -가 항목 시작. 같은 항목의 키는 들여쓰기를 맞춘다
-          run: npm run build
-        - name: test
-          run: npm test
+          run: npm run build # - 없음 → build 항목의 키
+        - name: test # - → 두 번째 항목 시작
+          run: npm test # test 항목의 키
     typing: |-
       steps:
         - name: build
@@ -69,7 +69,7 @@ parts:
     display: |-
       # 한 줄 표기[flow style]
       tags: [web, api] # JSON과 비슷한 표기. 짧을 때만 사용
-      limits: { cpu: 1, memory: 512 }
+      limits: { cpu: 1, memory: 512 } # {} 안은 한 줄 객체
     typing: |-
       tags: [web, api]
       limits: { cpu: 1, memory: 512 }

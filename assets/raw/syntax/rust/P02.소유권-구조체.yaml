@@ -16,9 +16,9 @@ parts:
       // 이동과 복사[move / copy]
       // i32는 Copy, String은 이동[move]된다
       let a = 10;
-      let b = a;
-      let s1 = String::from("kim");
-      let s2 = s1;
+      let b = a; // 정수는 복사 → a도 계속 사용 가능
+      let s1 = String::from("kim"); // 힙 문자열
+      let s2 = s1; // 소유권이 s2로 이동 → 이후 s1 사용은 컴파일 에러
       println!("{} {}", b, s2);
       // 결과: 10 kim
     typing: |-
@@ -31,8 +31,8 @@ parts:
     title: 문자열 소유[String vs &str]
     display: |-
       // 문자열 소유[String vs &str]
-      let owned = String::from("hello");
-      let borrowed: &str = &owned;
+      let owned = String::from("hello"); // 소유자
+      let borrowed: &str = &owned; // & → 빌려 보기만 (소유권은 그대로)
       println!("{} {}", owned, borrowed);
       // 결과: hello hello
     typing: |-
@@ -43,11 +43,11 @@ parts:
     title: 불변 참조[reference &]
     display: |-
       // 불변 참조[reference &]
-      fn len_of(text: &str) -> usize {
-          text.len()
+      fn len_of(text: &str) -> usize { // &str로 빌려 받음 → 호출 후에도 원본 사용 가능
+          text.len() // 바이트 길이 반환
       }
 
-      let name = String::from("rust");
+      let name = String::from("rust"); // 원본
       println!("{}", len_of(&name));
       // 결과: 4
     typing: |-
@@ -61,12 +61,12 @@ parts:
     title: 가변 참조[&mut]
     display: |-
       // 가변 참조[&mut]
-      fn bump(value: &mut i32) {
-          *value += 1;
+      fn bump(value: &mut i32) { // &mut → 빌려서 수정까지 가능
+          *value += 1; // * 로 참조가 가리키는 값을 수정
       }
 
-      let mut count = 1;
-      bump(&mut count);
+      let mut count = 1; // 원본도 mut여야 &mut로 빌려줄 수 있음
+      bump(&mut count); // 가변 참조로 넘김 → 1에서 2
       println!("{}", count);
       // 결과: 2
     typing: |-
@@ -81,15 +81,15 @@ parts:
     title: 구조체[struct]
     display: |-
       // 구조체[struct]
-      #[derive(Debug)]
-      struct User {
-          name: String,
-          age: u32,
+      #[derive(Debug)] // {:?}로 출력할 수 있게 자동 구현
+      struct User { // 필드 묶음 타입
+          name: String, // 소유하는 문자열
+          age: u32, // 음수 없는 나이
       }
 
-      let user = User {
-          name: String::from("lee"),
-          age: 28,
+      let user = User { // 필드: 값 으로 생성
+          name: String::from("lee"), // &str을 String으로 변환해 넣음
+          age: 28, // u32
       };
       println!("{} {}", user.name, user.age);
       // 결과: lee 28
@@ -109,18 +109,18 @@ parts:
     title: 메서드[impl]
     display: |-
       // 메서드[impl]
-      struct Rect {
-          w: u32,
-          h: u32,
+      struct Rect { // 가로·세로
+          w: u32, // 가로
+          h: u32, // 세로
       }
 
-      impl Rect {
-          fn area(&self) -> u32 {
-              self.w * self.h
+      impl Rect { // Rect에 메서드 붙이는 블록
+          fn area(&self) -> u32 { // &self = 자기 자신을 빌려 읽기
+              self.w * self.h // 세미콜론 없음 → 반환값
           }
       }
 
-      let r = Rect { w: 3, h: 4 };
+      let r = Rect { w: 3, h: 4 }; // 3 × 4
       println!("{}", r.area());
       // 결과: 12
     typing: |-
@@ -141,15 +141,15 @@ parts:
     title: 열거형[enum / match]
     display: |-
       // 열거형[enum / match]
-      enum Role {
-          Admin,
-          Member,
+      enum Role { // 가능한 경우를 나열한 타입
+          Admin, // 경우 1
+          Member, // 경우 2
       }
 
-      let role = Role::Admin;
-      match role {
-          Role::Admin => println!("admin"),
-          Role::Member => println!("member"),
+      let role = Role::Admin; // 타입::값 으로 선택
+      match role { // 모든 경우를 빠짐없이 처리해야 컴파일됨
+          Role::Admin => println!("admin"), // 패턴 => 실행할 식
+          Role::Member => println!("member"), // 이번엔 실행 안 됨
       }
       // 결과: admin
     typing: |-
@@ -168,9 +168,9 @@ parts:
     display: |-
       // 옵션[Option] - 값이 있을 수도 없을 수도 있다
       let maybe = Some(10);
-      match maybe {
-          Some(v) => println!("{}", v),
-          None => println!("none"),
+      match maybe { // Some/None 둘 다 처리 강제 (null 대신)
+          Some(v) => println!("{}", v), // 값이 있으면 v로 꺼냄
+          None => println!("none"), // 값이 없을 때
       }
       // 결과: 10
     typing: |-
@@ -184,9 +184,9 @@ parts:
     display: |-
       // 결과[Result] - 성공 Ok / 실패 Err
       let parsed = "42".parse::<i32>();
-      match parsed {
-          Ok(v) => println!("{}", v),
-          Err(_) => println!("parse error"),
+      match parsed { // 성공·실패를 나눠 처리
+          Ok(v) => println!("{}", v), // 성공 값 v
+          Err(_) => println!("parse error"), // _ = 에러 내용은 무시
       }
       // 결과: 42
     typing: |-

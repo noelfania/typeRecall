@@ -14,13 +14,13 @@ parts:
     title: 코드로 라우트 정의[RouteLocator]
     display: |-
       // 코드로 라우트 정의[RouteLocator]
-      @Bean
+      @Bean // 라우트 정의를 빈으로 등록
       public RouteLocator routes(RouteLocatorBuilder builder) { // YAML과 같은 라우트를 코드로. 조건이 복잡할 때 사용
-          return builder.routes()
-                  .route("user-service", r -> r.path("/api/users/**")
-                          .filters(f -> f.stripPrefix(1))
-                          .uri("http://localhost:8081"))
-                  .build();
+          return builder.routes() // 라우트 목록 만들기 시작
+                  .route("user-service", r -> r.path("/api/users/**") // id + 조건: 이 경로면
+                          .filters(f -> f.stripPrefix(1)) // 앞 경로 1개 제거
+                          .uri("http://localhost:8081")) // 보낼 곳
+                  .build(); // RouteLocator 완성
       }
     typing: |-
       @Bean
@@ -35,11 +35,11 @@ parts:
     title: 전역 필터[GlobalFilter]
     display: |-
       // 전역 필터[GlobalFilter]
-      @Component
+      @Component // 빈으로 등록되면 자동 적용
       public class LoggingFilter implements GlobalFilter, Ordered { // 모든 라우트에 적용되는 필터
-          @Override
+          @Override // 인터페이스 메서드 구현
           public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) { // WebFlux의 비동기 결과. 값 없이 완료만 알림
-              log.info("request: {}", exchange.getRequest().getPath());
+              log.info("request: {}", exchange.getRequest().getPath()); // {} 자리에 요청 경로
               return chain.filter(exchange); // 다음 필터로 넘김. 반환하지 않으면 요청이 끝나지 않음
           }
 
@@ -66,14 +66,14 @@ parts:
     title: 인증 헤더 검사[auth filter]
     display: |-
       // 인증 헤더 검사[auth filter]
-      @Override
-      public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
-          String token = exchange.getRequest().getHeaders().getFirst(HttpHeaders.AUTHORIZATION);
+      @Override // GlobalFilter 구현
+      public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) { // exchange = 요청+응답 묶음
+          String token = exchange.getRequest().getHeaders().getFirst(HttpHeaders.AUTHORIZATION); // Authorization 헤더, 없으면 null
           if (token == null) { // 인증 같은 공통 관심사는 여기서, 업무 규칙은 서비스에서
-              exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
+              exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED); // 401 설정
               return exchange.getResponse().setComplete(); // 내부 서비스로 넘기지 않고 응답을 끝냄
           }
-          return chain.filter(exchange);
+          return chain.filter(exchange); // 통과 → 다음 필터로
       }
     typing: |-
       @Override
@@ -89,10 +89,10 @@ parts:
     title: 제한 기준[KeyResolver]
     display: |-
       // 제한 기준[KeyResolver]
-      @Bean
+      @Bean // 이름 userKeyResolver로 등록
       public KeyResolver userKeyResolver() { // 요청 제한을 사용자별로 세는 기준. BFF와 달리 응답을 조립하지 않고 통과·보호만 담당
-          return exchange -> Mono.justOrEmpty(
-                  exchange.getRequest().getHeaders().getFirst("X-User-Id"));
+          return exchange -> Mono.justOrEmpty( // 람다로 KeyResolver 구현, null이면 빈 Mono
+                  exchange.getRequest().getHeaders().getFirst("X-User-Id")); // 사용자 id 헤더 = 세는 기준
       }
     typing: |-
       @Bean

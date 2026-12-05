@@ -35,7 +35,7 @@ parts:
     display: |-
       # 볼륨 관리[volume]
       docker volume create app-data # 컨테이너를 지워도 남는 저장 공간
-      docker volume ls
+      docker volume ls # 볼륨 목록
     typing: |-
       docker volume create app-data
       docker volume ls
@@ -43,7 +43,7 @@ parts:
     title: 네트워크[network]
     display: |-
       # 네트워크[network]
-      docker network ls
+      docker network ls # 네트워크 목록 (bridge가 기본)
       docker network create app-net # 같은 네트워크 컨테이너끼리 이름으로 통신
     typing: |-
       docker network ls
@@ -65,7 +65,7 @@ parts:
     display: |-
       # Compose 종료·로그[compose down logs]
       docker compose down # 컨테이너·네트워크 제거. 볼륨은 남음(-v면 삭제)
-      docker compose logs -f
+      docker compose logs -f # 모든 서비스 로그를 계속 출력
     typing: |-
       docker compose down
       docker compose logs -f

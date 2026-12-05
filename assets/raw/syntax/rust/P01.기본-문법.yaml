@@ -16,8 +16,8 @@ parts:
       // 변수와 가변성[let / let mut]
       // cargo new hello && cargo run 으로 실행한다 (주석만)
       let user_name = "kim";
-      let mut count = 1;
-      count += 1;
+      let mut count = 1; // mut가 있어야 값을 바꿀 수 있음 (기본은 불변)
+      count += 1; // mut라서 가능 → 2
       println!("{} {}", user_name, count);
       // 결과: kim 2
     typing: |-
@@ -29,11 +29,11 @@ parts:
     title: 기본 타입[i32 u32 f64 bool char]
     display: |-
       // 기본 타입[i32 u32 f64 bool char]
-      let score: i32 = 95;
-      let count: u32 = 3;
-      let ratio: f64 = 3.14;
-      let is_ok: bool = true;
-      let grade: char = 'A';
+      let score: i32 = 95; // 부호 있는 32비트 정수 (기본 정수 타입)
+      let count: u32 = 3; // u = 음수 없는 정수
+      let ratio: f64 = 3.14; // 64비트 실수
+      let is_ok: bool = true; // 참/거짓
+      let grade: char = 'A'; // 글자 하나는 작은따옴표
       println!("{} {} {} {} {}", score, count, ratio, is_ok, grade);
       // 결과: 95 3 3.14 true A
     typing: |-
@@ -49,7 +49,7 @@ parts:
       // 문자열[String / &str]
       // &str = 문자열 슬라이스, String = 소유하는 문자열
       let label: &str = "hello";
-      let text: String = String::from("rust");
+      let text: String = String::from("rust"); // 힙에 저장되고 늘릴 수 있는 문자열
       println!("{} {}", label, text);
       // 결과: hello rust
     typing: |-
@@ -60,9 +60,9 @@ parts:
     title: 연산[operator]
     display: |-
       // 연산[operator]
-      let sum = 10 + 3;
-      let rem = 10 % 3;
-      let ok = sum > 10 && rem == 1;
+      let sum = 10 + 3; // 13
+      let rem = 10 % 3; // 나머지 1
+      let ok = sum > 10 && rem == 1; // 둘 다 true → true
       println!("{} {} {}", sum, rem, ok);
       // 결과: 13 1 true
     typing: |-
@@ -74,11 +74,11 @@ parts:
     title: 조건문[if / else]
     display: |-
       // 조건문[if / else]
-      let score = 95;
-      if score >= 90 {
-          println!("A");
-      } else {
-          println!("B");
+      let score = 95; // 비교할 값
+      if score >= 90 { // 조건에 괄호 없음, bool만 허용
+          println!("A"); // 조건 true라 실행 (! = 매크로)
+      } else { // 아닐 때
+          println!("B"); // 이번엔 건너뜀
       }
       // 결과: A
     typing: |-
@@ -93,7 +93,7 @@ parts:
     display: |-
       // 조건 표현식[if expression] - if도 값을 만든다
       let score = 80;
-      let grade = if score >= 90 { "A" } else { "B" };
+      let grade = if score >= 90 { "A" } else { "B" }; // 삼항 연산자 대신 if 표현식 — 두 갈래 타입이 같아야 함
       println!("{}", grade);
       // 결과: B
     typing: |-
@@ -104,12 +104,12 @@ parts:
     title: 반복[loop / while / for]
     display: |-
       // 반복[loop / while / for]
-      let mut n = 0;
-      while n < 3 {
-          n += 1;
+      let mut n = 0; // 바뀌는 카운터라 mut
+      while n < 3 { // 조건이 true인 동안
+          n += 1; // 1씩 증가
       }
-      for i in 0..5 {
-          println!("{}", i);
+      for i in 0..5 { // 0..5 = 0부터 4까지 (5 미포함)
+          println!("{}", i); // {} 자리에 i
       }
       // 결과: 0 1 2 3 4
     typing: |-
@@ -125,10 +125,10 @@ parts:
     display: |-
       // 함수[fn] - 마지막 표현식이 반환값 (세미콜론 없음)
       fn add(a: i32, b: i32) -> i32 {
-          a + b
+          a + b // 세미콜론이 없으면 이 값이 반환됨
       }
 
-      let sum = add(3, 4);
+      let sum = add(3, 4); // 7
       println!("{}", sum);
       // 결과: 7
     typing: |-

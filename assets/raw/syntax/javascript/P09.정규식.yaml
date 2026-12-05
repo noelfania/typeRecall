@@ -88,8 +88,8 @@ parts:
     title: 정규식 메서드[regex methods]
     display: |-
       /* 정규식 메서드[regex methods] */
-      var re1 = /\d+/g;
-      var str1 = 'abc 123 def 456';
+      var re1 = /\d+/g; // 숫자 1개 이상, g = 전체 검색
+      var str1 = 'abc 123 def 456'; // 숫자 묶음 2개
 
       re1.test('abc 123')         // true  (패턴 존재 여부[existence])
       str1.search(/\d+/)          // 4     (첫 번째 매치 인덱스[index], 없으면 -1)
@@ -107,7 +107,7 @@ parts:
     title: matchAll - 모든 캡처 그룹 포함 이터레이터[iterator] 반환
     display: |-
       // matchAll - 모든 캡처 그룹 포함 이터레이터[iterator] 반환
-      var re2 = /(\d+)/g;
+      var re2 = /(\d+)/g; // () = 캡처 그룹 → m[1]
       [...str1.matchAll(re2)].map(m => m[1])  // ['123', '456']
 
       // split
@@ -140,7 +140,7 @@ parts:
     title: 날짜[date] YYYY-MM-DD
     display: |-
       // 날짜[date] YYYY-MM-DD
-      var dateRe = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+      var dateRe = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/; // 연 4자리 - 월 01~12 - 일 01~31
       dateRe.test('2024-03-18')  // true
       dateRe.test('2024-13-01')  // false
     typing: |-
@@ -158,8 +158,8 @@ parts:
     title: 단어 경계[word boundary]로 정확히 매치
     display: |-
       // 단어 경계[word boundary]로 정확히 매치
-      function hasWord(str, word) {
-        return new RegExp(`\\b${word}\\b`, 'i').test(str);
+      function hasWord(str, word) { // 단어 단위로만 포함 여부
+        return new RegExp(`\\b${word}\\b`, 'i').test(str); // 문자열로 만들 땐 \\b, i = 대소문자 무시
       }
       hasWord('Thanks for everything', 'thanks')     // true
       hasWord('Thanksgiving is coming', 'thanks')    // false

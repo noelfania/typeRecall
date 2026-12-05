@@ -14,10 +14,10 @@ parts:
     title: 기본 타입[string number boolean]
     display: |-
       // 기본 타입[string number boolean]
-      let name: string = "kim";
+      let name: string = "kim"; // 변수명: 타입 = 값 순서로 읽는다
       let age: number | null = null; // | 둘 중 하나. null도 허용
-      let isLogin: boolean = false;
-      console.log(name, age, isLogin);
+      let isLogin: boolean = false; // true/false만 허용
+      console.log(name, age, isLogin); // 출력: kim null false
     typing: |-
       let name: string = "kim";
       let age: number | null = null;
@@ -27,13 +27,13 @@ parts:
     title: 타입 별칭[type User]
     display: |-
       // 타입 별칭[type User]
-      type UserId = number;
+      type UserId = number; // 기존 타입에 의미 있는 이름 붙이기
       type UserRole = "admin" | "member"; // 문자열 리터럴 유니온. 이 값만 허용
 
-      type User = {
-        id: UserId;
-        name: string;
-        role: UserRole;
+      type User = { // 객체 모양(속성과 타입)을 정의
+        id: UserId; // 위에서 만든 별칭 재사용
+        name: string; // 필수 속성
+        role: UserRole; // "admin" 또는 "member"만 가능
         email?: string; // ?는 없어도 되는 속성
       };
     typing: |-
@@ -50,15 +50,15 @@ parts:
     title: 객체 사용[object]
     display: |-
       // 객체 사용[object]
-      type User = {
-        id: number;
-        name: string;
-        role: "admin" | "member";
-        email?: string;
+      type User = { // 객체 타입 정의
+        id: number; // 필수 숫자
+        name: string; // 필수 문자열
+        role: "admin" | "member"; // 두 값 중 하나만
+        email?: string; // 선택 속성
       };
 
       const u1: User = { id: 1, name: "A", role: "admin" }; // email은 선택이라 생략 가능
-      const u2: User = { id: 2, name: "B", role: "member", email: "b@x.com" };
+      const u2: User = { id: 2, name: "B", role: "member", email: "b@x.com" }; // 선택 속성까지 모두 채운 객체
       console.log(u1.name, u2.email); // u2.email의 타입은 string | undefined
     typing: |-
       type User = {
@@ -75,14 +75,14 @@ parts:
     title: 배열[User[]]
     display: |-
       // 배열[User[]]
-      type User = { id: number; name: string };
+      type User = { id: number; name: string }; // 한 줄로 쓴 객체 타입
 
       const users: User[] = [ // T[] 요소가 T인 배열
-        { id: 1, name: "kim" },
-        { id: 2, name: "lee" },
+        { id: 1, name: "kim" }, // 각 요소가 User 모양이어야 함
+        { id: 2, name: "lee" }, // 속성이 빠지면 컴파일 오류
       ];
-      const ids: number[] = [1, 2, 3];
-      console.log(users[0].name, ids);
+      const ids: number[] = [1, 2, 3]; // 숫자 배열
+      console.log(users[0].name, ids); // users[0]은 User 타입으로 추론 → kim [1, 2, 3]
     typing: |-
       type User = { id: number; name: string };
 
@@ -96,9 +96,9 @@ parts:
     title: 유니온[string | number]
     display: |-
       // 유니온[string | number]
-      type IdOrName = number | string;
+      type IdOrName = number | string; // number 또는 string
       const ids: IdOrName[] = [1, "2", 3]; // 숫자와 문자열이 섞인 배열. 사용 전에 타입을 좁혀야 함
-      console.log(ids);
+      console.log(ids); // [1, "2", 3]
     typing: |-
       type IdOrName = number | string;
       const ids: IdOrName[] = [1, "2", 3];
@@ -108,15 +108,15 @@ parts:
     display: |-
       // 함수 타입[function]
       function add(a: number, b: number): number { // 반환 타입은 매개변수 뒤 콜론
-        return a + b;
+        return a + b; // number 반환
       }
 
       function log(msg: string): void { // void 반환값 없음
-        console.log(msg);
+        console.log(msg); // 반환 없이 출력만
       }
 
-      console.log(add(2, 3));
-      log("ok");
+      console.log(add(2, 3)); // 5
+      log("ok"); // 숫자를 넘기면 컴파일 오류
     typing: |-
       function add(a: number, b: number): number {
         return a + b;
@@ -133,7 +133,7 @@ parts:
     display: |-
       // 화살표 함수 타입[arrow]
       const add: (a: number, b: number) => number = (a, b) => a + b; // 앞은 함수 타입, 뒤는 구현. 인자 타입은 추론됨
-      console.log(add(2, 3));
+      console.log(add(2, 3)); // 5
     typing: |-
       const add: (a: number, b: number) => number = (a, b) => a + b;
       console.log(add(2, 3));
@@ -141,15 +141,15 @@ parts:
     title: 옵셔널·기본값[optional default]
     display: |-
       // 옵셔널·기본값[optional default]
-      type SendOptions = { retry?: number };
+      type SendOptions = { retry?: number }; // retry는 없어도 되는 옵션
 
-      const send = (url: string, opts: SendOptions = {}) => {
+      const send = (url: string, opts: SendOptions = {}) => { // opts를 안 넘기면 빈 객체가 기본값
         const retry = opts.retry ?? 0; // ??는 null/undefined일 때만 기본값. 0은 유지
-        console.log(`send -> ${url} (retry=${retry})`);
+        console.log(`send -> ${url} (retry=${retry})`); // 템플릿 문자열로 값 끼워 넣기
       };
 
-      send("/ping");
-      send("/ping", { retry: 3 });
+      send("/ping"); // retry=0
+      send("/ping", { retry: 3 }); // retry=3
     typing: |-
       type SendOptions = { retry?: number };
 
@@ -164,13 +164,13 @@ parts:
     title: readonly 필드[readonly]
     display: |-
       // readonly 필드[readonly]
-      type User = {
+      type User = { // 읽기 전용 속성을 가진 타입
         readonly id: number; // 다시 대입하면 컴파일 오류
-        name: string;
+        name: string; // 이건 수정 가능
       };
 
-      const user: User = { id: 1, name: "kim" };
-      console.log(user.id);
+      const user: User = { id: 1, name: "kim" }; // 생성 시에는 id 지정 가능
+      console.log(user.id); // 읽기는 OK, user.id = 2는 오류
     typing: |-
       type User = {
         readonly id: number;
@@ -185,13 +185,13 @@ parts:
       // 상태 리터럴[status union] — enum 대신 자주 씀
       type Status = "loading" | "success" | "error";
 
-      function handle(status: Status) {
-        if (status === "loading") {
-          console.log("wait");
+      function handle(status: Status) { // 정해진 세 문자열만 받는 함수
+        if (status === "loading") { // 오타("loding")는 컴파일 오류로 잡힘
+          console.log("wait"); // 로딩 중 처리
         }
       }
 
-      handle("loading");
+      handle("loading"); // 허용된 값
     typing: |-
       type Status = "loading" | "success" | "error";
 

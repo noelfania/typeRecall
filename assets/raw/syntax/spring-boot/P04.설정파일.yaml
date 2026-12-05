@@ -14,15 +14,15 @@ parts:
     title: 설정 파일[application.yml]
     display: |-
       # 설정 파일[application.yml]
-      server:
-        port: 8080
-      spring:
-        datasource:
-          url: jdbc:postgresql://localhost:5432/app
-          username: app
+      server: # 내장 서버 설정
+        port: 8080 # 접속 포트
+      spring: # 스프링 설정
+        datasource: # DB 연결 정보
+          url: jdbc:postgresql://localhost:5432/app # DB 종류://호스트:포트/DB이름
+          username: app # DB 계정
           password: ${DB_PASSWORD} # ${...} 환경 변수에서 읽음. 비밀값을 파일에 적지 않는다
-        jpa:
-          hibernate:
+        jpa: # JPA 설정
+          hibernate: # 구현체 Hibernate 설정
             ddl-auto: validate # 스키마를 고치지 않고 검사만. 운영에서 create·update는 피함
     typing: |-
       server:
@@ -39,12 +39,12 @@ parts:
     title: 프로필[profile]
     display: |-
       # 프로필[profile]
-      spring:
-        config:
-          activate:
+      spring: # 스프링 설정
+        config: # 설정 파일 처리
+          activate: # 적용 조건
             on-profile: local # local 프로필일 때만 적용. 실행 시 --spring.profiles.active=local
-      logging:
-        level:
+      logging: # 로그 설정
+        level: # 패키지별 로그 레벨
           org.hibernate.SQL: debug # 실행되는 SQL을 로그로 확인
     typing: |-
       spring:

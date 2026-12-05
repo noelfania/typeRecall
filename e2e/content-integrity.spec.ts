@@ -9,6 +9,56 @@ import { typingTarget } from "./helpers";
 const KEYBOARD_ONLY =
   /^[\x21-\x7eᄀ-ᇿ぀-ヿ㄰-㆏㐀-鿿가-힣]+$/;
 
+const COMMAND_TRACKS = new Set(["bash-shell", "git", "docker", "vscode", "excel"]);
+
+// 설명이 없어도 되는 자명한 줄: 닫는 괄호, 여는 중괄호, import류, 닫는 태그, 셸 블록 끝
+const TRIVIAL_LINE =
+  /^([\]\)\}>]+[;,)]*|\{|import\s.*|using\s.*|package\s.*|from\s.+\simport\s.*|use\s.*|<\/[\w-]+>|end|fi|done|esac)$/;
+
+/**
+ * 여러 줄 문자열 안이라 줄 끝에 주석을 달 수 없는 줄 번호.
+ * 템플릿 리터럴(`), heredoc(<<'EOF' … EOF), YAML 블록 문자열(key: | 아래 들여쓴 줄)
+ */
+function multilineStringLines(texts: string[]) {
+  const inside = new Set<number>();
+  let backticks = 0;
+  let heredocEnd: string | null = null;
+  let blockIndent: number | null = null;
+
+  texts.forEach((text, index) => {
+    const indent = text.length - text.trimStart().length;
+    if (heredocEnd !== null) {
+      inside.add(index);
+      if (text.trim() === heredocEnd) heredocEnd = null;
+      return;
+    }
+    if (blockIndent !== null) {
+      if (!text.trim() || indent > blockIndent) {
+        inside.add(index);
+        return;
+      }
+      blockIndent = null;
+    }
+    const before = backticks;
+    // 정규식 문자 클래스 안의 ` 는 문자열 시작이 아니다 — /[`'"]/
+    backticks += (text.replace(/\[[^\]]*\]/g, "").match(/`/g) ?? []).length;
+    // 문자열이 열린 채 끝나거나 이전 줄에서 이어진 줄
+    if (before % 2 === 1 || backticks % 2 === 1) inside.add(index);
+
+    const heredoc = text.match(/<<-?\s*['"]?(\w+)['"]?/);
+    if (heredoc) {
+      inside.add(index);
+      heredocEnd = heredoc[1];
+    }
+    if (/:\s*[|>][-+]?\s*$/.test(text)) blockIndent = indent;
+  });
+  // heredoc을 감싼 명령 치환을 닫는 줄 — )"
+  texts.forEach((text, index) => {
+    if (inside.has(index - 1) && /^\)"?$/.test(text.trim())) inside.add(index);
+  });
+  return inside;
+}
+
 function allParts() {
   const parts: { id: string; target: string }[] = [];
   for (const track of languageTracks) {
@@ -50,6 +100,14 @@ test.describe("콘텐츠 무결성", () => {
       .filter((part) => !KEYBOARD_ONLY.test(part.target))
       .map((part) => part.id);
     expect(invalid).toEqual([]);
+  });
+
+  test("모든 CSS 시각 파트에 실시간 미리보기 마크업이 있다", () => {
+    const missing = visualTracks
+      .flatMap((track) => track.lessons.flatMap((lesson) => lesson.parts))
+      .filter((part) => !part.preview?.html.trim())
+      .map((part) => part.id);
+    expect(missing).toEqual([]);
   });
 
   test("문자열 안의 주석 기호는 입력 대상에 남는다", () => {
@@ -135,6 +193,42 @@ test.describe("콘텐츠 무결성", () => {
     expect(commented.notes).toEqual([{ kind: "note", text: "재할당 불가" }]);
     // 문자열 안의 // 는 주석이 아니다
     expect(notesOf("a = '// x'; // 설명", "javascript")[0].code).toBe("a = '// x';");
+  });
+
+  test("예문의 의미 있는 코드 줄에 설명이 달려 있다", () => {
+    const failures: string[] = [];
+    for (const track of languageTracks) {
+      const isCommandTrack = COMMAND_TRACKS.has(track.id);
+      for (const lesson of track.lessons) {
+        for (const part of lesson.parts) {
+          const lines = annotateCode(part.displayContent || part.content, lesson.language, part.title).map(
+            (line) => ({ text: line.chars.map((item) => item.char).join(""), noted: line.notes.length > 0 }),
+          );
+          const inString = multilineStringLines(lines.map((line) => line.text));
+          const meaningful = lines.filter(
+            (line, index) => line.text.trim() && !TRIVIAL_LINE.test(line.text.trim()) && !inString.has(index),
+          );
+          if (meaningful.length === 0) continue;
+          const notedCount = meaningful.filter((line) => line.noted).length;
+
+          // 명령어 트랙은 한 줄이 곧 파트라 설명 하나 이상이면 된다
+          if (isCommandTrack) {
+            if (notedCount === 0) failures.push(`${part.id}: 설명 없음`);
+            continue;
+          }
+          // 체이닝은 단계마다 무엇을 하는지 적어야 한다
+          for (const line of meaningful) {
+            if (/^\.[A-Za-z_]/.test(line.text.trim()) && !line.noted) {
+              failures.push(`${part.id}: 체이닝 줄 설명 없음 — ${line.text.trim()}`);
+            }
+          }
+          if (notedCount / meaningful.length < 0.7) {
+            failures.push(`${part.id}: 설명 ${notedCount}/${meaningful.length}줄`);
+          }
+        }
+      }
+    }
+    expect(failures).toEqual([]);
   });
 
   test("CSS 주석은 입력 대상에서 빠진다", () => {

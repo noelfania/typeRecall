@@ -25,12 +25,6 @@ explanation:
     
     리셋 CSS나 전역 `box-sizing` 지정에 쓰이지만, 남용하면 성능·특이도에 불리합니다.
 
-images:
-  - id: css-selector-026
-    path: assets/raw/knowledge/visual/css-selector/images/026.webp
-    role: demo
-    sectionHintJa: "全ての要素"
-    altJa: "CSSセレクタの全ての要素のサンプル"
 typingUnits:
   - id: unit-caption-1
     kind: caption
@@ -41,6 +35,14 @@ typingUnits:
     language: css
     title: "*"
     content: |
-      * {
-        color: #999;
+      * { /* 모든 요소 (html, body 포함) */
+        background: #fde68a; /* 전부 노랗게 — 리셋 외엔 잘 안 씀 */
       }
+preview:
+  html: |
+    <h3>제목 h3</h3>
+    <p>문단 <span>안의 span</span></p>
+    <ul><li>목록 li</li></ul>
+  baseCss: |
+    h3 { font-size: 1rem; margin: 4px 0; }
+    p, ul { margin: 4px 0; }

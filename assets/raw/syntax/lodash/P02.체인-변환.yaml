@@ -16,15 +16,15 @@ parts:
       // 체인 파이프라인[chain] — filter → sortBy → map → value
       import _ from "lodash";
 
-      const users = [
-        { name: "lee", score: 90, active: true },
-        { name: "kim", score: 70, active: true },
-        { name: "park", score: 80, active: false },
+      const users = [ // 3명 중 active 2명
+        { name: "lee", score: 90, active: true }, // 통과
+        { name: "kim", score: 70, active: true }, // 통과
+        { name: "park", score: 80, active: false }, // filter에서 빠짐
       ];
-      const names = _.chain(users)
-        .filter({ active: true })
-        .sortBy("score")
-        .map("name")
+      const names = _.chain(users) // 체인 시작 → 래퍼로 감쌈
+        .filter({ active: true }) // active만 → [lee, kim]
+        .sortBy("score") // 점수 오름차순 → [kim 70, lee 90]
+        .map("name") // 이름만 → ["kim", "lee"]
         .value();
       // 결과: ["kim", "lee"]
     typing: |-
@@ -46,13 +46,13 @@ parts:
       // 그룹 평균[groupBy + mapValues + meanBy]
       import _ from "lodash";
 
-      const scores = [
-        { dept: "dev", score: 80 },
-        { dept: "dev", score: 90 },
-        { dept: "hr", score: 70 },
+      const scores = [ // 부서별 점수
+        { dept: "dev", score: 80 }, // dev
+        { dept: "dev", score: 90 }, // dev
+        { dept: "hr", score: 70 }, // hr
       ];
-      const avgByDept = _.mapValues(_.groupBy(scores, "dept"), (rows) =>
-        _.meanBy(rows, "score"),
+      const avgByDept = _.mapValues(_.groupBy(scores, "dept"), (rows) => // 안쪽부터: 부서별 묶음 → 각 묶음을 값으로 변환
+        _.meanBy(rows, "score"), // 묶음의 score 평균 → dev 85
       );
       // 결과: { dev: 85, hr: 70 }
     typing: |-
@@ -72,18 +72,18 @@ parts:
       // 조회표 조인[keyBy + map] — id로 이름 붙이기
       import _ from "lodash";
 
-      const users = [
-        { id: 1, name: "kim" },
-        { id: 2, name: "lee" },
+      const users = [ // id → 이름 원본
+        { id: 1, name: "kim" }, // 1번
+        { id: 2, name: "lee" }, // 2번
       ];
-      const orders = [
-        { userId: 1, total: 100 },
-        { userId: 2, total: 200 },
+      const orders = [ // userId만 가진 주문
+        { userId: 1, total: 100 }, // kim의 주문
+        { userId: 2, total: 200 }, // lee의 주문
       ];
-      const byId = _.keyBy(users, "id");
-      const joined = _.map(orders, (o) => ({
-        ...o,
-        userName: byId[o.userId]?.name,
+      const byId = _.keyBy(users, "id"); // { 1: kim, 2: lee } 조회표
+      const joined = _.map(orders, (o) => ({ // 주문마다 새 객체, ({ = 객체를 바로 반환
+        ...o, // 주문 필드 복사
+        userName: byId[o.userId]?.name, // 조회표에서 바로 찾음, 없으면 undefined
       }));
       // 결과: [{userId:1,total:100,userName:"kim"}, ...]
     typing: |-
@@ -108,10 +108,10 @@ parts:
       // 평탄화 정리[flatten + uniq + sort]
       import _ from "lodash";
 
-      const nested = [
-        ["js", "ts"],
-        ["go", "js"],
-        ["ts"],
+      const nested = [ // 배열 안의 배열
+        ["js", "ts"], // 중복 있음
+        ["go", "js"], // js 중복
+        ["ts"], // ts 중복
       ];
       const tags = _.sortBy(_.uniq(_.flatten(nested)));
       // 결과: ["go", "js", "ts"]
@@ -130,16 +130,16 @@ parts:
       // 배열→객체[transform] — reduce 대신 누적 객체 만들기
       import _ from "lodash";
 
-      const pairs = [
-        ["a", 1],
-        ["b", 2],
+      const pairs = [ // [키, 값] 쌍
+        ["a", 1], // a → 1
+        ["b", 2], // b → 2
       ];
-      const obj = _.transform(
-        pairs,
-        (acc, [k, v]) => {
-          acc[k] = v;
+      const obj = _.transform( // 누적 객체를 직접 고쳐 가며 만듦
+        pairs, // 순회 대상
+        (acc, [k, v]) => { // acc = 누적 객체, 쌍을 k, v로 구조분해
+          acc[k] = v; // 반환할 필요 없이 acc만 수정
         },
-        {},
+        {}, // 누적 시작값
       );
       // 결과: { a: 1, b: 2 }
     typing: |-
@@ -162,17 +162,17 @@ parts:
       // 조건 누적[transform] — 합격만 합산
       import _ from "lodash";
 
-      const rows = [
-        { pass: true, score: 80 },
-        { pass: false, score: 40 },
-        { pass: true, score: 90 },
+      const rows = [ // 합격 2건
+        { pass: true, score: 80 }, // 더함
+        { pass: false, score: 40 }, // 건너뜀
+        { pass: true, score: 90 }, // 더함
       ];
-      const total = _.transform(
-        rows,
-        (acc, row) => {
-          if (row.pass) acc.sum += row.score;
+      const total = _.transform( // 조건부 누적
+        rows, // 순회 대상
+        (acc, row) => { // acc = { sum }
+          if (row.pass) acc.sum += row.score; // 합격만 더함 → 80 + 90
         },
-        { sum: 0 },
+        { sum: 0 }, // 시작값
       );
       // 결과: { sum: 170 }
     typing: |-
@@ -196,17 +196,17 @@ parts:
       // 커스텀 그룹[transform] — groupBy와 비슷하되 값을 직접 가공
       import _ from "lodash";
 
-      const users = [
-        { role: "admin", name: "kim" },
-        { role: "member", name: "lee" },
-        { role: "admin", name: "park" },
+      const users = [ // 역할별로 이름 모으기
+        { role: "admin", name: "kim" }, // admin
+        { role: "member", name: "lee" }, // member
+        { role: "admin", name: "park" }, // admin
       ];
-      const namesByRole = _.transform(
-        users,
-        (acc, u) => {
-          (acc[u.role] || (acc[u.role] = [])).push(u.name);
+      const namesByRole = _.transform( // 역할 → 이름 배열
+        users, // 순회 대상
+        (acc, u) => { // acc = 결과 객체
+          (acc[u.role] || (acc[u.role] = [])).push(u.name); // 배열이 없으면 만들고, 이름 추가
         },
-        {},
+        {}, // 시작값
       );
       // 결과: { admin: ["kim","park"], member: ["lee"] }
     typing: |-
@@ -232,11 +232,11 @@ parts:
       // groupBy: 키 → 배열 (묶음[bucket])
       import _ from "lodash";
 
-      const users = [
-        { id: 1, dept: "dev", name: "kim" },
-        { id: 2, dept: "dev", name: "lee" },
+      const users = [ // 같은 dept 2명
+        { id: 1, dept: "dev", name: "kim" }, // id 1
+        { id: 2, dept: "dev", name: "lee" }, // id 2
       ];
-      const byId = _.keyBy(users, "id");
+      const byId = _.keyBy(users, "id"); // 키가 겹치면 마지막 것만 남음
       const byDept = _.groupBy(users, "dept");
       // byId[1] → 객체 하나 / byDept.dev → 배열
     typing: |-

@@ -14,11 +14,11 @@ parts:
     title: 기본 타입[int float str bool]
     display: |-
       # 기본 타입[int float str bool]
-      user_name = "kim"
-      user_age = 30
-      score = 4.5
+      user_name = "kim" # str, 타입 선언 없이 대입
+      user_age = 30 # int
+      score = 4.5 # float
       is_admin = True # 참거짓은 대문자로 시작(True, False)
-      print(user_name, user_age, score, is_admin)
+      print(user_name, user_age, score, is_admin) # kim 30 4.5 True
     typing: |-
       user_name = "kim"
       user_age = 30
@@ -29,7 +29,7 @@ parts:
     title: 리스트[list]
     display: |-
       # 리스트[list]
-      skills = ["python", "sql"]
+      skills = ["python", "sql"] # 순서 있는 목록, 0번부터
       print(skills[0])
       # 결과: python
     typing: |-
@@ -41,11 +41,11 @@ parts:
       # 딕셔너리[dict = JSON]
       # 실무 데이터는 list + dict 조합이 대부분이다
       user = {
-          "name": "kim",
-          "age": 30,
-          "skills": ["python", "sql"],
+          "name": "kim", # 키: 값
+          "age": 30, # 값은 숫자도 가능
+          "skills": ["python", "sql"], # 값으로 리스트도 가능
       }
-      print(user["name"])
+      print(user["name"]) # kim
     typing: |-
       user = {
           "name": "kim",
@@ -58,7 +58,7 @@ parts:
     display: |-
       # None - 값 없음[None]
       email = None # 값 없음. 비교는 is None으로
-      print(email)
+      print(email) # None
     typing: |-
       email = None
       print(email)
@@ -67,7 +67,7 @@ parts:
     display: |-
       # 조건문[if]
       if user["age"] > 20: # 중괄호 대신 콜론과 들여쓰기로 블록을 나눔
-          print("성인")
+          print("성인") # 들여쓴 줄만 if 블록
     typing: |-
       if user["age"] > 20:
           print("성인")
@@ -76,7 +76,7 @@ parts:
     display: |-
       # 값 없을 때[if not get] — 실무 핵심
       if not user.get("email"):
-          print("이메일 없음")
+          print("이메일 없음") # 키가 없거나 빈 값이면 실행
     typing: |-
       if not user.get("email"):
           print("이메일 없음")
@@ -84,8 +84,8 @@ parts:
     title: 리스트 순회[for]
     display: |-
       # 리스트 순회[for]
-      for skill in user["skills"]:
-          print(skill)
+      for skill in user["skills"]: # 리스트 요소를 하나씩 skill에
+          print(skill) # python, sql 순서로 출력
     typing: |-
       for skill in user["skills"]:
           print(skill)
@@ -94,7 +94,7 @@ parts:
     display: |-
       # 딕셔너리 순회[items]
       for key, value in user.items(): # (키, 값) 쌍을 하나씩 꺼냄
-          print(key, value)
+          print(key, value) # name kim → age 30 → ...
     typing: |-
       for key, value in user.items():
           print(key, value)
@@ -102,10 +102,10 @@ parts:
     title: 함수[def] - 한 역할
     display: |-
       # 함수[def] - 한 역할
-      def get_user_name(user):
+      def get_user_name(user): # def 이름(인자): 로 함수 정의
           return user["name"] # return이 없으면 None 반환
 
-      print(get_user_name(user))
+      print(get_user_name(user)) # kim
     typing: |-
       def get_user_name(user):
           return user["name"]

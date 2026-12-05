@@ -23,7 +23,7 @@ parts:
     title: 소유권[chown]
     display: |-
       # 소유권[chown]
-      chown user:group file.txt
+      chown user:group file.txt # 소유자:그룹 변경 (보통 sudo 필요)
       sudo chown -R www-data:www-data /var/www/app # -R 하위 파일까지 모두 변경
     typing: |-
       chown user:group file.txt
@@ -44,7 +44,7 @@ parts:
     display: |-
       # 백그라운드[jobs fg bg]
       sleep 60 & # &를 붙이면 백그라운드 실행
-      jobs
+      jobs # 이 터미널의 백그라운드 작업 목록
       fg %1 # 1번 작업을 앞으로 가져옴
       bg %1 # 멈춘 1번 작업을 백그라운드에서 재개
     typing: |-
@@ -69,7 +69,7 @@ parts:
       # 포트 확인[ss]
       # netstat 대신 ss를 자주 쓴다
       ss -tulpn
-      ss -tulpn | grep 80
+      ss -tulpn | grep 80 # 열린 포트 목록 → 80 포함 줄
     typing: |-
       ss -tulpn
       ss -tulpn | grep 80
@@ -86,7 +86,7 @@ parts:
     title: zip[unzip]
     display: |-
       # zip[unzip]
-      unzip archive.zip
+      unzip archive.zip # 현재 폴더에 압축 해제
       unzip -l archive.zip # -l 풀지 않고 내용 목록만
     typing: |-
       unzip archive.zip
@@ -95,7 +95,7 @@ parts:
     title: 환경 변수[export]
     display: |-
       # 환경 변수[export]
-      echo $PATH
+      echo $PATH # 명령을 찾는 폴더 목록 (: 구분)
       export JAVA_HOME=/usr/lib/jvm/java-17 # export 자식 프로세스에도 전달. 터미널을 닫으면 사라짐
       export PATH="$JAVA_HOME/bin:$PATH" # 기존 PATH 앞에 추가해 먼저 찾게 함
     typing: |-
@@ -108,8 +108,8 @@ parts:
       # 히스토리[history]
       # Ctrl+R = 이전 명령 검색, Ctrl+C = 중단
       history
-      history | grep curl
-      !!
+      history | grep curl # 예전에 친 curl 명령 찾기
+      !! # 직전 명령 다시 실행
     typing: |-
       history
       history | grep curl

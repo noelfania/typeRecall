@@ -15,7 +15,7 @@ parts:
     display: |-
       // 설정값 읽기[@Value]
       @Value("${app.base-url}") // 값 하나를 읽을 때. 없으면 시작 시 실패
-      private String baseUrl;
+      private String baseUrl; // app.base-url 값이 주입됨
     typing: |-
       @Value("${app.base-url}")
       private String baseUrl;
@@ -24,7 +24,7 @@ parts:
     display: |-
       // 설정 묶음[@ConfigurationProperties]
       @ConfigurationProperties(prefix = "app") // 여러 값을 타입 있는 객체로. @ConfigurationPropertiesScan 등으로 등록 필요
-      public record AppProperties(String baseUrl, int timeoutSeconds) {}
+      public record AppProperties(String baseUrl, int timeoutSeconds) {} // app.base-url → baseUrl 자동 매핑
     typing: |-
       @ConfigurationProperties(prefix = "app")
       public record AppProperties(String baseUrl, int timeoutSeconds) {}
@@ -32,11 +32,11 @@ parts:
     title: 빈 등록[@Bean]
     display: |-
       // 빈 등록[@Bean]
-      @Configuration
-      public class ClockConfig {
+      @Configuration // 빈 정의 모음 클래스
+      public class ClockConfig { // 시계 빈 설정
           @Bean // 직접 만든 객체를 빈으로 등록. 외부 라이브러리 객체에 주로 사용
-          public Clock clock() {
-              return Clock.systemUTC();
+          public Clock clock() { // 메서드 이름 = 빈 이름
+              return Clock.systemUTC(); // 테스트에선 고정 시계로 교체 가능
           }
       }
     typing: |-
@@ -52,14 +52,14 @@ parts:
     display: |-
       // 통합 테스트[@SpringBootTest]
       @SpringBootTest // 전체 설정을 올림. 확실하지만 느리다
-      class UserServiceTest {
-          @Autowired
-          private UserService userService;
+      class UserServiceTest { // 테스트 클래스
+          @Autowired // 컨테이너의 빈을 주입
+          private UserService userService; // 진짜 서비스
 
-          @Test
-          void createsUser() {
-              UserResponse user = userService.create(new CreateUserRequest("kim", "kim@example.com"));
-              assertThat(user.name()).isEqualTo("kim");
+          @Test // 테스트 메서드 표시
+          void createsUser() { // 테스트 이름 = 기대 동작
+              UserResponse user = userService.create(new CreateUserRequest("kim", "kim@example.com")); // 실제로 생성 실행
+              assertThat(user.name()).isEqualTo("kim"); // 결과 이름이 kim인지 확인
           }
       }
     typing: |-
@@ -79,18 +79,18 @@ parts:
     display: |-
       // 컨트롤러 테스트[@WebMvcTest]
       @WebMvcTest(UserController.class) // 웹 계층만 올려 빠름
-      class UserControllerTest {
-          @Autowired
-          private MockMvc mockMvc;
+      class UserControllerTest { // 컨트롤러만 테스트
+          @Autowired // 주입
+          private MockMvc mockMvc; // 가짜 HTTP 요청 도구
 
           @MockitoBean // 서비스를 가짜로 교체. 이전 버전에서는 @MockBean
-          private UserService userService;
+          private UserService userService; // 가짜 서비스
 
-          @Test
-          void returnsNotFound() throws Exception {
-              when(userService.getUser(1L)).thenThrow(new UserNotFoundException(1L));
+          @Test // 테스트
+          void returnsNotFound() throws Exception { // 없는 사용자 → 404 기대
+              when(userService.getUser(1L)).thenThrow(new UserNotFoundException(1L)); // getUser(1) 호출 시 예외를 던지게 설정
               mockMvc.perform(get("/api/users/1")) // 서버 없이 요청을 흉내 냄
-                      .andExpect(status().isNotFound());
+                      .andExpect(status().isNotFound()); // 응답이 404인지 확인
           }
       }
     typing: |-

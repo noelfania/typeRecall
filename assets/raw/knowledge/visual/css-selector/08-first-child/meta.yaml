@@ -26,12 +26,6 @@ explanation:
     앞에 다른 태그가 있으면 첫 자식이 아니므로 선택되지 않습니다.
     태그 종류만 보면 `:first-of-type`이 더 정확할 수 있습니다.
 
-images:
-  - id: css-selector-006
-    path: assets/raw/knowledge/visual/css-selector/images/006.webp
-    role: demo
-    sectionHintJa: "兄弟要素の最初の要素"
-    altJa: "CSSセレクタの兄弟要素の最初の子要素のサンプル"
 typingUnits:
   - id: unit-caption-1
     kind: caption
@@ -42,6 +36,20 @@ typingUnits:
     language: css
     title: ".box p:first-child"
     content: |
-      .box p:first-child {
-        color: #999;
+      .box p:first-child { /* .box 안의 p 중 부모의 첫째 자식인 것 */
+        background: #fde68a; /* 고른 요소를 노랗게 칠해 범위를 확인 */
       }
+preview:
+  html: |
+    <div class="box">
+      <p>첫째 p</p>
+      <p>둘째 p</p>
+      <p>셋째 p</p>
+    </div>
+    <div class="box">
+      <span>span이 첫째</span>
+      <p>둘째 p</p>
+    </div>
+  baseCss: |
+    p, span { display: block; margin: 4px 0; padding: 2px 6px; }
+    .box { border: 1px dashed #94a3b8; padding: 6px; margin-bottom: 6px; }

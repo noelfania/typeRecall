@@ -16,9 +16,9 @@ parts:
       -- 내부 조인[inner join]
       -- 양쪽에 매칭되는 행만 남긴다
       SELECT e.emp_name, d.dept_name
-      FROM employees e
-      INNER JOIN departments d
-        ON e.dept_id = d.dept_id;
+      FROM employees e -- 왼쪽 테이블
+      INNER JOIN departments d -- 양쪽에 모두 있어야 결과에 남음
+        ON e.dept_id = d.dept_id; -- 연결 조건
     typing: |-
       SELECT e.emp_name, d.dept_name
       FROM employees e
@@ -30,9 +30,9 @@ parts:
       -- 왼쪽 조인[left join]
       -- 왼쪽(employees)은 전부, 오른쪽 없으면 NULL
       SELECT e.emp_name, d.dept_name
-      FROM employees e
-      LEFT JOIN departments d
-        ON e.dept_id = d.dept_id;
+      FROM employees e -- 기준 테이블 (전부 남음)
+      LEFT JOIN departments d -- 없으면 d 컬럼이 NULL
+        ON e.dept_id = d.dept_id; -- 연결 조건
     typing: |-
       SELECT e.emp_name, d.dept_name
       FROM employees e
@@ -44,9 +44,9 @@ parts:
       -- 오른쪽 조인[right join]
       -- 오른쪽(departments)은 전부 유지
       SELECT e.emp_name, d.dept_name
-      FROM employees e
-      RIGHT JOIN departments d
-        ON e.dept_id = d.dept_id;
+      FROM employees e -- 왼쪽
+      RIGHT JOIN departments d -- 기준이 오른쪽 → 사원 없는 부서도 남음
+        ON e.dept_id = d.dept_id; -- 연결 조건
     typing: |-
       SELECT e.emp_name, d.dept_name
       FROM employees e
@@ -58,9 +58,9 @@ parts:
       -- 완전 외부 조인[full outer join]
       -- 양쪽 모두 유지, 없으면 NULL
       SELECT e.emp_name, d.dept_name
-      FROM employees e
-      FULL OUTER JOIN departments d
-        ON e.dept_id = d.dept_id;
+      FROM employees e -- 왼쪽
+      FULL OUTER JOIN departments d -- LEFT + RIGHT 결과를 합친 것
+        ON e.dept_id = d.dept_id; -- 연결 조건
     typing: |-
       SELECT e.emp_name, d.dept_name
       FROM employees e
@@ -72,10 +72,10 @@ parts:
       -- ON 다중 조건[composite key]
       -- 복합키[composite key]는 AND로 묶는다
       SELECT o.order_id, i.item_name
-      FROM orders o
-      INNER JOIN order_items i
-        ON o.order_id = i.order_id
-       AND o.store_id = i.store_id;
+      FROM orders o -- 주문
+      INNER JOIN order_items i -- 주문 상세
+        ON o.order_id = i.order_id -- 키 1
+       AND o.store_id = i.store_id; -- 키 2 → 둘 다 같아야 연결
     typing: |-
       SELECT o.order_id, i.item_name
       FROM orders o
@@ -89,10 +89,10 @@ parts:
       -- WHERE에 오른쪽 컬럼 조건을 쓰면 LEFT가 INNER처럼 된다
       -- 필터는 ON에 두고 왼쪽 행을 지킨다
       SELECT e.emp_name, d.dept_name
-      FROM employees e
-      LEFT JOIN departments d
-        ON e.dept_id = d.dept_id
-       AND d.is_active = 1;
+      FROM employees e -- 사원은 전부 남음
+      LEFT JOIN departments d -- 부서는 조건 맞을 때만
+        ON e.dept_id = d.dept_id -- 연결 조건
+       AND d.is_active = 1; -- 비활성 부서면 NULL로 붙음 (행은 유지)
     typing: |-
       SELECT e.emp_name, d.dept_name
       FROM employees e
@@ -105,10 +105,10 @@ parts:
       -- 미매칭 행[left join is null]
       -- 부서에 없는 사원만 찾는다
       SELECT e.emp_name
-      FROM employees e
-      LEFT JOIN departments d
-        ON e.dept_id = d.dept_id
-      WHERE d.dept_id IS NULL;
+      FROM employees e -- 사원 전체
+      LEFT JOIN departments d -- 부서를 붙여 봄
+        ON e.dept_id = d.dept_id -- 연결 조건
+      WHERE d.dept_id IS NULL; -- 못 붙은 행 = 부서 없는 사원
     typing: |-
       SELECT e.emp_name
       FROM employees e

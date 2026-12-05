@@ -15,8 +15,8 @@ parts:
     display: |-
       // 앱 시작점[@SpringBootApplication]
       @SpringBootApplication // 자동 설정과 컴포넌트 스캔을 켠다. 이 클래스의 패키지 아래를 스캔
-      public class ApiApplication {
-          public static void main(String[] args) {
+      public class ApiApplication { // 최상위 패키지에 두는 진입 클래스
+          public static void main(String[] args) { // 일반 Java처럼 main에서 시작
               SpringApplication.run(ApiApplication.class, args); // 내장 서버를 띄우고 앱을 시작
           }
       }
@@ -33,7 +33,7 @@ parts:
       // 컨트롤러[@RestController]
       @RestController // 반환값을 뷰가 아니라 응답 본문(JSON)으로 보냄
       @RequestMapping("/api/users") // 이 클래스 전체의 공통 경로
-      public class UserController {
+      public class UserController { // /api/users 요청을 받는 클래스
       }
     typing: |-
       @RestController
@@ -44,9 +44,9 @@ parts:
     title: 경로 변수[@PathVariable]
     display: |-
       // 경로 변수[@PathVariable]
-      @GetMapping("/{id}")
+      @GetMapping("/{id}") // GET /api/users/1 처리
       public UserResponse getUser(@PathVariable Long id) { // URL의 {id} 값을 받음. 특정 자원 하나를 가리킬 때
-          return userService.getUser(id);
+          return userService.getUser(id); // 실제 일은 서비스에 맡김
       }
     typing: |-
       @GetMapping("/{id}")
@@ -57,10 +57,10 @@ parts:
     title: 쿼리 파라미터[@RequestParam]
     display: |-
       // 쿼리 파라미터[@RequestParam]
-      @GetMapping
-      public List<UserResponse> search(
+      @GetMapping // GET /api/users 처리
+      public List<UserResponse> search( // 목록을 JSON 배열로 반환
               @RequestParam(defaultValue = "") String keyword) { // ?keyword=kim 값을 받음. 필터·정렬처럼 선택 조건에
-          return userService.search(keyword);
+          return userService.search(keyword); // 검색어 전달
       }
     typing: |-
       @GetMapping
@@ -72,9 +72,9 @@ parts:
     title: 요청 본문[@RequestBody]
     display: |-
       // 요청 본문[@RequestBody]
-      @PostMapping
+      @PostMapping // POST /api/users 처리
       public UserResponse create(@RequestBody CreateUserRequest request) { // JSON 본문을 객체로 변환
-          return userService.create(request);
+          return userService.create(request); // 생성 결과를 200으로 반환
       }
     typing: |-
       @PostMapping
@@ -85,10 +85,10 @@ parts:
     title: 응답 제어[ResponseEntity]
     display: |-
       // 응답 제어[ResponseEntity]
-      @PostMapping
+      @PostMapping // POST 생성
       public ResponseEntity<UserResponse> create(@RequestBody CreateUserRequest request) { // 상태 코드와 헤더를 직접 정할 때
-          UserResponse user = userService.create(request);
-          URI location = URI.create("/api/users/" + user.id());
+          UserResponse user = userService.create(request); // 먼저 생성
+          URI location = URI.create("/api/users/" + user.id()); // 새 자원 주소 → /api/users/1
           return ResponseEntity.created(location).body(user); // 상태 코드 201 Created와 Location 헤더
       }
     typing: |-
@@ -102,9 +102,9 @@ parts:
     title: 삭제 응답[204 No Content]
     display: |-
       // 삭제 응답[204 No Content]
-      @DeleteMapping("/{id}")
-      public ResponseEntity<Void> delete(@PathVariable Long id) {
-          userService.delete(id);
+      @DeleteMapping("/{id}") // DELETE /api/users/1 처리
+      public ResponseEntity<Void> delete(@PathVariable Long id) { // Void = 본문 없음
+          userService.delete(id); // 삭제 실행
           return ResponseEntity.noContent().build(); // 성공했지만 돌려줄 본문이 없을 때
       }
     typing: |-
@@ -119,9 +119,9 @@ parts:
       // DTO[record]
       public record CreateUserRequest(String name, String email) {} // 요청·응답 전용 불변 객체. Java 16 이상
 
-      public record UserResponse(Long id, String name) {
+      public record UserResponse(Long id, String name) { // 응답에 내보낼 필드만
           public static UserResponse from(User user) { // 엔티티를 그대로 내보내지 않고 필요한 필드만 옮김
-              return new UserResponse(user.getId(), user.getName());
+              return new UserResponse(user.getId(), user.getName()); // 엔티티 → DTO 복사
           }
       }
     typing: |-

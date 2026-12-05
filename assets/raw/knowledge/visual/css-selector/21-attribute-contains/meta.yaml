@@ -26,12 +26,6 @@ explanation:
     `p[class*="ttl"]` → class에 ttl이 포함된 p
     파일명·클래스 접두/접미가 섞인 경우에도 잡을 수 있습니다.
 
-images:
-  - id: css-selector-019
-    path: assets/raw/knowledge/visual/css-selector/images/019.webp
-    role: demo
-    sectionHintJa: "属性内容の“一部”が一致する要素"
-    altJa: "CSSセレクタの属性の一部が一致する要素のサンプル"
 typingUnits:
   - id: unit-caption-1
     kind: caption
@@ -42,6 +36,13 @@ typingUnits:
     language: css
     title: "p[class*=\"ttl\"]"
     content: |
-      p[class*="ttl"] {
-        color: #999;
+      p[class*="ttl"] { /* *= : 값 어딘가에 ttl이 들어 있으면 */
+        background: #fde68a; /* 고른 요소를 노랗게 칠해 범위를 확인 */
       }
+preview:
+  html: |
+    <p class="ttl-main">class="ttl-main"</p>
+    <p class="sub-ttl">class="sub-ttl"</p>
+    <p class="title">class="title"</p>
+  baseCss: |
+    p { margin: 4px 0; padding: 2px 6px; font-family: monospace; }

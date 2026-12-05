@@ -16,11 +16,11 @@ parts:
       -- 테이블 생성[create table]
       -- 자주 쓰는 타입만: SERIAL, TEXT, INTEGER, BOOLEAN, TIMESTAMPTZ
       CREATE TABLE users (
-          user_id      SERIAL PRIMARY KEY,
-          user_name    TEXT NOT NULL,
-          user_age     INTEGER,
-          is_active    BOOLEAN DEFAULT TRUE,
-          created_at   TIMESTAMPTZ DEFAULT NOW()
+          user_id      SERIAL PRIMARY KEY, -- 자동 증가 정수 + 기본 키
+          user_name    TEXT NOT NULL, -- 길이 제한 없는 문자열, 비워 둘 수 없음
+          user_age     INTEGER, -- NULL 허용 정수
+          is_active    BOOLEAN DEFAULT TRUE, -- 값을 안 주면 TRUE
+          created_at   TIMESTAMPTZ DEFAULT NOW() -- 시간대 포함 시각, 기본값은 현재 시각
       );
     typing: |-
       CREATE TABLE users (
@@ -34,8 +34,8 @@ parts:
     title: 삽입과 반환[insert returning]
     display: |-
       -- 삽입과 반환[insert returning]
-      INSERT INTO users (user_name, user_age)
-      VALUES ('kim', 30)
+      INSERT INTO users (user_name, user_age) -- 넣을 컬럼 지정 (user_id는 자동)
+      VALUES ('kim', 30) -- 컬럼 순서대로 값
       RETURNING user_id, user_name; -- 삽입한 행을 다시 조회 없이 바로 받음. 자동 생성 id에 유용
     typing: |-
       INSERT INTO users (user_name, user_age)
@@ -45,8 +45,8 @@ parts:
     title: 조회[select]
     display: |-
       -- 조회[select]
-      SELECT user_id, user_name, user_age
-      FROM users;
+      SELECT user_id, user_name, user_age -- 가져올 컬럼만 나열 (* 지양)
+      FROM users; -- 대상 테이블
     typing: |-
       SELECT user_id, user_name, user_age
       FROM users;
@@ -54,9 +54,9 @@ parts:
     title: 수정과 반환[update returning]
     display: |-
       -- 수정과 반환[update returning]
-      UPDATE users
-      SET user_age = 31
-      WHERE user_id = 1
+      UPDATE users -- 수정할 테이블
+      SET user_age = 31 -- 바꿀 컬럼 = 새 값
+      WHERE user_id = 1 -- 빠뜨리면 전체 행이 바뀜!
       RETURNING user_id, user_age; -- 수정 후 값을 반환
     typing: |-
       UPDATE users
@@ -67,8 +67,8 @@ parts:
     title: 삭제와 반환[delete returning]
     display: |-
       -- 삭제와 반환[delete returning]
-      DELETE FROM users
-      WHERE user_id = 2
+      DELETE FROM users -- 삭제할 테이블
+      WHERE user_id = 2 -- 빠뜨리면 전체 삭제!
       RETURNING user_id; -- 삭제된 행의 값을 반환
     typing: |-
       DELETE FROM users
@@ -80,9 +80,9 @@ parts:
       -- 조건·대소문자무시[where ilike]
       -- ILIKE는 대소문자를 무시하는 LIKE
       SELECT user_name
-      FROM users
-      WHERE user_name ILIKE 'k%'
-        AND user_age >= 20;
+      FROM users -- 대상 테이블
+      WHERE user_name ILIKE 'k%' -- k로 시작 (% = 아무 글자 0개 이상), K도 포함
+        AND user_age >= 20; -- 두 조건 모두 만족
     typing: |-
       SELECT user_name
       FROM users
@@ -92,9 +92,9 @@ parts:
     title: 정렬·개수제한[order by limit]
     display: |-
       -- 정렬·개수제한[order by limit]
-      SELECT user_name, user_age
-      FROM users
-      ORDER BY user_age DESC
+      SELECT user_name, user_age -- 가져올 컬럼
+      FROM users -- 대상 테이블
+      ORDER BY user_age DESC -- 나이 많은 순 (DESC = 내림차순)
       LIMIT 10; -- ORDER BY 없이 쓰면 어떤 행이 나올지 보장되지 않음
     typing: |-
       SELECT user_name, user_age

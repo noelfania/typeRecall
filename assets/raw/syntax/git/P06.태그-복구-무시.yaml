@@ -42,7 +42,7 @@ parts:
     display: |-
       # 추적 제외[.gitignore]
       node_modules/ # /로 끝나면 폴더
-      dist/
+      dist/ # /로 끝나면 폴더만 무시
       .env # 비밀값은 커밋 금지
       *.log # 이미 추적 중인 파일에는 적용되지 않음
     typing: |-

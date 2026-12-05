@@ -21,7 +21,7 @@ caption:
 
 explanation:
   ko: |
-    `repeat(auto-fit, minmax(160px, 1fr))`로 타일 열을 만듭니다.
+    `repeat(auto-fit, minmax(80px, 1fr))`로 타일 열을 만듭니다.
     
     `auto-fill`은 빈 트랙을 남겨 최소폭 열이 여러 개처럼 보이고,
     `auto-fit`은 빈 트랙을 접어 남은 칸을 아이템이 나눠 가집니다.
@@ -30,41 +30,30 @@ explanation:
     중앙 배치는 `place-items: center`(또는 align-items + justify-items)로
     한 줄에 상하좌우 가운데 정렬할 수 있습니다.
 
-images:
-  - id: css-grid-023
-    path: assets/raw/knowledge/visual/css-grid/images/023.gif
-    width: 1200
-    height: 602
-    role: demo
-    sectionHintJa: "04｜タイル風レイアウト"
-  - id: css-grid-024
-    path: assets/raw/knowledge/visual/css-grid/images/024.webp
-    width: 1200
-    height: 632
-    role: demo
-    sectionHintJa: "解説｜auto-fitとauto-fillの違い"
-  - id: css-grid-025
-    path: assets/raw/knowledge/visual/css-grid/images/025.webp
-    width: 1200
-    height: 604
-    role: demo
-  - id: css-grid-026
-    path: assets/raw/knowledge/visual/css-grid/images/026.webp
-    width: 1200
-    height: 601
-    role: demo
 typingUnits:
   - id: unit-caption-1
     kind: caption
     title: "핵심 요약"
-    content: "auto-fit은 빈 열을 접어 채우고, auto-fill은 빈 열을 남깁니다."
+    content: "auto-fit은 남는 칸을 접어 아이템이 폭을 나눠 갖습니다. 폭 슬라이더를 움직여 보세요."
   - id: unit-code-1
     kind: code-snippet
     language: css
     title: "타일 열 정의"
-    content: "grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));"
+    content: "grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); /* 빈 칸을 접어서 타일이 남는 폭을 나눠 가짐 */"
   - id: unit-code-2
     kind: code-snippet
     language: css
     title: "상하좌우 중앙"
-    content: "place-items: center;"
+    content: "place-items: center; /* 각 칸 안에서 타일을 가로·세로 가운데로 */"
+preview:
+  html: |
+    <div class="tiles">
+      <div class="tile">A</div>
+      <div class="tile">B</div>
+      <div class="tile">C</div>
+    </div>
+  baseCss: |
+    .tiles { display: grid; gap: 8px; min-height: 140px; border: 1px dashed #94a3b8; padding: 6px; }
+    .tile { padding: 12px 18px; border-radius: 6px; background: #bfdbfe; }
+  wrap: .tiles
+  resizable: true

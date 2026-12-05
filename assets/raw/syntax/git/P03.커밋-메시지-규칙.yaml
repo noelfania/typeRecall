@@ -26,21 +26,21 @@ parts:
     title: feat - 새 기능[feat]
     display: |-
       # feat - 새 기능[feat]
-      git commit -m "feat(player): add progress bar to music player"
+      git commit -m "feat(player): add progress bar to music player" # feat = 새 기능, (player) = 범위
     typing: |-
       git commit -m "feat(player): add progress bar to music player"
   - id: language-git-temp-part-3
     title: fix - 버그 수정[fix]
     display: |-
       # fix - 버그 수정[fix]
-      git commit -m "fix(api): handle 404 error gracefully"
+      git commit -m "fix(api): handle 404 error gracefully" # fix = 버그 수정
     typing: |-
       git commit -m "fix(api): handle 404 error gracefully"
   - id: language-git-temp-part-4
     title: docs - 문서[docs]
     display: |-
       # docs - 문서[docs]
-      git commit -m "docs(readme): add setup guide for devs"
+      git commit -m "docs(readme): add setup guide for devs" # docs = 문서만 변경
     typing: |-
       git commit -m "docs(readme): add setup guide for devs"
   - id: language-git-temp-part-5
@@ -61,14 +61,14 @@ parts:
     title: perf - 성능[perf]
     display: |-
       # perf - 성능[perf]
-      git commit -m "perf(db): optimize query speed"
+      git commit -m "perf(db): optimize query speed" # perf = 성능 개선
     typing: |-
       git commit -m "perf(db): optimize query speed"
   - id: language-git-temp-part-8
     title: test - 테스트[test]
     display: |-
       # test - 테스트[test]
-      git commit -m "test: add unit tests for utils"
+      git commit -m "test: add unit tests for utils" # test = 테스트 추가·수정, 범위 생략 가능
     typing: |-
       git commit -m "test: add unit tests for utils"
   - id: language-git-temp-part-9
@@ -82,7 +82,7 @@ parts:
     title: ci - CI/CD[ci]
     display: |-
       # ci - CI/CD[ci]
-      git commit -m "ci: add build cache to github actions"
+      git commit -m "ci: add build cache to github actions" # ci = CI 설정 변경
     typing: |-
       git commit -m "ci: add build cache to github actions"
   - id: language-git-temp-part-13

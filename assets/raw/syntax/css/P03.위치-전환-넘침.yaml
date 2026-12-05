@@ -14,14 +14,14 @@ parts:
     title: 상대·절대 위치[position]
     display: |-
       /* 상대·절대 위치[position] */
-      .card {
+      .card { /* 기준이 될 부모 */
         position: relative; /* 자리는 그대로, 자식 absolute의 기준이 됨 */
       }
 
-      .card__badge {
+      .card__badge { /* 카드 모서리에 붙일 배지 */
         position: absolute; /* 흐름에서 빠져 가장 가까운 position 조상 기준으로 배치 */
-        top: 8px;
-        right: 8px;
+        top: 8px; /* 기준(카드) 위에서 8px */
+        right: 8px; /* 기준(카드) 오른쪽에서 8px */
       }
     typing: |-
       .card {
@@ -33,13 +33,22 @@ parts:
         top: 8px;
         right: 8px;
       }
+    preview:
+      html: |
+        <div class="card">
+          카드 본문
+          <span class="card__badge">NEW</span>
+        </div>
+      baseCss: |
+        .card { margin-top: 8px; padding: 24px 16px; border: 1px solid #cbd5e1; border-radius: 8px; }
+        .card__badge { padding: 2px 8px; border-radius: 999px; background: #ef4444; color: #fff; font-size: 12px; }
   - id: language-css-p03-part-2
     title: 고정 위치와 쌓임[sticky / z-index]
     display: |-
       /* 고정 위치와 쌓임[sticky / z-index] */
-      .header {
+      .header { /* 스크롤해도 위에 남는 헤더 */
         position: sticky; /* 스크롤하다 top: 0에 닿으면 붙음. 부모 안에서만 유지 */
-        top: 0;
+        top: 0; /* 위쪽 0 지점에서 달라붙음 */
         z-index: 10; /* 값이 클수록 위. position이 있어야 동작 */
       }
     typing: |-
@@ -48,16 +57,27 @@ parts:
         top: 0;
         z-index: 10;
       }
+    preview:
+      html: |
+        <div class="scroller">
+          <div class="header">헤더 (안쪽을 스크롤해 보세요)</div>
+          <p>본문 1</p><p>본문 2</p><p>본문 3</p><p>본문 4</p>
+          <p>본문 5</p><p>본문 6</p><p>본문 7</p><p>본문 8</p>
+        </div>
+      baseCss: |
+        .scroller { height: 150px; overflow: auto; border: 1px dashed #94a3b8; }
+        .header { padding: 8px; background: #bfdbfe; }
+        p { margin: 0; padding: 8px; }
   - id: language-css-p03-part-3
     title: 전환 효과[transition]
     display: |-
       /* 전환 효과[transition] */
-      .button {
+      .button { /* 평소 상태에 전환을 둔다 */
         transition: background-color 0.2s ease; /* 속성 시간 곡선. 시작 상태에 두어야 나갈 때도 부드럽다 */
       }
 
-      .button:hover {
-        background-color: #111827;
+      .button:hover { /* 마우스를 올렸을 때 */
+        background-color: #111827; /* 0.2초 동안 부드럽게 바뀜 */
       }
     typing: |-
       .button {
@@ -67,26 +87,40 @@ parts:
       .button:hover {
         background-color: #111827;
       }
+    preview:
+      html: |
+        <button class="button">마우스를 올려 보세요</button>
+      baseCss: |
+        .button { padding: 8px 16px; border: 0; border-radius: 6px; background-color: #2563eb; color: #fff; }
   - id: language-css-p03-part-4
     title: 넘침 처리[overflow]
     display: |-
       /* 넘침 처리[overflow] */
-      .panel {
-        max-height: 320px;
+      .panel { /* 내용이 길어질 수 있는 영역 */
+        max-height: 120px; /* 이 높이를 넘으면 넘침 발생 */
         overflow-y: auto; /* 넘칠 때만 세로 스크롤 표시 */
       }
     typing: |-
       .panel {
-        max-height: 320px;
+        max-height: 120px;
         overflow-y: auto;
       }
+    preview:
+      html: |
+        <div class="panel">
+          <p>줄 1</p><p>줄 2</p><p>줄 3</p><p>줄 4</p><p>줄 5</p>
+          <p>줄 6</p><p>줄 7</p><p>줄 8</p><p>줄 9</p><p>줄 10</p>
+        </div>
+      baseCss: |
+        .panel { border: 1px dashed #94a3b8; }
+        p { margin: 0; padding: 4px 8px; }
   - id: language-css-p03-part-5
     title: 말줄임[text-overflow]
     display: |-
       /* 말줄임[text-overflow] */
-      .title {
-        overflow: hidden;
-        white-space: nowrap;
+      .title { /* 한 줄 제목 */
+        overflow: hidden; /* 넘친 부분 숨김 */
+        white-space: nowrap; /* 줄바꿈 금지 → 한 줄로 */
         text-overflow: ellipsis; /* 세 줄이 함께 있어야 말줄임(…)이 나온다 */
       }
     typing: |-
@@ -95,3 +129,9 @@ parts:
         white-space: nowrap;
         text-overflow: ellipsis;
       }
+    preview:
+      html: |
+        <p class="title">아주 긴 상품 제목이 한 줄을 넘어가면 말줄임표로 잘립니다</p>
+      baseCss: |
+        .title { max-width: 220px; margin: 0; padding: 4px; border: 1px dashed #94a3b8; }
+      resizable: true

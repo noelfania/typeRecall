@@ -25,12 +25,6 @@ explanation:
     
     뒤에 다른 태그가 있어도 p 기준으로 마지막이면 선택됩니다.
 
-images:
-  - id: css-selector-010
-    path: assets/raw/knowledge/visual/css-selector/images/010.webp
-    role: demo
-    sectionHintJa: "最後の子要素"
-    altJa: "CSSセレクタ最後の子要素のサンプル"
 typingUnits:
   - id: unit-caption-1
     kind: caption
@@ -41,10 +35,20 @@ typingUnits:
     language: css
     title: "p:last-of-type"
     content: |
-      p:last-of-type {
-        color: #999;
+      p:last-of-type { /* 형제 중 p 태그끼리만 세서 마지막 */
+        background: #fde68a; /* 고른 요소를 노랗게 칠해 범위를 확인 */
       }
   - id: unit-caption-2
     kind: caption
     title: "보충 설명"
     content: "태그 종류가 중요할 때 last-child보다 정확합니다."
+preview:
+  html: |
+    <div class="box">
+      <p>첫 번째 p</p>
+      <p>마지막 p</p>
+      <span>span (마지막 자식)</span>
+    </div>
+  baseCss: |
+    p, span { display: block; margin: 4px 0; padding: 2px 6px; }
+    .box { border: 1px dashed #94a3b8; padding: 6px; }

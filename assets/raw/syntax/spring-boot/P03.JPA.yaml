@@ -15,14 +15,14 @@ parts:
     display: |-
       // 엔티티[@Entity]
       @Entity // 테이블과 연결되는 객체
-      @Table(name = "users")
-      public class User {
-          @Id
+      @Table(name = "users") // 연결할 테이블 이름
+      public class User { // 행 하나 = 객체 하나
+          @Id // 기본 키 필드
           @GeneratedValue(strategy = GenerationType.IDENTITY) // DB의 자동 증가 값을 id로 사용
-          private Long id;
+          private Long id; // PK 값
 
-          @Column(nullable = false, length = 50)
-          private String name;
+          @Column(nullable = false, length = 50) // NOT NULL, VARCHAR(50)
+          private String name; // name 컬럼
 
           protected User() {} // JPA가 객체를 만들 때 쓰는 기본 생성자. 필수
       }
@@ -43,15 +43,15 @@ parts:
     title: 연관 관계[@ManyToOne]
     display: |-
       // 연관 관계[@ManyToOne]
-      @Entity
-      public class Order {
-          @Id
-          @GeneratedValue(strategy = GenerationType.IDENTITY)
-          private Long id;
+      @Entity // orders 테이블과 연결
+      public class Order { // 주문 엔티티
+          @Id // 기본 키
+          @GeneratedValue(strategy = GenerationType.IDENTITY) // 자동 증가
+          private Long id; // PK 값
 
           @ManyToOne(fetch = FetchType.LAZY) // 실제로 쓸 때 조회. @ManyToOne 기본은 EAGER라 명시
           @JoinColumn(name = "user_id") // 외래 키 컬럼 지정
-          private User user;
+          private User user; // id 대신 User 객체로 참조
       }
     typing: |-
       @Entity
@@ -78,7 +78,7 @@ parts:
     display: |-
       // 쿼리 메서드[query method]
       Optional<User> findByEmail(String email); // 메서드 이름을 해석해 쿼리를 만듦. 없을 수 있으면 Optional
-      List<User> findByNameContaining(String keyword);
+      List<User> findByNameContaining(String keyword); // name LIKE %keyword% 로 해석
       boolean existsByEmail(String email); // 존재 여부만 확인
     typing: |-
       Optional<User> findByEmail(String email);
@@ -108,9 +108,9 @@ parts:
     title: 저장과 조회[save / findById]
     display: |-
       // 저장과 조회[save / findById]
-      User saved = userRepository.save(new User("kim"));
+      User saved = userRepository.save(new User("kim")); // INSERT 후 id가 채워진 객체
       Optional<User> found = userRepository.findById(saved.getId()); // 없을 수 있어 Optional로 반환
-      userRepository.deleteById(saved.getId());
+      userRepository.deleteById(saved.getId()); // DELETE
     typing: |-
       User saved = userRepository.save(new User("kim"));
       Optional<User> found = userRepository.findById(saved.getId());
@@ -119,9 +119,9 @@ parts:
     title: 변경 감지[dirty checking]
     display: |-
       // 변경 감지[dirty checking]
-      @Transactional
-      public void rename(Long id, String name) {
-          User user = userRepository.findById(id).orElseThrow();
+      @Transactional // 끝날 때 변경 사항을 DB에 반영
+      public void rename(Long id, String name) { // 이름 변경
+          User user = userRepository.findById(id).orElseThrow(); // 조회 → 영속 상태, 없으면 예외
           user.rename(name); // save를 호출하지 않아도 트랜잭션이 끝날 때 UPDATE. 영속 상태일 때만 동작
       }
     typing: |-

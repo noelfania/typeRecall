@@ -42,10 +42,10 @@ parts:
     title: key=value 반복 추출[matchAll]
     display: |-
       // key=value 반복 추출[matchAll]
-      var logText = 'A=111,B=222,C=333';
-      Array.from(logText.matchAll(/(\w+)=(\d+)/g), item => ({
-        key: item[1],
-        value: item[2],
+      var logText = 'A=111,B=222,C=333'; // 키=값 쌍 3개
+      Array.from(logText.matchAll(/(\w+)=(\d+)/g), item => ({ // 매치마다 두 번째 인자 함수로 변환
+        key: item[1], // 1번 그룹 → 'A'
+        value: item[2], // 2번 그룹 → '111'
       }));
       // 결과: [{ key:'A', value:'111' }, { key:'B', value:'222' }, { key:'C', value:'333' }]
     typing: |-

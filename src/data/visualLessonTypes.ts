@@ -1,10 +1,12 @@
+import type { CssPreview } from "./cssPreviewTypes";
+
 export type VisualPart = {
   id: string;
   title: string;
   content: string;
   displayContent: string;
   language: string;
-  imagePaths: string[];
+  preview?: CssPreview;
   caption: string;
   explanation: string;
   displayCaptions: string[];

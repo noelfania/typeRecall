@@ -31,43 +31,38 @@ explanation:
     스크롤 시 SNS만 따라가게 할 때도, 그리드 영역 안에서 sticky/고정 패턴을
     조합하는 해설이 HTM에 이어집니다.
 
-images:
-  - id: css-grid-028
-    path: assets/raw/knowledge/visual/css-grid/images/028.gif
-    width: 1200
-    height: 602
-    role: demo
-    sectionHintJa: "05｜サイドバー+記事レイアウト"
-  - id: css-grid-031
-    path: assets/raw/knowledge/visual/css-grid/images/031.webp
-    width: 963
-    height: 484
-    role: demo
-  - id: css-grid-033
-    path: assets/raw/knowledge/visual/css-grid/images/033.gif
-    width: 1200
-    height: 602
-    role: demo
-    sectionHintJa: "解説｜グリッドレイアウトの中だけ追尾される要素"
 typingUnits:
   - id: unit-caption-1
     kind: caption
     title: "핵심 요약"
-    content: "grid-template-areas로 레이아웃 영역에 이름을 붙여 배치합니다."
+    content: "영역에 이름을 붙이고 자식에는 이름만 지정합니다. 마크업 순서와 화면 순서가 달라도 됩니다."
   - id: unit-code-1
     kind: code-snippet
     language: css
     title: "영역 이름 선언"
     content: |
-      .post {
-        grid-template-areas: "side main sns";
-        grid-template-columns: 240px 1fr 80px;
+      .post { /* 3칸짜리 그리드 부모 */
+        grid-template-areas: "side main sns"; /* 한 줄 3칸에 이름 붙이기 (왼쪽부터) */
+        grid-template-columns: 100px 1fr 50px; /* 각 칸 폭: 100px · 남은 폭 · 50px */
       }
   - id: unit-code-2
     kind: code-snippet
     language: css
     title: "영역에 아이템 배치"
     content: |
-      .post__side {
-        grid-area: side;
+      .post__side { /* 마크업에선 둘째인 사이드바 */
+        grid-area: side; /* side 칸으로 이동 → 맨 왼쪽 */
       }
+preview:
+  html: |
+    <div class="post">
+      <article class="post__main">main (마크업 1번째)</article>
+      <aside class="post__side">side (2번째)</aside>
+      <div class="post__sns">sns</div>
+    </div>
+  baseCss: |
+    .post { display: grid; gap: 6px; }
+    .post > * { padding: 14px 6px; border-radius: 6px; }
+    .post__main { background: #e5e7eb; }
+    .post__side { background: #bfdbfe; }
+    .post__sns { background: #fde68a; }

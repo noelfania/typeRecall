@@ -26,12 +26,6 @@ explanation:
     `div > p` → div의 바로 아래 p만 (더 깊은 p는 제외)
     자손 공백 셀렉터보다 범위가 좁아 의도치 않은 스타일 확산을 줄입니다.
 
-images:
-  - id: css-selector-003
-    path: assets/raw/knowledge/visual/css-selector/images/003.webp
-    role: demo
-    sectionHintJa: "直下の子要素"
-    altJa: "CSSセレクタの直下の子要素のサンプル"
 typingUnits:
   - id: unit-caption-1
     kind: caption
@@ -42,6 +36,17 @@ typingUnits:
     language: css
     title: "div > p"
     content: |
-      div > p {
-        color: #999;
+      div > p { /* > = div 바로 아래 한 단계 자식 p만 */
+        background: #fde68a; /* 고른 요소를 노랗게 칠해 범위를 확인 */
       }
+preview:
+  html: |
+    <div class="scope">
+      <p>div의 자식 p</p>
+      <section><p>div의 손자 p</p></section>
+    </div>
+    <p>div 밖의 p</p>
+  baseCss: |
+    p { margin: 4px 0; padding: 2px 6px; }
+    .scope { border: 1px dashed #94a3b8; padding: 6px; }
+    section { padding-left: 16px; }

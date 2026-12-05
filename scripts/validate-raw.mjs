@@ -1,6 +1,5 @@
-// assets/raw 정합성 검증: 필수 필드, id 중복, 이미지 경로, 시나리오→용어 링크
+// assets/raw 정합성 검증: 필수 필드, id 중복, CSS 미리보기, 시나리오→용어 링크
 import { readdir, readFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
@@ -60,6 +59,7 @@ function validateParts(file, doc) {
     checkId(file, part.id);
     if (!part.title) fail(file, `part title 누락: ${part.id}`);
     if (!part.display || !part.typing) fail(file, `part display/typing 누락: ${part.id}`);
+    validatePreview(file, part.id, part.preview);
   }
   stats.parts += doc.parts.length;
 }
@@ -132,14 +132,21 @@ function validateNoteCrossRefs(file, doc, termIds, scenarioIds, noteIds) {
   }
 }
 
+function validatePreview(file, ownerId, preview) {
+  if (preview === undefined) return;
+  if (!preview || typeof preview.html !== 'string' || !preview.html.trim()) {
+    fail(file, `preview.html 누락: ${ownerId}`);
+  }
+  if (preview?.baseCss !== undefined && typeof preview.baseCss !== 'string') {
+    fail(file, `preview.baseCss는 문자열이어야 함: ${ownerId}`);
+  }
+}
+
 function validateVisual(file, doc) {
   if (!doc.title?.ko) fail(file, 'title.ko 누락');
-  for (const image of doc.images ?? []) {
-    const imagePath = path.join(rootDir, image.path ?? '');
-    if (!image.path || !existsSync(imagePath)) {
-      fail(file, `이미지 파일 없음: ${image.path}`);
-    }
-  }
+  if (doc.images) fail(file, 'images는 폐기됨 — preview로 대체');
+  if (!doc.preview) fail(file, `preview 누락: ${doc.id}`);
+  validatePreview(file, doc.id, doc.preview);
   stats.visualSections += 1;
 }
 

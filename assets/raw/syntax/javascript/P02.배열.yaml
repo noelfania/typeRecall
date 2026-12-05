@@ -52,16 +52,16 @@ parts:
     title: 원본 변경[mutation] - 추가/제거
     display: |-
       /* 원본 변경[mutation] - 추가/제거 */
-      var mutPush = [1, 2];
+      var mutPush = [1, 2]; // push: 뒤에 추가
       mutPush.push(3, 4);   // 반환: 4 (길이[length]), mutPush=[1,2,3,4]
 
-      var mutPop = [1, 2, 3];
+      var mutPop = [1, 2, 3]; // pop: 뒤에서 꺼냄
       mutPop.pop();          // 반환: 3, mutPop=[1,2]
 
-      var mutUnshift = [3, 4];
+      var mutUnshift = [3, 4]; // unshift: 앞에 추가
       mutUnshift.unshift(1, 2);  // 반환: 4, mutUnshift=[1,2,3,4]
 
-      var mutShift = [1, 2, 3];
+      var mutShift = [1, 2, 3]; // shift: 앞에서 꺼냄
       mutShift.shift();           // 반환: 1, mutShift=[2,3]
     typing: |-
       var mutPush = [1, 2];
@@ -79,7 +79,7 @@ parts:
     title: 원본 변경[mutation] - 정렬[sort]
     display: |-
       /* 원본 변경[mutation] - 정렬[sort] */
-      var mutSort = [10, 1, 21, 2];
+      var mutSort = [10, 1, 21, 2]; // 인자 없이 sort하면 문자열 순 → [1, 10, 2, 21]
       mutSort.sort((a, b) => a - b);  // [1, 2, 10, 21] 오름차순[ascending]
       mutSort.reverse();               // [21, 10, 2, 1]
     typing: |-
@@ -90,7 +90,7 @@ parts:
     title: 원본 유지[immutable] (ES2023 - toSorted / toReversed / with)
     display: |-
       /* 원본 유지[immutable] (ES2023 - toSorted / toReversed / with) */
-      var immArr = [3, 1, 2];
+      var immArr = [3, 1, 2]; // 원본 — 아래 메서드 후에도 그대로
       immArr.toSorted((a, b) => a - b)  // [1, 2, 3] (원본 유지[non-mutating])
       immArr.toReversed()               // [2, 1, 3] (원본 유지[non-mutating])
       immArr.with(1, 99)                // [3, 99, 2] (인덱스1 값 교체[replace], 원본 유지)
@@ -105,7 +105,7 @@ parts:
     title: splice vs slice
     display: |-
       /* splice vs slice */
-      var spliceArr = ['A', 'B', 'C', 'D', 'E'];
+      var spliceArr = ['A', 'B', 'C', 'D', 'E']; // splice(시작, 지울 개수, 넣을 값)은 원본 변경
       spliceArr.splice(1, 2);       // 반환[return]: ['B','C'], spliceArr=['A','D','E']
       spliceArr.splice(1, 0, 'X');  // 삽입[insert]: spliceArr=['A','X','D','E']
 
@@ -170,11 +170,11 @@ parts:
     title: 빈도 카운트[frequency count]
     display: |-
       // 빈도 카운트[frequency count]
-      var countSrc = ['A', 'B', 'A', 'C', 'B', 'A'];
-      countSrc.reduce((acc, key) => {
-        acc[key] ??= 0;
-        acc[key]++;
-        return acc;
+      var countSrc = ['A', 'B', 'A', 'C', 'B', 'A']; // 셀 대상
+      countSrc.reduce((acc, key) => { // acc = 누적 객체, key = 현재 요소
+        acc[key] ??= 0; // 처음 보는 키면 0으로 시작
+        acc[key]++; // 개수 +1
+        return acc; // 다음 반복에 넘길 누적값
       }, {});
       // { A:3, B:2, C:1 }
     typing: |-
@@ -188,15 +188,15 @@ parts:
     title: 그룹핑[grouping]
     display: |-
       // 그룹핑[grouping]
-      var groupSrc = [
-        { type: 'fruit', name: 'apple' },
-        { type: 'veg',   name: 'carrot' },
-        { type: 'fruit', name: 'banana' },
+      var groupSrc = [ // type별로 묶을 데이터
+        { type: 'fruit', name: 'apple' }, // fruit
+        { type: 'veg',   name: 'carrot' }, // veg
+        { type: 'fruit', name: 'banana' }, // fruit
       ];
-      groupSrc.reduce((acc, item) => {
-        acc[item.type] ??= [];
-        acc[item.type].push(item.name);
-        return acc;
+      groupSrc.reduce((acc, item) => { // acc = { type: 이름 배열 }
+        acc[item.type] ??= []; // 처음 보는 type이면 빈 배열
+        acc[item.type].push(item.name); // 그 배열에 이름 추가
+        return acc; // 누적값 넘김
       }, {});
       // { fruit: ['apple','banana'], veg: ['carrot'] }
     typing: |-
@@ -214,9 +214,9 @@ parts:
     title: 이터레이터[iterator] (entries / keys / values)
     display: |-
       /* 이터레이터[iterator] (entries / keys / values) */
-      var iterSrc = ['X', 'Y', 'Z'];
-      for (var [idx, val] of iterSrc.entries()) {
-        console.log(idx, val);
+      var iterSrc = ['X', 'Y', 'Z']; // 원본
+      for (var [idx, val] of iterSrc.entries()) { // entries → [인덱스, 값] 쌍
+        console.log(idx, val); // 0 'X' ...
       }
       // 0 'X'
       // 1 'Y'

@@ -14,7 +14,7 @@ parts:
     title: 전역 설정[git config --global]
     display: |-
       # 전역 설정[git config --global]
-      git config --global user.name "kim"
+      git config --global user.name "kim" # 커밋 작성자 이름 (이 PC 전체)
       git config --global user.email "kim@example.com"
       # 결과: 커밋에 기록될 이름과 이메일 설정
     typing: |-
@@ -24,7 +24,7 @@ parts:
     title: 저장소 시작[git init / clone]
     display: |-
       # 저장소 시작[git init / clone]
-      git init
+      git init # 현재 폴더에 .git 생성 → 저장소 시작
       git clone https://github.com/user/repo.git
       # 결과: 새 저장소 생성 또는 원격 저장소 복제
     typing: |-
@@ -34,7 +34,7 @@ parts:
     title: 마지막 커밋에 덧붙이기[git commit --amend]
     display: |-
       # 마지막 커밋에 덧붙이기[git commit --amend]
-      git commit --amend --no-edit
+      git commit --amend --no-edit # 직전 커밋에 스테이지 내용 합침, 메시지는 그대로
       # 결과: 메시지 수정 없이 방금 변경분을 마지막 커밋에 합침
 
       git commit --amend
@@ -47,7 +47,7 @@ parts:
     title: 커밋 취소 - 변경 유지[git reset HEAD~1]
     display: |-
       # 커밋 취소 - 변경 유지[git reset HEAD~1]
-      git reset HEAD~1
+      git reset HEAD~1 # 직전 커밋 취소, 변경은 파일에 남김
       # 결과: 최근 커밋 1개를 취소하고 변경 내용은 남김
 
       git reset HEAD~3
@@ -68,7 +68,7 @@ parts:
     title: 원격 상태로 초기화[reset --hard origin]
     display: |-
       # 원격 상태로 초기화[reset --hard origin]
-      git fetch origin
+      git fetch origin # 원격 이력만 받아 옴 (합치지 않음)
       git reset --hard origin/main
       # 결과: 로컬 브랜치를 원격 main과 완전히 동일하게 맞춤
     typing: |-

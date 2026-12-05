@@ -32,8 +32,8 @@ parts:
     title: 기본값 매개변수[default parameter]
     display: |-
       /* 기본값 매개변수[default parameter] */
-      function greetFn(name, msg = 'Hello') {
-        return `${msg}, ${name}!`;
+      function greetFn(name, msg = 'Hello') { // msg를 안 넘기면 'Hello'
+        return `${msg}, ${name}!`; // 템플릿 문자열
       }
       greetFn('kim')           // 'Hello, kim!'
       greetFn('lee', 'Hi')     // 'Hi, lee!'
@@ -47,8 +47,8 @@ parts:
     title: Rest 파라미터[rest parameter]
     display: |-
       /* Rest 파라미터[rest parameter] */
-      function sumFn(first, ...rest) {
-        return rest.reduce((acc, n) => acc + n, first);
+      function sumFn(first, ...rest) { // 나머지 인자를 배열로 → rest=[2, 3, 4]
+        return rest.reduce((acc, n) => acc + n, first); // first부터 시작해 차례로 더함
       }
       sumFn(1, 2, 3, 4)  // 10
     typing: |-
@@ -73,13 +73,13 @@ parts:
     title: call / apply / bind - 명시적 this 바인딩[explicit this binding]
     display: |-
       /* call / apply / bind - 명시적 this 바인딩[explicit this binding] */
-      function greetCtx(greeting) {
-        return `${greeting}, ${this.name}!`;
+      function greetCtx(greeting) { // this.name을 쓰는 함수
+        return `${greeting}, ${this.name}!`; // this가 누구냐에 따라 결과가 바뀜
       }
-      var ctx = { name: 'park' };
+      var ctx = { name: 'park' }; // this로 쓸 객체
       greetCtx.call(ctx, 'Hello')            // 'Hello, park!'
       greetCtx.apply(ctx, ['Hi'])            // 'Hi, park!'
-      var boundGreet = greetCtx.bind(ctx);
+      var boundGreet = greetCtx.bind(ctx); // this를 고정한 새 함수 (바로 실행 안 함)
       boundGreet('Hey')                      // 'Hey, park!'
     typing: |-
       function greetCtx(greeting) {
@@ -94,7 +94,7 @@ parts:
     title: bind로 부분 적용[partial application]
     display: |-
       // bind로 부분 적용[partial application]
-      var boundHello = greetCtx.bind(ctx, 'Hola');
+      var boundHello = greetCtx.bind(ctx, 'Hola'); // this + 첫 인자까지 고정
       boundHello()  // 'Hola, park!'
     typing: |-
       var boundHello = greetCtx.bind(ctx, 'Hola');
@@ -109,15 +109,15 @@ parts:
     title: 클로저[closure] - 상태 은닉[encapsulation]
     display: |-
       /* 클로저[closure] - 상태 은닉[encapsulation] */
-      function makeCounter(start) {
-        var count = start ?? 0;
-        return {
-          increment() { return ++count; },
-          decrement() { return --count; },
-          get value()  { return count; },
+      function makeCounter(start) { // 호출마다 독립된 count를 만듦
+        var count = start ?? 0; // 바깥에서 직접 접근 불가
+        return { // count를 기억하는 메서드 묶음 반환
+          increment() { return ++count; }, // 1 올리고 새 값 반환
+          decrement() { return --count; }, // 1 내리고 새 값 반환
+          get value()  { return count; }, // 읽기만 가능
         };
       }
-      var counterA = makeCounter(10);
+      var counterA = makeCounter(10); // count = 10에서 시작
       counterA.increment()  // 11
       counterA.increment()  // 12
       counterA.value        // 12
@@ -138,10 +138,10 @@ parts:
     title: 커링[currying]
     display: |-
       /* 커링[currying] */
-      var add = a => b => a + b;
+      var add = a => b => a + b; // a를 받아 'b를 받는 함수'를 반환
       add(3)(4)    // 7
 
-      var add5 = add(5);
+      var add5 = add(5); // a=5를 기억한 함수
       add5(10)     // 15
       add5(20)     // 25
     typing: |-
@@ -155,8 +155,8 @@ parts:
     title: 클로저 스코프 체인[closure scope chain]
     display: |-
       /* 클로저 스코프 체인[closure scope chain] */
-      var closureD = 4;
-      var closureFn = a => b => c => a + b + c + closureD;
+      var closureD = 4; // 바깥 변수
+      var closureFn = a => b => c => a + b + c + closureD; // a, b, c와 바깥 closureD를 모두 기억
       closureFn(1)(2)(3)  // 10
     typing: |-
       var closureD = 4;
@@ -166,14 +166,14 @@ parts:
     title: 재귀[recursion]
     display: |-
       /* 재귀[recursion] */
-      function factorial(n) {
-        return n <= 1 ? 1 : n * factorial(n - 1);
+      function factorial(n) { // n! = n × (n-1)!
+        return n <= 1 ? 1 : n * factorial(n - 1); // 1 이하면 멈춤 (종료 조건)
       }
       factorial(5)  // 120
 
-      function fibonacci(n) {
-        if (n <= 1) return n;
-        return fibonacci(n - 1) + fibonacci(n - 2);
+      function fibonacci(n) { // 앞의 두 수의 합
+        if (n <= 1) return n; // 종료 조건
+        return fibonacci(n - 1) + fibonacci(n - 2); // 자기 자신을 두 번 호출
       }
       fibonacci(7)  // 13
     typing: |-
@@ -191,10 +191,10 @@ parts:
     title: 제너레이터[generator]
     display: |-
       /* 제너레이터[generator] */
-      function* rangeGen(start, end, step = 1) {
-        for (var i = start; i <= end; i += step) yield i;
+      function* rangeGen(start, end, step = 1) { // function* = 멈췄다 이어 실행하는 함수
+        for (var i = start; i <= end; i += step) yield i; // yield에서 값을 내주고 일시정지
       }
-      var genIter = rangeGen(1, 5);
+      var genIter = rangeGen(1, 5); // 실행 전 이터레이터만 생성
       genIter.next()  // { value:1, done:false }
       genIter.next()  // { value:2, done:false }
 
@@ -214,11 +214,11 @@ parts:
     title: yield* 위임[delegation]
     display: |-
       /* yield* 위임[delegation] */
-      function* innerGen() { yield 'a'; yield 'b'; }
-      function* outerGen() {
-        yield 1;
+      function* innerGen() { yield 'a'; yield 'b'; } // 'a', 'b'를 차례로
+      function* outerGen() { // 바깥 제너레이터
+        yield 1; // 먼저 1
         yield* innerGen();  // 다른 제너레이터에 위임[delegate]
-        yield 2;
+        yield 2; // 위임이 끝난 뒤 2
       }
       [...outerGen()]  // [1, 'a', 'b', 2]
     typing: |-
@@ -233,14 +233,14 @@ parts:
     title: 팩토리 함수 패턴[factory function pattern]
     display: |-
       /* 팩토리 함수 패턴[factory function pattern] */
-      function createUser(name, role) {
-        return {
-          name,
-          role,
-          toString() { return `${this.role}:${this.name}`; },
+      function createUser(name, role) { // new 없이 객체를 만드는 함수
+        return { // 새 객체 반환
+          name, // name: name 축약
+          role, // role: role 축약
+          toString() { return `${this.role}:${this.name}`; }, // 문자열 변환 메서드
         };
       }
-      var adminUser = createUser('kim', 'admin');
+      var adminUser = createUser('kim', 'admin'); // 일반 함수처럼 호출
       adminUser.toString()  // 'admin:kim'
     typing: |-
       function createUser(name, role) {
@@ -256,14 +256,14 @@ parts:
     title: 프로토타입 메서드[prototype method] 추가
     display: |-
       /* 프로토타입 메서드[prototype method] 추가 */
-      function Animal(name, sound) {
-        this.name = name;
-        this.sound = sound;
+      function Animal(name, sound) { // new로 호출할 생성자 함수
+        this.name = name; // 새 객체에 name
+        this.sound = sound; // 새 객체에 sound
       }
-      Animal.prototype.speak = function () {
-        return `${this.name} says ${this.sound}`;
+      Animal.prototype.speak = function () { // 모든 인스턴스가 공유하는 메서드
+        return `${this.name} says ${this.sound}`; // this = 호출한 인스턴스
       };
-      var dogA = new Animal('Rex', 'Woof');
+      var dogA = new Animal('Rex', 'Woof'); // new → 빈 객체 생성 + this 연결
       dogA.speak()  // 'Rex says Woof'
       dogA instanceof Animal  // true
     typing: |-
@@ -281,8 +281,8 @@ parts:
     title: 객체 내부 메서드 패턴[method definition pattern]
     display: |-
       /* 객체 내부 메서드 패턴[method definition pattern] */
-      var methodObj = {
-        value: 10,
+      var methodObj = { // 두 방식의 메서드 비교
+        value: 10, // 읽을 값
     typing: |-
       var methodObj = {
         value: 10,
@@ -290,7 +290,7 @@ parts:
     title: "화살표 함수[arrow function]: this 없음 (렉시컬 this[lexical this] 캡처)"
     display: |2-
         // 화살표 함수[arrow function]: this 없음 (렉시컬 this[lexical this] 캡처)
-        getArrow: () => methodObj.value,
+        getArrow: () => methodObj.value, // 화살표엔 this가 없어 객체 이름으로 접근
         // 메서드 단축 표기[method shorthand]: this = 호출 객체[calling object]
         getMethod() { return this.value; },
       };

@@ -32,12 +32,12 @@ parts:
     display: |-
       # 앵커와 별칭[anchor / alias]
       defaults: &defaults # & 재사용할 블록에 이름 붙이기
-        restart: always
-        logging: json
+        restart: always # 공통 설정 1
+        logging: json # 공통 설정 2
 
-      web:
+      web: # 공통 설정을 받을 서비스
         <<: *defaults # * 불러오기, << 병합. 파서에 따라 지원 여부가 다름
-        image: nginx
+        image: nginx # web에만 있는 값 추가
     typing: |-
       defaults: &defaults
         restart: always
@@ -50,15 +50,15 @@ parts:
     title: 문서 구분[document separator]
     display: |-
       # 문서 구분[document separator]
-      spring:
-        config:
-          activate:
-            on-profile: local
+      spring: # 첫 번째 문서
+        config: # 설정 파일 처리
+          activate: # 적용 조건
+            on-profile: local # local일 때 이 문서 적용
       --- # 한 파일에 여러 문서. 프로필별 설정이나 쿠버네티스 매니페스트에서 사용
-      spring:
-        config:
-          activate:
-            on-profile: prod
+      spring: # 두 번째 문서 (같은 키를 다시 써도 됨)
+        config: # 같은 구조
+          activate: # 적용 조건
+            on-profile: prod # prod일 때 이 문서 적용
     typing: |-
       spring:
         config:

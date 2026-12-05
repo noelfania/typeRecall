@@ -14,21 +14,21 @@ parts:
     title: interface 확장[extends]
     display: |-
       // interface 확장[extends]
-      interface BaseEntity {
-        id: number;
-        createdAt: string;
+      interface BaseEntity { // 공통 속성 묶음
+        id: number; // 모든 엔티티 공통
+        createdAt: string; // 생성 시각
       }
 
       interface Account extends BaseEntity { // 상위 속성을 물려받음
-        email: string;
+        email: string; // Account에만 추가된 속성
       }
 
-      const acc: Account = {
-        id: 10,
-        createdAt: "2025-01-01",
-        email: "x@y.com",
+      const acc: Account = { // 상속 속성 + 자기 속성 모두 필요
+        id: 10, // BaseEntity에서 온 속성
+        createdAt: "2025-01-01", // BaseEntity에서 온 속성
+        email: "x@y.com", // Account 자기 속성
       };
-      console.log(acc.email);
+      console.log(acc.email); // x@y.com
     typing: |-
       interface BaseEntity {
         id: number;
@@ -49,15 +49,15 @@ parts:
     title: 교차 타입[&]
     display: |-
       // 교차 타입[&]
-      type BaseEntity = { id: number; createdAt: string };
+      type BaseEntity = { id: number; createdAt: string }; // 합칠 공통 타입
       type Profile = { displayName: string } & BaseEntity; // & 두 타입의 속성을 모두 가짐
 
-      const prof: Profile = {
-        id: 11,
-        createdAt: "2025-02-01",
-        displayName: "Kim",
+      const prof: Profile = { // 양쪽 속성을 모두 채워야 함
+        id: 11, // BaseEntity 쪽
+        createdAt: "2025-02-01", // BaseEntity 쪽
+        displayName: "Kim", // Profile 쪽
       };
-      console.log(prof.displayName);
+      console.log(prof.displayName); // Kim
     typing: |-
       type BaseEntity = { id: number; createdAt: string };
       type Profile = { displayName: string } & BaseEntity;
@@ -73,12 +73,12 @@ parts:
     display: |-
       // 제네릭 함수[wrapArray]
       function wrapArray<T>(value: T): T[] { // T는 호출할 때 결정되는 타입
-        return [value];
+        return [value]; // 받은 값을 배열에 담아 반환
       }
 
       const a1 = wrapArray(123); // a1의 타입은 number[]로 추론
-      const a2 = wrapArray({ x: 1 });
-      console.log(a1, a2);
+      const a2 = wrapArray({ x: 1 }); // T = { x: number } → { x: number }[]
+      console.log(a1, a2); // [123] [{ x: 1 }]
     typing: |-
       function wrapArray<T>(value: T): T[] {
         return [value];
@@ -92,11 +92,11 @@ parts:
     display: |-
       // 제네릭 + keyof[getProp]
       function getProp<T, K extends keyof T>(obj: T, key: K): T[K] { // K는 T의 키만 허용
-        return obj[key];
+        return obj[key]; // 반환 타입 T[K] = 그 키의 값 타입
       }
 
       const user = { id: 1, name: "Lee", role: "member" as const }; // string이 아니라 "member" 리터럴로 고정
-      console.log(getProp(user, "name"));
+      console.log(getProp(user, "name")); // Lee — 없는 키 "age"는 컴파일 오류
     typing: |-
       function getProp<T, K extends keyof T>(obj: T, key: K): T[K] {
         return obj[key];
@@ -109,19 +109,19 @@ parts:
     display: |-
       // 타입 가드[is string]
       function isString(x: unknown): x is string { // 타입 가드. true면 이 블록에서 string으로 좁혀짐
-        return typeof x === "string";
+        return typeof x === "string"; // 실제 검사는 typeof로
       }
 
       function printLen(x: unknown) { // unknown은 확인 전에는 사용할 수 없음
-        if (isString(x)) {
-          console.log("length:", x.length);
-        } else if (typeof x === "number") {
-          console.log("double:", x * 2);
+        if (isString(x)) { // 여기서 x는 string
+          console.log("length:", x.length); // string이라 .length 사용 가능
+        } else if (typeof x === "number") { // typeof로도 직접 좁힐 수 있음
+          console.log("double:", x * 2); // 여기서 x는 number
         }
       }
 
-      printLen("abc");
-      printLen(10);
+      printLen("abc"); // length: 3
+      printLen(10); // double: 20
     typing: |-
       function isString(x: unknown): x is string {
         return typeof x === "string";
@@ -141,19 +141,19 @@ parts:
     title: 판별 유니온[ok]
     display: |-
       // 판별 유니온[ok]
-      type ApiOk<T> = { ok: true; data: T };
-      type ApiErr = { ok: false; error: string };
+      type ApiOk<T> = { ok: true; data: T }; // 성공: ok가 true 리터럴
+      type ApiErr = { ok: false; error: string }; // 실패: ok가 false 리터럴
       type ApiResult<T> = ApiOk<T> | ApiErr; // ok 같은 공통 필드로 구분하는 판별 유니온
 
-      function handleResult<T>(res: ApiResult<T>) {
+      function handleResult<T>(res: ApiResult<T>) { // 성공·실패 둘 다 받는 함수
         if (res.ok) { // true인 쪽에서만 data에 접근 가능
-          console.log("data:", res.data);
-        } else {
-          console.error("error:", res.error);
+          console.log("data:", res.data); // 여기서 res는 ApiOk<T>
+        } else { // ok가 false인 쪽
+          console.error("error:", res.error); // 여기서 res는 ApiErr라 error 접근 가능
         }
       }
 
-      handleResult({ ok: true, data: { id: 1 } });
+      handleResult({ ok: true, data: { id: 1 } }); // data: { id: 1 } 출력
     typing: |-
       type ApiOk<T> = { ok: true; data: T };
       type ApiErr = { ok: false; error: string };
@@ -175,11 +175,11 @@ parts:
       const ROLES = ["admin", "member", "guest"] as const; // 값이 바뀌지 않는 튜플로 고정
       type Role = (typeof ROLES)[number]; // 결과: "admin" | "member" | "guest"
 
-      function createUser(name: string, role: Role) {
-        return { id: Date.now(), name, role };
+      function createUser(name: string, role: Role) { // role은 세 값 중 하나만
+        return { id: Date.now(), name, role }; // name, role은 { name: name } 축약
       }
 
-      console.log(createUser("Park", "admin"));
+      console.log(createUser("Park", "admin")); // "owner"를 넘기면 컴파일 오류
     typing: |-
       const ROLES = ["admin", "member", "guest"] as const;
       type Role = (typeof ROLES)[number];
@@ -193,19 +193,19 @@ parts:
     title: Record / keyof[Record]
     display: |-
       // Record / keyof[Record]
-      type Locale = "en" | "ko" | "ja";
+      type Locale = "en" | "ko" | "ja"; // 지원 언어 목록
       const messages: Record<Locale, string> = { // 모든 Locale 키가 있어야 함. 빠지면 오류
-        en: "Hello",
-        ko: "안녕하세요",
-        ja: "こんにちは",
+        en: "Hello", // Locale 키마다 값 하나
+        ko: "안녕하세요", // ko 키
+        ja: "こんにちは", // ja 키
       };
 
       type MsgKeys = keyof typeof messages; // 값의 타입을 뽑은 뒤 키 유니온으로
-      function t(key: MsgKeys) {
-        return messages[key];
+      function t(key: MsgKeys) { // 있는 키만 받는 번역 함수
+        return messages[key]; // 해당 언어 문자열
       }
 
-      console.log(t("ko"));
+      console.log(t("ko")); // 안녕하세요
     typing: |-
       type Locale = "en" | "ko" | "ja";
       const messages: Record<Locale, string> = {
@@ -224,20 +224,20 @@ parts:
     title: typeof로 타입 뽑기[typeof]
     display: |-
       // typeof로 타입 뽑기[typeof]
-      const CONFIG = {
-        apiBase: "/api",
-        timeoutMs: 3000,
-        features: { metrics: true, beta: false },
-      } as const;
+      const CONFIG = { // 설정 값을 먼저 쓰고 타입은 뽑아 쓴다
+        apiBase: "/api", // as const → 타입이 "/api" 리터럴
+        timeoutMs: 3000, // 타입이 3000 리터럴
+        features: { metrics: true, beta: false }, // 중첩 객체도 읽기 전용
+      } as const; // 전체를 읽기 전용 + 리터럴 타입으로 고정
 
       type Config = typeof CONFIG; // typeof 값에서 타입을 뽑아 정의를 한 곳에 유지
       type FeatureFlags = keyof Config["features"]; // 결과: "metrics" | "beta"
 
-      function isFeatureOn(flag: FeatureFlags) {
-        return CONFIG.features[flag];
+      function isFeatureOn(flag: FeatureFlags) { // "metrics" 또는 "beta"만
+        return CONFIG.features[flag]; // 해당 플래그 값
       }
 
-      console.log(isFeatureOn("metrics"));
+      console.log(isFeatureOn("metrics")); // true
     typing: |-
       const CONFIG = {
         apiBase: "/api",
@@ -257,15 +257,15 @@ parts:
     title: 상태 객체[State]
     display: |-
       // 상태 객체[State]
-      type User = { id: number; name: string };
+      type User = { id: number; name: string }; // 불러올 데이터 타입
 
-      type State = {
-        loading: boolean;
+      type State = { // 화면 상태 묶음
+        loading: boolean; // 요청 중 여부
         data: User | null; // 로딩 전에는 null. 사용 전에 확인 필요
       };
 
-      const state: State = { loading: false, data: null };
-      console.log(state.loading);
+      const state: State = { loading: false, data: null }; // 초기 상태
+      console.log(state.loading); // false
     typing: |-
       type User = { id: number; name: string };
 

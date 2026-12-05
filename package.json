@@ -5,8 +5,7 @@
   "type": "module",
   "scripts": {
     "validate:raw": "node scripts/validate-raw.mjs",
-    "copy:knowledge": "node scripts/copy-knowledge-assets.mjs",
-    "generate:lessons": "node scripts/generate-lessons.mjs && npm run copy:knowledge",
+    "generate:lessons": "node scripts/generate-lessons.mjs",
     "predev": "npm run validate:raw && npm run generate:lessons",
     "dev": "vite",
     "prebuild": "npm run validate:raw && npm run generate:lessons",

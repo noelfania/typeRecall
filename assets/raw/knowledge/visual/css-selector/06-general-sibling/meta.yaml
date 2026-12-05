@@ -26,12 +26,6 @@ explanation:
     `h3 ~ p` → 어떤 h3 뒤에 오는 p들
     바로 다음 하나만 필요하면 `+`를 씁니다.
 
-images:
-  - id: css-selector-004
-    path: assets/raw/knowledge/visual/css-selector/images/004.webp
-    role: demo
-    sectionHintJa: "兄弟要素"
-    altJa: "CSSセレクタの〇〇以降の兄弟要素のサンプル"
 typingUnits:
   - id: unit-caption-1
     kind: caption
@@ -42,6 +36,16 @@ typingUnits:
     language: css
     title: "h3~p"
     content: |
-      h3~p {
-        color: #999;
+      h3~p { /* ~ = h3 뒤에 오는 형제 p 전부 (앞쪽 p는 제외) */
+        background: #fde68a; /* 고른 요소를 노랗게 칠해 범위를 확인 */
       }
+preview:
+  html: |
+    <p>h3 앞의 p</p>
+    <h3>h3 제목</h3>
+    <p>h3 바로 뒤 p</p>
+    <span>사이의 span</span>
+    <p>떨어진 뒤쪽 p</p>
+  baseCss: |
+    p, h3, span { display: block; margin: 4px 0; padding: 2px 6px; }
+    h3 { font-size: 1rem; }

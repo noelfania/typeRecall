@@ -14,10 +14,10 @@ parts:
     title: 기본 타입[primitive / String]
     display: |-
       // 기본 타입[primitive / String]
-      int userAge = 30;
-      double scoreValue = 95.5;
-      boolean isAdmin = true;
-      String userName = "kim";
+      int userAge = 30; // 정수 기본 타입
+      double scoreValue = 95.5; // 소수 기본 타입
+      boolean isAdmin = true; // 참/거짓만 가능
+      String userName = "kim"; // 문자열은 기본 타입이 아닌 클래스(대문자 S)
       System.out.println(userAge + " " + scoreValue + " " + isAdmin + " " + userName);
       // 결과: 30 95.5 true kim
     typing: |-
@@ -30,11 +30,11 @@ parts:
     title: 조건문[if / else]
     display: |-
       // 조건문[if / else]
-      int userAge = 30;
-      if (userAge >= 20) {
-          System.out.println("adult");
-      } else {
-          System.out.println("minor");
+      int userAge = 30; // 비교할 값
+      if (userAge >= 20) { // 조건이 true면 이 블록 실행
+          System.out.println("adult"); // 30 >= 20 이므로 여기 실행
+      } else { // 조건이 false일 때
+          System.out.println("minor"); // 이번엔 건너뜀
       }
       // 결과: adult
     typing: |-
@@ -48,16 +48,16 @@ parts:
     title: 분기[switch]
     display: |-
       // 분기[switch]
-      String roleName = "admin";
-      switch (roleName) {
-          case "user":
-              System.out.println("user");
+      String roleName = "admin"; // 분기 기준 값
+      switch (roleName) { // 값에 맞는 case로 바로 점프 (문자열도 가능)
+          case "user": // roleName이 "user"일 때
+              System.out.println("user"); // 이번엔 실행 안 됨
+              break; // switch 탈출 — 빼먹으면 아래 case까지 이어 실행
+          case "admin": // 일치 → 여기부터 실행
+              System.out.println("admin"); // 출력 후 break로 탈출
               break;
-          case "admin":
-              System.out.println("admin");
-              break;
-          default:
-              System.out.println("unknown");
+          default: // 어느 case에도 안 맞을 때
+              System.out.println("unknown"); // 기본 처리
               break;
       }
       // 결과: admin
@@ -78,8 +78,8 @@ parts:
     title: 반복[for]
     display: |-
       // 반복[for]
-      for (int index = 0; index < 3; index++) {
-          System.out.println(index);
+      for (int index = 0; index < 3; index++) { // 초기값; 계속할 조건; 매 반복 뒤 증가
+          System.out.println(index); // index = 0, 1, 2 순서로 출력
       }
       // 결과: 0 1 2
     typing: |-
@@ -90,10 +90,10 @@ parts:
     title: 반복[while]
     display: |-
       // 반복[while]
-      int count = 0;
-      while (count < 3) {
-          System.out.println(count);
-          count++;
+      int count = 0; // 반복 횟수 세기용 변수
+      while (count < 3) { // 조건이 true인 동안 반복
+          System.out.println(count); // 현재 값 출력
+          count++; // 1 증가 — 빼먹으면 무한 반복
       }
       // 결과: 0 1 2
     typing: |-
@@ -106,9 +106,9 @@ parts:
     title: 향상된 for[for-each]
     display: |-
       // 향상된 for[for-each]
-      String[] colorList = { "red", "green", "blue" };
-      for (String colorItem : colorList) {
-          System.out.println(colorItem);
+      String[] colorList = { "red", "green", "blue" }; // 문자열 배열 선언과 초기화
+      for (String colorItem : colorList) { // "colorList의 각 colorItem에 대해"로 읽는다 (인덱스 불필요)
+          System.out.println(colorItem); // 요소를 하나씩 출력
       }
       // 결과: red green blue
     typing: |-
@@ -120,13 +120,13 @@ parts:
     title: 메서드[method]
     display: |-
       // 메서드[method]
-      class Calc {
-          static int add(int numA, int numB) {
-              return numA + numB;
+      class Calc { // 자바 코드는 항상 클래스 안에 둔다
+          static int add(int numA, int numB) { // 반환 타입 int, 매개변수 두 개, static → 객체 없이 호출
+              return numA + numB; // 결과를 호출한 곳으로 돌려줌
           }
 
-          public static void main(String[] args) {
-              System.out.println(add(5, 7));
+          public static void main(String[] args) { // 프로그램 시작점
+              System.out.println(add(5, 7)); // add(5, 7)의 반환값 출력
           }
       }
       // 결과: 12
@@ -146,17 +146,17 @@ parts:
       // 메서드 오버로딩[method overloading]
       // 이름 같고 매개변수 타입·개수가 다르면 된다
       class Calc {
-          static int add(int numA, int numB) {
+          static int add(int numA, int numB) { // int 두 개를 받는 버전
+              return numA + numB; // 정수 합
+          }
+
+          static double add(double numA, double numB) { // 같은 이름, double 버전 — 오버로딩
               return numA + numB;
           }
 
-          static double add(double numA, double numB) {
-              return numA + numB;
-          }
-
-          public static void main(String[] args) {
-              System.out.println(add(1, 2));
-              System.out.println(add(1.5, 2.5));
+          public static void main(String[] args) { // 프로그램 시작점
+              System.out.println(add(1, 2)); // 인자가 int → int 버전 호출
+              System.out.println(add(1.5, 2.5)); // 인자가 double → double 버전 호출
           }
       }
       // 결과: 3 / 4.0
@@ -182,9 +182,9 @@ parts:
       import java.util.ArrayList;
       import java.util.List;
 
-      List<String> nameList = new ArrayList<>();
-      nameList.add("kim");
-      nameList.add("lee");
+      List<String> nameList = new ArrayList<>(); // 변수는 인터페이스(List)로, 구현은 ArrayList — <>는 타입 생략
+      nameList.add("kim"); // 맨 뒤에 추가
+      nameList.add("lee"); // 순서 유지, 중복 허용
       System.out.println(nameList);
       // 결과: [kim, lee]
     typing: |-
@@ -202,9 +202,9 @@ parts:
       import java.util.HashMap;
       import java.util.Map;
 
-      Map<String, Integer> ageMap = new HashMap<>();
-      ageMap.put("kim", 30);
-      ageMap.put("lee", 25);
+      Map<String, Integer> ageMap = new HashMap<>(); // 키 String → 값 Integer 짝 저장 (int 대신 래퍼 Integer)
+      ageMap.put("kim", 30); // 키 kim에 30 저장
+      ageMap.put("lee", 25); // 같은 키로 다시 put하면 값이 덮어써짐
       System.out.println(ageMap.get("kim"));
       // 결과: 30
     typing: |-
@@ -223,10 +223,10 @@ parts:
       import java.util.HashSet;
       import java.util.Set;
 
-      Set<String> tagSet = new HashSet<>();
+      Set<String> tagSet = new HashSet<>(); // 중복 없는 집합
+      tagSet.add("java"); // 추가
       tagSet.add("java");
-      tagSet.add("java");
-      tagSet.add("sql");
+      tagSet.add("sql"); // 결과: java, sql 두 개만 남음
       System.out.println(tagSet);
       // 결과: [java, sql] (순서는 보장되지 않음)
     typing: |-
@@ -245,11 +245,11 @@ parts:
       import java.util.ArrayList;
       import java.util.List;
 
-      List<String> nameList = new ArrayList<>();
-      nameList.add("kim");
-      nameList.add("lee");
-      for (String nameItem : nameList) {
-          System.out.println(nameItem);
+      List<String> nameList = new ArrayList<>(); // 순회할 리스트
+      nameList.add("kim"); // 첫 요소
+      nameList.add("lee"); // 둘째 요소
+      for (String nameItem : nameList) { // 리스트도 배열처럼 for-each 가능
+          System.out.println(nameItem); // 추가한 순서대로 출력
       }
       // 결과: kim lee
     typing: |-

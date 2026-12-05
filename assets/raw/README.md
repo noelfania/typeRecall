@@ -37,9 +37,8 @@ assets/raw/
   syntax/<track>/*.yaml    # 언어별 레슨 (javascript, git, sql, ...)
   knowledge/
     terms/*.yaml           # 용어 카드 (kind: term)
-    visual/<slug>/         # 이미지+캡션 시각 단위 (kind: visual)
+    visual/<slug>/         # CSS 실시간 미리보기 시각 단위 (kind: visual)
       NN-section/meta.yaml
-      images/
     notes/*.yaml           # 정독용 참고 노트 (kind: note)
 ```
 
@@ -63,7 +62,10 @@ source:
   - 파트 분할 규칙은 `.cursor/rules/syntax/authoring.mdc` 기준
 - **`term`** — `topic`, `terms[]`
   - term: `id`, `section`, `title`, `prompt`(설명), `answer`(타이핑할 영어), `answerDisplay`(카드에 함께 보여 줄 표기), `aliases[]`(참고용 다른 이름, 판정에는 쓰지 않음), `example`
-- **`visual`** — 섹션 폴더마다 `meta.yaml` (`title.ko`, `caption.ko`, `explanation.ko`, `images[]`, `typingUnits[]`)
+- **`visual`** — 섹션 폴더마다 `meta.yaml` (`title.ko`, `caption.ko`, `explanation.ko`, `typingUnits[]`, `preview`)
+  - `preview` (CSS 실시간 미리보기): `html`(예제 마크업, 필수), `baseCss`(바탕 스타일), `wrap`(선언만 칠 때 감쌀 선택자), `resizable`(폭 슬라이더)
+  - 같은 `preview`를 CSS syntax part에도 붙일 수 있다 (예: `syntax/css/P02`)
+  - 예문 값은 결과가 눈에 띄게 (`background: #fde68a` 등). `color: inherit`처럼 변화 없는 값은 쓰지 않는다
 - **`note`** — `topic` + 자유 본문(`body` 또는 구조화 필드). 타이핑 비대상 참고 자료.
   - 판단 훈련: `scenarios[]` — `id`, `title`, `context`, `symptom`, `options[{id,label,whenPreferred,whenAvoid}]`, `defaultPick`, `rationale`, `relatedTermIds[]`
   - 교차 링크(선택): `relatedScenarioIds`, `relatedNoteIds`, `relatedTermIds`
@@ -81,3 +83,5 @@ source:
   raw YAML로 일회 변환 후 원본·변환 스크립트 폐기. symbol-english.txt는 오탈자 정규화 후 수기 재작성(30카드).
   visual(css-grid 6·css-selector 32섹션)은 구 `assets/knowledge/reference/visual/`에서 이동.
   채팅 수집 raw(정규식 참고표, UI 분류, SQL·dev·web 용어 추가분, TS/HTTP 노트, Git 복구·정리)를 등록.
+- 2026-12-05: visual 이미지(webp/gif) 폐기 → `preview` 실시간 미리보기로 대체. CSS P02·P03에도 preview 추가.
+  `_inbox/camera-terms.yaml` → `knowledge/terms/`, `_inbox/csharp-unity/` → `syntax/csharp-unity/` 정본 편입.

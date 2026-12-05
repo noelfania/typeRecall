@@ -16,11 +16,11 @@ parts:
       <!-- 문서 골격[document] -->
       <!doctype html> <!-- 표준 모드로 렌더링하게 함 -->
       <html lang="ko"> <!-- lang 스크린 리더·번역에 쓰이는 언어 -->
-        <head>
+        <head> <!-- 화면에 안 보이는 정보 영역 -->
           <meta charset="UTF-8" /> <!-- <head> 앞쪽에 두어 한글 깨짐 방지 -->
-          <title>제목</title>
+          <title>제목</title> <!-- 브라우저 탭에 표시 -->
         </head>
-        <body></body>
+        <body></body> <!-- 화면에 보이는 내용 -->
       </html>
     typing: |-
       <!doctype html>
@@ -44,7 +44,7 @@ parts:
     title: 자원 연결[link / script]
     display: |-
       <!-- 자원 연결[link / script] -->
-      <link rel="stylesheet" href="/styles.css" />
+      <link rel="stylesheet" href="/styles.css" /> <!-- CSS 파일 연결 -->
       <script type="module" src="/main.js"></script> <!-- 모듈 스크립트는 HTML 파싱 후 실행(자동 defer) -->
     typing: |-
       <link rel="stylesheet" href="/styles.css" />
@@ -53,14 +53,14 @@ parts:
     title: 시맨틱 구조[semantic]
     display: |-
       <!-- 시맨틱 구조[semantic] -->
-      <header></header>
-      <nav></nav>
+      <header></header> <!-- 머리 영역 (로고·제목) -->
+      <nav></nav> <!-- 주요 메뉴 링크 -->
       <main> <!-- 페이지의 핵심 내용. 한 문서에 하나 -->
         <section></section> <!-- 주제로 묶은 구역 -->
         <article></article> <!-- 따로 떼어도 뜻이 통하는 글 -->
       </main>
       <aside></aside> <!-- 본문과 관련된 보조 내용 -->
-      <footer></footer>
+      <footer></footer> <!-- 꼬리 영역 (저작권·연락처) -->
     typing: |-
       <header></header>
       <nav></nav>
@@ -84,10 +84,10 @@ parts:
     display: |-
       <!-- 목록[ul / ol] -->
       <ul> <!-- 순서 없는 목록 -->
-        <li>항목</li>
+        <li>항목</li> <!-- 목록 항목 하나 -->
       </ul>
       <ol> <!-- 순서 있는 목록 -->
-        <li>순서</li>
+        <li>순서</li> <!-- ol이면 2. 으로 표시 -->
       </ol>
     typing: |-
       <ul>
@@ -100,12 +100,12 @@ parts:
     title: 표[table]
     display: |-
       <!-- 표[table] -->
-      <table>
+      <table> <!-- 표 시작 -->
         <thead> <!-- 머리글 행 묶음. th는 제목 칸 -->
-          <tr><th>이름</th></tr>
+          <tr><th>이름</th></tr> <!-- tr = 행, th = 제목 칸 (굵게) -->
         </thead>
         <tbody> <!-- 데이터 행 묶음. td는 내용 칸 -->
-          <tr><td>kim</td></tr>
+          <tr><td>kim</td></tr> <!-- td = 일반 칸 -->
         </tbody>
       </table>
     typing: |-
@@ -121,7 +121,7 @@ parts:
     title: 폼[form]
     display: |-
       <!-- 폼[form] -->
-      <form action="/login" method="post">
+      <form action="/login" method="post"> <!-- 제출 시 POST /login 으로 전송 -->
         <label for="email">이메일</label> <!-- for는 input의 id와 연결. 글자를 눌러도 포커스 -->
         <input id="email" name="email" type="email" required /> <!-- name이 전송 데이터의 키. required는 빈 값 제출 차단 -->
         <button type="submit">로그인</button> <!-- 폼 안 버튼의 기본값이지만 명시한다 -->
@@ -136,10 +136,10 @@ parts:
     title: 선택 입력[select / textarea]
     display: |-
       <!-- 선택 입력[select / textarea] -->
-      <select name="role">
+      <select name="role"> <!-- 드롭다운, 선택값이 role로 전송 -->
         <option value="admin">관리자</option> <!-- value가 전송되고, 사이 글자는 화면 표시용 -->
       </select>
-      <textarea name="memo" rows="3"></textarea>
+      <textarea name="memo" rows="3"></textarea> <!-- 여러 줄 입력, 3줄 높이 -->
       <input type="checkbox" name="agree" /> <!-- 체크 안 하면 값이 전송되지 않음 -->
     typing: |-
       <select name="role">

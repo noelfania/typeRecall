@@ -26,12 +26,6 @@ explanation:
     `p:only-child`는 부모 아래 자식이 하나뿐일 때 그 요소가 p이면 선택됩니다.
     형제가 하나라도 생기면 더 이상 매칭되지 않습니다.
 
-images:
-  - id: css-selector-008
-    path: assets/raw/knowledge/visual/css-selector/images/008.webp
-    role: demo
-    sectionHintJa: "兄弟要素がない要素"
-    altJa: "CSSセレクタ兄弟要素がない要素のサンプル"
 typingUnits:
   - id: unit-caption-1
     kind: caption
@@ -42,10 +36,20 @@ typingUnits:
     language: css
     title: "p:only-child"
     content: |
-      p:only-child {
-        color: #999;
+      p:only-child { /* 형제가 하나도 없는 p */
+        background: #fde68a; /* 고른 요소를 노랗게 칠해 범위를 확인 */
       }
   - id: unit-caption-2
     kind: caption
     title: "보충 설명"
     content: "형제가 하나라도 있으면 적용되지 않습니다."
+preview:
+  html: |
+    <div class="box"><p>혼자인 p</p></div>
+    <div class="box">
+      <p>형제가 있는 p</p>
+      <span>span</span>
+    </div>
+  baseCss: |
+    p, span { display: block; margin: 4px 0; padding: 2px 6px; }
+    .box { border: 1px dashed #94a3b8; padding: 6px; margin-bottom: 6px; }

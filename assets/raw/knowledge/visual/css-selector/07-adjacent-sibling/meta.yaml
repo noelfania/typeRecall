@@ -27,12 +27,6 @@ explanation:
     ※ 완전히 인접한 요소가 아니면 동작하지 않습니다. 사이에 다른 태그가 끼면 매칭되지 않습니다.
     `~`보다 범위가 좁아 제목 바로 아래 문단만 꾸밀 때 유용합니다.
 
-images:
-  - id: css-selector-005
-    path: assets/raw/knowledge/visual/css-selector/images/005.webp
-    role: demo
-    sectionHintJa: "隣の要素"
-    altJa: "CSSセレクタの後ろ隣の兄弟要素のサンプル"
 typingUnits:
   - id: unit-caption-1
     kind: caption
@@ -43,10 +37,20 @@ typingUnits:
     language: css
     title: "h3+p"
     content: |
-      h3+p {
-        color: #999;
+      h3+p { /* + = h3 바로 다음 형제 p 하나만 */
+        background: #fde68a; /* 고른 요소를 노랗게 칠해 범위를 확인 */
       }
   - id: unit-caption-2
     kind: caption
     title: "보충 설명"
     content: "사이에 다른 요소가 있으면 동작하지 않습니다."
+preview:
+  html: |
+    <p>h3 앞의 p</p>
+    <h3>h3 제목</h3>
+    <p>h3 바로 뒤 p</p>
+    <span>사이의 span</span>
+    <p>떨어진 뒤쪽 p</p>
+  baseCss: |
+    p, h3, span { display: block; margin: 4px 0; padding: 2px 6px; }
+    h3 { font-size: 1rem; }

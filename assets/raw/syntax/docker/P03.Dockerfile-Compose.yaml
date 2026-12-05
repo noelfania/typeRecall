@@ -15,10 +15,10 @@ parts:
     display: |-
       # Dockerfile 기본[Dockerfile]
       FROM node:22-alpine # 기반 이미지. alpine은 크기가 작다
-      WORKDIR /app
+      WORKDIR /app # 이후 명령의 작업 폴더 (없으면 생성)
       COPY package*.json ./ # 의존성 파일 먼저 복사하면 코드만 바뀔 때 설치 캐시 재사용
       RUN npm ci # RUN은 빌드 때 실행
-      COPY . .
+      COPY . . # 나머지 소스 전체를 /app으로
       EXPOSE 3000 # 문서용 표시. 실제 공개는 run -p
       CMD ["node", "server.js"] # 컨테이너 시작 때 실행
     typing: |-
@@ -34,9 +34,9 @@ parts:
     display: |-
       # 멀티 스테이지 빌드[multi-stage]
       FROM node:22-alpine AS builder # AS 이 단계에 이름 붙이기
-      WORKDIR /app
-      COPY . .
-      RUN npm ci && npm run build
+      WORKDIR /app # 작업 폴더
+      COPY . . # 소스 복사
+      RUN npm ci && npm run build # 설치 후 빌드 → dist 생성
 
       FROM nginx:alpine # 두 번째 단계만 최종 이미지가 됨
       COPY --from=builder /app/dist /usr/share/nginx/html # 빌드 결과만 가져와 이미지 크기를 줄임
@@ -53,8 +53,8 @@ parts:
     display: |-
       # 빌드 제외[.dockerignore]
       node_modules # 빌드 컨텍스트에서 제외해 빌드를 빠르게
-      dist
-      .git
+      dist # 빌드 결과물은 이미지 안에서 새로 만듦
+      .git # 이력은 이미지에 불필요
       .env # 비밀값이 이미지에 들어가지 않게
     typing: |-
       node_modules
@@ -65,22 +65,22 @@ parts:
     title: Compose 파일[compose.yaml]
     display: |-
       # Compose 파일[compose.yaml]
-      services:
-        web:
-          build: .
-          ports:
+      services: # 실행할 컨테이너 목록
+        web: # 서비스 이름 = 다른 서비스가 부를 호스트명
+          build: . # 현재 폴더 Dockerfile로 이미지 빌드
+          ports: # 호스트:컨테이너 포트 연결
             - "3000:3000" # 호스트:컨테이너 포트
-          depends_on:
+          depends_on: # db를 먼저 시작 (준비 완료까지는 아님)
             - db # 시작 순서만 보장. 준비 완료까지 기다리지는 않음
-        db:
-          image: postgres:16
-          environment:
-            POSTGRES_PASSWORD: example
-          volumes:
+        db: # DB 서비스, web에서 db:5432로 접속
+          image: postgres:16 # 빌드 없이 이미지 사용
+          environment: # 컨테이너 환경 변수
+            POSTGRES_PASSWORD: example # postgres 이미지 필수 값
+          volumes: # 데이터 보관 위치 연결
             - db-data:/var/lib/postgresql/data # 이름 있는 볼륨으로 DB 데이터 보존
 
       volumes:
-        db-data:
+        db-data: # 이름 있는 볼륨 선언
     typing: |-
       services:
         web:
@@ -108,7 +108,7 @@ parts:
     title: 이미지 올리기[docker push]
     display: |-
       # 이미지 올리기[docker push]
-      docker login registry.example.com
+      docker login registry.example.com # push 전에 레지스트리 로그인
       docker push registry.example.com/my-app:1.0.0 # 레지스트리 주소가 든 태그여야 그곳으로 올라감
     typing: |-
       docker login registry.example.com

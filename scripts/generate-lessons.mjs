@@ -59,6 +59,7 @@ async function buildLanguageTracks() {
         title: part.title,
         content: part.typing,
         displayContent: part.display,
+        ...(part.preview ? { preview: toPreview(part.preview) } : {}),
       })),
     });
   }
@@ -78,6 +79,7 @@ const TOPIC_LABEL_MAP = {
   sql: 'SQL·DB',
   symbol: '기호·영문',
   architecture: '아키텍처',
+  camera: '촬영',
 };
 const TOPIC_ORDER = [
   'architecture',
@@ -87,6 +89,7 @@ const TOPIC_ORDER = [
   'rest',
   'sql',
   'symbol',
+  'camera',
 ];
 
 async function buildLexiconTracks(drillsByTerm = new Map()) {
@@ -137,9 +140,14 @@ const VISUAL_LESSON_LABEL_MAP = {
   'css-selector': 'Selector',
 };
 
-function toVisualPublicPath(assetPath) {
-  // copy-knowledge-assets.mjs 가 assets/raw/knowledge/visual → public/knowledge/reference/visual 로 복사한다
-  return `/${String(assetPath).replace(/^assets\/raw\/knowledge\/visual\//, 'knowledge/reference/visual/')}`;
+// CSS 실시간 미리보기 스펙: 예제 HTML + 바탕 CSS (+ 선언만 칠 때 감쌀 선택자, 폭 슬라이더)
+function toPreview(preview) {
+  return {
+    html: String(preview.html ?? ''),
+    baseCss: String(preview.baseCss ?? ''),
+    wrap: preview.wrap ? String(preview.wrap) : '',
+    resizable: Boolean(preview.resizable),
+  };
 }
 
 async function buildVisualTracks() {
@@ -175,7 +183,7 @@ async function buildVisualTracks() {
         content,
         displayContent: content,
         language: codeUnits[0]?.language ?? (codeContents.length > 0 ? 'css' : 'text'),
-        imagePaths: (meta.images ?? []).map((image) => toVisualPublicPath(image.path)),
+        ...(meta.preview ? { preview: toPreview(meta.preview) } : {}),
         caption,
         explanation: meta.explanation?.ko ?? '',
         displayCaptions: (meta.typingUnits ?? [])

@@ -16,7 +16,7 @@ parts:
       # 페치로 최신 맞추기[fetch]
       # 원격 이력만 가져오고 작업 트리는 건드리지 않는다
       git fetch origin
-      git log --oneline HEAD..origin/main
+      git log --oneline HEAD..origin/main # 원격에만 있는 커밋 목록
     typing: |-
       git fetch origin
       git log --oneline HEAD..origin/main
@@ -24,13 +24,13 @@ parts:
     title: 브랜치 만들고 main에 머지[branch + merge]
     display: |-
       # 브랜치 만들고 main에 머지[branch + merge]
-      git switch main
-      git pull origin main
-      git switch -c feature/login
+      git switch main # 기준 브랜치로
+      git pull origin main # 최신 상태로
+      git switch -c feature/login # -c = 만들면서 이동
       # ... 작업 후 ...
       git switch main
-      git merge feature/login
-      git push origin main
+      git merge feature/login # 현재 브랜치(main)에 합침
+      git push origin main # 원격에 올림
     typing: |-
       git switch main
       git pull origin main
@@ -44,8 +44,8 @@ parts:
       # 커밋 스쿼시[squash]
       # 최근 커밋 3개를 스테이징에 풀어 한 커밋으로 다시 묶는다
       git reset --soft HEAD~3
-      git commit -m "feat(auth): add oauth login"
-      git push --force-with-lease origin feature/login
+      git commit -m "feat(auth): add oauth login" # 수정 커밋
+      git push --force-with-lease origin feature/login # 원격이 내가 본 상태일 때만 덮어씀
     typing: |-
       git reset --soft HEAD~3
       git commit -m "feat(auth): add oauth login"
@@ -63,7 +63,7 @@ parts:
     title: 오리진 URL 변경[remote set-url]
     display: |-
       # 오리진 URL 변경[remote set-url]
-      git remote -v
+      git remote -v # 등록된 원격 이름과 URL
       git remote set-url origin https://github.com/user/repo.git # 저장소를 옮겼을 때 주소만 교체
       git remote -v
       git push -u origin main # -u 이후 git push만으로 이 브랜치에 올림

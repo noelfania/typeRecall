@@ -25,7 +25,7 @@ parts:
     title: 실행[bootRun]
     display: |-
       # 실행[bootRun]
-      ./gradlew bootRun
+      ./gradlew bootRun # Gradle 설치 없이 래퍼로 앱 실행
       ./gradlew bootRun --args='--spring.profiles.active=local' # 앱에 인자 전달. 프로필 지정에 자주 사용
       ./gradlew bootJar # 실행 가능한 jar 생성. build/libs 아래
     typing: |-
@@ -36,7 +36,7 @@ parts:
     title: 테스트[test]
     display: |-
       # 테스트[test]
-      ./gradlew test
+      ./gradlew test # 전체 테스트 실행
       ./gradlew test --tests "*UserServiceTest" # 일부 테스트만 실행. 결과 보고서는 build/reports/tests
     typing: |-
       ./gradlew test

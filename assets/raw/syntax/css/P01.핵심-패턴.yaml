@@ -15,9 +15,9 @@ parts:
     display: |-
       /* 박스 크기 기준[box-sizing] 통일 — 패딩·보더 포함 계산 */
       *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
+      *::before, /* 가상 요소 앞부분까지 포함 */
+      *::after { /* 가상 요소 뒷부분까지 포함 */
+        box-sizing: border-box; /* width에 padding·border가 포함 → 지정한 폭 그대로 보임 */
       }
     typing: |-
       *,
@@ -30,9 +30,9 @@ parts:
     display: |-
       /* 전역 변수[custom property] 정의 */
       :root { /* :root 문서 전체에서 쓰는 변수 자리. --로 시작 */
-        --bg-color: #f5f7fb;
-        --accent-color: #2563eb;
-        --gap-size: 16px;
+        --bg-color: #f5f7fb; /* 배경색 토큰 */
+        --accent-color: #2563eb; /* 강조색 토큰 — 바꾸면 쓰는 곳 전체가 바뀜 */
+        --gap-size: 16px; /* 간격 토큰 */
       }
     typing: |-
       :root {
@@ -45,8 +45,8 @@ parts:
     display: |-
       /* 전역 변수 사용[var()] — 두 번째 인자는 기본값 */
       body {
-        background: var(--bg-color);
-        color: var(--text-color, #1f2937);
+        background: var(--bg-color); /* 변수 값으로 배경 칠하기 */
+        color: var(--text-color, #1f2937); /* 변수가 없으면 #1f2937 사용 */
       }
     typing: |-
       body {
@@ -58,9 +58,9 @@ parts:
     display: |-
       /* 화면 중앙 배치[place-items] — grid 한 줄 중앙 정렬 */
       .page-wrapper {
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
+        min-height: 100vh; /* 최소 화면 높이만큼 — 세로 가운데의 기준 공간 */
+        display: grid; /* grid 컨테이너로 */
+        place-items: center; /* 자식을 가로·세로 가운데로 */
       }
     typing: |-
       .page-wrapper {
@@ -73,10 +73,10 @@ parts:
     display: |-
       /* 카드 그리드[card grid] — min()으로 최대폭 제한 */
       .card-grid {
-        width: min(900px, 100%);
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: var(--gap-size);
+        width: min(900px, 100%); /* 둘 중 작은 값 → 넓은 화면에선 900px, 좁으면 꽉 참 */
+        display: grid; /* grid 컨테이너로 */
+        grid-template-columns: repeat(3, 1fr); /* 같은 폭 3열 */
+        gap: var(--gap-size); /* 칸 사이 간격을 토큰으로 */
       }
     typing: |-
       .card-grid {
@@ -90,11 +90,11 @@ parts:
     display: |-
       /* 카드 스타일[card surface] — 면·테두리·그림자 */
       .card-item {
-        background: #ffffff;
-        border: 1px solid #dbe3f0;
-        border-radius: 16px;
-        padding: 20px;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        background: #ffffff; /* 흰 카드 면 */
+        border: 1px solid #dbe3f0; /* 옅은 테두리 */
+        border-radius: 16px; /* 모서리 둥글게 */
+        padding: 20px; /* 안쪽 여백 */
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); /* x 0, 아래로 8px, 번짐 20px, 아주 옅은 그림자 */
       }
     typing: |-
       .card-item {
@@ -109,8 +109,8 @@ parts:
     display: |-
       /* 상태 변형[state modifier] — is-active 클래스로 강조 */
       .card-item.is-active {
-        border-color: var(--accent-color);
-        transform: translateY(-4px);
+        border-color: var(--accent-color); /* 테두리를 강조색으로 */
+        transform: translateY(-4px); /* 위로 4px 떠오름 (레이아웃은 안 밀림) */
       }
     typing: |-
       .card-item.is-active {
@@ -122,12 +122,12 @@ parts:
     display: |-
       /* 버튼 상태[hover / disabled] */
       .primary-button:hover { /* 포인터를 올렸을 때 */
-        opacity: 0.9;
+        opacity: 0.9; /* 살짝 투명하게 → 눌러도 된다는 반응 */
       }
 
       .primary-button:disabled { /* disabled 속성이 있을 때 */
-        opacity: 0.5;
-        cursor: not-allowed;
+        opacity: 0.5; /* 흐리게 → 비활성으로 보이게 */
+        cursor: not-allowed; /* 금지 커서 표시 */
       }
     typing: |-
       .primary-button:hover {
@@ -143,9 +143,9 @@ parts:
     display: |-
       /* 의사 요소[pseudo element] — 콘텐츠 앞에 장식 삽입 */
       .badge-text::before {
-        content: "#";
-        margin-right: 4px;
-        color: var(--accent-color);
+        content: "#"; /* 삽입할 글자 — content가 없으면 안 보임 */
+        margin-right: 4px; /* 본문과 간격 */
+        color: var(--accent-color); /* 삽입한 글자만 강조색 */
       }
     typing: |-
       .badge-text::before {
@@ -158,8 +158,8 @@ parts:
     display: |-
       /* 반응형[media query] — 모바일에서 1열로 */
       @media (max-width: 768px) {
-        .card-grid {
-          grid-template-columns: 1fr;
+        .card-grid { /* 768px 이하일 때만 적용되는 규칙 */
+          grid-template-columns: 1fr; /* 3열 → 1열로 덮어씀 */
         }
       }
     typing: |-
@@ -173,10 +173,10 @@ parts:
     display: |-
       /* 카드 마크업[card markup] — 위 스타일이 걸리는 구조 */
       <article class="card-item is-active">
-        <h1 class="title-text">카드 1</h1>
-        <p class="badge-text">active</p>
-        <button class="primary-button">확인</button>
-        <button class="primary-button" disabled>대기</button>
+        <h1 class="title-text">카드 1</h1> /* 카드 제목 */
+        <p class="badge-text">active</p> /* ::before로 # 이 앞에 붙음 */
+        <button class="primary-button">확인</button> /* :hover 대상 */
+        <button class="primary-button" disabled>대기</button> /* disabled 속성 → :disabled 스타일 */
       </article>
     typing: |-
       <article class="card-item is-active">

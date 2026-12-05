@@ -148,7 +148,7 @@ test.describe("개발 예문 타이핑 연습", () => {
     });
   });
 
-  test("CSS Grid 시각 레슨에서 이미지·캡션·코드 카드를 표시한다", async ({ page }, testInfo) => {
+  test("CSS Grid 시각 레슨에서 미리보기·캡션·코드 카드를 표시한다", async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/");
 
@@ -161,14 +161,16 @@ test.describe("개발 예문 타이핑 연습", () => {
     await expect(page.getByLabel("시각 참고")).toBeVisible();
     await expect(page.locator(".visualCard.isActive")).toBeVisible();
 
-    // 섹션의 이미지를 첫 장만이 아니라 모두 보여 준다
-    const visualImages = page.locator(".visualCard.isActive .visualImage");
-    await expect(visualImages).toHaveCount(2);
-    const visualImage = visualImages.first();
-    await expect(visualImage).toBeVisible();
-    await expect
-      .poll(async () => visualImage.evaluate((img: HTMLImageElement) => img.naturalWidth))
-      .toBeGreaterThan(0);
+    // 이미지 대신 목표 결과와 "지금 내 CSS" 두 미리보기를 보여 준다
+    const activeCard = page.locator(".visualCard.isActive");
+    await expect(activeCard.getByTestId("preview-target")).toBeVisible();
+    await expect(activeCard.getByTestId("preview-live")).toBeVisible();
+    await expect(page.locator(".visualImage")).toHaveCount(0);
+
+    // 비활성 카드는 목표 결과만 보여 준다
+    await expect(
+      page.locator(".visualCard.isInactive").first().getByTestId("preview-live"),
+    ).toHaveCount(0);
 
     await expect(page.locator(".visualCard.isActive .visualCaption")).toBeVisible();
     await expect(page.locator(".visualCard.isActive .visualCode")).toBeVisible();

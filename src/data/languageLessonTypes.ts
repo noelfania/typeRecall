@@ -1,8 +1,11 @@
+import type { CssPreview } from "./cssPreviewTypes";
+
 export type LanguagePart = {
   id: string;
   title: string;
   content: string;
   displayContent: string;
+  preview?: CssPreview;
 };
 
 export type LanguageLesson = {

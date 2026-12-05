@@ -15,7 +15,7 @@ parts:
     display: |-
       -- 중복 제거[DISTINCT]
       SELECT DISTINCT user_id -- 선택한 컬럼 조합의 중복 행 제거
-      FROM orders;
+      FROM orders; -- 주문한 사용자 id 목록
     typing: |-
       SELECT DISTINCT user_id
       FROM orders;
@@ -23,9 +23,9 @@ parts:
     title: 결과 합치기[UNION]
     display: |-
       -- 결과 합치기[UNION]
-      SELECT email FROM users
+      SELECT email FROM users -- 첫 결과
       UNION -- 중복을 제거해 합침. 그대로 합치려면 UNION ALL이 빠름
-      SELECT email FROM admins;
+      SELECT email FROM admins; -- 컬럼 수·타입이 같아야 합칠 수 있음
     typing: |-
       SELECT email FROM users
       UNION
@@ -34,8 +34,8 @@ parts:
     title: 존재 확인[EXISTS]
     display: |-
       -- 존재 확인[EXISTS]
-      SELECT u.user_name
-      FROM users u
+      SELECT u.user_name -- 주문한 적 있는 사용자
+      FROM users u -- 바깥 행마다 안쪽을 검사
       WHERE EXISTS ( -- 조건에 맞는 행이 하나라도 있으면 참
         SELECT 1 FROM orders o WHERE o.user_id = u.user_id -- 값은 쓰지 않으므로 1이면 충분
       );
@@ -49,9 +49,9 @@ parts:
     title: 윈도 함수[ROW_NUMBER OVER]
     display: |-
       -- 윈도 함수[ROW_NUMBER OVER]
-      SELECT user_id, total_price,
+      SELECT user_id, total_price, -- 원래 컬럼 + 번호 컬럼
         ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY total_price DESC) AS row_num -- PARTITION BY 사용자별로 나눠 ORDER BY 순으로 번호. 행 수는 줄지 않음
-      FROM orders;
+      FROM orders; -- row_num = 1이면 사용자별 최고 주문
     typing: |-
       SELECT user_id, total_price,
         ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY total_price DESC) AS row_num
@@ -66,7 +66,7 @@ parts:
     title: 테이블 변경[ALTER TABLE]
     display: |-
       -- 테이블 변경[ALTER TABLE]
-      ALTER TABLE users ADD COLUMN phone VARCHAR(20);
+      ALTER TABLE users ADD COLUMN phone VARCHAR(20); -- 기존 행에는 NULL로 추가
       ALTER TABLE users DROP COLUMN phone; -- 데이터까지 사라짐. 운영에서는 백업 후
     typing: |-
       ALTER TABLE users ADD COLUMN phone VARCHAR(20);
@@ -75,9 +75,9 @@ parts:
     title: 외래 키[FOREIGN KEY]
     display: |-
       -- 외래 키[FOREIGN KEY]
-      CREATE TABLE orders (
-        order_id INT PRIMARY KEY,
-        user_id INT NOT NULL,
+      CREATE TABLE orders ( -- users를 참조하는 테이블
+        order_id INT PRIMARY KEY, -- 주문 고유 id
+        user_id INT NOT NULL, -- 주문한 사용자, 필수
         FOREIGN KEY (user_id) REFERENCES users (user_id) -- users에 없는 user_id는 넣을 수 없음
       );
     typing: |-
@@ -91,8 +91,8 @@ parts:
     display: |-
       -- 트랜잭션[BEGIN]
       BEGIN; -- 여기부터 한 덩어리. 전부 성공하거나 전부 취소
-      UPDATE accounts SET balance = balance - 100 WHERE id = 1;
-      UPDATE accounts SET balance = balance + 100 WHERE id = 2;
+      UPDATE accounts SET balance = balance - 100 WHERE id = 1; -- 1번 계좌에서 100 출금
+      UPDATE accounts SET balance = balance + 100 WHERE id = 2; -- 2번 계좌에 100 입금
       COMMIT; -- 확정. 취소하려면 ROLLBACK
     typing: |-
       BEGIN;
@@ -104,7 +104,7 @@ parts:
     display: |-
       -- 실행 계획[EXPLAIN]
       EXPLAIN -- 실행하지 않고 실행 계획만 봄. 인덱스 사용 여부 확인
-      SELECT * FROM orders WHERE user_id = 1;
+      SELECT * FROM orders WHERE user_id = 1; -- Seq Scan이면 인덱스 미사용
     typing: |-
       EXPLAIN
       SELECT * FROM orders WHERE user_id = 1;

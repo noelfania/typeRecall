@@ -16,6 +16,16 @@ import { noteTracks } from "./generated/noteLessons";
 import { visualTracks } from "./generated/visualLessons";
 import { annotateCode } from "./lib/codeAnnotations";
 import { buildHighlightChars } from "./lib/codeHighlight";
+import {
+  currentSelector,
+  lastCompletedLogical,
+  toLiveCss,
+  typedDisplayPrefix,
+  wrapCss,
+} from "./lib/liveCss";
+import { CssLivePreview } from "./components/CssLivePreview";
+import type { LiveNote } from "./components/CssLivePreview";
+import type { AnnotatedLine } from "./lib/codeAnnotations";
 import type { HighlightChar } from "./lib/codeHighlight";
 import type { LanguagePart } from "./data/languageLessonTypes";
 import type { ContentLink, LexiconPart } from "./data/lexiconLessonTypes";
@@ -897,6 +907,9 @@ type TypingCardProps = {
   typed: string;
   preview: string;
   language: string;
+  liveCss: string;
+  liveSelector: string;
+  liveNote: LiveNote | null;
   setCardRef: (partId: string, el: HTMLElement | undefined) => void;
   onActivate: (partId: string) => void;
 };
@@ -930,49 +943,79 @@ function TypingCard(props: TypingCardProps) {
           {props.part.title}
         </span>
       </div>
-      <div class="practiceText annotatedCode">
-        <For each={lines()}>
-          {(line) => (
-            <div class="codeLine">
-              <span class="codeText" style={{ "--code-indent": line.indent }}>
-                <Show
-                  when={props.isActive}
-                  fallback={
-                    <For each={line.chars}>
-                      {(item) => (
-                        <span class={`char tone-${item.tone}`}>{item.char}</span>
-                      )}
-                    </For>
-                  }
-                >
-                  <ActiveChars
-                    chars={line.chars}
-                    typed={props.typed}
-                    preview={props.preview}
-                  />
-                </Show>
-              </span>
-              <For each={line.notes}>
-                {(note) => (
-                  <div
-                    class={note.kind === "result" ? "codeNote isResult" : "codeNote"}
-                    style={{ "--note-indent": line.indent }}
-                  >
-                    <Show when={note.kind === "result"}>
-                      <span aria-hidden="true">→ </span>
-                    </Show>
-                    {/* 코드 주석의 ** 는 굵게가 아니라 연산자일 수 있다 */}
-                    {note.kind === "result" || note.text.includes("**")
-                      ? note.text
-                      : renderInline(note.text)}
-                  </div>
-                )}
-              </For>
-            </div>
-          )}
-        </For>
-      </div>
+      <Show when={props.part.preview}>
+        {(preview) => (
+          <CssLivePreview
+            preview={preview()}
+            targetCss={wrapCss(props.part.displayContent || props.part.content, preview().wrap)}
+            liveCss={props.isActive ? props.liveCss : null}
+            selector={props.liveSelector}
+            lastNote={props.liveNote}
+          />
+        )}
+      </Show>
+      <AnnotatedCode
+        lines={lines()}
+        isActive={props.isActive}
+        typed={props.typed}
+        preview={props.preview}
+      />
     </article>
+  );
+}
+
+type AnnotatedCodeProps = {
+  lines: AnnotatedLine[];
+  isActive: boolean;
+  typed: string;
+  preview: string;
+};
+
+/** 코드 줄 + 그 줄 바로 밑의 설명(주석) */
+function AnnotatedCode(props: AnnotatedCodeProps) {
+  return (
+    <div class="practiceText annotatedCode">
+      <For each={props.lines}>
+        {(line) => (
+          <div class="codeLine">
+            <span class="codeText" style={{ "--code-indent": line.indent }}>
+              <Show
+                when={props.isActive}
+                fallback={
+                  <For each={line.chars}>
+                    {(item) => (
+                      <span class={`char tone-${item.tone}`}>{item.char}</span>
+                    )}
+                  </For>
+                }
+              >
+                <ActiveChars
+                  chars={line.chars}
+                  typed={props.typed}
+                  preview={props.preview}
+                />
+              </Show>
+            </span>
+            <For each={line.notes}>
+              {(note) => (
+                <div
+                  class={note.kind === "result" ? "codeNote isResult" : "codeNote"}
+                  style={{ "--note-indent": line.indent }}
+                >
+                  <Show when={note.kind === "result"}>
+                    <span aria-hidden="true">→ </span>
+                  </Show>
+                  {/* 코드 주석의 ** 는 굵게가 아니라 연산자일 수 있다 */}
+                  {note.kind === "result" || note.text.includes("**")
+                    ? note.text
+                    : renderInline(note.text)}
+                </div>
+              )}
+            </For>
+          </div>
+        )}
+      </For>
+    </div>
   );
 }
 
@@ -1051,13 +1094,16 @@ type VisualCardProps = {
   chars: HighlightChar[];
   typed: string;
   preview: string;
+  liveCss: string;
+  liveSelector: string;
+  liveNote: LiveNote | null;
   setCardRef: (partId: string, el: HTMLElement | undefined) => void;
   onActivate: (partId: string) => void;
 };
 
 function VisualCard(props: VisualCardProps) {
-  const inactiveChars = createMemo(() =>
-    buildHighlightChars(props.part.displayContent, props.part.language),
+  const lines = createMemo(() =>
+    annotateCode(props.part.displayContent, props.part.language, props.part.title),
   );
 
   return (
@@ -1080,20 +1126,16 @@ function VisualCard(props: VisualCardProps) {
           {props.part.title}
         </span>
       </div>
-      <Show when={props.part.imagePaths.length > 0}>
-        <figure class="visualFigure">
-          <For each={props.part.imagePaths}>
-            {(imagePath) => (
-              <img
-                class="visualImage"
-                src={`${import.meta.env.BASE_URL}${imagePath.replace(/^\//, "")}`}
-                alt={props.part.caption || props.part.title}
-                loading="lazy"
-                decoding="async"
-              />
-            )}
-          </For>
-        </figure>
+      <Show when={props.part.preview}>
+        {(preview) => (
+          <CssLivePreview
+            preview={preview()}
+            targetCss={wrapCss(props.part.displayContent, preview().wrap)}
+            liveCss={props.isActive ? props.liveCss : null}
+            selector={props.liveSelector}
+            lastNote={props.liveNote}
+          />
+        )}
       </Show>
       <Show when={props.part.caption}>
         <p class="visualCaption">{props.part.caption}</p>
@@ -1112,20 +1154,14 @@ function VisualCard(props: VisualCardProps) {
           </For>
         </ul>
       </Show>
-      <p class="practiceText visualCode" aria-hidden={!props.isActive}>
-        <Show
-          when={props.isActive}
-          fallback={
-            <For each={inactiveChars()}>
-              {(item) => (
-                <span class={`char tone-${item.tone}`}>{item.char}</span>
-              )}
-            </For>
-          }
-        >
-          <ActiveChars chars={props.chars} typed={props.typed} preview={props.preview} />
-        </Show>
-      </p>
+      <div class="visualCode">
+        <AnnotatedCode
+          lines={lines()}
+          isActive={props.isActive}
+          typed={props.typed}
+          preview={props.preview}
+        />
+      </div>
     </article>
   );
 }
@@ -1469,6 +1505,47 @@ function App() {
   );
   const totalCount = createMemo(() => normalizedTarget().length);
   const typedCount = createMemo(() => limitedValue().length);
+
+  // CSS 미리보기: 지금까지 친 만큼을 적용 가능한 CSS로 (선언만 치는 예문은 선택자로 감싼다)
+  const liveCss = createMemo(() => {
+    const preview = selectedVisualPart()?.preview ?? selectedLanguagePart()?.preview;
+    if (!preview) {
+      return "";
+    }
+    return wrapCss(toLiveCss(displayChars(), typedCount()), preview.wrap);
+  });
+
+  const livePreviewSpec = () => selectedVisualPart()?.preview ?? selectedLanguagePart()?.preview;
+
+  // 지금 치는 규칙의 셀렉터 — 미리보기에서 고른 요소를 표시한다
+  const liveSelector = createMemo(() => {
+    const preview = livePreviewSpec();
+    if (!preview) {
+      return "";
+    }
+    return currentSelector(typedDisplayPrefix(displayChars(), typedCount()), preview.wrap);
+  });
+
+  // 방금 끝낸 선언 줄과 그 줄의 설명
+  const liveNote = createMemo((): LiveNote | null => {
+    if (!livePreviewSpec()) {
+      return null;
+    }
+    const logical = lastCompletedLogical(displayChars(), typedCount());
+    if (logical === null) {
+      return null;
+    }
+    const part = selectedVisualPart() ?? selectedLanguagePart();
+    const lines = annotateCode(displayText(), practiceLanguage(), part?.title ?? "");
+    const line = lines.find((item) => item.chars.some((char) => char.logicalIndex === logical));
+    if (!line) {
+      return null;
+    }
+    return {
+      code: line.chars.map((char) => char.char).join("").trim(),
+      note: line.notes.map((note) => note.text).join(" · "),
+    };
+  });
 
   createEffect(() => {
     selectedPartId();
@@ -1981,6 +2058,9 @@ function App() {
                               isActive={part.id === selectedPartId()}
                               typed={limitedValue()}
                               preview={previewChar()}
+                              liveCss={liveCss()}
+                              liveSelector={liveSelector()}
+                              liveNote={liveNote()}
                               language={practiceLanguage()}
                               setCardRef={setCardRef}
                               onActivate={setSelectedPartId}
@@ -1999,6 +2079,9 @@ function App() {
                             chars={displayChars()}
                             typed={limitedValue()}
                             preview={previewChar()}
+                            liveCss={liveCss()}
+                            liveSelector={liveSelector()}
+                            liveNote={liveNote()}
                             setCardRef={setCardRef}
                             onActivate={setSelectedPartId}
                           />

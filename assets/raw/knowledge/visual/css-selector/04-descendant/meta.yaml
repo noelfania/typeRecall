@@ -26,12 +26,6 @@ explanation:
     `div p` → div 안의 모든 p (손자 p 포함)
     직계 자식만 필요할 때는 다음 섹션의 `>`를 씁니다.
 
-images:
-  - id: css-selector-002
-    path: assets/raw/knowledge/visual/css-selector/images/002.webp
-    role: demo
-    sectionHintJa: "子孫要素"
-    altJa: "CSSセレクタの〇〇の中の子要素のサンプル"
 typingUnits:
   - id: unit-caption-1
     kind: caption
@@ -42,6 +36,17 @@ typingUnits:
     language: css
     title: "div p"
     content: |
-      div p {
-        color: #999;
+      div p { /* 공백 = div 안의 모든 p (깊이 상관없음) */
+        background: #fde68a; /* 고른 요소를 노랗게 칠해 범위를 확인 */
       }
+preview:
+  html: |
+    <div class="scope">
+      <p>div의 자식 p</p>
+      <section><p>div의 손자 p</p></section>
+    </div>
+    <p>div 밖의 p</p>
+  baseCss: |
+    p { margin: 4px 0; padding: 2px 6px; }
+    .scope { border: 1px dashed #94a3b8; padding: 6px; }
+    section { padding-left: 16px; }

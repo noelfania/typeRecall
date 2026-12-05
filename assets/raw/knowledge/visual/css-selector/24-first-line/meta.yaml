@@ -25,12 +25,6 @@ explanation:
     
     줄바꿈 위치에 따라 적용 범위가 달라지며, 블록 요소에서 의미가 있습니다.
 
-images:
-  - id: css-selector-022
-    path: assets/raw/knowledge/visual/css-selector/images/022.webp
-    role: demo
-    sectionHintJa: "文章の一行目"
-    altJa: "CSSセレクタの文章の一行目のサンプル"
 typingUnits:
   - id: unit-caption-1
     kind: caption
@@ -41,6 +35,12 @@ typingUnits:
     language: css
     title: "p::first-line"
     content: |
-      p::first-line {
-        color: #999;
+      p::first-line { /* p의 화면상 첫 줄만 (폭에 따라 달라짐) */
+        background: #fde68a; /* 첫 줄만 노랗게 — 폭 슬라이더로 확인 */
       }
+preview:
+  html: |
+    <p>첫 줄에만 스타일이 들어갑니다. 폭이 좁아져 줄이 바뀌면 둘째 줄부터는 원래 모양으로 돌아갑니다.</p>
+  baseCss: |
+    p { max-width: 240px; margin: 0; }
+  resizable: true

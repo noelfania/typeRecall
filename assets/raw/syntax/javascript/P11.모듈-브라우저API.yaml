@@ -25,7 +25,7 @@ parts:
       // 요소 선택[querySelector]
       const button = document.querySelector("#save"); // 첫 요소 하나. 없으면 null
       const items = document.querySelectorAll(".item"); // NodeList 반환. forEach 가능
-      button.classList.add("active");
+      button.classList.add("active"); // class 추가 → CSS .active 적용
     typing: |-
       const button = document.querySelector("#save");
       const items = document.querySelectorAll(".item");
@@ -34,9 +34,9 @@ parts:
     title: 이벤트 등록[addEventListener]
     display: |-
       // 이벤트 등록[addEventListener]
-      button.addEventListener("click", (event) => {
+      button.addEventListener("click", (event) => { // 클릭될 때마다 콜백 실행
         event.preventDefault(); // 링크 이동, 폼 제출 같은 기본 동작 막기
-        console.log(event.target);
+        console.log(event.target); // 실제로 클릭된 요소
       });
     typing: |-
       button.addEventListener("click", (event) => {
@@ -49,7 +49,7 @@ parts:
       // 브라우저 저장소[localStorage]
       localStorage.setItem("theme", "dark"); // 문자열만 저장. 객체는 JSON.stringify
       const theme = localStorage.getItem("theme"); // 없으면 null
-      localStorage.removeItem("theme");
+      localStorage.removeItem("theme"); // 키 삭제
     typing: |-
       localStorage.setItem("theme", "dark");
       const theme = localStorage.getItem("theme");
@@ -58,7 +58,7 @@ parts:
     title: 요청 취소[AbortController]
     display: |-
       // 요청 취소[AbortController]
-      const controller = new AbortController();
+      const controller = new AbortController(); // 취소 신호 발신기
       fetch("/api/users", { signal: controller.signal }); // signal로 요청과 취소 신호를 연결
       controller.abort(); // 진행 중인 fetch가 AbortError로 실패
     typing: |-
@@ -69,7 +69,7 @@ parts:
     title: 깊은 복사[structuredClone]
     display: |-
       // 깊은 복사[structuredClone]
-      const original = { user: { name: "kim" } };
+      const original = { user: { name: "kim" } }; // 중첩 객체
       const copy = structuredClone(original); // 중첩 객체까지 복사. 함수는 복사 불가
     typing: |-
       const original = { user: { name: "kim" } };
@@ -79,12 +79,12 @@ parts:
     display: |-
       // 이름 있는 내보내기[named export]
       export const API_URL = "/api"; // 이름 있는 내보내기. 가져올 때 같은 이름을 {}로
-      export function add(a, b) {
-        return a + b;
+      export function add(a, b) { // 함수 내보내기
+        return a + b; // 합
       }
-      export class User {
-        constructor(name) {
-          this.name = name;
+      export class User { // 클래스 내보내기
+        constructor(name) { // 생성자
+          this.name = name; // 필드
         }
       }
     typing: |-
@@ -102,7 +102,7 @@ parts:
     display: |-
       // 기본 내보내기[default export] — 모듈당 하나
       export default function fetchUser(id) {
-        return { id, name: "kim" };
+        return { id, name: "kim" }; // id: id 축약
       }
     typing: |-
       export default function fetchUser(id) {
@@ -115,7 +115,7 @@ parts:
       import fetchUser from "./user.js";
       import { API_URL, add as sum } from "./math.js";
       import * as math from "./math.js";
-      console.log(API_URL, sum(1, 2), math.add(3, 4));
+      console.log(API_URL, sum(1, 2), math.add(3, 4)); // /api 3 7
     typing: |-
       import fetchUser from "./user.js";
       import { API_URL, add as sum } from "./math.js";
@@ -126,8 +126,8 @@ parts:
     display: |-
       // let 콜백 캡처[closure] — 반복마다 새 바인딩[binding]
       const callbacks = [];
-      for (let i = 0; i <= 2; i++) {
-        callbacks[i] = () => i * 2;
+      for (let i = 0; i <= 2; i++) { // let이라 반복마다 i가 따로 생김
+        callbacks[i] = () => i * 2; // 그 회차의 i를 기억 (var면 모두 3)
       }
       console.log(callbacks[0](), callbacks[1](), callbacks[2]());
       // 결과: 0 2 4

@@ -16,7 +16,7 @@ parts:
       // 변수 선언[:= / var]
       // := 는 함수 안에서 타입 추론으로 선언한다
       userName := "kim"
-      var userAge int = 30
+      var userAge int = 30 // var 이름 타입 = 값 — 함수 밖에서도 쓸 수 있는 선언
       fmt.Println(userName, userAge)
       // 결과: kim 30
     typing: |-
@@ -27,10 +27,10 @@ parts:
     title: 기본 타입[int float64 string bool]
     display: |-
       // 기본 타입[int float64 string bool]
-      var count int = 3
-      var ratio float64 = 1.5
-      var label string = "go"
-      var ok bool = true
+      var count int = 3 // 정수
+      var ratio float64 = 1.5 // 소수는 보통 float64
+      var label string = "go" // 문자열
+      var ok bool = true // 참/거짓
       fmt.Println(count, ratio, label, ok)
       // 결과: 3 1.5 go true
     typing: |-
@@ -43,8 +43,8 @@ parts:
     title: 상수[const]
     display: |-
       // 상수[const]
-      const serviceName = "gmtl"
-      const maxRetry = 3
+      const serviceName = "gmtl" // 컴파일 시점에 정해지는 값, 변경 불가
+      const maxRetry = 3 // 타입을 안 써도 쓰는 곳에 맞춰짐
       fmt.Println(serviceName, maxRetry)
       // 결과: gmtl 3
     typing: |-
@@ -56,9 +56,9 @@ parts:
     display: |-
       // 이오타[iota] — const 블록에서 0부터 자동 증가
       const (
-      	StatusReady = iota
-      	StatusRunning
-      	StatusDone
+      	StatusReady = iota // iota는 0부터 시작
+      	StatusRunning // 값을 생략하면 위 식 반복 → 1
+      	StatusDone // → 2
       )
       fmt.Println(StatusReady, StatusRunning, StatusDone)
       // 결과: 0 1 2
@@ -73,11 +73,11 @@ parts:
     title: 조건문[if / else]
     display: |-
       // 조건문[if / else]
-      userAge := 30
-      if userAge >= 20 {
-      	fmt.Println("adult")
-      } else {
-      	fmt.Println("minor")
+      userAge := 30 // 비교할 값
+      if userAge >= 20 { // 조건에 괄호 없음, 중괄호는 필수
+      	fmt.Println("adult") // 조건이 true라 실행
+      } else { // else는 닫는 } 와 같은 줄에
+      	fmt.Println("minor") // 이번엔 건너뜀
       }
       // 결과: adult
     typing: |-
@@ -92,8 +92,8 @@ parts:
     display: |-
       // 반복문[for] — Go에는 while이 없고 for만 쓴다
       count := 0
-      for count < 3 {
-      	count++
+      for count < 3 { // 조건만 쓰면 while처럼 동작
+      	count++ // 1 증가 — 문장일 뿐 값이 아님
       }
       fmt.Println(count)
       // 결과: 3
@@ -107,9 +107,9 @@ parts:
     title: 범위 순회[for range]
     display: |-
       // 범위 순회[for range]
-      scoreList := []int{10, 20, 30}
-      for index, score := range scoreList {
-      	fmt.Println(index, score)
+      scoreList := []int{10, 20, 30} // int 슬라이스
+      for index, score := range scoreList { // range → (인덱스, 값)을 차례로 꺼냄
+      	fmt.Println(index, score) // 0 10, 1 20, 2 30
       }
       // 결과: 0 10 / 1 20 / 2 30
     typing: |-
@@ -121,14 +121,14 @@ parts:
     title: 분기[switch]
     display: |-
       // 분기[switch]
-      role := "admin"
-      switch role {
-      case "admin":
-      	fmt.Println("full")
-      case "member":
-      	fmt.Println("read")
-      default:
-      	fmt.Println("none")
+      role := "admin" // 분기 기준 값
+      switch role { // 일치하는 case 하나만 실행 (break 불필요)
+      case "admin": // 일치 → 여기만 실행
+      	fmt.Println("full") // 출력 후 자동으로 빠져나감
+      case "member": // role이 member일 때
+      	fmt.Println("read") // 이번엔 실행 안 됨
+      default: // 어느 case에도 안 맞을 때
+      	fmt.Println("none") // 기본 처리
       }
       // 결과: full
     typing: |-
@@ -146,7 +146,7 @@ parts:
     display: |-
       // 함수[func] — 매개변수·반환 타입을 이름 뒤에 쓴다
       func add(numA int, numB int) int {
-      	return numA + numB
+      	return numA + numB // int 반환
       }
 
       fmt.Println(add(3, 4))
@@ -161,14 +161,14 @@ parts:
     title: 다중 반환[multiple return]
     display: |-
       // 다중 반환[multiple return]
-      func divide(numA int, numB int) (int, bool) {
-      	if numB == 0 {
-      		return 0, false
+      func divide(numA int, numB int) (int, bool) { // 반환값 두 개: 몫, 성공 여부
+      	if numB == 0 { // 0으로 나누기 방지
+      		return 0, false // 실패 표시
       	}
-      	return numA / numB, true
+      	return numA / numB, true // 정수 나눗셈 결과와 성공
       }
 
-      quotient, ok := divide(10, 2)
+      quotient, ok := divide(10, 2) // 두 값을 한 번에 받음
       fmt.Println(quotient, ok)
       // 결과: 5 true
     typing: |-
@@ -185,9 +185,9 @@ parts:
     title: 이름 있는 반환[named return]
     display: |-
       // 이름 있는 반환[named return]
-      func sumPair(numA int, numB int) (sum int) {
-      	sum = numA + numB
-      	return
+      func sumPair(numA int, numB int) (sum int) { // 반환값에 이름 sum — 0으로 시작하는 변수
+      	sum = numA + numB // 이름 붙은 반환 변수에 대입
+      	return // 값 없이 return → sum 반환
       }
 
       fmt.Println(sumPair(2, 3))
@@ -203,12 +203,12 @@ parts:
     title: 가변 인자[variadic ...]
     display: |-
       // 가변 인자[variadic ...]
-      func total(nums ...int) int {
-      	sum := 0
-      	for _, n := range nums {
-      		sum += n
+      func total(nums ...int) int { // ...int → 개수 제한 없이 받아 슬라이스로
+      	sum := 0 // 합계 시작값
+      	for _, n := range nums { // _ = 인덱스는 버림
+      		sum += n // 누적
       	}
-      	return sum
+      	return sum // 합계 반환
       }
 
       fmt.Println(total(1, 2, 3))
@@ -227,7 +227,7 @@ parts:
     title: 슬라이스[slice]
     display: |-
       // 슬라이스[slice]
-      skills := []string{"go", "sql"}
+      skills := []string{"go", "sql"} // []타입{값...} → 길이가 늘어나는 슬라이스
       fmt.Println(skills[0], len(skills))
       // 결과: go 2
     typing: |-
@@ -237,8 +237,8 @@ parts:
     title: 슬라이스 추가[append]
     display: |-
       // 슬라이스 추가[append]
-      valueList := []int{1, 2}
-      valueList = append(valueList, 3, 4)
+      valueList := []int{1, 2} // 원본 [1 2]
+      valueList = append(valueList, 3, 4) // append는 새 슬라이스를 반환 → 다시 대입 필수
       fmt.Println(valueList)
       // 결과: [1 2 3 4]
     typing: |-
@@ -249,9 +249,9 @@ parts:
     title: 맵[map]
     display: |-
       // 맵[map]
-      userMap := map[string]string{
-      	"name": "lee",
-      	"role": "admin",
+      userMap := map[string]string{ // map[키타입]값타입
+      	"name": "lee", // 키: 값,
+      	"role": "admin", // 마지막 줄에도 쉼표 필수
       }
       fmt.Println(userMap["name"])
       // 결과: lee
@@ -265,8 +265,8 @@ parts:
     title: 맵 존재 확인[comma ok]
     display: |-
       // 맵 존재 확인[comma ok]
-      roleMap := map[string]string{"kim": "admin"}
-      roleValue, ok := roleMap["kim"]
+      roleMap := map[string]string{"kim": "admin"} // 한 줄 맵
+      roleValue, ok := roleMap["kim"] // 두 번째 값 ok → 키가 있었는지 (없으면 빈 값 + false)
       fmt.Println(roleValue, ok)
       // 결과: admin true
     typing: |-

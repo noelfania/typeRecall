@@ -25,12 +25,6 @@ explanation:
     
     `not(조건)`으로 예외를 빼면, 공통 스타일 후 일부만 다르게 주기 쉽습니다.
 
-images:
-  - id: css-selector-024
-    path: assets/raw/knowledge/visual/css-selector/images/024.webp
-    role: demo
-    sectionHintJa: "〇〇以外の要素"
-    altJa: "CSSセレクタの〇〇以外の要素のサンプル"
 typingUnits:
   - id: unit-caption-1
     kind: caption
@@ -41,6 +35,13 @@ typingUnits:
     language: css
     title: "p:not(.text)"
     content: |
-      p:not(.text) {
-        color: #999;
+      p:not(.text) { /* p 중에서 class가 text인 것만 빼고 */
+        background: #fde68a; /* 고른 요소를 노랗게 칠해 범위를 확인 */
       }
+preview:
+  html: |
+    <p>p</p>
+    <p class="text">p.text (제외)</p>
+    <p>p</p>
+  baseCss: |
+    p { margin: 4px 0; padding: 2px 6px; }

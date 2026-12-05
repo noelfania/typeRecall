@@ -2,7 +2,7 @@
 # 검증: npm run validate:raw
 
 version: 2
-updated: 2026-10-31
+updated: 2026-12-05
 
 categories:
   syntax:
@@ -17,7 +17,7 @@ syntax:
     - { id: bash-shell, label: Bash / Shell, kind: command, lessons: 4 }   # P01파일탐색·P02권한/네트워크·P03스크립트·P04원격/텍스트
     - { id: docker, label: Docker, kind: command, lessons: 3 }             # P01컨테이너/이미지·P02접속/볼륨/네트워크/compose·P03Dockerfile/Compose
     - { id: html, label: HTML, kind: code-snippet, lessons: 1 }             # P01문서·시맨틱·폼
-    - { id: css, label: CSS, kind: code-snippet, lessons: 3 }              # P01·P02·P03 (시각 자료는 knowledge/visual)
+    - { id: css, label: CSS, kind: code-snippet, lessons: 3 }              # P01·P02·P03 (P02·P03은 실시간 미리보기, 시각 자료는 knowledge/visual)
     - { id: excel, label: Excel, kind: code-snippet, lessons: 2 }           # P01.조회-조건-함수 · P02.조인-조회 (XLOOKUP/VLOOKUP)
     - { id: git, label: Git, kind: command, lessons: 6 }                   # P01~P06 (P03=Conventional Commits, P05=실무 시나리오, P06=태그·복구)
     - { id: go, label: Go, kind: code-snippet, lessons: 3 }             # P01기본·P02실무·P03동시성/에러/JSON (필수·고빈도만)
@@ -37,6 +37,7 @@ syntax:
     - { id: spring-boot, label: Spring Boot, kind: code-snippet, lessons: 7 } # P01요청·P02계층·P03JPA·P04설정파일·P05설정/테스트·P06/P07 Spring Cloud Gateway
     - { id: gradle, label: Gradle, kind: code-snippet, lessons: 2 }         # P01 Kotlin DSL·P02 명령어
     - { id: yaml, label: YAML, kind: command, lessons: 2 }                  # P01기본문법·P02실무패턴
+    - { id: csharp-unity, label: C# for Unity, kind: code-snippet, lessons: 2 } # P01기본·P02실무 (2026-12-05 _inbox에서 편입)
 
 knowledge:
   terms:
@@ -47,8 +48,9 @@ knowledge:
     - { file: terms/sql-terms.yaml, topic: sql, title: SQL·DB 실무 용어 }
     - { file: terms/symbol-terms.yaml, topic: symbol, title: 기호·영문 명칭 }
     - { file: terms/architecture-terms.yaml, topic: architecture, title: 아키텍처·구조 용어 }
+    - { file: terms/camera-terms.yaml, topic: camera, title: 촬영 실무 어휘 }   # 사진·영상 구도·카메라 무브 (2026-12-05 _inbox에서 편입)
   visual:
-    - { folder: visual/css-grid, title: CSS Grid 실무편, sections: 6 }
+    - { folder: visual/css-grid, title: CSS Grid 실무편, sections: 6 }        # 이미지 없이 preview(실시간 미리보기)
     - { folder: visual/css-selector, title: CSS 셀렉터 치트시트, sections: 32 }
   notes:
     - { file: notes/regex-reference.yaml, topic: regex, title: 정규식 참고표 (JavaScript) }
@@ -63,11 +65,9 @@ knowledge:
     - { file: notes/architecture-scenarios.yaml, topic: architecture, title: 아키텍처 판단 시나리오 }
 
 inbox:
-  - { file: _inbox/camera-terms.yaml, note: "촬영 실무 어휘 39장 — FE→아키텍처 초점과 거리 있어 정본에서 보류" }
-  - { file: _inbox/csharp-unity/, note: "Unity C# 16파트 — 게임 개발로 학습 궤적과 거리 있어 정본에서 보류" }
   - { file: _inbox/web-catalog-terms.yaml, note: "Tailwind UI·MUI 카탈로그 이름 카드 29장 — 회의 빈도 낮아 정본에서 보류" }
-  - { file: "_inbox/대표적인 사진촬영기법 용어집.png", note: "camera-terms 원본 이미지" }
-  - { file: "_inbox/대표적인 영상촬영기법 용어집.png", note: "camera-terms 원본 이미지" }
+  - { file: "_inbox/대표적인 사진촬영기법 용어집.png", note: "knowledge/terms/camera-terms.yaml 원본 이미지" }
+  - { file: "_inbox/대표적인 영상촬영기법 용어집.png", note: "knowledge/terms/camera-terms.yaml 원본 이미지" }
 
 # 삭제된 원본 → raw 매핑 기록
 migratedSources:
@@ -82,8 +82,8 @@ migratedSources:
     to: knowledge/terms/symbol-terms.yaml
     note: 오탈자 정규화 후 30카드로 수기 재작성
   - from: chat-raw 사진·영상 촬영 기법 가이드 이미지 (2026-07-18)
-    to: _inbox/camera-terms.yaml
-    note: 사진 20 + 영상 19 용어 카드. 2026-09-12 _inbox/camera-terms.yaml로 보류 이동.
+    to: knowledge/terms/camera-terms.yaml
+    note: 사진 20 + 영상 19 용어 카드. 2026-09-12 _inbox/camera-terms.yaml로 보류 이동. 2026-12-05 정본 편입.
   - from: assets/knowledge/reference/visual/
     to: knowledge/visual/
     note: meta.yaml 38개 + 이미지 67개 이동, kind를 visual로 통일

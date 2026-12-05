@@ -28,10 +28,10 @@ parts:
       // 객체 스키마[object] — name / age / email
       import * as yup from "yup";
 
-      const userSchema = yup.object({
-        name: yup.string().required(),
-        age: yup.number().required().positive().integer(),
-        email: yup.string().email().required(),
+      const userSchema = yup.object({ // 객체 모양과 필드별 규칙 정의
+        name: yup.string().required(), // 문자열 → 필수
+        age: yup.number().required().positive().integer(), // 숫자 → 필수 → 0보다 큼 → 정수
+        email: yup.string().email().required(), // 문자열 → 이메일 형식 → 필수
       });
     typing: |-
       import * as yup from "yup";
@@ -47,7 +47,7 @@ parts:
       // 배열[array] · 요소 스키마[of]
       import * as yup from "yup";
 
-      const tagsSchema = yup.array().of(yup.string().required());
+      const tagsSchema = yup.array().of(yup.string().required()); // 배열 → 각 요소는 필수 문자열
     typing: |-
       import * as yup from "yup";
 
@@ -58,9 +58,9 @@ parts:
       // 필수[required] · 널 허용[nullable] · 선택[optional]
       import * as yup from "yup";
 
-      const requiredName = yup.string().required();
-      const nullableBio = yup.string().nullable();
-      const optionalNick = yup.string().optional();
+      const requiredName = yup.string().required(); // undefined·null·빈 문자열 거부
+      const nullableBio = yup.string().nullable(); // null 허용
+      const optionalNick = yup.string().optional(); // undefined 허용 (값 생략 가능)
     typing: |-
       import * as yup from "yup";
 
@@ -73,9 +73,9 @@ parts:
       // 이메일[email] · 정규식[matches] · 허용값[oneOf]
       import * as yup from "yup";
 
-      const emailSchema = yup.string().email().required();
-      const codeSchema = yup.string().matches(/^[A-Z]{3}$/).required();
-      const roleSchema = yup.string().oneOf(["admin", "member"]).required();
+      const emailSchema = yup.string().email().required(); // a@b.c 형식만
+      const codeSchema = yup.string().matches(/^[A-Z]{3}$/).required(); // 대문자 정확히 3개 → "ABC" 통과
+      const roleSchema = yup.string().oneOf(["admin", "member"]).required(); // 목록 안의 값만 허용
     typing: |-
       import * as yup from "yup";
 
@@ -88,13 +88,13 @@ parts:
       // 숫자[number] — min / max / integer / positive
       import * as yup from "yup";
 
-      const ageSchema = yup
-        .number()
-        .required()
-        .integer()
-        .positive()
-        .min(1)
-        .max(120);
+      const ageSchema = yup // 메서드마다 규칙을 하나씩 추가
+        .number() // 숫자 타입
+        .required() // 값 필수
+        .integer() // 소수 불가 → 1.5 실패
+        .positive() // 0보다 큼
+        .min(1) // 1 이상
+        .max(120); // 120 이하
     typing: |-
       import * as yup from "yup";
 
@@ -111,11 +111,11 @@ parts:
       // 배열[array] of + 최소 개수[min]
       import * as yup from "yup";
 
-      const idsSchema = yup
-        .array()
-        .of(yup.number().integer().positive())
-        .min(1)
-        .required();
+      const idsSchema = yup // id 배열 스키마
+        .array() // 배열 타입
+        .of(yup.number().integer().positive()) // 각 요소 = 양의 정수
+        .min(1) // 배열에서는 최소 개수 → 1개 이상
+        .required(); // 배열 자체도 필수
     typing: |-
       import * as yup from "yup";
 
@@ -130,9 +130,9 @@ parts:
       // 폼 스키마[form] — 동의[agree]는 true만 허용
       import * as yup from "yup";
 
-      const formSchema = yup.object({
-        email: yup.string().email().required(),
-        agree: yup.boolean().oneOf([true]).required(),
+      const formSchema = yup.object({ // 폼 전체
+        email: yup.string().email().required(), // 이메일 필수
+        agree: yup.boolean().oneOf([true]).required(), // false면 실패 → 체크해야 통과
       });
     typing: |-
       import * as yup from "yup";
@@ -147,14 +147,14 @@ parts:
       // 검증[validate] — abortEarly: false 면 오류 전부 수집
       import * as yup from "yup";
 
-      const schema = yup.object({
-        name: yup.string().required(),
-        age: yup.number().required().min(18),
+      const schema = yup.object({ // 검증 규칙
+        name: yup.string().required(), // ""이면 실패
+        age: yup.number().required().min(18), // 10이면 실패
       });
 
-      await schema.validate(
-        { name: "", age: 10 },
-        { abortEarly: false },
+      await schema.validate( // 실패하면 ValidationError를 throw
+        { name: "", age: 10 }, // 둘 다 틀린 입력
+        { abortEarly: false }, // 첫 오류에서 멈추지 않음 → errors 2개
       );
     typing: |-
       import * as yup from "yup";
@@ -174,7 +174,7 @@ parts:
       // 유효 여부[isValid] — boolean만 필요할 때
       import * as yup from "yup";
 
-      const schema = yup.object({ name: yup.string().required() });
+      const schema = yup.object({ name: yup.string().required() }); // name 필수
       const ok = await schema.isValid({ name: "kim" });
       // 결과: true
     typing: |-
@@ -188,8 +188,8 @@ parts:
       // 타입 추론[InferType] — 스키마에서 TS 타입 뽑기
       import { InferType, object, string } from "yup";
 
-      const userSchema = object({
-        name: string().required(),
+      const userSchema = object({ // 개별 import라 yup. 없이 사용
+        name: string().required(), // required → 타입이 string (undefined 제외)
       });
       type User = InferType<typeof userSchema>;
       // 결과: { name: string }

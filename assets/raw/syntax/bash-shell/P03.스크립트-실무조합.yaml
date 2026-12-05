@@ -16,7 +16,7 @@ parts:
       # 스크립트 시작[shebang]
       # 파일 첫 줄에 #!/bin/bash 를 둔다 (주석이 아니라 인터프리터 지정)
       set -euo pipefail
-      echo "start"
+      echo "start" # 스크립트 첫 동작
     typing: |-
       set -euo pipefail
       echo "start"
@@ -26,7 +26,7 @@ parts:
       # 변수[variable]
       NAME="kim" # = 양옆에 공백을 넣으면 오류
       echo "hello $NAME" # 결과: hello kim
-      echo "home=$HOME"
+      echo "home=$HOME" # 큰따옴표 안의 $변수는 값으로 바뀜
     typing: |-
       NAME="kim"
       echo "hello $NAME"
@@ -36,9 +36,9 @@ parts:
     display: |-
       # 조건문[if]
       if [ -f app.log ]; then # -f 파일이 있으면 참. [ ] 안쪽 공백은 필수
-        echo "log exists"
-      else
-        echo "no log"
+        echo "log exists" # 조건이 참일 때
+      else # 아니면
+        echo "no log" # 조건이 거짓일 때
       fi
     typing: |-
       if [ -f app.log ]; then
@@ -62,7 +62,7 @@ parts:
     display: |-
       # && / || 연결
       mkdir -p temp_dir && echo "created"
-      ls not_found.txt || echo "fallback"
+      ls not_found.txt || echo "fallback" # || = 앞이 실패하면 뒤 실행
     typing: |-
       mkdir -p temp_dir && echo "created"
       ls not_found.txt || echo "fallback"
@@ -70,7 +70,7 @@ parts:
     title: 실행 권한 후 실행[chmod +x]
     display: |-
       # 실행 권한 후 실행[chmod +x]
-      chmod +x deploy.sh
+      chmod +x deploy.sh # 실행 권한 추가 → ./deploy.sh 가능
       ./deploy.sh # ./ 현재 폴더의 파일을 지정. 없으면 PATH에서만 찾음
     typing: |-
       chmod +x deploy.sh
@@ -80,7 +80,7 @@ parts:
     display: |-
       # 로그 찾기 조합[find + grep]
       find . -name "*.log" | xargs grep "ERROR" # xargs 앞 출력을 뒤 명령의 인자로 넘김
-      grep -rn "ERROR" /var/log/app
+      grep -rn "ERROR" /var/log/app # -r 하위 폴더까지, -n 줄 번호 표시
     typing: |-
       find . -name "*.log" | xargs grep "ERROR"
       grep -rn "ERROR" /var/log/app
@@ -88,7 +88,7 @@ parts:
     title: wget 다운로드
     display: |-
       # wget 다운로드
-      wget https://example.com/file.tar.gz
+      wget https://example.com/file.tar.gz # URL의 파일을 현재 폴더에 저장
       wget -O out.tar.gz https://example.com/file.tar.gz # -O 저장할 파일 이름 지정
     typing: |-
       wget https://example.com/file.tar.gz
@@ -106,9 +106,9 @@ parts:
     title: 배포 전 점검 루틴[check]
     display: |-
       # 배포 전 점검 루틴[check]
-      pwd
-      git status
-      curl -I https://example.com
+      pwd # 어디서 실행 중인지
+      git status # 작업 트리 상태
+      curl -I https://example.com # -I = 응답 헤더만
       ss -tulpn | grep 3000 # 포트를 쓰는 프로세스 확인. 3000번 점유 여부
     typing: |-
       pwd

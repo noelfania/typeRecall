@@ -20,7 +20,7 @@ parts:
     title: 차이 확인[git diff]
     display: |-
       # 차이 확인[git diff]
-      git diff
+      git diff # 아직 add 안 한 변경 내용
       git diff --staged
       # 결과: 작업 트리와 스테이징 차이 확인
     typing: |-
@@ -30,7 +30,7 @@ parts:
     title: 스테이징[git add]
     display: |-
       # 스테이징[git add]
-      git add src/app.ts
+      git add src/app.ts # 이 파일만 커밋 대상(스테이지)에 올림
       git add .
       # 결과: 지정 파일 또는 전체 변경을 스테이징
     typing: |-
@@ -61,7 +61,7 @@ parts:
     title: 브랜치 생성[git branch]
     display: |-
       # 브랜치 생성[git branch]
-      git branch feature/profile-page
+      git branch feature/profile-page # 브랜치 생성만 (이동은 안 함)
       git branch
       # 결과: 새 브랜치 생성 후 목록 확인
     typing: |-
@@ -85,7 +85,7 @@ parts:
     title: 스위치[git switch]
     display: |-
       # 스위치[git switch]
-      git switch main
+      git switch main # main 브랜치로 이동
       git switch -c feature/search
       # 결과: 브랜치 이동 또는 생성 후 이동
     typing: |-
@@ -109,8 +109,8 @@ parts:
     title: 충돌 해결[merge conflict resolution]
     display: |-
       # 충돌 해결[merge conflict resolution]
-      git status
-      git add src/app.ts
+      git status # 무엇이 바뀌었는지 먼저 확인
+      git add src/app.ts # 커밋할 파일 선택
       git commit -m "fix: resolve merge conflict"
       # 결과: 충돌 파일 수정 후 병합 마무리
     typing: |-
@@ -142,8 +142,8 @@ parts:
     title: 작업 시작 흐름[status -> pull -> switch]
     display: |-
       # 작업 시작 흐름[status -> pull -> switch]
-      git status
-      git pull origin main
+      git status # 로컬 변경이 없는지 확인
+      git pull origin main # 원격 main을 받아 합침
       git switch -c feature/x
       # 결과: 작업 시작 전에 최신 상태를 맞추고 새 브랜치로 이동
     typing: |-
@@ -154,8 +154,8 @@ parts:
     title: 작업 저장 흐름[diff -> add -> commit]
     display: |-
       # 작업 저장 흐름[diff -> add -> commit]
-      git diff
-      git add .
+      git diff # 변경 내용 검토
+      git add . # 현재 폴더 아래 변경 전부 스테이지
       git commit -m "feat: update dashboard widgets"
       # 결과: 변경 검토 후 저장
     typing: |-

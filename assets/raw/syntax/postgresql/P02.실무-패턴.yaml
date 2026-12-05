@@ -14,9 +14,9 @@ parts:
     title: 그룹·집계[group by having]
     display: |-
       -- 그룹·집계[group by having]
-      SELECT user_id, COUNT(*) AS order_count
-      FROM orders
-      GROUP BY user_id
+      SELECT user_id, COUNT(*) AS order_count -- 사용자별 주문 수에 별칭
+      FROM orders -- 주문 테이블
+      GROUP BY user_id -- user_id가 같은 행끼리 묶음
       HAVING COUNT(*) >= 2; -- WHERE는 그룹 전, HAVING은 그룹 후 조건
     typing: |-
       SELECT user_id, COUNT(*) AS order_count
@@ -29,11 +29,11 @@ parts:
       -- 업서트[upsert]
       -- 충돌 시 UPDATE — INSERT ON CONFLICT DO UPDATE
       INSERT INTO users (user_id, user_name, user_age)
-      VALUES (1, 'kim', 31)
-      ON CONFLICT (user_id)
-      DO UPDATE SET
-          user_name = EXCLUDED.user_name,
-          user_age = EXCLUDED.user_age;
+      VALUES (1, 'kim', 31) -- 넣을 값
+      ON CONFLICT (user_id) -- user_id가 이미 있으면 (유니크 제약 필요)
+      DO UPDATE SET -- 에러 대신 기존 행을 수정
+          user_name = EXCLUDED.user_name, -- EXCLUDED = 넣으려다 막힌 새 값
+          user_age = EXCLUDED.user_age; -- 새 나이로 갱신
     typing: |-
       INSERT INTO users (user_id, user_name, user_age)
       VALUES (1, 'kim', 31)
@@ -47,8 +47,8 @@ parts:
       -- jsonb 접근[jsonb]
       -- -> 는 jsonb, ->> 는 text
       SELECT meta -> 'city' AS city_json,
-             meta ->> 'city' AS city_text
-      FROM users;
+             meta ->> 'city' AS city_text -- 결과 "Seoul"이 아니라 Seoul (따옴표 없는 text)
+      FROM users; -- meta는 jsonb 컬럼
     typing: |-
       SELECT meta -> 'city' AS city_json,
              meta ->> 'city' AS city_text

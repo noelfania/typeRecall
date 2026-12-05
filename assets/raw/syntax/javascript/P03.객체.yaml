@@ -13,7 +13,7 @@ parts:
     title: 기본 생성[creation] / 접근[access]
     display: |-
       /* 기본 생성[creation] / 접근[access] */
-      var baseObj = { name: 'kim', age: 20 };
+      var baseObj = { name: 'kim', age: 20 }; // { 키: 값 } 리터럴
       baseObj.name     // 'kim'
       baseObj['age']   // 20
     typing: |-
@@ -24,7 +24,7 @@ parts:
     title: 단축 속성명[shorthand property]
     display: |-
       // 단축 속성명[shorthand property]
-      var oName = 'lee', oAge = 30;
+      var oName = 'lee', oAge = 30; // 변수 이름이 그대로 키가 됨
       var shortObj = { oName, oAge };  // { oName: 'lee', oAge: 30 }
     typing: |-
       var oName = 'lee', oAge = 30;
@@ -33,8 +33,8 @@ parts:
     title: Object.assign - 얕은 병합[shallow merge]
     display: |-
       /* Object.assign - 얕은 병합[shallow merge] */
-      var assignTarget = { a: 1 };
-      Object.assign(assignTarget, { b: 2 }, { c: 3 });
+      var assignTarget = { a: 1 }; // 첫 인자 = 복사받는 대상
+      Object.assign(assignTarget, { b: 2 }, { c: 3 }); // 뒤 객체들의 키를 대상에 덮어씀
       // assignTarget = { a:1, b:2, c:3 } (원본 변경[mutation])
 
       var cloneObj = Object.assign({}, assignTarget);  // 얕은 복사[shallow copy]
@@ -47,8 +47,8 @@ parts:
     title: 스프레드[spread]로 병합[merge] / 복사[copy]
     display: |-
       /* 스프레드[spread]로 병합[merge] / 복사[copy] */
-      var src1 = { a: 1, b: 2 };
-      var src2 = { b: 9, c: 3 };
+      var src1 = { a: 1, b: 2 }; // 먼저 펼침
+      var src2 = { b: 9, c: 3 }; // 나중에 펼침 → b를 덮음
       var spreadMerge = { ...src1, ...src2 };  // { a:1, b:9, c:3 } (나중이 우선[last-wins])
       var spreadClone = { ...src1 };           // { a:1, b:2 } (얕은 복사[shallow copy])
     typing: |-
@@ -60,7 +60,7 @@ parts:
     title: Object.entries / keys / values
     display: |-
       /* Object.entries / keys / values */
-      var sampleObj = { a: 1, b: 2, c: 3 };
+      var sampleObj = { a: 1, b: 2, c: 3 }; // 키 3개
       Object.keys(sampleObj)    // ['a', 'b', 'c']
       Object.values(sampleObj)  // [1, 2, 3]
       Object.entries(sampleObj) // [['a',1], ['b',2], ['c',3]]
@@ -79,8 +79,8 @@ parts:
     title: 값 변환[value transformation] 패턴
     display: |-
       // 값 변환[value transformation] 패턴
-      var doubleVals = Object.fromEntries(
-        Object.entries({ a: 1, b: 2 }).map(([k, v]) => [k, v * 2])
+      var doubleVals = Object.fromEntries( // ③ [키, 값] 배열 → 객체
+        Object.entries({ a: 1, b: 2 }).map(([k, v]) => [k, v * 2]) // ① 객체 → [['a',1],['b',2]] ② 값만 2배
       );
       // { a:2, b:4 }
 
@@ -98,7 +98,7 @@ parts:
     title: Object.hasOwn - 직접 소유 속성[own property] 확인
     display: |-
       /* Object.hasOwn - 직접 소유 속성[own property] 확인 */
-      var hasObj = { x: 1 };
+      var hasObj = { x: 1 }; // x만 직접 소유
       Object.hasOwn(hasObj, 'x')        // true  (직접 소유[own])
       Object.hasOwn(hasObj, 'toString') // false (프로토타입 상속[prototype inheritance])
       'x'        in hasObj              // true
@@ -113,9 +113,9 @@ parts:
     title: Object.create - 프로토타입[prototype] 지정
     display: |-
       /* Object.create - 프로토타입[prototype] 지정 */
-      var protoBase = { greet() { return `Hi, ${this.name}`; } };
-      var protoChild = Object.create(protoBase);
-      protoChild.name = 'kim';
+      var protoBase = { greet() { return `Hi, ${this.name}`; } }; // 공유할 메서드를 가진 객체
+      var protoChild = Object.create(protoBase); // protoBase를 프로토타입으로 하는 빈 객체
+      protoChild.name = 'kim'; // 자기 속성 추가
       protoChild.greet()  // 'Hi, kim'
 
       Object.create(null)  // 프로토타입[prototype] 없는 순수 딕셔너리[plain dictionary]
@@ -130,13 +130,13 @@ parts:
     title: Object.freeze / seal
     display: |-
       /* Object.freeze / seal */
-      var frozenObj = Object.freeze({ val: 1, inner: { n: 0 } });
+      var frozenObj = Object.freeze({ val: 1, inner: { n: 0 } }); // 추가·수정·삭제 모두 막음
       frozenObj.val = 99;     // 무시됨 (strict 모드: TypeError)
       frozenObj.val           // 1
       frozenObj.inner.n = 99; // 얕은 동결[shallow freeze] → 중첩 객체는 변경 가능
       frozenObj.inner.n       // 99
 
-      var sealedObj = Object.seal({ val: 1 });
+      var sealedObj = Object.seal({ val: 1 }); // 추가·삭제만 막음
       sealedObj.val = 99;     // ✅ 값 변경[value mutation] 가능
       delete sealedObj.val;   // ❌ 삭제[deletion] 불가
       sealedObj.val           // 99
@@ -159,7 +159,7 @@ parts:
       Object.is(0, -0)       // false (=== 는 true)
       Object.is({ a: 1 }, { a: 1 })  // false (다른 참조[reference])
 
-      var refSame = { a: 1 };
+      var refSame = { a: 1 }; // 같은 참조끼리 비교
       Object.is(refSame, refSame)     // true
     typing: |-
       Object.is(NaN, NaN)
@@ -172,10 +172,10 @@ parts:
     title: Computed property - 동적 키[dynamic key]
     display: |-
       /* Computed property - 동적 키[dynamic key] */
-      var prefix = 'item';
-      var dynKeyObj = {
-        [prefix + 1]: 'a',
-        [prefix + 2]: 'b',
+      var prefix = 'item'; // 키 앞부분
+      var dynKeyObj = { // [식] 자리에 계산한 키
+        [prefix + 1]: 'a', // 키 = 'item1'
+        [prefix + 2]: 'b', // 키 = 'item2'
       };
       // { item1:'a', item2:'b' }
     typing: |-
@@ -188,12 +188,12 @@ parts:
     title: Getter / Setter - 접근자 프로퍼티[accessor property]
     display: |-
       /* Getter / Setter - 접근자 프로퍼티[accessor property] */
-      var tempConv = {
-        _celsius: 0,
-        get fahrenheit() { return this._celsius * 9 / 5 + 32; },
-        set fahrenheit(f) { this._celsius = (f - 32) * 5 / 9; },
+      var tempConv = { // 섭씨를 저장, 화씨로 읽고 씀
+        _celsius: 0, // _ = 내부용이라는 관례
+        get fahrenheit() { return this._celsius * 9 / 5 + 32; }, // 읽을 때 계산
+        set fahrenheit(f) { this._celsius = (f - 32) * 5 / 9; }, // 대입할 때 섭씨로 변환해 저장
       };
-      tempConv.fahrenheit = 212;
+      tempConv.fahrenheit = 212; // setter 호출 → _celsius = 100
       tempConv._celsius   // 100
       tempConv.fahrenheit // 212
     typing: |-
@@ -209,17 +209,17 @@ parts:
     title: 이터러블 객체[iterable object] (Symbol.iterator 구현)
     display: |-
       /* 이터러블 객체[iterable object] (Symbol.iterator 구현) */
-      var iterableRange = {
-        from: 1,
-        to: 3,
-        [Symbol.iterator]() {
-          var cur = this.from;
-          var last = this.to;
-          return {
-            next() {
-              return cur <= last
-                ? { value: cur++, done: false }
-                : { value: undefined, done: true };
+      var iterableRange = { // for...of·스프레드가 가능한 객체
+        from: 1, // 시작
+        to: 3, // 끝
+        [Symbol.iterator]() { // 이 메서드가 있으면 이터러블
+          var cur = this.from; // 현재 위치
+          var last = this.to; // 끝 위치
+          return { // 이터레이터 객체 반환
+            next() { // 값을 하나씩 내주는 메서드
+              return cur <= last // 아직 남았나?
+                ? { value: cur++, done: false } // 현재 값을 주고 1 증가
+                : { value: undefined, done: true }; // 끝 신호
             }
           };
         }
@@ -247,7 +247,7 @@ parts:
     display: |-
       /* in 연산자[in operator] / delete */
       'name' in baseObj    // true
-      delete baseObj.age;
+      delete baseObj.age; // 속성 자체를 제거
       'age' in baseObj     // false
     typing: |-
       'name' in baseObj
@@ -257,9 +257,9 @@ parts:
     title: 속성 열거[property enumeration] (for...in)
     display: |-
       /* 속성 열거[property enumeration] (for...in) */
-      var enumObj = { a: 1, b: 2, c: 3 };
-      for (var key in enumObj) {
-        console.log(key, enumObj[key]);
+      var enumObj = { a: 1, b: 2, c: 3 }; // 열거할 객체
+      for (var key in enumObj) { // in → 키 문자열을 하나씩 (of는 값)
+        console.log(key, enumObj[key]); // 키로 값 조회
       }
       // a 1
       // b 2

@@ -34,40 +34,45 @@ typingUnits:
   - id: unit-caption-1
     kind: caption
     title: "핵심 요약"
-    content: "링크 상태에 따라 색·밑줄 등을 다르게 지정합니다."
+    content: "링크의 상태(미방문·방문·호버·클릭 중)마다 스타일을 나눕니다."
   - id: unit-code-1
     kind: code-snippet
     language: css
     title: "미방문 링크"
     content: |
-      a:link {
-        color: inherit;
+      a:link { /* 아직 방문하지 않은 링크 */
+        color: #2563eb; /* 기본 링크색 파랑 */
       }
   - id: unit-code-2
     kind: code-snippet
     language: css
     title: "방문한 링크"
     content: |
-      a:visited {
-        color: inherit;
+      a:visited { /* 방문한 링크 (보안상 색만 바꿀 수 있음) */
+        color: #7c3aed; /* 방문 후 보라 */
       }
   - id: unit-code-3
     kind: code-snippet
     language: css
     title: "호버 상태 링크"
     content: |
-      a:hover {
-        color: inherit;
+      a:hover { /* 마우스를 올린 동안 */
+        background: #fde68a; /* 올렸을 때만 노란 배경 */
       }
   - id: unit-code-4
     kind: code-snippet
     language: css
     title: "클릭 중 링크"
     content: |
-      a:active {
-        color: inherit;
+      a:active { /* 마우스를 누르고 있는 동안 */
+        color: #ef4444; /* 누르는 순간 빨강 */
       }
   - id: unit-caption-2
     kind: caption
     title: "보충 설명"
-    content: "작성 순서는 link → visited → hover → active(LVHA)가 안전합니다."
+    content: "작성 순서는 link → visited → hover → active(LVHA)가 안전합니다. 미리보기 링크에 마우스를 올리고 눌러 보세요."
+preview:
+  html: |
+    <p><a href="#none">마우스를 올리고 눌러 보는 링크</a></p>
+  baseCss: |
+    a { padding: 2px 4px; }

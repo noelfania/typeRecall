@@ -26,12 +26,6 @@ explanation:
     클릭 전 `display: none`, 클릭 후 `:target`에서 `display: block`처럼
     모달·탭을 JS 없이 제어하는 패턴에 쓰입니다.
 
-images:
-  - id: css-selector-030
-    path: assets/raw/knowledge/visual/css-selector/images/030.webp
-    role: demo
-    sectionHintJa: "「:target」でページ内リンク先をセレクタに"
-    altJa: "CSSセレクタのtarget属性のサンプル"
 typingUnits:
   - id: unit-caption-1
     kind: caption
@@ -42,20 +36,25 @@ typingUnits:
     language: css
     title: "#modal"
     content: |
-      #modal {
-        display: none;
-        /*クリック前のcss*/;
+      #modal { /* 평소 상태의 모달 */
+        display: none; /* 처음엔 숨김 */
       }
   - id: unit-code-2
     kind: code-snippet
     language: css
     title: "#modal:target"
     content: |
-      #modal:target {
-        display: block;
-        /*クリック後のcss*/;
+      #modal:target { /* 주소 해시가 #modal일 때 — 링크를 눌러 보기 */
+        display: block; /* 링크를 누르면 나타남 */
       }
   - id: unit-caption-2
     kind: caption
     title: "보충 설명"
-    content: "모달 표시/숨김을 URL 해시로 제어할 수 있습니다."
+    content: "모달 표시/숨김을 URL 해시로 제어할 수 있습니다. 미리보기의 '모달 열기'를 눌러 보세요."
+preview:
+  html: |
+    <p><a href="#modal">모달 열기</a> · <a href="#close">닫기</a></p>
+    <div id="modal">모달 내용 (#modal)</div>
+  baseCss: |
+    p { margin: 4px 0; }
+    #modal { border: 1px solid #94a3b8; border-radius: 6px; padding: 12px; background: #f1f5f9; }

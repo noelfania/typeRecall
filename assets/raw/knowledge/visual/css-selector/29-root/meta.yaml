@@ -25,12 +25,6 @@ explanation:
     
     테마 색·간격 토큰을 한곳에서 관리할 때 표준 패턴입니다.
 
-images:
-  - id: css-selector-027
-    path: assets/raw/knowledge/visual/css-selector/images/027.webp
-    role: demo
-    sectionHintJa: "最上位の親要素"
-    altJa: "CSSセレクタの:root要素のサンプル"
 typingUnits:
   - id: unit-caption-1
     kind: caption
@@ -41,21 +35,26 @@ typingUnits:
     language: css
     title: ":root"
     content: |
-      :root {
-        --color-text: #333;
-        --mgn-text: 1.5em;
+      :root { /* 문서 최상위(html) — 전역 변수 두는 자리 */
+        --color-text: #2563eb; /* 변수 선언만으론 화면 변화 없음 */
+        --mgn-text: 1.5em; /* 여백 값 변수 */
       }
   - id: unit-code-2
     kind: code-snippet
     language: css
-    title: "/*呼び出す時*/"
+    title: "변수 사용"
     content: |
-      /*呼び出す時*/
-      .text {
-        color : var(--color-text);
-        margin : var(--mgn-text);
+      .text { /* 변수를 쓰는 쪽 */
+        color: var(--color-text); /* 변수 값(파랑) 적용 → 이제 바뀜 */
+        margin-left: var(--mgn-text); /* 변수 값만큼 왼쪽 여백 */
       }
   - id: unit-caption-2
     kind: caption
     title: "보충 설명"
-    content: "사용처에서는 var(--변수명)으로 참조합니다."
+    content: "사용처에서는 var(--변수명)으로 참조합니다. 변수만 선언했을 때는 화면이 바뀌지 않습니다."
+preview:
+  html: |
+    <p class="text">변수를 쓰는 .text 문단</p>
+    <p>일반 문단</p>
+  baseCss: |
+    p { margin: 4px 0; }

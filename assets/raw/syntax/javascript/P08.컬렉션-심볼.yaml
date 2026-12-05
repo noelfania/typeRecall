@@ -13,15 +13,15 @@ parts:
     title: Map - 키-값[key-value] 저장[storage] (키 타입[key type] 제한 없음)
     display: |-
       /* Map - 키-값[key-value] 저장[storage] (키 타입[key type] 제한 없음) */
-      var mapA = new Map();
-      mapA.set('name', 'kim');
-      mapA.set(42, 'forty-two');
+      var mapA = new Map(); // 빈 Map
+      mapA.set('name', 'kim'); // 문자열 키
+      mapA.set(42, 'forty-two'); // 숫자 키도 그대로 (객체는 문자열로 바뀜)
       mapA.set({ id: 1 }, 'objKey');  // 객체도 키[key] 가능
       mapA.get('name')    // 'kim'
       mapA.get(42)        // 'forty-two'
       mapA.has('name')    // true
       mapA.size           // 3
-      mapA.delete('name');
+      mapA.delete('name'); // 키 삭제 → true
       mapA.size           // 2
     typing: |-
       var mapA = new Map();
@@ -38,7 +38,7 @@ parts:
     title: Map 생성 - 배열[array]로 초기화[initialize]
     display: |-
       /* Map 생성 - 배열[array]로 초기화[initialize] */
-      var mapB = new Map([['a', 1], ['b', 2], ['c', 3]]);
+      var mapB = new Map([['a', 1], ['b', 2], ['c', 3]]); // [키, 값] 쌍 배열로 초기화
       mapB.get('b')   // 2
     typing: |-
       var mapB = new Map([['a', 1], ['b', 2], ['c', 3]]);
@@ -47,8 +47,8 @@ parts:
     title: Map 순회[iteration]
     display: |-
       /* Map 순회[iteration] */
-      for (var [k, v] of mapB) {
-        console.log(k, v);
+      for (var [k, v] of mapB) { // 넣은 순서대로 [키, 값]
+        console.log(k, v); // a 1 → b 2 → c 3
       }
       // a 1
       // b 2
@@ -74,7 +74,7 @@ parts:
     title: Map ↔ Object 변환[conversion]
     display: |-
       /* Map ↔ Object 변환[conversion] */
-      var mapFromObj = new Map(Object.entries({ x: 10, y: 20 }));
+      var mapFromObj = new Map(Object.entries({ x: 10, y: 20 })); // 객체 → [키, 값] 쌍 → Map
       // Map { 'x' => 10, 'y' => 20 }
 
       Object.fromEntries(mapFromObj)
@@ -87,9 +87,9 @@ parts:
     title: WeakMap - 약한 참조[weak reference] (GC 대상[GC-eligible], 열거 불가[non-enumerable])
     display: |-
       /* WeakMap - 약한 참조[weak reference] (GC 대상[GC-eligible], 열거 불가[non-enumerable]) */
-      var weakMapA = new WeakMap();
-      var wmKey = {};
-      weakMapA.set(wmKey, 'private-data');
+      var weakMapA = new WeakMap(); // 키는 객체만 가능
+      var wmKey = {}; // 키로 쓸 객체
+      weakMapA.set(wmKey, 'private-data'); // 객체에 숨은 데이터를 붙임
       weakMapA.get(wmKey)   // 'private-data'
       weakMapA.has(wmKey)   // true
       // wmKey = null; → GC 수거[garbage collection] 시 WeakMap에서도 자동 제거
@@ -106,8 +106,8 @@ parts:
       var setA = new Set([1, 2, 3, 2, 1]);  // 중복 자동 제거[automatic deduplication]
       setA.size    // 3
       setA.has(2)  // true
-      setA.add(4);
-      setA.delete(1);
+      setA.add(4); // 추가 → {1, 2, 3, 4}
+      setA.delete(1); // 삭제 → {2, 3, 4}
       [...setA]    // [2, 3, 4]
     typing: |-
       var setA = new Set([1, 2, 3, 2, 1]);
@@ -120,7 +120,7 @@ parts:
     title: Set 활용 - 배열 중복 제거[array deduplication]
     display: |-
       /* Set 활용 - 배열 중복 제거[array deduplication] */
-      var dupArr = [1, 2, 2, 3, 3, 3, 4];
+      var dupArr = [1, 2, 2, 3, 3, 3, 4]; // 중복 있는 배열
       var uniqArr = [...new Set(dupArr)];  // [1, 2, 3, 4]
     typing: |-
       var dupArr = [1, 2, 2, 3, 3, 3, 4];
@@ -129,7 +129,7 @@ parts:
     title: Set 순회[iteration]
     display: |-
       /* Set 순회[iteration] */
-      var setB = new Set(['X', 'Y', 'Z']);
+      var setB = new Set(['X', 'Y', 'Z']); // 넣은 순서대로 순회
       for (var item of setB) { console.log(item); }
       // X / Y / Z
     typing: |-
@@ -139,8 +139,8 @@ parts:
     title: Set 집합 연산[set operation]
     display: |-
       /* Set 집합 연산[set operation] */
-      var setX = new Set([1, 2, 3, 4]);
-      var setY = new Set([3, 4, 5, 6]);
+      var setX = new Set([1, 2, 3, 4]); // X
+      var setY = new Set([3, 4, 5, 6]); // Y, 겹치는 값 3·4
 
       var union        = new Set([...setX, ...setY]);                          // 합집합[union]: {1,2,3,4,5,6}
       var intersection = new Set([...setX].filter(v =>  setY.has(v)));         // 교집합[intersection]: {3,4}
@@ -164,8 +164,8 @@ parts:
     title: Symbol - 고유 식별자[unique identifier]
     display: |-
       /* Symbol - 고유 식별자[unique identifier] */
-      var symA = Symbol('description');
-      var symB = Symbol('description');
+      var symA = Symbol('description'); // 설명이 같아도
+      var symB = Symbol('description'); // 다른 값
       symA === symB            // false (항상 고유[always unique])
       symA.toString()          // 'Symbol(description)'
       symA.description         // 'description'
@@ -181,12 +181,12 @@ parts:
     title: Symbol을 객체 키[object key]로 사용
     display: |-
       /* Symbol을 객체 키[object key]로 사용 */
-      var symId = Symbol('id');
-      var symRole = Symbol('role');
-      var symObj = {
-        [symId]: 42,
-        [symRole]: 'admin',
-        name: 'kim',
+      var symId = Symbol('id'); // 충돌 없는 키
+      var symRole = Symbol('role'); // 또 하나의 고유 키
+      var symObj = { // 심볼 키 + 일반 키
+        [symId]: 42, // [] 안에 심볼 변수
+        [symRole]: 'admin', // 숨은 키
+        name: 'kim', // 일반 문자열 키
       };
       symObj[symId]           // 42
       symObj[symRole]         // 'admin'
@@ -208,15 +208,15 @@ parts:
     title: Well-known Symbol - Symbol.iterator (이터레이터 프로토콜[iterator protocol])
     display: |-
       /* Well-known Symbol - Symbol.iterator (이터레이터 프로토콜[iterator protocol]) */
-      var rangeObj = {
-        from: 1, to: 3,
-        [Symbol.iterator]() {
-          var cur = this.from, last = this.to;
-          return {
-            next() {
-              return cur <= last
-                ? { value: cur++, done: false }
-                : { value: undefined, done: true };
+      var rangeObj = { // for...of가 가능한 객체
+        from: 1, to: 3, // 범위
+        [Symbol.iterator]() { // 이터레이터를 만드는 약속된 메서드
+          var cur = this.from, last = this.to; // 현재·끝 위치
+          return { // next를 가진 객체 반환
+            next() { // 호출마다 다음 값
+              return cur <= last // 남았나?
+                ? { value: cur++, done: false } // 값 주고 1 증가
+                : { value: undefined, done: true }; // 끝
             }
           };
         }

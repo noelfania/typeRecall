@@ -14,9 +14,9 @@ parts:
     title: 지연 실행[defer]
     display: |-
       // 지연 실행[defer]
-      file, err := os.Open("data.txt")
-      if err != nil {
-      	return err
+      file, err := os.Open("data.txt") // 파일 열기 — (값, 에러) 반환
+      if err != nil { // 실패하면
+      	return err // 에러를 호출부로 넘김
       }
       defer file.Close() // 함수가 끝날 때 실행. 에러 확인 뒤에 둔다
     typing: |-
@@ -32,7 +32,7 @@ parts:
       ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second) // 3초 뒤 자동 취소되는 context
       defer cancel() // 자원 해제를 위해 항상 호출
 
-      req, err := http.NewRequestWithContext(ctx, "GET", url, nil)
+      req, err := http.NewRequestWithContext(ctx, "GET", url, nil) // 요청에 ctx를 연결 → 3초 넘으면 취소
     typing: |-
       ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
       defer cancel()
@@ -42,13 +42,13 @@ parts:
     title: 고루틴 대기[WaitGroup]
     display: |-
       // 고루틴 대기[WaitGroup]
-      var wg sync.WaitGroup
-      for _, url := range urls {
+      var wg sync.WaitGroup // 끝날 때까지 기다릴 고루틴 개수 카운터
+      for _, url := range urls { // URL마다 고루틴 하나
       	wg.Add(1) // 고루틴 시작 전에 개수 추가
-      	go func(u string) {
+      	go func(u string) { // url을 인자로 넘겨 반복 변수 공유 문제 방지
       		defer wg.Done() // 끝나면 개수 감소
-      		fetch(u)
-      	}(url)
+      		fetch(u) // 실제 작업
+      	}(url) // 현재 url 값으로 호출
       }
       wg.Wait() // 개수가 0이 될 때까지 대기
     typing: |-
@@ -65,10 +65,10 @@ parts:
     title: 상호 배제[Mutex]
     display: |-
       // 상호 배제[Mutex]
-      var mu sync.Mutex
+      var mu sync.Mutex // 공유 변수 보호용 잠금
       mu.Lock() // 한 번에 한 고루틴만 통과. count++는 원자적이지 않다
-      count++
-      mu.Unlock()
+      count++ // 잠금 안에서만 수정
+      mu.Unlock() // 잠금 해제 — 보통 defer mu.Unlock()
     typing: |-
       var mu sync.Mutex
       mu.Lock()
@@ -78,11 +78,11 @@ parts:
     title: JSON 변환[encoding/json]
     display: |-
       // JSON 변환[encoding/json]
-      type User struct {
+      type User struct { // JSON과 주고받을 구조체
       	Name string `json:"name"` // 구조체 태그로 JSON 키 지정. 필드는 대문자여야 공개됨
       }
 
-      body, err := json.Marshal(User{Name: "kim"})
+      body, err := json.Marshal(User{Name: "kim"}) // 구조체 → JSON 바이트 {"name":"kim"}
       err = json.Unmarshal(body, &user) // 값을 채우려면 포인터(&)를 넘긴다
     typing: |-
       type User struct {
@@ -96,12 +96,12 @@ parts:
     display: |-
       // 에러 비교[errors.Is / As]
       if errors.Is(err, os.ErrNotExist) { // 감싼 에러까지 따라가며 같은 에러인지 비교
-      	return nil
+      	return nil // 파일 없음은 무시
       }
 
-      var pathErr *os.PathError
+      var pathErr *os.PathError // 꺼낼 에러 타입의 변수
       if errors.As(err, &pathErr) { // 특정 타입 에러를 꺼내 필드를 읽음
-      	fmt.Println(pathErr.Path)
+      	fmt.Println(pathErr.Path) // 어떤 경로에서 실패했는지
       }
     typing: |-
       if errors.Is(err, os.ErrNotExist) {
@@ -117,11 +117,11 @@ parts:
     display: |-
       // 제네릭[generics]
       func Map[T, U any](items []T, fn func(T) U) []U { // 타입 매개변수 T, U. any는 모든 타입
-      	result := make([]U, 0, len(items))
-      	for _, item := range items {
-      		result = append(result, fn(item))
+      	result := make([]U, 0, len(items)) // 길이 0, 용량은 미리 확보
+      	for _, item := range items { // 각 요소마다
+      		result = append(result, fn(item)) // 변환해서 추가
       	}
-      	return result
+      	return result // []U 반환
       }
     typing: |-
       func Map[T, U any](items []T, fn func(T) U) []U {

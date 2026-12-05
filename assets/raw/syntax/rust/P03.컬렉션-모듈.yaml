@@ -14,8 +14,8 @@ parts:
     title: 벡터[Vec]
     display: |-
       // 벡터[Vec]
-      let mut nums = vec![1, 2, 3];
-      nums.push(4);
+      let mut nums = vec![1, 2, 3]; // vec! 매크로로 벡터 생성, 추가하려면 mut
+      nums.push(4); // 맨 뒤에 추가
       println!("{:?}", nums);
       // 결과: [1, 2, 3, 4]
     typing: |-
@@ -28,9 +28,9 @@ parts:
       // 해시맵[HashMap]
       use std::collections::HashMap;
 
-      let mut ages = HashMap::new();
-      ages.insert("kim", 30);
-      ages.insert("lee", 25);
+      let mut ages = HashMap::new(); // 빈 맵 (타입은 insert로 추론)
+      ages.insert("kim", 30); // 키 kim → 30
+      ages.insert("lee", 25); // 키 lee → 25
       println!("{:?}", ages.get("kim"));
       // 결과: Some(30)
     typing: |-
@@ -44,12 +44,12 @@ parts:
     title: 반복자[iter / map / filter]
     display: |-
       // 반복자[iter / map / filter]
-      let nums = vec![1, 2, 3, 4];
-      let evens: Vec<i32> = nums
-          .iter()
-          .filter(|n| *n % 2 == 0)
-          .map(|n| n * 10)
-          .collect();
+      let nums = vec![1, 2, 3, 4]; // 원본 [1, 2, 3, 4]
+      let evens: Vec<i32> = nums // 결과 타입을 적어야 collect가 무엇을 만들지 앎
+          .iter() // 요소를 빌려 하나씩 꺼내는 반복자
+          .filter(|n| *n % 2 == 0) // |n| = 클로저 인자, 짝수만 → 2, 4
+          .map(|n| n * 10) // 각각 10배 → 20, 40
+          .collect(); // 반복자를 Vec로 모음 (여기서 실제 실행)
       println!("{:?}", evens);
       // 결과: [20, 40]
     typing: |-
@@ -64,9 +64,9 @@ parts:
     title: 모듈[mod / pub]
     display: |-
       // 모듈[mod / pub]
-      mod util {
-          pub fn greet(name: &str) -> String {
-              format!("hi {}", name)
+      mod util { // 모듈 = 이름 공간
+          pub fn greet(name: &str) -> String { // pub → 모듈 밖에서 호출 가능
+              format!("hi {}", name) // println!처럼 쓰되 String을 반환
           }
       }
 
@@ -88,13 +88,13 @@ parts:
       // serde = { version = "1", features = ["derive"] }
       use serde::Serialize;
 
-      #[derive(Serialize)]
-      struct User {
-          name: String,
+      #[derive(Serialize)] // serde가 JSON 변환 코드를 자동 생성
+      struct User { // 직렬화할 구조체
+          name: String, // JSON의 name 키
       }
 
-      let user = User {
-          name: String::from("kim"),
+      let user = User { // 인스턴스 생성
+          name: String::from("kim"), // 값
       };
       println!("{}", user.name);
       // 결과: kim
@@ -115,21 +115,21 @@ parts:
     display: |-
       // 트레이트 맛보기[trait] - 공통 동작 약속
       trait Greet {
-          fn hello(&self) -> String;
+          fn hello(&self) -> String; // 구현 없이 시그니처만
       }
 
-      struct Guest {
-          name: String,
+      struct Guest { // 트레이트를 구현할 타입
+          name: String, // 이름
       }
 
-      impl Greet for Guest {
-          fn hello(&self) -> String {
-              format!("hi {}", self.name)
+      impl Greet for Guest { // Guest에 Greet 약속을 구현
+          fn hello(&self) -> String { // 약속한 메서드 구현
+              format!("hi {}", self.name) // 반환할 문자열
           }
       }
 
-      let g = Guest {
-          name: String::from("kim"),
+      let g = Guest { // 인스턴스
+          name: String::from("kim"), // 이름 값
       };
       println!("{}", g.hello());
       // 결과: hi kim
@@ -157,8 +157,8 @@ parts:
     display: |-
       // 에러 전파 맛보기[?] - Err면 바로 반환
       fn parse_score(text: &str) -> Result<i32, std::num::ParseIntError> {
-          let value = text.parse::<i32>()?;
-          Ok(value)
+          let value = text.parse::<i32>()?; // ? → Ok면 값을 꺼내고, Err면 그 에러를 바로 return
+          Ok(value) // 성공 값을 Ok로 감싸 반환
       }
 
       println!("{:?}", parse_score("90"));

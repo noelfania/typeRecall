@@ -14,14 +14,14 @@ parts:
     title: 기본 클래스[basic class] 정의
     display: |-
       /* 기본 클래스[basic class] 정의 */
-      class Vehicle {
+      class Vehicle { // 클래스 선언
         static count = 0;          // 정적 속성[static field] (인스턴스 공유 안됨)
         #fuel;                     // 프라이빗 필드[private field] (클래스 외부 접근 불가)
 
-        constructor(type, fuel) {
-          this.type = type;
-          this.#fuel = fuel;
-          Vehicle.count++;
+        constructor(type, fuel) { // new 할 때 실행
+          this.type = type; // 공개 필드
+          this.#fuel = fuel; // # 필드는 클래스 안에서만
+          Vehicle.count++; // 만들 때마다 클래스 공통 카운트 +1
         }
 
         getFuel() { return this.#fuel; }   // 프라이빗 접근자[private accessor]
@@ -45,8 +45,8 @@ parts:
     title: 기본 클래스[basic class] 사용
     display: |-
       /* 기본 클래스[basic class] 사용 */
-      var car1 = new Vehicle('car', 'gasoline');
-      var car2 = new Vehicle('bike', 'none');
+      var car1 = new Vehicle('car', 'gasoline'); // count 1
+      var car2 = new Vehicle('bike', 'none'); // count 2
       car1.getFuel()          // 'gasoline'
       Vehicle.count           // 2 (정적 속성은 클래스에서 접근)
       Vehicle.getCount()      // 2
@@ -60,15 +60,15 @@ parts:
     title: Getter / Setter - 접근자 프로퍼티[accessor property]
     display: |-
       /* Getter / Setter - 접근자 프로퍼티[accessor property] */
-      class Circle {
-        constructor(radius) {
-          this.radius = radius;
+      class Circle { // 반지름 기반 원
+        constructor(radius) { // 반지름을 받음
+          this.radius = radius; // 저장
         }
-        get area()      { return Math.PI * this.radius ** 2; }
-        set diameter(d) { this.radius = d / 2; }
+        get area()      { return Math.PI * this.radius ** 2; } // 읽을 때마다 넓이 계산
+        set diameter(d) { this.radius = d / 2; } // 지름을 대입하면 반지름으로 저장
       }
 
-      var circle1 = new Circle(5);
+      var circle1 = new Circle(5); // 반지름 5
       circle1.area.toFixed(2)   // '78.54' (호출 아님, 속성처럼 읽음)
       circle1.diameter = 20;    // setter 실행
       circle1.radius            // 10
@@ -89,9 +89,9 @@ parts:
     title: 상속[inheritance] - 부모 클래스
     display: |-
       /* 상속[inheritance] - 부모 클래스 */
-      class Animal {
-        constructor(name) {
-          this.name = name;
+      class Animal { // 부모 클래스
+        constructor(name) { // new Animal(name)
+          this.name = name; // 인스턴스 필드
         }
         speak() { return `${this.name} makes a noise.`; } // 메서드는 prototype에 있어 인스턴스끼리 공유
       }
@@ -106,15 +106,15 @@ parts:
     title: 상속[inheritance] - extends / super / override
     display: |-
       /* 상속[inheritance] - extends / super / override */
-      class Dog extends Animal {
-        constructor(name, breed) {
+      class Dog extends Animal { // Animal의 필드·메서드를 물려받음
+        constructor(name, breed) { // 자식 생성자
           super(name);          // 부모[parent] constructor 호출 필수 (this 사용 전)
-          this.breed = breed;
+          this.breed = breed; // 자식만의 필드
         }
         speak() {               // 오버라이드[override]
-          return `${this.name} barks.`;
+          return `${this.name} barks.`; // 부모 speak 대신 실행
         }
-        parentSpeak() {
+        parentSpeak() { // 부모 버전을 부르는 메서드
           return super.speak(); // 부모 메서드[parent method] 호출
         }
       }
@@ -135,7 +135,7 @@ parts:
     title: 상속[inheritance] - 인스턴스 확인
     display: |-
       /* 상속[inheritance] - 인스턴스 확인 */
-      var dog1 = new Dog('Rex', 'Labrador');
+      var dog1 = new Dog('Rex', 'Labrador'); // Dog 생성자 → super로 Animal 생성자
       dog1.speak()             // 'Rex barks.' (오버라이드 적용)
       dog1.parentSpeak()       // 'Rex makes a noise.'
       dog1 instanceof Dog      // true
@@ -150,12 +150,12 @@ parts:
     title: 클래스 표현식[class expression]
     display: |-
       /* 클래스 표현식[class expression] */
-      var Rectangle = class {
-        constructor(w, h) {
-          this.w = w;
-          this.h = h;
+      var Rectangle = class { // 이름 없는 클래스를 변수에 담음
+        constructor(w, h) { // 가로·세로
+          this.w = w; // 가로
+          this.h = h; // 세로
         }
-        get area() { return this.w * this.h; }
+        get area() { return this.w * this.h; } // 읽을 때 계산
       };
       new Rectangle(4, 5).area  // 20
     typing: |-
@@ -171,12 +171,12 @@ parts:
     title: 내장 클래스 상속[built-in class inheritance]
     display: |-
       /* 내장 클래스 상속[built-in class inheritance] */
-      class TypedArray extends Array {
-        sum() { return this.reduce((acc, n) => acc + n, 0); }
-        avg() { return this.sum() / this.length; }
+      class TypedArray extends Array { // 배열 기능 + 내 메서드
+        sum() { return this.reduce((acc, n) => acc + n, 0); } // this = 배열 자신
+        avg() { return this.sum() / this.length; } // 내 메서드끼리 호출
       }
 
-      var nums = new TypedArray(10, 20, 30);
+      var nums = new TypedArray(10, 20, 30); // 인자들이 요소가 됨
       nums.sum()           // 60
       nums.map(n => n * 2) // TypedArray [20, 40, 60] (반환도 TypedArray)
     typing: |-

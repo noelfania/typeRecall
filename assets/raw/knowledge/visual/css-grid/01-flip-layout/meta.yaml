@@ -32,34 +32,34 @@ explanation:
     열 비가 1:1이 아니거나 행마다 열 폭이 달라지면 Grid 라인 배치가 불리하고,
     자식 폭에 따라 열이 정해지는 레이아웃은 Flex가 유리합니다.
 
-images:
-  - id: css-grid-012
-    path: assets/raw/knowledge/visual/css-grid/images/012.webp
-    width: 1400
-    height: 739
-    role: demo
-    sectionHintJa: "01｜左右反転のレイアウト"
-  - id: css-grid-013
-    path: assets/raw/knowledge/visual/css-grid/images/013.webp
-    width: 684
-    height: 472
-    role: demo
-    sectionHintJa: "解説｜grid-rowとgrid-columnの省略記法"
 typingUnits:
   - id: unit-caption-1
     kind: caption
     title: "핵심 요약"
-    content: "이웃 라인에 한 칸만 둘 때 끝 라인 번호를 생략할 수 있습니다."
+    content: "둘째 행의 사진을 오른쪽 칸으로 옮겨 지그재그를 만듭니다."
   - id: unit-code-1
     kind: code-snippet
     language: css
     title: "반전 아이템 배치"
     content: |
-      .grid__img._reverse {
-        grid-row: 2;
-        grid-column: 2;
+      .grid__img._reverse { /* 두 클래스를 모두 가진 요소 = 둘째 사진 */
+        grid-row: 2; /* 2번 행 라인에서 시작 (이미 2행이라 그대로) */
+        grid-column: 2; /* 2번 열 라인에서 시작 → 오른쪽 칸으로 이동 */
       }
   - id: unit-caption-2
     kind: caption
     title: "실무 메모"
     content: "진짜 좌우 반전은 flex의 row-reverse가 더 맞는 경우가 많습니다."
+preview:
+  html: |
+    <div class="grid">
+      <div class="grid__img">사진 A</div>
+      <div class="grid__text">설명 A</div>
+      <div class="grid__img _reverse">사진 B</div>
+      <div class="grid__text">설명 B</div>
+    </div>
+  baseCss: |
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid > div { padding: 18px 10px; border-radius: 6px; text-align: center; }
+    .grid__img { background: #bfdbfe; }
+    .grid__text { background: #e5e7eb; }

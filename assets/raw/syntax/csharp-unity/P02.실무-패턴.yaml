@@ -16,13 +16,13 @@ parts:
       // OnTriggerEnter[트리거]
       using UnityEngine;
 
-      public class Coin : MonoBehaviour
+      public class Coin : MonoBehaviour // 닿으면 사라지는 코인
       {
-          void OnTriggerEnter(Collider other)
+          void OnTriggerEnter(Collider other) // Is Trigger 콜라이더에 무언가 들어오면 호출, other=들어온 쪽
           {
-              if (other.CompareTag("Player"))
+              if (other.CompareTag("Player")) // 태그 비교 — == 문자열 비교보다 빠름
               {
-                  Destroy(gameObject);
+                  Destroy(gameObject); // 자기 자신(코인 오브젝트) 삭제
               }
           }
       }
@@ -46,17 +46,17 @@ parts:
       using System.Collections;
       using UnityEngine;
 
-      public class DamageFlash : MonoBehaviour
+      public class DamageFlash : MonoBehaviour // 잠깐 기다렸다 처리하는 예
       {
-          IEnumerator Flash()
+          IEnumerator Flash() // 코루틴 — 여러 프레임에 걸쳐 실행되는 함수
           {
-              yield return new WaitForSeconds(0.2f);
-              Debug.Log("flash done");
+              yield return new WaitForSeconds(0.2f); // 0.2초 멈췄다가 다음 줄부터 이어서 실행
+              Debug.Log("flash done"); // 0.2초 뒤에 출력
           }
 
-          void Start()
+          void Start() // 시작하자마자 코루틴 실행
           {
-              StartCoroutine(Flash());
+              StartCoroutine(Flash()); // 코루틴은 그냥 호출하면 안 되고 StartCoroutine으로 시작
           }
       }
     typing: |-
@@ -83,14 +83,14 @@ parts:
       using System.Collections.Generic;
       using UnityEngine;
 
-      public class Inventory : MonoBehaviour
+      public class Inventory : MonoBehaviour // 아이템 목록 관리
       {
-          private readonly List<string> items = new List<string>();
+          private readonly List<string> items = new List<string>(); // 크기가 늘어나는 목록, readonly → 목록 교체만 금지(추가는 가능)
 
-          void AddItem(string name)
+          void AddItem(string name) // 아이템 하나 추가
           {
-              items.Add(name);
-              Debug.Log(items.Count);
+              items.Add(name); // 맨 뒤에 추가
+              Debug.Log(items.Count); // 현재 개수 (배열의 Length에 해당)
           }
       }
     typing: |-
@@ -114,16 +114,16 @@ parts:
       using System;
       using UnityEngine;
 
-      public class Health : MonoBehaviour
+      public class Health : MonoBehaviour // 체력이 바뀌면 다른 곳(UI 등)에 알리는 구조
       {
-          public event Action<int> OnHpChanged;
+          public event Action<int> OnHpChanged; // int 하나를 넘기는 이벤트 — 외부는 구독(+=)만 가능
 
-          private int hp = 100;
+          private int hp = 100; // 현재 체력
 
-          public void TakeDamage(int amount)
+          public void TakeDamage(int amount) // 피해를 받는 공개 메서드
           {
-              hp -= amount;
-              OnHpChanged?.Invoke(hp);
+              hp -= amount; // 체력 감소
+              OnHpChanged?.Invoke(hp); // 구독자가 있을 때만(?.) 새 체력으로 알림
           }
       }
     typing: |-
@@ -149,19 +149,19 @@ parts:
       // 남용하지 말고, 게임 매니저 정도에만
       using UnityEngine;
 
-      public class GameManager : MonoBehaviour
+      public class GameManager : MonoBehaviour // 씬에 하나만 있는 관리자
       {
-          public static GameManager Instance { get; private set; }
+          public static GameManager Instance { get; private set; } // 어디서나 GameManager.Instance로 접근, 쓰기는 이 클래스만
 
-          void Awake()
+          void Awake() // 가장 먼저 중복 여부를 검사
           {
-              if (Instance != null)
+              if (Instance != null) // 이미 다른 매니저가 있으면
               {
-                  Destroy(gameObject);
-                  return;
+                  Destroy(gameObject); // 새로 생긴 나를 지워 하나만 남긴다
+                  return; // 아래 등록 코드 건너뜀
               }
 
-              Instance = this;
+              Instance = this; // 첫 번째 매니저로 등록
           }
       }
     typing: |-
@@ -188,14 +188,14 @@ parts:
       // 레이어 마스크[LayerMask]
       using UnityEngine;
 
-      public class GroundCheck : MonoBehaviour
+      public class GroundCheck : MonoBehaviour // 발밑에 땅이 있는지 검사
       {
-          [SerializeField] private LayerMask groundMask;
-          [SerializeField] private float distance = 1f;
+          [SerializeField] private LayerMask groundMask; // 검사할 레이어만 체크 (Ground 등)
+          [SerializeField] private float distance = 1f; // 아래로 쏠 레이 길이
 
-          bool IsGrounded()
+          bool IsGrounded() // 땅에 닿았으면 true
           {
-              return Physics.Raycast(transform.position, Vector3.down, distance, groundMask);
+              return Physics.Raycast(transform.position, Vector3.down, distance, groundMask); // 내 위치에서 아래로 레이를 쏴 groundMask 레이어에 맞으면 true
           }
       }
     typing: |-
@@ -218,12 +218,12 @@ parts:
       // 밸런스·설정을 에셋으로 분리할 때
       using UnityEngine;
 
-      [CreateAssetMenu(menuName = "Game/EnemyData")]
-      public class EnemyData : ScriptableObject
+      [CreateAssetMenu(menuName = "Game/EnemyData")] // 에셋 생성 메뉴에 Game/EnemyData 추가
+      public class EnemyData : ScriptableObject // 씬에 붙지 않는 데이터 전용 에셋
       {
-          public string enemyName;
-          public int maxHp = 50;
-          public float moveSpeed = 2f;
+          public string enemyName; // 적 이름
+          public int maxHp = 50; // 적 종류마다 에셋 하나씩 만들어 값만 바꾼다
+          public float moveSpeed = 2f; // 이동 속도
       }
     typing: |-
       using UnityEngine;
@@ -241,14 +241,14 @@ parts:
       // RequireComponent[의존 강제]
       using UnityEngine;
 
-      [RequireComponent(typeof(Rigidbody))]
-      public class Knockback : MonoBehaviour
+      [RequireComponent(typeof(Rigidbody))] // 이 스크립트를 붙이면 Rigidbody도 자동 추가·삭제 불가
+      public class Knockback : MonoBehaviour // 물리로 밀려나는 스크립트
       {
-          private Rigidbody rb;
+          private Rigidbody rb; // 물리 컴포넌트 캐싱
 
-          void Awake()
+          void Awake() // 생성 직후 한 번
           {
-              rb = GetComponent<Rigidbody>();
+              rb = GetComponent<Rigidbody>(); // RequireComponent 덕분에 null 걱정 없음
           }
       }
     typing: |-

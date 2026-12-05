@@ -25,12 +25,6 @@ explanation:
     
     다른 태그 형제는 있어도 되고, 같은 태그 형제가 없어야 합니다.
 
-images:
-  - id: css-selector-011
-    path: assets/raw/knowledge/visual/css-selector/images/011.webp
-    role: demo
-    sectionHintJa: "兄弟要素で要素が１つの時"
-    altJa: "CSSセレクタの兄弟要素に特定の要素しかない場合のサンプル"
 typingUnits:
   - id: unit-caption-1
     kind: caption
@@ -41,6 +35,20 @@ typingUnits:
     language: css
     title: "p:only-of-type"
     content: |
-      p:only-of-type {
-        color: #999;
+      p:only-of-type { /* 형제 중 p가 자기 하나뿐 (다른 태그는 있어도 됨) */
+        background: #fde68a; /* 고른 요소를 노랗게 칠해 범위를 확인 */
       }
+preview:
+  html: |
+    <div class="box">
+      <p>p는 나 하나</p>
+      <span>span</span>
+      <span>span</span>
+    </div>
+    <div class="box">
+      <p>p 1</p>
+      <p>p 2</p>
+    </div>
+  baseCss: |
+    p, span { display: block; margin: 4px 0; padding: 2px 6px; }
+    .box { border: 1px dashed #94a3b8; padding: 6px; margin-bottom: 6px; }

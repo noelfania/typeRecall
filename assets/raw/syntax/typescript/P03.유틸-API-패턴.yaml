@@ -16,17 +16,17 @@ parts:
       // Partial - PATCH용[Partial]
       // 모든 필드를 optional로 바꿔 "일부만 수정"을 허용한다
       type User = {
-        id: number;
-        name: string;
-        email: string;
+        id: number; // 원본은 모두 필수
+        name: string; // 필수
+        email: string; // 필수
       };
 
-      function updateUserPartially(id: number, data: Partial<User>) {
-        console.log("PATCH:", id, data);
+      function updateUserPartially(id: number, data: Partial<User>) { // Partial<User> → 모든 속성이 ?로 바뀜
+        console.log("PATCH:", id, data); // 받은 일부 필드만 전송
       }
 
-      updateUserPartially(1, { name: "Kim" });
-      updateUserPartially(1, { email: "x@y.com" });
+      updateUserPartially(1, { name: "Kim" }); // name만 보내도 OK
+      updateUserPartially(1, { email: "x@y.com" }); // email만 보내도 OK
     typing: |-
       type User = {
         id: number;
@@ -46,16 +46,16 @@ parts:
       // Partial 안 쓸 때[required POST]
       // 생성(POST)은 필수 필드를 모두 받는다
       type User = {
-        id: number;
-        name: string;
-        email: string;
+        id: number; // 필수
+        name: string; // 필수
+        email: string; // 필수
       };
 
-      function createUser(u: User) {
-        console.log("POST:", u);
+      function createUser(u: User) { // Partial 없이 원본 타입 그대로
+        console.log("POST:", u); // 전체 객체 전송
       }
 
-      createUser({ id: 1, name: "Kim", email: "x@y.com" });
+      createUser({ id: 1, name: "Kim", email: "x@y.com" }); // 하나라도 빠지면 컴파일 오류
     typing: |-
       type User = {
         id: number;
@@ -74,16 +74,16 @@ parts:
       // Partial+Pick 조합[PatchUser]
       // 수정 가능한 필드만 고르고, 각각 optional로 만든다
       type User = {
-        id: number;
-        name: string;
-        email: string;
-        role: "admin" | "member";
+        id: number; // id는 수정 대상이 아님
+        name: string; // 수정 가능
+        email: string; // 수정 가능
+        role: "admin" | "member"; // 수정 가능
       };
 
-      type PatchUser = Partial<Pick<User, "name" | "email" | "role">>;
+      type PatchUser = Partial<Pick<User, "name" | "email" | "role">>; // 안쪽부터: Pick으로 세 필드 고르고 → Partial로 모두 선택
 
-      const body: PatchUser = { email: "new@x.com" };
-      console.log(body);
+      const body: PatchUser = { email: "new@x.com" }; // id를 넣으면 컴파일 오류
+      console.log(body); // { email: "new@x.com" }
     typing: |-
       type User = {
         id: number;
@@ -100,20 +100,20 @@ parts:
     title: Pick - 화면용 축소[Pick]
     display: |-
       // Pick - 화면용 축소[Pick]
-      type UserDTO = {
-        id: number;
-        name: string;
-        email: string;
-        role: "admin" | "member";
+      type UserDTO = { // 서버 응답 타입
+        id: number; // 화면에 필요
+        name: string; // 화면에 필요
+        email: string; // 화면에선 안 씀
+        role: "admin" | "member"; // 화면에 필요
       };
 
       type UserVM = Pick<UserDTO, "id" | "name" | "role">; // 필요한 필드만 골라 화면용 타입을 만듦
 
-      function toUserVM(u: UserDTO): UserVM {
-        return { id: u.id, name: u.name, role: u.role };
+      function toUserVM(u: UserDTO): UserVM { // DTO → 화면용 모델 변환
+        return { id: u.id, name: u.name, role: u.role }; // 필요한 필드만 복사
       }
 
-      console.log(toUserVM({ id: 1, name: "Jane", email: "j@x.com", role: "member" }));
+      console.log(toUserVM({ id: 1, name: "Jane", email: "j@x.com", role: "member" })); // email이 빠진 객체 출력
     typing: |-
       type UserDTO = {
         id: number;
@@ -133,16 +133,16 @@ parts:
     title: Omit - 필드 제외[Omit]
     display: |-
       // Omit - 필드 제외[Omit]
-      type FullUser = {
-        id: number;
-        name: string;
-        email: string;
+      type FullUser = { // 원본 타입
+        id: number; // 남김
+        name: string; // 남김
+        email: string; // Omit으로 뺄 필드
       };
 
       type PublicUser = Omit<FullUser, "email">; // 지정한 필드만 뺌. Pick의 반대
 
-      const pub: PublicUser = { id: 1, name: "Kim" };
-      console.log(pub);
+      const pub: PublicUser = { id: 1, name: "Kim" }; // email을 넣으면 오류
+      console.log(pub); // { id: 1, name: "Kim" }
     typing: |-
       type FullUser = {
         id: number;
@@ -158,11 +158,11 @@ parts:
     title: Readonly[Readonly]
     display: |-
       // Readonly[Readonly]
-      type UserCard = { id: number; name: string };
+      type UserCard = { id: number; name: string }; // 원본 타입
       type FrozenUser = Readonly<UserCard>; // 모든 속성을 읽기 전용으로. 얕게만 적용
 
-      const fu: FrozenUser = { id: 1, name: "Kim" };
-      console.log(fu.name);
+      const fu: FrozenUser = { id: 1, name: "Kim" }; // 생성은 OK
+      console.log(fu.name); // 읽기 OK, fu.name = "x"는 오류
     typing: |-
       type UserCard = { id: number; name: string };
       type FrozenUser = Readonly<UserCard>;
@@ -174,18 +174,18 @@ parts:
     display: |-
       // API 응답 껍데기[ApiEnvelope]
       type ApiEnvelope<T> = { // 공통 응답 껍데기. data 타입만 바꿔 재사용
-        status: number;
-        data: T;
-        meta?: { requestId: string };
+        status: number; // HTTP 상태 코드
+        data: T; // T 자리에 실제 데이터 타입이 들어감
+        meta?: { requestId: string }; // 선택적 부가 정보
       };
 
-      type UserDTO = { id: number; name: string };
+      type UserDTO = { id: number; name: string }; // data에 넣을 타입
 
-      const detail: ApiEnvelope<UserDTO> = {
-        status: 200,
-        data: { id: 1, name: "AA" },
+      const detail: ApiEnvelope<UserDTO> = { // T = UserDTO
+        status: 200, // 성공
+        data: { id: 1, name: "AA" }, // UserDTO 모양
       };
-      console.log(detail.data.name);
+      console.log(detail.data.name); // AA
     typing: |-
       type ApiEnvelope<T> = {
         status: number;
@@ -204,15 +204,15 @@ parts:
     title: 목록 응답[ListResponse]
     display: |-
       // 목록 응답[ListResponse]
-      type ApiEnvelope<T> = { status: number; data: T };
+      type ApiEnvelope<T> = { status: number; data: T }; // 공통 껍데기
       type ListResponse<T> = ApiEnvelope<{ items: T[]; total: number }>; // 제네릭 안에 제네릭을 넣어 목록 응답 표현
-      type UserDTO = { id: number; name: string };
+      type UserDTO = { id: number; name: string }; // 목록 요소 타입
 
-      const list: ListResponse<UserDTO> = {
-        status: 200,
-        data: { items: [{ id: 1, name: "AA" }], total: 1 },
+      const list: ListResponse<UserDTO> = { // data = { items: UserDTO[]; total: number }
+        status: 200, // 성공
+        data: { items: [{ id: 1, name: "AA" }], total: 1 }, // items 배열 + 전체 개수
       };
-      console.log(list.data.total);
+      console.log(list.data.total); // 1
     typing: |-
       type ApiEnvelope<T> = { status: number; data: T };
       type ListResponse<T> = ApiEnvelope<{ items: T[]; total: number }>;
@@ -227,22 +227,22 @@ parts:
     title: 얕은 머지[spread patch]
     display: |-
       // 얕은 머지[spread patch]
-      type UserDTO = {
-        id: number;
-        name: string;
-        email: string;
+      type UserDTO = { // 원본
+        id: number; // 머지해도 유지
+        name: string; // patch로 바뀔 수 있음
+        email: string; // patch로 바뀔 수 있음
       };
       type PatchUser = Partial<Pick<UserDTO, "name" | "email">>; // 고칠 수 있는 필드만 골라 전부 선택 사항으로
 
-      function mergeUser(u: UserDTO, patch: PatchUser): UserDTO {
+      function mergeUser(u: UserDTO, patch: PatchUser): UserDTO { // 원본 + 일부 수정 → 새 객체
         return { ...u, ...patch }; // 뒤쪽 값이 앞을 덮어씀
       }
 
-      const merged = mergeUser(
-        { id: 1, name: "Jane", email: "j@x.com" },
-        { name: "Jane Park" },
+      const merged = mergeUser( // 원본은 바뀌지 않음
+        { id: 1, name: "Jane", email: "j@x.com" }, // 원본
+        { name: "Jane Park" }, // 덮어쓸 값
       );
-      console.log(merged.name);
+      console.log(merged.name); // Jane Park
     typing: |-
       type UserDTO = {
         id: number;
@@ -266,17 +266,17 @@ parts:
       // React Props 명시[Props]
       // FC<Props> 대신 props 타입을 직접 적는 패턴
       type ButtonProps = {
-        label: string;
-        onClick: () => void;
-        disabled?: boolean;
+        label: string; // 버튼 글자
+        onClick: () => void; // 인자 없고 반환 없는 함수
+        disabled?: boolean; // 선택
       };
 
-      function Button({ label, onClick, disabled = false }: ButtonProps) {
-        console.log(label, disabled);
-        onClick();
+      function Button({ label, onClick, disabled = false }: ButtonProps) { // 매개변수에서 바로 구조분해 + 기본값
+        console.log(label, disabled); // Save false
+        onClick(); // 받은 함수 실행
       }
 
-      Button({ label: "Save", onClick: () => console.log("click") });
+      Button({ label: "Save", onClick: () => console.log("click") }); // disabled 생략 → false
     typing: |-
       type ButtonProps = {
         label: string;

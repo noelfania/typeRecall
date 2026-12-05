@@ -201,4 +201,67 @@ test.describe("표시와 판정 일치", () => {
     await expect(page.getByLabel("정확도")).toContainText(/9\//);
     await expect(page.getByLabel("정확도")).toContainText(/정확도 100%/);
   });
+
+  test("CSS 미리보기는 선언을 끝낸 순간 친 만큼만 적용한다", async ({ page }) => {
+    await openAtPart(page, "css-selector-05-direct-child");
+    const live = page.frameLocator('.visualCard.isActive [data-testid="preview-live"]');
+    const child = live.locator(".scope > p");
+    const grandchild = live.locator("section > p");
+    const background = (locator: typeof child) =>
+      locator.evaluate((el) => getComputedStyle(el).backgroundColor);
+    const highlight = "rgb(253, 230, 138)";
+
+    // 선언을 쓰는 중에는 아직 바뀌지 않는다
+    await page.keyboard.type("div>p{background:#fde68a");
+    await expect.poll(() => background(child)).not.toBe(highlight);
+
+    // `;`를 치는 순간 직계 자식만 바뀌고 손자는 그대로
+    await page.keyboard.type(";");
+    await expect.poll(() => background(child)).toBe(highlight);
+    await expect.poll(() => background(grandchild)).not.toBe(highlight);
+
+    // 방금 끝낸 선언과 바뀐 요소 수를 알려 준다
+    await expect(page.locator(".visualCard.isActive [data-testid=\"preview-note\"]")).toContainText(
+      "background: #fde68a;",
+    );
+    await expect(page.locator(".visualCard.isActive [data-testid=\"preview-note\"]")).toContainText(
+      "요소 1개 변경",
+    );
+
+    await page.keyboard.type("}");
+    await expect(
+      page.locator(".visualCard.isActive .livePreviewLabel").nth(1),
+    ).toContainText("목표와 같음");
+  });
+
+  test("셀렉터를 치는 동안 고른 요소를 표시한다", async ({ page }) => {
+    await openAtPart(page, "css-selector-04-descendant");
+    const chip = page.locator(".visualCard.isActive [data-testid=\"preview-selector\"]");
+
+    await page.keyboard.type("div");
+    await expect(chip).toContainText("div");
+    await expect(chip).toContainText("요소 1개 선택");
+
+    // `{` 전에도 공백 셀렉터의 대상(자식·손자 p 2개)이 보인다
+    await page.keyboard.type("p");
+    await expect(chip).toContainText("div p");
+    await expect(chip).toContainText("요소 2개 선택");
+
+    const live = page.frameLocator(".visualCard.isActive [data-testid=\"preview-live\"]");
+    await expect(live.locator("#__tr-overlay [data-layer=\"matches\"] > div")).toHaveCount(2);
+  });
+
+  test("미리보기 안의 해시 링크는 iframe 안에서만 움직이고 타이핑이 이어진다", async ({ page }) => {
+    await openAtPart(page, "css-selector-32-target");
+    const target = page.frameLocator('.visualCard.isActive [data-testid="preview-target"]');
+    await expect(target.locator("#modal")).toBeHidden();
+    await target.getByText("모달 열기").click();
+    await expect(target.locator("#modal")).toBeVisible();
+    await target.getByText("닫기").click();
+    await expect(target.locator("#modal")).toBeHidden();
+
+    // iframe을 클릭한 뒤에도 입력 포커스가 돌아온다
+    await page.keyboard.type("#modal{display:none;");
+    await expect(page.getByLabel("정확도")).toContainText(/정확도 100%/);
+  });
 });

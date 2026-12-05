@@ -14,7 +14,7 @@ parts:
     title: 원격 접속[ssh]
     display: |-
       # 원격 접속[ssh]
-      ssh user@server.example.com
+      ssh user@server.example.com # 계정@서버 로 원격 접속
       ssh -i ~/.ssh/deploy_key user@server.example.com # -i 접속에 쓸 개인 키 파일 지정
     typing: |-
       ssh user@server.example.com

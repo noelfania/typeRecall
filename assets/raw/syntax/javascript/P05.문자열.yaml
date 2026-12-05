@@ -13,7 +13,7 @@ parts:
     title: 기본 접근[basic access]
     display: |-
       /* 기본 접근[basic access] */
-      var str1 = 'Hello, World!';
+      var str1 = 'Hello, World!'; // 13글자 문자열
       str1.length        // 13
       str1[0]            // 'H'
       str1.at(0)         // 'H'
@@ -118,7 +118,7 @@ parts:
     title: 정규식 매치[regex match]
     display: |-
       /* 정규식 매치[regex match] */
-      var str2 = 'cat bat sat';
+      var str2 = 'cat bat sat'; // [bcs]at = b·c·s 중 하나 + at
       str2.match(/[bcs]at/g)           // ['cat', 'bat', 'sat']
       str2.replace(/[bcs]at/g, 'hat')  // 'hat hat hat'
     typing: |-
@@ -129,8 +129,8 @@ parts:
     title: matchAll - 이터레이터[iterator] 반환
     display: |-
       // matchAll - 이터레이터[iterator] 반환
-      var regexAll = /(\d+)/g;
-      var str3 = 'abc 123 def 456';
+      var regexAll = /(\d+)/g; // 숫자 1개 이상을 그룹으로, g 필수
+      var str3 = 'abc 123 def 456'; // 숫자 묶음 2개
       [...str3.matchAll(regexAll)].map(m => m[0])  // ['123', '456']
     typing: |-
       var regexAll = /(\d+)/g;
@@ -146,8 +146,8 @@ parts:
     title: 템플릿 리터럴[template literal]
     display: |-
       /* 템플릿 리터럴[template literal] */
-      var tplName = 'kim';
-      var tplScore = 95;
+      var tplName = 'kim'; // 삽입할 값
+      var tplScore = 95; // 식도 넣을 수 있음
       `이름: ${tplName}, 점수: ${tplScore}점`  // '이름: kim, 점수: 95점'
       `${tplScore >= 90 ? '우수' : '보통'}`   // '우수'
     typing: |-

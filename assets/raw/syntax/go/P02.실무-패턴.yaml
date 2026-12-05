@@ -14,13 +14,13 @@ parts:
     title: 구조체[struct]
     display: |-
       // 구조체[struct]
-      type User struct {
-      	Name  string
-      	Age   int
-      	Admin bool
+      type User struct { // 필드 묶음 타입 (클래스 대신)
+      	Name  string // 대문자 시작 = 패키지 밖에 공개
+      	Age   int // 나이
+      	Admin bool // 관리자 여부
       }
 
-      userItem := User{Name: "park", Age: 25, Admin: true}
+      userItem := User{Name: "park", Age: 25, Admin: true} // 필드 이름: 값 으로 생성
       fmt.Println(userItem.Name, userItem.Admin)
       // 결과: park true
     typing: |-
@@ -37,15 +37,15 @@ parts:
     display: |-
       // 메서드[pointer receiver] — 필드를 바꿀 때 포인터 리시버가 흔하다
       type Counter struct {
-      	Value int
+      	Value int // 바꿀 값
       }
 
-      func (c *Counter) Inc() {
-      	c.Value++
+      func (c *Counter) Inc() { // (c *Counter) = 이 메서드의 주인. * → 원본을 수정
+      	c.Value++ // 포인터라 원본 값이 바뀜
       }
 
-      counter := &Counter{Value: 1}
-      counter.Inc()
+      counter := &Counter{Value: 1} // & → 구조체를 만들고 주소를 받음
+      counter.Inc() // 1 → 2
       fmt.Println(counter.Value)
       // 결과: 2
     typing: |-
@@ -65,12 +65,12 @@ parts:
     display: |-
       // 에러 생성[errors.New / fmt.Errorf]
       import (
-      	"errors"
-      	"fmt"
+      	"errors" // errors.New 패키지
+      	"fmt" // fmt.Errorf 패키지
       )
 
-      errA := errors.New("not found")
-      errB := fmt.Errorf("user %d missing", 7)
+      errA := errors.New("not found") // 고정 메시지 에러
+      errB := fmt.Errorf("user %d missing", 7) // %d 자리에 값을 넣어 만든 에러
       fmt.Println(errA, errB)
       // 결과: not found user 7 missing
     typing: |-
@@ -87,13 +87,13 @@ parts:
     display: |-
       // 에러 반환[error return] — (값, error) 가 Go 관례
       func divide(numA int, numB int) (int, error) {
-      	if numB == 0 {
-      		return 0, fmt.Errorf("0으로 나눌 수 없음")
+      	if numB == 0 { // 실패 조건
+      		return 0, fmt.Errorf("0으로 나눌 수 없음") // 실패 → 에러 반환
       	}
-      	return numA / numB, nil
+      	return numA / numB, nil // 성공 → 에러 자리는 nil
       }
 
-      quotient, err := divide(10, 2)
+      quotient, err := divide(10, 2) // 호출부는 err를 꼭 확인
       fmt.Println(quotient, err)
       // 결과: 5 <nil>
     typing: |-
@@ -110,10 +110,10 @@ parts:
     title: 에러 검사[if err != nil]
     display: |-
       // 에러 검사[if err != nil]
-      err := fmt.Errorf("0으로 나눌 수 없음")
-      if err != nil {
-      	fmt.Println(err)
-      	return
+      err := fmt.Errorf("0으로 나눌 수 없음") // 실패했다고 가정
+      if err != nil { // Go의 가장 흔한 줄 — nil이 아니면 실패
+      	fmt.Println(err) // 에러 메시지 출력
+      	return // 더 진행하지 않고 빠져나감
       }
       // 결과: 0으로 나눌 수 없음
     typing: |-
@@ -127,8 +127,8 @@ parts:
     display: |-
       // 포인터[pointer & *] — 주소로 값을 공유·변경한다
       countValue := 1
-      countPtr := &countValue
-      *countPtr = 2
+      countPtr := &countValue // & → 변수의 주소
+      *countPtr = 2 // * → 주소가 가리키는 값에 대입 → countValue가 2
       fmt.Println(countValue)
       // 결과: 2
     typing: |-
@@ -140,12 +140,12 @@ parts:
     title: 구조체 포인터[struct pointer]
     display: |-
       // 구조체 포인터[struct pointer]
-      type User struct {
-      	Name string
+      type User struct { // 구조체 정의
+      	Name string // 공개 필드
       }
 
-      userItem := &User{Name: "kim"}
-      userItem.Name = "lee"
+      userItem := &User{Name: "kim"} // 구조체 포인터
+      userItem.Name = "lee" // 포인터여도 (*userItem).Name 대신 . 으로 접근
       fmt.Println(userItem.Name)
       // 결과: lee
     typing: |-
@@ -161,18 +161,18 @@ parts:
     display: |-
       // 인터페이스[interface / Stringer] — 메서드 집합만 맞으면 구현
       type Labeler interface {
-      	Label() string
+      	Label() string // 이 메서드만 있으면 Labeler
       }
 
-      type Product struct {
-      	Name string
+      type Product struct { // implements 선언 없음
+      	Name string // 상품명
       }
 
-      func (p Product) Label() string {
-      	return p.Name
+      func (p Product) Label() string { // Label을 구현 → 자동으로 Labeler 만족
+      	return p.Name // 상품명을 라벨로
       }
 
-      var item Labeler = Product{Name: "keyboard"}
+      var item Labeler = Product{Name: "keyboard"} // 인터페이스 변수에 담을 수 있음
       fmt.Println(item.Label())
       // 결과: keyboard
     typing: |-
@@ -195,10 +195,10 @@ parts:
     display: |-
       // 고루틴[go func] — 가벼운 동시 실행
       done := make(chan bool)
-      go func() {
-      	fmt.Println("worker")
-      	done <- true
-      }()
+      go func() { // go 키워드 → 별도 고루틴에서 실행
+      	fmt.Println("worker") // 동시에 실행되는 작업
+      	done <- true // 채널에 값 보내 끝났다고 알림
+      }() // 익명 함수를 바로 호출
       <-done
       // 결과: worker
     typing: |-
@@ -212,8 +212,8 @@ parts:
     title: 채널[chan]
     display: |-
       // 채널[chan]
-      messages := make(chan string, 1)
-      messages <- "ping"
+      messages := make(chan string, 1) // string 채널, 버퍼 1칸
+      messages <- "ping" // 채널에 보내기 (화살표 방향 = 데이터 흐름)
       fmt.Println(<-messages)
       // 결과: ping
     typing: |-
@@ -225,12 +225,12 @@ parts:
     display: |-
       // 셀렉트[select] — 준비된 채널 하나와 통신한다
       chA := make(chan string, 1)
-      chA <- "a"
-      select {
-      case msg := <-chA:
-      	fmt.Println(msg)
-      default:
-      	fmt.Println("none")
+      chA <- "a" // 미리 하나 넣어 둠
+      select { // 여러 채널 중 준비된 쪽 실행
+      case msg := <-chA: // chA에서 받을 수 있으면
+      	fmt.Println(msg) // a
+      default: // 모두 준비 안 됐으면 기다리지 않고 여기
+      	fmt.Println("none") // 이번엔 실행 안 됨
       }
       // 결과: a
     typing: |-
@@ -247,12 +247,12 @@ parts:
     display: |-
       // 문자열 처리[strings]
       import (
-      	"fmt"
-      	"strings"
+      	"fmt" // 출력
+      	"strings" // 문자열 함수 모음
       )
 
-      tagText := "go,api,server"
-      tagList := strings.Split(tagText, ",")
+      tagText := "go,api,server" // 쉼표로 이어진 문자열
+      tagList := strings.Split(tagText, ",") // 구분자로 잘라 []string
       fmt.Println(tagList)
       // 결과: [go api server]
     typing: |-
@@ -269,11 +269,11 @@ parts:
     display: |-
       // 시간[time]
       import (
-      	"fmt"
-      	"time"
+      	"fmt" // 출력
+      	"time" // 시간 패키지
       )
 
-      now := time.Now()
+      now := time.Now() // 현재 시각
       fmt.Println(now.Format("2006-01-02")) // Go 포맷은 기준 시각 2006-01-02로 표기
     typing: |-
       import (
@@ -290,15 +290,15 @@ parts:
       package main
 
       import (
-      	"fmt"
-      	"net/http"
+      	"fmt" // 응답 쓰기용
+      	"net/http" // 표준 HTTP 서버
       )
 
-      func main() {
-      	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-      		fmt.Fprint(w, "Hello")
+      func main() { // 프로그램 시작점
+      	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) { // / 경로 처리 함수 등록, w=응답 쓰기, r=요청
+      		fmt.Fprint(w, "Hello") // 응답 본문에 Hello 쓰기
       	})
-      	http.ListenAndServe(":8080", nil)
+      	http.ListenAndServe(":8080", nil) // 8080 포트에서 서버 시작 (블로킹)
       }
     typing: |-
       package main

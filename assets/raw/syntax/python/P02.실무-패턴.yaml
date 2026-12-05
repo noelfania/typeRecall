@@ -14,10 +14,10 @@ parts:
     title: 예제 데이터[list of dict]
     display: |-
       # 예제 데이터[list of dict]
-      users = [
-          {"name": "kim", "age": 30},
-          {"name": "lee", "age": 20},
-          {"name": "park", "age": 25},
+      users = [ # dict를 담은 리스트 = JSON 배열
+          {"name": "kim", "age": 30}, # users[0]
+          {"name": "lee", "age": 20}, # users[1]
+          {"name": "park", "age": 25}, # users[2]
       ]
     typing: |-
       users = [
@@ -31,7 +31,7 @@ parts:
       # 필터[list comprehension]
       # 나이 25 이상만 뽑기
       adults = [u for u in users if u["age"] >= 25]
-      print(adults)
+      print(adults) # [kim(30), park(25)]
     typing: |-
       adults = [u for u in users if u["age"] >= 25]
       print(adults)
@@ -50,9 +50,9 @@ parts:
     title: 숫자 필터·변환[even double]
     display: |-
       # 숫자 필터·변환[even double]
-      nums = [1, 2, 3, 4]
-      even = [n for n in nums if n % 2 == 0]
-      double = [n * 2 for n in nums]
+      nums = [1, 2, 3, 4] # 원본
+      even = [n for n in nums if n % 2 == 0] # 읽는 법: nums의 n 중 짝수인 n 모음
+      double = [n * 2 for n in nums] # 각 n을 2배로 바꾼 새 리스트
       print(even, double)
       # 결과: [2, 4] [2, 4, 6, 8]
     typing: |-
@@ -64,8 +64,8 @@ parts:
     title: 기본값[get default]
     display: |-
       # 기본값[get default]
-      user = {"name": "kim"}
-      age = user.get("age", 0)
+      user = {"name": "kim"} # age 키가 없음
+      age = user.get("age", 0) # 키가 없으면 두 번째 인자 반환
       print(age)
       # 결과: 0
     typing: |-
@@ -77,7 +77,7 @@ parts:
     display: |-
       # 값 추가[dict assign]
       user["email"] = "a@a.com" # 키가 없으면 추가, 있으면 덮어씀
-      print(user["email"])
+      print(user["email"]) # a@a.com
     typing: |-
       user["email"] = "a@a.com"
       print(user["email"])
@@ -85,7 +85,7 @@ parts:
     title: 정렬[sorted key]
     display: |-
       # 정렬[sorted key]
-      sorted_users = sorted(users, key=lambda u: u["age"], reverse=True)
+      sorted_users = sorted(users, key=lambda u: u["age"], reverse=True) # lambda u: 정렬 기준 = 나이, reverse → 큰 순
       print(sorted_users[0]["name"])
       # 결과: kim
     typing: |-
@@ -97,9 +97,9 @@ parts:
       # 예외 처리[try except]
       # 프로그램이 죽지 않게 막는 장치
       try:
-          age = int("abc")
-      except ValueError:
-          age = 0
+          age = int("abc") # 숫자가 아니라 ValueError 발생
+      except ValueError: # 그 에러가 나면 여기로
+          age = 0 # 기본값으로 대체
       print(age)
       # 결과: 0
     typing: |-
@@ -115,8 +115,8 @@ parts:
       # API / 로그 / 설정 = 거의 다 JSON
       import json
 
-      data = json.loads('{"name": "kim"}')
-      print(data["name"])
+      data = json.loads('{"name": "kim"}') # JSON 문자열 → dict
+      print(data["name"]) # kim
     typing: |-
       import json
 
@@ -129,7 +129,7 @@ parts:
       import json
 
       text = json.dumps({"name": "kim", "age": 30}) # 파이썬 값 → JSON 문자열
-      print(text)
+      print(text) # {"name": "kim", "age": 30}
     typing: |-
       import json
 
@@ -141,11 +141,11 @@ parts:
       # 클래스 최소[class]
       # 실무에서는 데이터 묶음 정도로만 먼저 쓴다
       class User:
-          def __init__(self, name):
-              self.name = name
+          def __init__(self, name): # 생성자, self = 만들어지는 객체
+              self.name = name # 객체에 name 속성 저장
 
-      u = User("kim")
-      print(u.name)
+      u = User("kim") # new 없이 클래스 호출로 생성
+      print(u.name) # kim
     typing: |-
       class User:
           def __init__(self, name):

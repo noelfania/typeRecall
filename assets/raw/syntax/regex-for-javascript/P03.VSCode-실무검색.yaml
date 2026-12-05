@@ -37,7 +37,7 @@ parts:
     title: 주석 줄 제외[negative lookahead]
     display: |-
       // 주석 줄 제외[negative lookahead]
-      var code = "// AAA()\nAAA()";
+      var code = "// AAA()\nAAA()"; // 첫 줄은 주석, 둘째 줄이 실제 호출
       code.match(/^(?!\s*\/\/).*?\bAAA\s*\(/m);
       // 결과: 두 번째 줄의 AAA(
     typing: |-
@@ -60,7 +60,7 @@ parts:
         b,
         c
       )`;
-      fn.match(/func\([\s\S]*?\)/)[0];
+      fn.match(/func\([\s\S]*?\)/)[0]; // *? = 가장 짧게 → 첫 ) 에서 멈춤
     typing: |-
       var fn = `func(
         a,
@@ -72,7 +72,7 @@ parts:
     title: Day3 - error 줄만
     display: |-
       // Day3 - error 줄만
-      var log = "error: xxx\ninfo: yyy\nerror: zzz";
+      var log = "error: xxx\ninfo: yyy\nerror: zzz"; // 줄바꿈으로 나뉜 3줄
       log.match(/^error:.*$/gm);
       // 결과: ['error: xxx', 'error: zzz']
     typing: |-
@@ -82,7 +82,7 @@ parts:
     title: Day5 - 파일명 숫자만
     display: |-
       // Day5 - 파일명 숫자만
-      "img_001.png".match(/\d+/)[0];
+      "img_001.png".match(/\d+/)[0]; // 첫 숫자 묶음 → '001'
       "img_002.png".match(/\d+/)[0];
       // 결과: 001 / 002
     typing: |-

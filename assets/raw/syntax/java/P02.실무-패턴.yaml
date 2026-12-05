@@ -14,17 +14,17 @@ parts:
     title: 클래스와 생성자[class / constructor]
     display: |-
       // 클래스와 생성자[class / constructor]
-      class User {
-          String name;
-          int age;
+      class User { // 데이터와 동작을 묶는 설계도
+          String name; // 필드 — 객체마다 따로 가지는 값
+          int age; // 필드
 
-          User(String name, int age) {
-              this.name = name;
-              this.age = age;
+          User(String name, int age) { // 생성자 — 클래스 이름과 같고 반환 타입 없음
+              this.name = name; // this.name=필드, name=매개변수
+              this.age = age; // 매개변수 값을 필드에 저장
           }
       }
 
-      User user = new User("kim", 30);
+      User user = new User("kim", 30); // new로 객체 생성 → 생성자 실행
       System.out.println(user.name + "(" + user.age + ")");
       // 결과: kim(30)
     typing: |-
@@ -44,20 +44,20 @@ parts:
     title: 접근 제어[public / private]
     display: |-
       // 접근 제어[public / private]
-      class Account {
-          private int balance;
+      class Account { // 잔액을 직접 못 고치게 감싼 클래스 (캡슐화)
+          private int balance; // private → 클래스 밖에서 접근 불가
 
-          public void deposit(int amount) {
-              balance += amount;
+          public void deposit(int amount) { // public 메서드로만 잔액 변경
+              balance += amount; // 잔액 증가
           }
 
-          public int getBalance() {
-              return balance;
+          public int getBalance() { // 읽기 전용 getter
+              return balance; // 현재 잔액 반환
           }
       }
 
-      Account account = new Account();
-      account.deposit(100);
+      Account account = new Account(); // 잔액 0으로 시작
+      account.deposit(100); // account.balance = 100 처럼 직접 쓰면 컴파일 에러
       System.out.println(account.getBalance());
       // 결과: 100
     typing: |-
@@ -80,15 +80,15 @@ parts:
     title: 정적·상수[static / final]
     display: |-
       // 정적·상수[static / final]
-      class Config {
-          static final int MAX_SIZE = 100;
+      class Config { // 공용 설정을 모아 둔 클래스
+          static final int MAX_SIZE = 100; // static=객체 없이 공유, final=변경 불가 → 상수 (대문자 관례)
 
-          static int doubleValue(int num) {
-              return num * 2;
+          static int doubleValue(int num) { // 객체 없이 Config.doubleValue()로 호출
+              return num * 2; // 2배 반환
           }
       }
 
-      System.out.println(Config.MAX_SIZE);
+      System.out.println(Config.MAX_SIZE); // 클래스 이름으로 바로 접근
       System.out.println(Config.doubleValue(5));
       // 결과: 100 / 10
     typing: |-
@@ -106,21 +106,21 @@ parts:
     title: 상속[extends]
     display: |-
       // 상속[extends]
-      class Animal {
-          String name;
+      class Animal { // 부모 클래스
+          String name; // 자식이 물려받는 필드
 
-          Animal(String name) {
-              this.name = name;
+          Animal(String name) { // 부모 생성자
+              this.name = name; // 이름 저장
           }
       }
 
-      class Dog extends Animal {
-          Dog(String name) {
-              super(name);
+      class Dog extends Animal { // Dog는 Animal을 상속 — name 필드를 그대로 가짐
+          Dog(String name) { // 자식 생성자
+              super(name); // 부모 생성자 호출 — 생성자 첫 줄에 써야 함
           }
       }
 
-      Dog dog = new Dog("happy");
+      Dog dog = new Dog("happy"); // Dog 생성 → Animal 생성자까지 실행
       System.out.println(dog.name);
       // 결과: happy
     typing: |-
@@ -144,17 +144,17 @@ parts:
     title: 인터페이스[interface / implements]
     display: |-
       // 인터페이스[interface / implements]
-      interface Printer {
-          void print(String text);
+      interface Printer { // 구현 없이 "무엇을 할 수 있는지"만 정한 약속
+          void print(String text); // 몸통 없는 메서드 선언
       }
 
-      class ConsolePrinter implements Printer {
-          public void print(String text) {
-              System.out.println(text);
+      class ConsolePrinter implements Printer { // implements → 약속한 메서드를 반드시 구현
+          public void print(String text) { // 인터페이스 메서드는 public으로 구현
+              System.out.println(text); // 콘솔에 출력하는 방식으로 구현
           }
       }
 
-      Printer printer = new ConsolePrinter();
+      Printer printer = new ConsolePrinter(); // 변수 타입은 인터페이스 → 구현체를 쉽게 교체
       printer.print("hello");
       // 결과: hello
     typing: |-
@@ -174,16 +174,16 @@ parts:
     title: 재정의[override]
     display: |-
       // 재정의[override]
-      class Animal {
-          String speak() {
-              return "...";
+      class Animal { // 부모
+          String speak() { // 기본 동작
+              return "..."; // 부모의 반환값
           }
       }
 
-      class Dog extends Animal {
-          @Override
+      class Dog extends Animal { // 자식
+          @Override // 부모 메서드를 재정의한다는 표시 — 이름·시그니처가 틀리면 컴파일 에러
           String speak() {
-              return "woof";
+              return "woof"; // 자식 버전이 우선 호출됨
           }
       }
 
@@ -210,18 +210,18 @@ parts:
       // 추상 클래스[abstract]
       // 구현을 강제하고 싶을 때 짧게 쓴다
       abstract class Shape {
-          abstract double area();
+          abstract double area(); // 몸통 없는 추상 메서드 — 자식이 반드시 구현
       }
 
-      class Square extends Shape {
-          double side;
+      class Square extends Shape { // 추상 클래스를 상속한 구체 클래스
+          double side; // 한 변 길이
 
-          Square(double side) {
-              this.side = side;
+          Square(double side) { // 생성자
+              this.side = side; // 필드에 저장
           }
 
-          double area() {
-              return side * side;
+          double area() { // 추상 메서드 구현
+              return side * side; // 정사각형 넓이
           }
       }
 
@@ -249,13 +249,13 @@ parts:
     title: 예외 처리[try / catch / finally]
     display: |-
       // 예외 처리[try / catch / finally]
-      try {
-          int parsedValue = Integer.parseInt("123");
-          System.out.println(parsedValue);
-      } catch (NumberFormatException err) {
-          System.out.println("parse error");
-      } finally {
-          System.out.println("done");
+      try { // 예외가 날 수 있는 코드를 감싼다
+          int parsedValue = Integer.parseInt("123"); // 문자열 → int 변환, 숫자가 아니면 NumberFormatException
+          System.out.println(parsedValue); // 변환 성공 시 출력
+      } catch (NumberFormatException err) { // 해당 예외가 나면 여기로 점프
+          System.out.println("parse error"); // 이번엔 실행 안 됨
+      } finally { // 성공·실패와 상관없이 항상 실행 (정리 작업)
+          System.out.println("done"); // 마지막에 항상 출력
       }
       // 결과: 123 / done
     typing: |-
@@ -274,17 +274,17 @@ parts:
       // Checked: 호출부가 반드시 처리(또는 throws 선언)
       // Unchecked(RuntimeException): 선언 없이도 던질 수 있음
       class AgeGuard {
-          static void checkAge(int age) throws Exception {
-              if (age < 0) {
-                  throw new Exception("invalid age");
+          static void checkAge(int age) throws Exception { // throws → 이 메서드가 예외를 던질 수 있다고 선언
+              if (age < 0) { // 잘못된 값 검사
+                  throw new Exception("invalid age"); // 예외 객체를 만들어 던짐 → 메서드 즉시 종료
               }
           }
 
-          public static void main(String[] args) {
-              try {
-                  checkAge(-1);
-              } catch (Exception err) {
-                  System.out.println(err.getMessage());
+          public static void main(String[] args) { // 호출하는 쪽
+              try { // 던져진 예외를 받을 준비
+                  checkAge(-1); // -1이라 예외 발생
+              } catch (Exception err) { // 던져진 예외를 잡음
+                  System.out.println(err.getMessage()); // 생성할 때 넣은 메시지 출력
               }
           }
       }
@@ -313,9 +313,9 @@ parts:
       import java.util.ArrayList;
       import java.util.List;
 
-      List<String> nameList = new ArrayList<>();
-      nameList.add("kim");
-      String firstName = nameList.get(0);
+      List<String> nameList = new ArrayList<>(); // <String> → String만 넣을 수 있는 리스트
+      nameList.add("kim"); // String이 아닌 값은 컴파일 에러
+      String firstName = nameList.get(0); // 꺼낼 때 (String) 캐스팅 불필요
       System.out.println(firstName);
       // 결과: kim
     typing: |-
@@ -333,7 +333,7 @@ parts:
       import java.util.Arrays;
       import java.util.List;
 
-      List<String> nameList = Arrays.asList("kim", "lee");
+      List<String> nameList = Arrays.asList("kim", "lee"); // 값을 나열해 바로 리스트 생성 (크기 고정)
       nameList.forEach(item -> System.out.println(item.toUpperCase()));
       // 결과: KIM / LEE
     typing: |-
@@ -350,11 +350,11 @@ parts:
       import java.util.List;
       import java.util.stream.Collectors;
 
-      List<Integer> numList = Arrays.asList(1, 2, 3, 4);
-      List<Integer> resultList = numList.stream()
-              .filter(num -> num % 2 == 0)
-              .map(num -> num * 10)
-              .collect(Collectors.toList());
+      List<Integer> numList = Arrays.asList(1, 2, 3, 4); // 원본 [1, 2, 3, 4]
+      List<Integer> resultList = numList.stream() // 스트림 시작 — 원본은 바뀌지 않음
+              .filter(num -> num % 2 == 0) // 조건이 true인 것만 남김 → [2, 4]
+              .map(num -> num * 10) // 각 값을 변환 → [20, 40]
+              .collect(Collectors.toList()); // 스트림을 다시 List로 모음 (최종 연산)
       System.out.println(resultList);
       // 결과: [20, 40]
     typing: |-
@@ -377,10 +377,10 @@ parts:
       import java.io.IOException;
 
       try (BufferedReader reader = new BufferedReader(new FileReader("data.txt"))) { // try-with-resources. 끝나면 자동으로 close
-          String line = reader.readLine();
-          System.out.println(line);
-      } catch (IOException err) {
-          System.out.println("io error");
+          String line = reader.readLine(); // 한 줄 읽기, 파일 끝이면 null
+          System.out.println(line); // 첫 줄 출력
+      } catch (IOException err) { // 파일 없음·읽기 실패
+          System.out.println("io error"); // 실패 시 처리
       }
     typing: |-
       import java.io.BufferedReader;
@@ -399,7 +399,7 @@ parts:
       // 스레드[Thread / Runnable]
       // 작업을 별도 흐름으로 실행하는 개념만
       Runnable task = () -> System.out.println("run");
-      Thread worker = new Thread(task);
+      Thread worker = new Thread(task); // 작업(Runnable)을 실행할 스레드 생성
       worker.start();
       // 결과: run
     typing: |-

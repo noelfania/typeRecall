@@ -31,8 +31,6 @@ description: >-
 - 용어만 늘리고 판단·비교 링크 없이 방치
 - `assets/typingSource/` 등 폐기 경로를 정본처럼 취급
 - Docker/NAS 배포 복원
-- 학습자 궤적(FE→BE→화면설계→아키텍처)과 무관한 주제 정본 편입  
-  (애매하면 `_inbox/` + manifest `inbox:`)
 
 ## 작업 분기
 
@@ -60,7 +58,7 @@ npm run test:e2e
 
 ## 현재 알려진 철학 갭 (에이전트가 악화시키지 말 것)
 
-- 층 C 시나리오 ≈ **architecture 5건뿐**. REST/FE 쪽 시나리오를 추가하는 방향은 OK, 무관 주제 확장은 금지.
+- 층 C 시나리오 ≈ **architecture 5건뿐**. REST/FE 쪽 시나리오를 추가하는 방향은 OK. 시나리오 없는 주제(촬영·Unity 등)는 용어·예문만으로 충분하다.
 - 용어 → 시나리오/노트 **발신 링크 거의 0**. 새 용어는 가능하면 `relatedNoteIds`/`relatedScenarioIds`를 채운다.
 - 노트 10개 중 교차링크 없는 것이 다수. 노트 추가 시 `relatedTermIds` 필수에 가깝게.
 - JS 문법은 `javascript` 트랙 하나로 유지한다 (`javascript-es6`는 2026-10-31 통합). 정규식 상세는 `regex-for-javascript`에 둔다.

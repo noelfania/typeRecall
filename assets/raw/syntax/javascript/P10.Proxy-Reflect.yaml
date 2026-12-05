@@ -14,12 +14,12 @@ parts:
     display: |-
       // 기본 트랩[get / set trap]
       const user = new Proxy({ age: 30 }, { // 객체 접근을 가로채는 대리 객체
-        get(target, prop, receiver) {
+        get(target, prop, receiver) { // user.age 읽을 때 호출
           return prop in target ? Reflect.get(target, prop, receiver) : "없음"; // Reflect로 원래 동작을 그대로 수행
         },
-        set(target, prop, value, receiver) {
-          if (prop === "age" && value <= 0) {
-            throw new RangeError("age는 양수");
+        set(target, prop, value, receiver) { // user.age = 값 할 때 호출
+          if (prop === "age" && value <= 0) { // 잘못된 값 검사
+            throw new RangeError("age는 양수"); // 저장하지 않고 에러
           }
           return Reflect.set(target, prop, value, receiver); // set 트랩은 성공 여부를 true/false로 반환
         },
@@ -40,17 +40,17 @@ parts:
     title: 활용 패턴 1 - 읽기 전용[read-only] 객체
     display: |-
       /* 활용 패턴 1 - 읽기 전용[read-only] 객체 */
-      function readOnly(obj) {
-        return new Proxy(obj, {
-          set(target, prop) {
-            throw new Error(`읽기 전용[read-only]: '${prop}' 수정 불가`);
+      function readOnly(obj) { // 원본을 감싼 읽기 전용 버전
+        return new Proxy(obj, { // 쓰기 동작만 가로챔
+          set(target, prop) { // 대입 시도 → 막음
+            throw new Error(`읽기 전용[read-only]: '${prop}' 수정 불가`); // 에러로 거부
           },
-          deleteProperty(target, prop) {
-            throw new Error(`읽기 전용[read-only]: '${prop}' 삭제 불가`);
+          deleteProperty(target, prop) { // delete 시도 → 막음
+            throw new Error(`읽기 전용[read-only]: '${prop}' 삭제 불가`); // 에러로 거부
           }
         });
       }
-      var frozenConfig = readOnly({ host: 'localhost', port: 3000 });
+      var frozenConfig = readOnly({ host: 'localhost', port: 3000 }); // 읽기는 그대로 가능
       frozenConfig.host        // 'localhost'
       // frozenConfig.host = 'x'; // ❌ Error 발생
     typing: |-
@@ -70,18 +70,18 @@ parts:
     title: 활용 패턴 3 - 관찰자[observable] / 반응형[reactive]
     display: |-
       /* 활용 패턴 3 - 관찰자[observable] / 반응형[reactive] */
-      function observable(obj, onChange) {
-        return new Proxy(obj, {
-          set(target, prop, value, receiver) {
-            var oldValue = target[prop];
-            var result = Reflect.set(target, prop, value, receiver);
+      function observable(obj, onChange) { // 값이 바뀌면 알려 주는 객체
+        return new Proxy(obj, { // set만 가로챔
+          set(target, prop, value, receiver) { // 대입될 때마다
+            var oldValue = target[prop]; // 바꾸기 전 값 보관
+            var result = Reflect.set(target, prop, value, receiver); // 실제 저장은 기본 동작으로
             if (oldValue !== value) onChange(prop, oldValue, value);  // 변경 알림[notify change]
-            return result;
+            return result; // 성공 여부 반환
           }
         });
       }
-      var state = observable({ count: 0 }, (prop, oldVal, newVal) => {
-        console.log(`${prop}: ${oldVal} → ${newVal}`);
+      var state = observable({ count: 0 }, (prop, oldVal, newVal) => { // 바뀔 때 실행할 콜백 등록
+        console.log(`${prop}: ${oldVal} → ${newVal}`); // 변경 내용 출력
       });
       state.count = 1;   // 'count: 0 → 1'
       state.count = 5;   // 'count: 1 → 5'
@@ -106,7 +106,7 @@ parts:
     display: |-
       // Proxy 트랩 안에서 target에 대한 기본 동작을 안전하게 수행할 때 사용
 
-      var refObj = { x: 1 };
+      var refObj = { x: 1 }; // 연산자 대신 함수로 다룰 대상
 
       Reflect.get(refObj, 'x')             // 1     (refObj.x 와 동일)
       Reflect.set(refObj, 'y', 2)          // true  (refObj.y = 2 와 동일)

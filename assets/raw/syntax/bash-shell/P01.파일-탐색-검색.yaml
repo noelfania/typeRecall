@@ -14,13 +14,13 @@ parts:
     title: 현재 경로[pwd]
     display: |-
       # 현재 경로[pwd]
-      pwd
+      pwd # 지금 있는 폴더의 전체 경로
     typing: pwd
   - id: language-bash-shell-p01-part-2
     title: 목록[ls]
     display: |-
       # 목록[ls]
-      ls
+      ls # 현재 폴더의 파일 목록
       ls -al # -a 숨김 파일 포함, -l 권한·크기까지 자세히
     typing: |-
       ls
@@ -29,7 +29,7 @@ parts:
     title: 이동[cd]
     display: |-
       # 이동[cd]
-      cd ~/project
+      cd ~/project # ~ = 내 홈 폴더
       cd - # 직전 위치로 돌아감
       cd .. # 상위 폴더로 이동
     typing: |-
@@ -40,7 +40,7 @@ parts:
     title: 만들기[mkdir touch]
     display: |-
       # 만들기[mkdir touch]
-      mkdir logs
+      mkdir logs # 폴더 만들기
       mkdir -p app/cache/images # -p 중간 폴더까지 만들고, 이미 있어도 오류 없음
       touch app.log # 빈 파일 생성. 있으면 수정 시각만 갱신
     typing: |-
@@ -52,7 +52,7 @@ parts:
     display: |-
       # 복사·이동·삭제[cp mv rm]
       cp -r src/ dest/ # -r 폴더를 통째로 복사[recursive]
-      mv file.txt docs/
+      mv file.txt docs/ # docs 폴더로 이동 (이름 바꾸기에도 사용)
       rm -rf folder/ # 확인 없이 영구 삭제. 경로를 꼭 다시 확인
     typing: |-
       cp -r src/ dest/
@@ -62,7 +62,7 @@ parts:
     title: 내용 보기[cat head tail]
     display: |-
       # 내용 보기[cat head tail]
-      cat app.log
+      cat app.log # 파일 전체 출력
       head -n 20 app.log # 앞에서 20줄
       tail -n 50 app.log # 끝에서 50줄
       tail -f app.log # -f 새 로그를 계속 따라가며 출력. Ctrl+C로 종료
@@ -75,7 +75,7 @@ parts:
     title: 검색[grep]
     display: |-
       # 검색[grep]
-      grep "keyword" file.txt
+      grep "keyword" file.txt # keyword가 들어간 줄만 출력
       grep -rn "keyword" src # -r 하위 폴더까지, -n 줄 번호 표시
     typing: |-
       grep "keyword" file.txt
@@ -95,7 +95,7 @@ parts:
       # 리다이렉션[> >>]
       # > 덮어쓰기, >> 이어쓰기
       echo "first" > app.log
-      echo "log" >> app.log
+      echo "log" >> app.log # >> = 끝에 추가 (> 는 덮어씀)
     typing: |-
       echo "first" > app.log
       echo "log" >> app.log
@@ -104,7 +104,7 @@ parts:
     display: |-
       # 파이프[|]
       ls -al | grep ".sh" # | 앞 명령의 출력을 뒤 명령의 입력으로 넘김
-      ps aux | grep nginx
+      ps aux | grep nginx # 전체 프로세스 → nginx가 있는 줄만
     typing: |-
       ls -al | grep ".sh"
       ps aux | grep nginx

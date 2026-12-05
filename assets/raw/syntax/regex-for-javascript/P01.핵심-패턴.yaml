@@ -80,7 +80,7 @@ parts:
     title: 네임드 그룹[named group]
     display: |-
       // 네임드 그룹[named group]
-      var dateMatch = '2026-03-18'.match(/(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})/);
+      var dateMatch = '2026-03-18'.match(/(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})/); // (?<이름>패턴) → groups.year로 꺼냄
       dateMatch.groups.year;   // '2026'
       dateMatch.groups.month;  // '03'
       dateMatch.groups.day;    // '18'
@@ -112,7 +112,7 @@ parts:
     title: 실용 패턴[practical pattern] - 이메일[email]
     display: |-
       // 실용 패턴[practical pattern] - 이메일[email]
-      var emailRe = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9-]+\.[a-zA-Z]{2,}$/;
+      var emailRe = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9-]+\.[a-zA-Z]{2,}$/; // 아이디 @ 도메인 . 2글자 이상 끝
       emailRe.test('user@example.com');  // true
       emailRe.test('invalid@');          // false
     typing: |-
@@ -123,7 +123,7 @@ parts:
     title: 실용 패턴[practical pattern] - 전화번호[phone number]
     display: |-
       // 실용 패턴[practical pattern] - 전화번호[phone number]
-      var phoneRe = /\d{2,3}[-.\s]\d{3,4}[-.\s]\d{4}/;
+      var phoneRe = /\d{2,3}[-.\s]\d{3,4}[-.\s]\d{4}/; // 2~3자리 구분자 3~4자리 구분자 4자리
       phoneRe.test('010-1234-5678'); // true
     typing: |-
       var phoneRe = /\d{2,3}[-.\s]\d{3,4}[-.\s]\d{4}/;

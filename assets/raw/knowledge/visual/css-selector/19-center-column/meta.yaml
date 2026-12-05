@@ -25,12 +25,6 @@ explanation:
     
     3열 레이아웃에서 가운데 열만 강조할 때 쓰는 패턴입니다.
 
-images:
-  - id: css-selector-017
-    path: assets/raw/knowledge/visual/css-selector/images/017.webp
-    role: demo
-    sectionHintJa: "3列の真ん中"
-    altJa: "CSSセレクタの3列の真ん中だけを指定するサンプル"
 typingUnits:
   - id: unit-caption-1
     kind: caption
@@ -41,6 +35,16 @@ typingUnits:
     language: css
     title: "li:nth-of-type(3n-1)"
     content: |
-      li:nth-of-type(3n-1) {
-        color: #999;
+      li:nth-of-type(3n-1) { /* 3n-1 → 2, 5, 8번째 = 3열 중 가운데 열 */
+        background: #fde68a; /* 고른 요소를 노랗게 칠해 범위를 확인 */
       }
+preview:
+  html: |
+    <ul>
+      <li>1</li><li>2</li><li>3</li>
+      <li>4</li><li>5</li><li>6</li>
+      <li>7</li><li>8</li><li>9</li>
+    </ul>
+  baseCss: |
+    ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; list-style: none; padding: 0; margin: 0; }
+    li { border: 1px solid #cbd5e1; padding: 6px; text-align: center; }

@@ -17,7 +17,7 @@ parts:
       let letA = 'block-scoped';         // 블록 스코프[block scope], TDZ (선언 전 접근 → ReferenceError)
       // const constA = 'read-only';     // 재할당 불가[immutable binding] (속성은 변경 가능)
 
-      var userObj = { name: 'kim' };
+      var userObj = { name: 'kim' }; // 객체를 담은 변수 (참조 보관)
       userObj.name = 'lee';   // ✅ 속성 변경[property mutation] 가능
       // userObj = {};        // ❌ 재할당[reassignment] 불가 (const일 경우)
     typing: |-
@@ -33,13 +33,13 @@ parts:
       2 ** 10          // 1024
       2 ** 3 ** 2      // 512 (우→좌: 3**2=9, 2**9=512)
 
-      var laA = 1;
+      var laA = 1; // truthy 값
       laA &&= 99;      // truthy → 재할당[assignment]: 99
 
-      var laB = 0;
+      var laB = 0; // falsy 값
       laB ||= 99;      // falsy → 재할당[assignment]: 99
 
-      var laC = null;
+      var laC = null; // null
       laC ??= 99;      // null|undefined → 재할당[assignment]: 99
     typing: |-
       2 ** 10
@@ -70,7 +70,7 @@ parts:
     title: 옵셔널 체이닝[optional chaining] (?.)
     display: |-
       /* 옵셔널 체이닝[optional chaining] (?.) */
-      var safeObj = { inner: { val: 42 } };
+      var safeObj = { inner: { val: 42 } }; // missing·method 키는 없음
       safeObj?.inner?.val       // 42
       safeObj?.missing?.val     // undefined (단락 평가[short-circuit evaluation], 에러 없음)
       safeObj?.method?.()       // undefined (메서드 부재 시 안전 호출)
@@ -103,7 +103,7 @@ parts:
     title: 값 교환[swap]
     display: |-
       // 값 교환[swap]
-      var [swapA, swapB] = [100, 200];
+      var [swapA, swapB] = [100, 200]; // 배열 구조분해 → swapA=100, swapB=200
       [swapA, swapB] = [swapB, swapA];     // swapA=200, swapB=100
     typing: |-
       var [swapA, swapB] = [100, 200];
@@ -112,7 +112,7 @@ parts:
     title: 객체 구조분해[object destructuring]
     display: |-
       /* 객체 구조분해[object destructuring] */
-      var { name: odName, age: odAge = 30 } = { name: 'kim' };
+      var { name: odName, age: odAge = 30 } = { name: 'kim' }; // 읽는 법: 키: 새변수명 = 기본값
       // odName='kim', odAge=30 (기본값[default value] 적용)
 
       var { a: odA, b: odB } = { a: 1, b: 2 };
@@ -130,7 +130,7 @@ parts:
     title: 중첩 구조분해[nested destructuring]
     display: |-
       /* 중첩 구조분해[nested destructuring] */
-      var nestedSrc = { id: 7, addr: { city: 'Seoul', zip: '12345' } };
+      var nestedSrc = { id: 7, addr: { city: 'Seoul', zip: '12345' } }; // 2단 중첩 객체
       var { id: nestedId, addr: { city: nestedCity } } = nestedSrc;
       // nestedId=7, nestedCity='Seoul'
     typing: |-
@@ -140,8 +140,8 @@ parts:
     title: 파라미터 구조분해[parameter destructuring]
     display: |-
       /* 파라미터 구조분해[parameter destructuring] */
-      function showUser({ name, role = 'user' }) {
-        return `${name}(${role})`;
+      function showUser({ name, role = 'user' }) { // 인자 객체를 받자마자 분해, role 기본값
+        return `${name}(${role})`; // ${} 안에 변수 삽입
       }
       showUser({ name: 'kim' });                // 'kim(user)'
       showUser({ name: 'lee', role: 'admin' }); // 'lee(admin)'
@@ -155,12 +155,12 @@ parts:
     title: for...of + 구조분해[destructuring]
     display: |-
       /* for...of + 구조분해[destructuring] */
-      var teamList = [
-        { name: 'kim', score: 90 },
-        { name: 'lee', score: 80 },
+      var teamList = [ // 객체 배열
+        { name: 'kim', score: 90 }, // 1번째
+        { name: 'lee', score: 80 }, // 2번째
       ];
-      for (var { name: tName, score: tScore } of teamList) {
-        console.log(tName, tScore);
+      for (var { name: tName, score: tScore } of teamList) { // 요소마다 꺼내면서 바로 분해
+        console.log(tName, tScore); // 한 줄씩 출력
       }
       // kim 90
       // lee 80
@@ -176,7 +176,7 @@ parts:
     title: 동적 키 구조분해[computed property destructuring]
     display: |-
       /* 동적 키 구조분해[computed property destructuring] */
-      var dynKey = 'color';
+      var dynKey = 'color'; // 꺼낼 키 이름을 변수로
       var { [dynKey]: dynVal } = { color: 'blue' };
       // dynVal='blue'
     typing: |-
@@ -186,11 +186,11 @@ parts:
     title: 삼항 연산자 중첩[nested ternary operator]
     display: |-
       /* 삼항 연산자 중첩[nested ternary operator] */
-      function grade(score) {
-        return score >= 90 ? 'A'
-             : score >= 80 ? 'B'
-             : score >= 70 ? 'C'
-             :               'F';
+      function grade(score) { // 점수 → 등급
+        return score >= 90 ? 'A' // 조건 ? 참일 때 : 거짓일 때
+             : score >= 80 ? 'B' // 아니면 다음 조건 검사
+             : score >= 70 ? 'C' // 그다음 조건
+             :               'F'; // 모두 아니면 F
       }
       grade(85)  // 'B'
       grade(65)  // 'F'

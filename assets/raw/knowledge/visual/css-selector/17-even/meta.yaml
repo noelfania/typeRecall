@@ -25,12 +25,6 @@ explanation:
     
     `odd`와 짝을 이뤄 교차 스타일을 만듭니다. `2n`과 같습니다.
 
-images:
-  - id: css-selector-015
-    path: assets/raw/knowledge/visual/css-selector/images/015.webp
-    role: demo
-    sectionHintJa: "偶数の子要素"
-    altJa: "CSSセレクタの偶数番号の子要素のサンプル"
 typingUnits:
   - id: unit-caption-1
     kind: caption
@@ -41,6 +35,19 @@ typingUnits:
     language: css
     title: "p:nth-of-type(even)"
     content: |
-      p:nth-of-type(even) {
-        color: #999;
+      p:nth-of-type(even) { /* 2, 4, 6번째 p */
+        background: #fde68a; /* 고른 요소를 노랗게 칠해 범위를 확인 */
       }
+preview:
+  html: |
+    <div class="box">
+      <p>p 1</p>
+      <p>p 2</p>
+      <p>p 3</p>
+      <p>p 4</p>
+      <p>p 5</p>
+      <p>p 6</p>
+    </div>
+  baseCss: |
+    p { margin: 2px 0; padding: 2px 6px; }
+    .box { border: 1px dashed #94a3b8; padding: 6px; }

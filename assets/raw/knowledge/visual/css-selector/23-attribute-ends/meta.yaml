@@ -26,12 +26,6 @@ explanation:
     `p[class$="one"]` → class가 one으로 끝나는 p
     확장자(`.pdf`, `.png`) 링크 스타일에 자주 씁니다.
 
-images:
-  - id: css-selector-021
-    path: assets/raw/knowledge/visual/css-selector/images/021.webp
-    role: demo
-    sectionHintJa: "属性内容の“最後”が一致する要素"
-    altJa: "CSSセレクタの属性の最後が一致する要素のサンプル"
 typingUnits:
   - id: unit-caption-1
     kind: caption
@@ -42,6 +36,13 @@ typingUnits:
     language: css
     title: "p[class$=\"one\"]"
     content: |
-      p[class$="one"] {
-        color: #999;
+      p[class$="one"] { /* $= : 값이 one으로 끝나면 (phone도 해당!) */
+        background: #fde68a; /* 고른 요소를 노랗게 칠해 범위를 확인 */
       }
+preview:
+  html: |
+    <p class="item-one">class="item-one"</p>
+    <p class="one-item">class="one-item"</p>
+    <p class="phone">class="phone"</p>
+  baseCss: |
+    p { margin: 4px 0; padding: 2px 6px; font-family: monospace; }

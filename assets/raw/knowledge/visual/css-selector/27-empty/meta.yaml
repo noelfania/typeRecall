@@ -25,12 +25,6 @@ explanation:
     
     공백만 있어도 비어 있지 않은 것으로 보는 브라우저가 있으니 주의합니다.
 
-images:
-  - id: css-selector-025
-    path: assets/raw/knowledge/visual/css-selector/images/025.webp
-    role: demo
-    sectionHintJa: "要素が空の時"
-    altJa: "CSSセレクタの中身が空の要素サンプル"
 typingUnits:
   - id: unit-caption-1
     kind: caption
@@ -41,6 +35,14 @@ typingUnits:
     language: css
     title: "ul:empty"
     content: |
-      ul:empty {
-        display:none;
+      ul:empty { /* 자식도 글자도 없는 ul */
+        display:none; /* 빈 ul만 화면에서 사라짐 */
       }
+preview:
+  html: |
+    <ul><li>항목이 있는 ul</li></ul>
+    <ul></ul>
+    <p>↑ 빈 ul (점선 칸)</p>
+  baseCss: |
+    ul { border: 2px dashed #94a3b8; min-height: 24px; margin: 6px 0; padding: 6px 24px; }
+    p { margin: 0; font-size: 0.85rem; color: #64748b; }

@@ -15,17 +15,17 @@ parts:
     display: |-
       // produce + find 토글[toggle] — 깊은 노드를 찾아 done 반전
       type Task = { id: number; title: string; done: boolean };
-      type Member = { id: number; name: string; tasks: Task[] };
-      type Org = { teams: { members: Member[] }[] };
+      type Member = { id: number; name: string; tasks: Task[] }; // 멤버는 할 일 배열을 가짐
+      type Org = { teams: { members: Member[] }[] }; // 조직 → 팀 배열 → 멤버 배열 (3단 중첩)
 
-      const toggleTask = (taskId: number) => {
-        setOrg((prev) =>
-          produce(prev, (draft) => {
-            const task = _.find(
-              _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)),
-              { id: taskId },
+      const toggleTask = (taskId: number) => { // 토글할 할 일 id를 받음
+        setOrg((prev) => // 이전 상태를 받아 다음 상태를 돌려줌
+          produce(prev, (draft) => { // draft = 마음껏 고쳐도 되는 복사본
+            const task = _.find( // 조건에 맞는 첫 요소 → 없으면 undefined
+              _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)), // 팀→멤버→할 일을 한 줄 배열로 펼침
+              { id: taskId }, // id가 같은 객체를 찾는 조건
             );
-            if (task) task.done = !task.done;
+            if (task) task.done = !task.done; // 찾았으면 완료 여부 반전
           }),
         );
       };
@@ -51,14 +51,14 @@ parts:
       // assign 부분 패치[Partial] — 찾은 객체에 필드만 덮어씀
       type Task = { id: number; title: string; done: boolean };
 
-      const patchTask = (taskId: number, patch: Partial<Task>) => {
-        setOrg((prev) =>
-          produce(prev, (draft) => {
-            const task = _.find(
-              _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)),
-              { id: taskId },
+      const patchTask = (taskId: number, patch: Partial<Task>) => { // Partial = 모든 필드가 선택 → 일부만 넘김
+        setOrg((prev) => // 이전 상태 기준으로 갱신
+          produce(prev, (draft) => { // draft를 고치면 새 상태가 나옴
+            const task = _.find( // 대상 할 일 찾기
+              _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)), // 모든 할 일을 평평하게
+              { id: taskId }, // id 일치 조건
             );
-            if (task) _.assign(task, patch);
+            if (task) _.assign(task, patch); // patch에 있는 필드만 덮어씀
           }),
         );
       };
@@ -80,18 +80,18 @@ parts:
     title: findIndex + splice 삭제[remove]
     display: |-
       // findIndex + splice 삭제[remove]
-      type Task = { id: number; title: string; done: boolean };
-      type Member = { id: number; tasks: Task[] };
+      type Task = { id: number; title: string; done: boolean }; // 할 일 하나
+      type Member = { id: number; tasks: Task[] }; // 멤버가 할 일 배열을 가짐
 
-      const removeTask = (memberId: number, taskId: number) => {
-        setOrg((prev) =>
+      const removeTask = (memberId: number, taskId: number) => { // 어느 멤버의 어느 할 일인지
+        setOrg((prev) => // 이전 상태 기준
           produce(prev, (draft) => { // draft를 직접 고쳐도 원본은 그대로, 새 상태가 만들어짐
-            const member = _.find(
-              _.flatMap(draft.teams, (t) => t.members),
-              { id: memberId },
-            ) as Member | undefined;
-            if (!member) return;
-            const idx = _.findIndex(member.tasks, { id: taskId });
+            const member = _.find( // 멤버 먼저 찾기
+              _.flatMap(draft.teams, (t) => t.members), // 모든 팀의 멤버를 한 배열로
+              { id: memberId }, // id 일치 조건
+            ) as Member | undefined; // 못 찾을 수도 있음을 타입으로 표시
+            if (!member) return; // 없으면 아무것도 안 바꾸고 끝
+            const idx = _.findIndex(member.tasks, { id: taskId }); // 위치 번호, 없으면 -1
             if (idx >= 0) member.tasks.splice(idx, 1); // 못 찾으면 -1. splice(-1, 1)이 마지막 요소를 지우지 않게 막음
           }),
         );
@@ -119,8 +119,8 @@ parts:
       // 변경 없음[same reference]
       // draft를 건드리지 않으면 Immer가 원본[original]을 그대로 반환 → React 리렌더[re-render] 없음
       const noopUpdate = () => {
-        setOrg((prev) =>
-          produce(prev, (_draft) => {
+        setOrg((prev) => // 같은 참조를 돌려받음
+          produce(prev, (_draft) => { // _ 접두사 = 일부러 안 쓰는 인자
             // 의도적으로 수정하지 않음
           }),
         );
@@ -139,9 +139,9 @@ parts:
       // 변경 있음[new reference]
       // draft를 수정하면 Immer가 새 객체[new object]를 반환 → 리렌더[re-render] 발생
       const bumpName = () => {
-        setOrg((prev) =>
-          produce(prev, (draft) => {
-            draft.name = draft.name + "!";
+        setOrg((prev) => // 새 참조를 돌려받음
+          produce(prev, (draft) => { // draft 수정 시작
+            draft.name = draft.name + "!"; // 직접 수정처럼 보여도 원본은 불변
           }),
         );
       };
@@ -160,20 +160,20 @@ parts:
       // 업데이터 팩토리[makeTaskUpdater] — 같은 produce 뼈대를 재사용
       type Task = { id: number; title: string; done: boolean };
 
-      const makeTaskUpdater = (fn: (task: Task) => void) => (taskId: number) => {
-        setOrg((prev) =>
-          produce(prev, (draft) => {
-            const task = _.find(
-              _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)),
-              { id: taskId },
+      const makeTaskUpdater = (fn: (task: Task) => void) => (taskId: number) => { // 화살표 2번 = 함수를 돌려주는 함수 (fn을 기억)
+        setOrg((prev) => // 이전 상태 기준
+          produce(prev, (draft) => { // draft 수정
+            const task = _.find( // 대상 찾기
+              _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)), // 모든 할 일을 평평하게
+              { id: taskId }, // id 일치
             );
-            if (task) fn(task);
+            if (task) fn(task); // 바꾸는 방법만 바깥에서 주입
           }),
         );
       };
 
-      const markDone = makeTaskUpdater((task) => {
-        task.done = true;
+      const markDone = makeTaskUpdater((task) => { // markDone(3) 처럼 id만 넘겨 호출
+        task.done = true; // 주입한 수정 내용
       });
     typing: |-
       type Task = { id: number; title: string; done: boolean };
@@ -199,15 +199,15 @@ parts:
       // 배치 패치[batch assign] — 한 번의 produce 안에서 여러 건 갱신
       type Task = { id: number; title: string; done: boolean };
 
-      const patchMany = (items: { id: number; patch: Partial<Task> }[]) => {
-        setOrg((prev) =>
-          produce(prev, (draft) => {
-            const all = _.flatMap(draft.teams, (t) =>
-              _.flatMap(t.members, (m) => m.tasks),
+      const patchMany = (items: { id: number; patch: Partial<Task> }[]) => { // id + 바꿀 필드 묶음의 배열
+        setOrg((prev) => // 이전 상태 기준
+          produce(prev, (draft) => { // 여러 건을 한 번에 → 리렌더도 한 번
+            const all = _.flatMap(draft.teams, (t) => // 할 일 전체를 한 번만 펼쳐 둠
+              _.flatMap(t.members, (m) => m.tasks), // 멤버의 할 일들
             );
-            for (const item of items) {
-              const task = _.find(all, { id: item.id });
-              if (task) _.assign(task, item.patch);
+            for (const item of items) { // 패치를 하나씩
+              const task = _.find(all, { id: item.id }); // 펼친 배열에서 찾기
+              if (task) _.assign(task, item.patch); // 필드 덮어쓰기
             }
           }),
         );
@@ -235,14 +235,14 @@ parts:
       // _.get으로 부모를 찾고, 부모[key]에 새 값을 넣으면 Immer가 경로를 추적한다
       type Member = { id: number; name: string };
 
-      const renameMember = (memberId: number, name: string) => {
-        setOrg((prev) =>
-          produce(prev, (draft) => {
-            const members = _.get(draft, "teams[0].members") as Member[] | undefined;
-            if (!members) return;
-            const idx = _.findIndex(members, { id: memberId });
-            if (idx < 0) return;
-            members[idx] = { ...members[idx], name };
+      const renameMember = (memberId: number, name: string) => { // 멤버 이름 바꾸기
+        setOrg((prev) => // 이전 상태 기준
+          produce(prev, (draft) => { // draft 수정
+            const members = _.get(draft, "teams[0].members") as Member[] | undefined; // 문자열 경로로 안전 조회, 없으면 undefined
+            if (!members) return; // 경로가 없으면 종료
+            const idx = _.findIndex(members, { id: memberId }); // 위치 번호, 없으면 -1
+            if (idx < 0) return; // 못 찾으면 종료
+            members[idx] = { ...members[idx], name }; // 기존 필드 복사 + name만 교체
           }),
         );
       };
