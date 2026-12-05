@@ -2,7 +2,7 @@ id: knowledge-notes-frontend-design-process
 category: knowledge
 kind: note
 topic: frontend
-title: 프론트엔드 화면 상세설계 방식 (고빈도만)
+title: 프론트엔드 화면 상세설계 방식
 source:
   origin: chat-raw 유수 대기업 FE 화면 설계 관행 2026-07-18
   note: |

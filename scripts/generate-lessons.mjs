@@ -50,7 +50,7 @@ async function buildLanguageTracks() {
     }
     trackMap.get(trackId).lessons.push({
       id: doc.id,
-      title: doc.title,
+      title: displayLessonTitle(doc.title),
       fileName: path.basename(file),
       sourcePath: relPath(file),
       language: doc.language ?? 'text',
@@ -136,9 +136,17 @@ async function buildLexiconTracks(drillsByTerm = new Map()) {
 // ---- knowledge/visual → visualLessons ----
 
 const VISUAL_LESSON_LABEL_MAP = {
-  'css-grid': 'Grid',
-  'css-selector': 'Selector',
+  'css-grid': 'Grid 레이아웃 실전',
+  'css-selector': '셀렉터 실전',
 };
+
+/** P01.파일-탐색-검색 → 파일 탐색 검색 */
+function displayLessonTitle(title) {
+  return String(title ?? '')
+    .replace(/^P\d+\./, '')
+    .replace(/-/g, ' ')
+    .trim();
+}
 
 // CSS 실시간 미리보기 스펙: 예제 HTML + 바탕 CSS (+ 선언만 칠 때 감쌀 선택자, 폭 슬라이더)
 function toPreview(preview) {
@@ -286,6 +294,33 @@ function pushHeading(blocks, text) {
   if (value) blocks.push({ type: 'heading', text: value });
 }
 
+const LAYER_ZONES = new Set(['http', 'dto', 'entity', 'sql']);
+
+/** ```layers 펜스(YAML) → 계층도 블록. links는 위아래 상자 사이마다 하나 */
+function toLayersBlock(lessonId, source) {
+  const spec = parse(source);
+  const layers = (spec?.layers ?? []).map((layer) => ({
+    name: trimText(layer.name),
+    label: trimText(layer.label),
+    role: trimText(layer.role),
+    ...(layer.code ? { code: trimText(layer.code) } : {}),
+    ...(layer.outside ? { outside: true } : {}),
+  }));
+  const links = (spec?.links ?? []).map((link) => ({
+    down: trimText(link.down),
+    up: trimText(link.up),
+    zone: link.zone,
+  }));
+  if (layers.length < 2 || links.length !== layers.length - 1) {
+    throw new Error(`${lessonId}: layers ${layers.length}개면 links는 ${layers.length - 1}개여야 함`);
+  }
+  const badZone = links.find((link) => !LAYER_ZONES.has(link.zone));
+  if (badZone) {
+    throw new Error(`${lessonId}: links.zone은 http | dto | entity | sql — ${badZone.zone}`);
+  }
+  return { type: 'layers', layers, links };
+}
+
 /** 마크다운 body → 섹션(파트) 배열 */
 function sectionsFromMarkdownBody(lessonId, title, body) {
   const text = trimText(body);
@@ -301,7 +336,7 @@ function sectionsFromMarkdownBody(lessonId, title, body) {
     if (match.index > last) {
       chunks.push({ kind: 'md', text: text.slice(last, match.index) });
     }
-    chunks.push({ kind: 'pre', text: match[2] });
+    chunks.push({ kind: match[1] === 'layers' ? 'layers' : 'pre', text: match[2] });
     last = match.index + match[0].length;
   }
   if (last < text.length) {
@@ -363,7 +398,9 @@ function sectionsFromMarkdownBody(lessonId, title, body) {
   }
 
   for (const chunk of chunks) {
-    if (chunk.kind === 'pre') {
+    if (chunk.kind === 'layers') {
+      current().blocks.push(toLayersBlock(lessonId, chunk.text));
+    } else if (chunk.kind === 'pre') {
       pushPre(current().blocks, chunk.text);
     } else {
       appendMarkdown(chunk.text);
@@ -383,7 +420,6 @@ function convertProjectStructure(doc) {
   const parts = [];
   {
     const blocks = [];
-    pushProse(blocks, doc.scope);
     pushProse(blocks, doc.idea);
     parts.push({
       id: sectionId(doc.id, '개요', 0),
@@ -520,15 +556,6 @@ function convertRegexReference(doc) {
 
 function convertRestPatterns(doc) {
   const parts = [];
-  {
-    const blocks = [];
-    pushProse(blocks, doc.scope);
-    parts.push({
-      id: sectionId(doc.id, '범위', 0),
-      title: '범위',
-      blocks,
-    });
-  }
   for (const [index, pattern] of (doc.patterns ?? []).entries()) {
     const blocks = [];
     pushList(blocks, pattern.steps);
@@ -563,7 +590,6 @@ function convertFrontendDesign(doc) {
   const parts = [];
   {
     const blocks = [];
-    pushProse(blocks, doc.scope);
     pushProse(blocks, doc.trend);
     parts.push({
       id: sectionId(doc.id, '개요', 0),
@@ -612,7 +638,6 @@ function convertArchitectureScenarios(doc) {
   const parts = [];
   {
     const blocks = [];
-    pushProse(blocks, doc.scope);
     pushProse(
       blocks,
       '정답 암기가 아니다. 후보를 고른 뒤 기본안·탈락 조건과 맞춰 본다.',
@@ -654,12 +679,7 @@ function convertNoteDoc(doc) {
     return convertArchitectureScenarios(doc);
   }
   if (doc.body) {
-    const parts = sectionsFromMarkdownBody(doc.id, doc.title, doc.body);
-    if (doc.scope && parts[0]) {
-      pushProse(parts[0].blocks, doc.scope);
-      parts[0].blocks.unshift(parts[0].blocks.pop());
-    }
-    return parts;
+    return sectionsFromMarkdownBody(doc.id, doc.title, doc.body);
   }
   if (doc.backend || doc.frontend) {
     return convertProjectStructure(doc);

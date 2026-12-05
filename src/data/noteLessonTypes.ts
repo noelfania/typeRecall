@@ -7,8 +7,30 @@ export type ContentLink = {
   title: string;
 };
 
+/** 데이터가 어떤 모양으로 오가는지 — 화살표 색으로 구분 */
+export type LayerZone = "http" | "dto" | "entity" | "sql";
+
+/** 계층도의 상자 하나 */
+export type LayerBox = {
+  name: string;
+  label: string;
+  role: string;
+  /** 이 계층의 대표 코드 한 줄 */
+  code?: string;
+  /** 계층이 아닌 바깥(클라이언트·DB)은 점선 상자 */
+  outside?: boolean;
+};
+
+/** 위아래 상자 사이: 내려보내는 것 · 돌려받는 것 */
+export type LayerLink = {
+  down: string;
+  up: string;
+  zone: LayerZone;
+};
+
 /** 노트 본문 블록 — 읽기 전용 표시용 */
 export type NoteBlock =
+  | { type: "layers"; layers: LayerBox[]; links: LayerLink[] }
   | { type: "prose"; text: string }
   | { type: "pre"; text: string }
   | { type: "list"; items: string[] }

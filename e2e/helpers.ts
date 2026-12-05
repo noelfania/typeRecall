@@ -20,7 +20,8 @@ export async function openAtPart(page: Page, partId: string) {
   }, position);
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
-  await page.locator(".typingCard.isActive").click();
+  // 카드 머리를 누른다 — 가운데를 누르면 미리보기 폭 슬라이더 같은 조작부가 걸릴 수 있다
+  await page.locator(".typingCard.isActive .typingCardHeader").click();
 }
 
 function findPosition(partId: string) {

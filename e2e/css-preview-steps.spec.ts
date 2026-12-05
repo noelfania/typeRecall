@@ -8,7 +8,6 @@ import { openAtPart, typingTarget } from "./helpers";
 // 바뀌지 않는 게 정상인 선언만 아래 허용 목록에 둔다 (상태 셀렉터·변수 선언·기본값과 같은 값).
 const NO_CHANGE_ALLOWED = new Set<string>([
   // 이미 2행에 있어 행 지정만으로는 그대로 — 다음 줄 grid-column에서 이동한다
-  "css-grid-01-flip-layout|grid-row: 2;",
   // 방문·호버·클릭 상태가 되어야 보인다
   "css-selector-03-link-selectors|color: #7c3aed;",
   "css-selector-03-link-selectors|background: #fde68a;",

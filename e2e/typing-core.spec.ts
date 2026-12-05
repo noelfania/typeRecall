@@ -6,12 +6,13 @@ import { openAtPart, typingTarget } from "./helpers";
 
 test.describe("타이핑 코어", () => {
   test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => {
-      localStorage.removeItem("gmtl-type-recall-position");
-    });
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto("/");
-    await page.locator(".typingCard.isActive").click();
+    await openAtPart(page, "language-bash-shell-p01-part-1");
+  });
+
+  test("치기 전에는 정확도를 표시하지 않는다", async ({ page }) => {
+    await expect(page.getByLabel("정확도")).toContainText("정확도 –");
+    await page.keyboard.type("p");
+    await expect(page.getByLabel("정확도")).toContainText(/정확도 100%/);
   });
 
   test("정타 입력 시 정확도 100%와 typed가 오른다", async ({ page }) => {
@@ -35,7 +36,7 @@ test.describe("타이핑 코어", () => {
 
   test("언어 탭에서 공백·줄바꿈을 무시하고 판정한다", async ({ page }) => {
     await page.locator(".rightToc .partsTocLink").nth(1).click();
-    await page.locator(".typingCard.isActive").click();
+    await page.locator(".typingCard.isActive .typingCardHeader").click();
     // part-2 content: "ls\nls -al" → stripSpaces 후 "lsls-al"
     await page.keyboard.type("ls ls -al");
     await expect(page.getByLabel("정확도")).toContainText(/정확도 100%/);

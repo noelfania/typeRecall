@@ -8,15 +8,15 @@ export const visualTracks: VisualTrack[] = [
     "lessons": [
       {
         "id": "visual-css-grid",
-        "title": "Grid",
+        "title": "Grid 레이아웃 실전",
         "slug": "css-grid",
         "sourcePath": "assets/raw/knowledge/visual/css-grid",
         "parts": [
           {
             "id": "css-grid-01-flip-layout",
             "title": "좌우 반전 — grid-row / grid-column",
-            "content": ".grid__img._reverse { /* 두 클래스를 모두 가진 요소 = 둘째 사진 */\n  grid-row: 2; /* 2번 행 라인에서 시작 (이미 2행이라 그대로) */\n  grid-column: 2; /* 2번 열 라인에서 시작 → 오른쪽 칸으로 이동 */\n}",
-            "displayContent": ".grid__img._reverse { /* 두 클래스를 모두 가진 요소 = 둘째 사진 */\n  grid-row: 2; /* 2번 행 라인에서 시작 (이미 2행이라 그대로) */\n  grid-column: 2; /* 2번 열 라인에서 시작 → 오른쪽 칸으로 이동 */\n}",
+            "content": ".grid__img._reverse { /* 두 클래스를 모두 가진 요소 = 둘째 사진 */\n  grid-column: 2; /* 오른쪽 칸으로 → 설명 B가 다음 줄로 밀림 */\n  grid-row: 2; /* 2행에 고정 → 밀린 설명 B가 왼쪽 빈칸으로 돌아옴 */\n}",
+            "displayContent": ".grid__img._reverse { /* 두 클래스를 모두 가진 요소 = 둘째 사진 */\n  grid-column: 2; /* 오른쪽 칸으로 → 설명 B가 다음 줄로 밀림 */\n  grid-row: 2; /* 2행에 고정 → 밀린 설명 B가 왼쪽 빈칸으로 돌아옴 */\n}",
             "language": "css",
             "preview": {
               "html": "<div class=\"grid\">\n  <div class=\"grid__img\">사진 A</div>\n  <div class=\"grid__text\">설명 A</div>\n  <div class=\"grid__img _reverse\">사진 B</div>\n  <div class=\"grid__text\">설명 B</div>\n</div>\n",
@@ -25,7 +25,7 @@ export const visualTracks: VisualTrack[] = [
               "resizable": false
             },
             "caption": "짝수 행의 이미지·텍스트 열을 뒤집어 지그재그 레이아웃을 만듭니다.",
-            "explanation": "입문편에서는 `grid-column: 1 / 2`처럼 시작·끝 라인 번호를 모두 적었습니다.\n이웃한 라인에 한 칸만 놓을 때는 끝 번호를 생략할 수 있습니다.\n\n`grid-row: 2; grid-column: 2;` → 행·열 모두 2~3번 라인 사이(한 칸)에 배치.\nfigcaption: 「이웃한 라인 번호는 생략할 수 있다」\n\n다만 이 예시는 생략 기법을 보여 주기 위한 것이고, 실제 좌우 반전은\n`flex-direction: row-reverse` / `column-reverse`가 더 적합한 경우가 많습니다.\n열 비가 1:1이 아니거나 행마다 열 폭이 달라지면 Grid 라인 배치가 불리하고,\n자식 폭에 따라 열이 정해지는 레이아웃은 Flex가 유리합니다.\n",
+            "explanation": "`grid-column: 2`만 주면 사진 B는 오른쪽 칸으로 가지만, 자동 배치 순서 때문에 설명 B가 다음 줄로 밀립니다.\n`grid-row: 2`로 행까지 고정하면 Grid는 행이 정해진 아이템을 먼저 놓으므로, 설명 B가 왼쪽 빈칸으로 돌아옵니다.\n끝 라인 번호를 생략한 `grid-column: 2`는 `grid-column: 2 / 3`(한 칸)과 같습니다.\n",
             "displayCaptions": [
               "둘째 행의 사진을 오른쪽 칸으로 옮겨 지그재그를 만듭니다.",
               "진짜 좌우 반전은 flex의 row-reverse가 더 맞는 경우가 많습니다."
@@ -64,7 +64,7 @@ export const visualTracks: VisualTrack[] = [
               "resizable": true
             },
             "caption": "이미지 열은 고정, 텍스트·버튼은 가변. 버튼은 셀 오른쪽 아래·반응형 2열→1열.",
-            "explanation": "`grid-template-columns: 100px 1fr`로 이미지(고정)와 본문(가변)을 나눕니다.\n\n버튼 묶음이 셀 아래에 붙도록 `align-self: end`를 씁니다 (위쪽이면 start).\nGrid에서도 Flex에서 쓰던 정렬 속성을 쓸 수 있습니다.\n\n버튼 줄에는 `repeat(auto-fill, minmax(70px, 1fr))`를 재사용해\n70px 이하가 되면 2열→1열로 접히게 합니다. `gap`은 아이템 사이에만 여백을 만듭니다\n(figcaption: gap은 아이템 사이에만 여백을 만든다).\n",
+            "explanation": "`grid-template-columns: 100px 1fr`로 이미지(고정)와 본문(가변)을 나눕니다.\n\n버튼 묶음이 셀 아래에 붙도록 `align-self: end`를 씁니다 (위쪽이면 start).\nGrid에서도 Flex에서 쓰던 정렬 속성을 쓸 수 있습니다.\n\n버튼 줄에는 `repeat(auto-fill, minmax(70px, 1fr))`를 재사용해\n70px 이하가 되면 2열→1열로 접히게 합니다. `gap`은 아이템 사이에만 여백을 만듭니다.\n",
             "displayCaptions": [
               "이미지 열은 고정, 본문은 가변. 버튼은 셀 아래에 붙이고 좁아지면 1열로 접습니다."
             ]
@@ -118,7 +118,7 @@ export const visualTracks: VisualTrack[] = [
               "resizable": false
             },
             "caption": "본문이 짧아도 푸터가 화면 아래에 붙도록 행 높이를 분배합니다.",
-            "explanation": "문의 완료 페이지처럼 콘텐츠가 적으면 푸터가 중간에 떠 보기 흉합니다.\n\n`grid-template-rows: auto 1fr auto` + 컨테이너 `min-height: 100vh`(미리보기에서는 240px)로\n헤더·본문·푸터를 나누면, 가운데 `1fr`이 남는 세로 공간을 채웁니다.\n\n- `auto` — 콘텐츠 높이만큼만\n- `1fr` — 남은 공간을 흡수\n\nfigcaption: 「콘텐츠가 부족하면 어색한 모습…」→「Grid로 화면 높이를 최소한 유지」\n",
+            "explanation": "문의 완료 페이지처럼 콘텐츠가 적으면 푸터가 중간에 떠 보기 흉합니다.\n\n`grid-template-rows: auto 1fr auto` + 컨테이너 `min-height: 100vh`(미리보기에서는 240px)로\n헤더·본문·푸터를 나누면, 가운데 `1fr`이 남는 세로 공간을 채웁니다.\n\n- `auto` — 콘텐츠 높이만큼만\n- `1fr` — 남은 공간을 흡수\n",
             "displayCaptions": [
               "본문이 짧아도 푸터가 아래에 붙습니다. 실무에서는 min-height를 100vh로 둡니다.",
               "auto는 콘텐츠만큼, 1fr은 남은 세로 공간을 채웁니다."
@@ -128,7 +128,7 @@ export const visualTracks: VisualTrack[] = [
       },
       {
         "id": "visual-css-selector",
-        "title": "Selector",
+        "title": "셀렉터 실전",
         "slug": "css-selector",
         "sourcePath": "assets/raw/knowledge/visual/css-selector",
         "parts": [

@@ -24,6 +24,7 @@ import {
   wrapCss,
 } from "./lib/liveCss";
 import { CssLivePreview } from "./components/CssLivePreview";
+import { LayerDiagram } from "./components/LayerDiagram";
 import type { LiveNote } from "./components/CssLivePreview";
 import type { AnnotatedLine } from "./lib/codeAnnotations";
 import type { HighlightChar } from "./lib/codeHighlight";
@@ -42,6 +43,8 @@ type SavedPosition = {
   lessonId: string;
   partId: string;
 };
+
+const FIRST_VISIT_POSITION = { trackId: "css", lessonId: "visual-css-grid" };
 
 function readSavedPosition(): SavedPosition | null {
   try {
@@ -323,6 +326,9 @@ function groupProse(text: string): ProseGroup[] {
 
 function NoteBlockView(props: { block: NoteBlock }) {
   const block = props.block;
+  if (block.type === "layers") {
+    return <LayerDiagram layers={block.layers} links={block.links} />;
+  }
   if (block.type === "prose") {
     return (
       <div class="noteProse">
@@ -421,8 +427,6 @@ function NoteCard(props: NoteCardProps) {
       <div class="typingCardHeader">
         <span class="typingCardTag">{props.trackLabel}</span>
         <span class="typingCardTitle truncate">
-          {props.lessonTitle}
-          {" · "}
           {props.part.title}
         </span>
       </div>
@@ -490,8 +494,6 @@ function ScenarioDrillCard(props: ScenarioDrillCardProps) {
       <div class="typingCardHeader">
         <span class="typingCardTag">판단 연습</span>
         <span class="typingCardTitle truncate">
-          {props.lessonTitle}
-          {" · "}
           {props.part.title}
         </span>
       </div>
@@ -938,8 +940,6 @@ function TypingCard(props: TypingCardProps) {
       <div class="typingCardHeader">
         <span class="typingCardTag">{props.trackLabel}</span>
         <span class="typingCardTitle truncate">
-          {props.lessonTitle}
-          {" · "}
           {props.part.title}
         </span>
       </div>
@@ -1048,8 +1048,6 @@ function LexiconCard(props: LexiconCardProps) {
       <div class="typingCardHeader">
         <span class="typingCardTag">{props.trackLabel}</span>
         <span class="typingCardTitle truncate">
-          {props.lessonTitle}
-          {" · "}
           {props.part.title}
         </span>
       </div>
@@ -1121,8 +1119,6 @@ function VisualCard(props: VisualCardProps) {
       <div class="typingCardHeader">
         <span class="typingCardTag">{props.trackLabel}</span>
         <span class="typingCardTitle truncate">
-          {props.lessonTitle}
-          {" · "}
           {props.part.title}
         </span>
       </div>
@@ -1140,20 +1136,7 @@ function VisualCard(props: VisualCardProps) {
       <Show when={props.part.caption}>
         <p class="visualCaption">{props.part.caption}</p>
       </Show>
-      <Show when={props.part.explanation}>
-        <div class="visualExplanation">
-          <For each={props.part.explanation.split(/\n+/).filter((line) => line.trim())}>
-            {(line) => <p>{line}</p>}
-          </For>
-        </div>
-      </Show>
-      <Show when={props.part.displayCaptions.length > 0}>
-        <ul class="visualCaptionList">
-          <For each={props.part.displayCaptions}>
-            {(caption) => <li>{caption}</li>}
-          </For>
-        </ul>
-      </Show>
+      {/* 치는 코드를 미리보기 바로 아래에 둔다 — 치면서 결과를 함께 보도록 */}
       <div class="visualCode">
         <AnnotatedCode
           lines={lines()}
@@ -1162,6 +1145,25 @@ function VisualCard(props: VisualCardProps) {
           preview={props.preview}
         />
       </div>
+      <Show when={props.part.explanation || props.part.displayCaptions.length > 0}>
+        <details class="visualMore">
+          <summary>자세한 설명</summary>
+          <Show when={props.part.explanation}>
+            <div class="visualExplanation">
+              <For each={props.part.explanation.split(/\n+/).filter((line) => line.trim())}>
+                {(line) => <p>{renderInline(line)}</p>}
+              </For>
+            </div>
+          </Show>
+          <Show when={props.part.displayCaptions.length > 0}>
+            <ul class="visualCaptionList">
+              <For each={props.part.displayCaptions}>
+                {(caption) => <li>{renderInline(caption)}</li>}
+              </For>
+            </ul>
+          </Show>
+        </details>
+      </Show>
     </article>
   );
 }
@@ -1214,13 +1216,19 @@ function App() {
   const _savedPos = readSavedPosition();
   const _initTab: AppTab = _savedPos?.tab ?? "language";
   const _initTracks = navTracksForTab(_initTab, allNavTracks);
+  // 처음 온 사용자는 "치면 결과가 바로 보이는" CSS Grid 미리보기부터 시작한다
+  const _firstVisit = !_savedPos && _initTab === "language" ? FIRST_VISIT_POSITION : null;
   const _initTrackId = _savedPos?.trackId && _initTracks.some((t) => t.id === _savedPos.trackId)
     ? _savedPos.trackId
-    : (_initTracks[0]?.id ?? "");
+    : _firstVisit && _initTracks.some((t) => t.id === _firstVisit.trackId)
+      ? _firstVisit.trackId
+      : (_initTracks[0]?.id ?? "");
   const _initTrack = _initTracks.find((t) => t.id === _initTrackId);
   const _initLessonId = _savedPos?.lessonId && _initTrack?.lessons.some((l) => l.id === _savedPos.lessonId)
     ? _savedPos.lessonId
-    : (_initTrack?.lessons[0]?.id ?? "");
+    : _firstVisit && _initTrack?.lessons.some((l) => l.id === _firstVisit.lessonId)
+      ? _firstVisit.lessonId
+      : (_initTrack?.lessons[0]?.id ?? "");
   const _initLesson = _initTrack?.lessons.find((l) => l.id === _initLessonId);
   const _initPartId = _savedPos?.partId && _initLesson?.parts.some((p) => p.id === _savedPos.partId)
     ? _savedPos.partId
@@ -1303,17 +1311,36 @@ function App() {
   };
 
   // 탭을 직접 바꿀 때만 첫 항목으로 리셋한다. 링크 이동은 jumpTo를 쓴다.
+  const lastPositionByTab = new Map<AppTab, { trackId: string; lessonId: string; partId: string }>();
+
   const selectTab = (tab: AppTab) => {
     if (tab === appTab()) {
       return;
     }
-    const firstTrack = navTracksForTab(tab, allNavTracks)[0];
+    // 탭을 오갈 때 보던 자리로 돌아온다. 처음 여는 탭이면 첫 트랙부터
+    lastPositionByTab.set(appTab(), {
+      trackId: selectedTrackId(),
+      lessonId: selectedLessonId(),
+      partId: selectedPartId(),
+    });
+    const tracks = navTracksForTab(tab, allNavTracks);
+    const remembered = lastPositionByTab.get(tab);
+    const rememberedLesson = tracks
+      .find((track) => track.id === remembered?.trackId)
+      ?.lessons.find((lesson) => lesson.id === remembered?.lessonId);
+    const firstTrack = tracks[0];
     const firstLesson = firstTrack?.lessons[0];
     batch(() => {
       setAppTab(tab);
-      setSelectedTrackId(firstTrack?.id ?? "");
-      setSelectedLessonId(firstLesson?.id ?? "");
-      setSelectedPartId(firstLesson?.parts[0]?.id ?? "");
+      if (remembered && rememberedLesson) {
+        setSelectedTrackId(remembered.trackId);
+        setSelectedLessonId(remembered.lessonId);
+        setSelectedPartId(remembered.partId);
+      } else {
+        setSelectedTrackId(firstTrack?.id ?? "");
+        setSelectedLessonId(firstLesson?.id ?? "");
+        setSelectedPartId(firstLesson?.parts[0]?.id ?? "");
+      }
       clearTyping();
     });
   };
@@ -1567,7 +1594,7 @@ function App() {
     setSpyPartId(selectedPartId());
   });
 
-  // 활성 카드가 화면 세로 중앙에 오도록 스크롤한다
+  // 활성 카드 머리를 화면 위쪽에 맞춘다 — 긴 카드(미리보기·노트)도 위부터 보이게
   createEffect(() => {
     const partId = selectedPartId();
     if (!partId) {
@@ -1576,9 +1603,11 @@ function App() {
     suppressSpyUntil = Date.now() + 1200;
     queueMicrotask(() => {
       const el = cardEls.get(partId);
-      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      el?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
+
+  const hasStartedTyping = createMemo(() => keystrokes() > 0);
 
   const accuracyValue = createMemo(() => {
     const typed = keystrokes();
@@ -1964,7 +1993,8 @@ function App() {
           >
             <span class="headerAccuracy" aria-label="정확도">
               <span class="headerAccuracyLabel">정확도 </span>
-              {accuracyValue()}%
+              {/* 아직 아무것도 치지 않았으면 정확도를 말할 수 없다 */}
+              {hasStartedTyping() ? `${accuracyValue()}%` : "–"}
               <span class="headerAccuracySep">·</span>
               {typedCount()}/{totalCount()}
               <Show when={wpmValue() > 0}>
@@ -2024,13 +2054,6 @@ function App() {
       <div class="mainArea">
         <div class="mainInner">
           <header class="centerHeader">
-            <p class="lessonBreadcrumb">
-              {selectedTrack()?.label ?? ""}
-              <Show when={selectedLesson()}>
-                {" – "}
-                {selectedLesson()?.title}
-              </Show>
-            </p>
             <h1 class="pageHeading visuallyHidden">{pageHeading()}</h1>
           </header>
 

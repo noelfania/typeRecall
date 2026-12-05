@@ -22,7 +22,6 @@ test.describe("데스크톱 레이아웃 시각 확인", () => {
         ".typingCard.isActive",
         ".btnPrimary",
         ".btnGhost",
-        ".controlBarInner",
         ".charPreview",
       ];
       return selectors.map((selector) => {

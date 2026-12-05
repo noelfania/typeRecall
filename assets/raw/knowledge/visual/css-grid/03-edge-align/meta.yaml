@@ -27,8 +27,7 @@ explanation:
     Grid에서도 Flex에서 쓰던 정렬 속성을 쓸 수 있습니다.
     
     버튼 줄에는 `repeat(auto-fill, minmax(70px, 1fr))`를 재사용해
-    70px 이하가 되면 2열→1열로 접히게 합니다. `gap`은 아이템 사이에만 여백을 만듭니다
-    (figcaption: gap은 아이템 사이에만 여백을 만든다).
+    70px 이하가 되면 2열→1열로 접히게 합니다. `gap`은 아이템 사이에만 여백을 만듭니다.
 
 typingUnits:
   - id: unit-caption-1

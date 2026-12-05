@@ -8,7 +8,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-bash-shell-p01",
-        "title": "P01.파일-탐색-검색",
+        "title": "파일 탐색 검색",
         "fileName": "P01.파일-탐색-검색.yaml",
         "sourcePath": "assets/raw/syntax/bash-shell/P01.파일-탐색-검색.yaml",
         "language": "shell",
@@ -77,7 +77,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-bash-shell-p02",
-        "title": "P02.권한-프로세스-네트워크",
+        "title": "권한 프로세스 네트워크",
         "fileName": "P02.권한-프로세스-네트워크.yaml",
         "sourcePath": "assets/raw/syntax/bash-shell/P02.권한-프로세스-네트워크.yaml",
         "language": "shell",
@@ -146,7 +146,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-bash-shell-p03",
-        "title": "P03.스크립트-실무조합",
+        "title": "스크립트 실무조합",
         "fileName": "P03.스크립트-실무조합.yaml",
         "sourcePath": "assets/raw/syntax/bash-shell/P03.스크립트-실무조합.yaml",
         "language": "shell",
@@ -215,7 +215,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-bash-shell-p04",
-        "title": "P04.원격-텍스트처리",
+        "title": "원격 텍스트처리",
         "fileName": "P04.원격-텍스트처리.yaml",
         "sourcePath": "assets/raw/syntax/bash-shell/P04.원격-텍스트처리.yaml",
         "language": "shell",
@@ -255,7 +255,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-csharp-unity-p01",
-        "title": "P01.기본-패턴",
+        "title": "기본 패턴",
         "fileName": "P01.기본-패턴.yaml",
         "sourcePath": "assets/raw/syntax/csharp-unity/P01.기본-패턴.yaml",
         "language": "csharp",
@@ -312,7 +312,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-csharp-unity-p02",
-        "title": "P02.실무-패턴",
+        "title": "실무 패턴",
         "fileName": "P02.실무-패턴.yaml",
         "sourcePath": "assets/raw/syntax/csharp-unity/P02.실무-패턴.yaml",
         "language": "csharp",
@@ -376,7 +376,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-css-p01",
-        "title": "P01.핵심-패턴",
+        "title": "핵심 패턴",
         "fileName": "P01.핵심-패턴.yaml",
         "sourcePath": "assets/raw/syntax/css/P01.핵심-패턴.yaml",
         "language": "css",
@@ -451,7 +451,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-css-p02",
-        "title": "P02.부모-자식-배치",
+        "title": "부모 자식 배치",
         "fileName": "P02.부모-자식-배치.yaml",
         "sourcePath": "assets/raw/syntax/css/P02.부모-자식-배치.yaml",
         "language": "css",
@@ -538,7 +538,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-css-p03",
-        "title": "P03.위치-전환-넘침",
+        "title": "위치 전환 넘침",
         "fileName": "P03.위치-전환-넘침.yaml",
         "sourcePath": "assets/raw/syntax/css/P03.위치-전환-넘침.yaml",
         "language": "css",
@@ -614,7 +614,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-docker-p01",
-        "title": "P01.컨테이너-이미지-기본",
+        "title": "컨테이너 이미지 기본",
         "fileName": "P01.컨테이너-이미지-기본.yaml",
         "sourcePath": "assets/raw/syntax/docker/P01.컨테이너-이미지-기본.yaml",
         "language": "shell",
@@ -671,7 +671,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-docker-p02",
-        "title": "P02.접속-볼륨-네트워크-compose",
+        "title": "접속 볼륨 네트워크 compose",
         "fileName": "P02.접속-볼륨-네트워크-compose.yaml",
         "sourcePath": "assets/raw/syntax/docker/P02.접속-볼륨-네트워크-compose.yaml",
         "language": "shell",
@@ -746,7 +746,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-docker-p03",
-        "title": "P03.Dockerfile-Compose",
+        "title": "Dockerfile Compose",
         "fileName": "P03.Dockerfile-Compose.yaml",
         "sourcePath": "assets/raw/syntax/docker/P03.Dockerfile-Compose.yaml",
         "language": "shell",
@@ -798,7 +798,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-excel-p01",
-        "title": "P01.조회-조건-함수",
+        "title": "조회 조건 함수",
         "fileName": "P01.조회-조건-함수.yaml",
         "sourcePath": "assets/raw/syntax/excel/P01.조회-조건-함수.yaml",
         "language": "shell",
@@ -855,7 +855,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-excel-p02",
-        "title": "P02.조인-조회",
+        "title": "조인 조회",
         "fileName": "P02.조인-조회.yaml",
         "sourcePath": "assets/raw/syntax/excel/P02.조인-조회.yaml",
         "language": "shell",
@@ -889,7 +889,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-git-p01",
-        "title": "P01.기본-흐름",
+        "title": "기본 흐름",
         "fileName": "P01.기본-흐름.yaml",
         "sourcePath": "assets/raw/syntax/git/P01.기본-흐름.yaml",
         "language": "shell",
@@ -1006,7 +1006,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-git-p02",
-        "title": "P02.실무-패턴",
+        "title": "실무 패턴",
         "fileName": "P02.실무-패턴.yaml",
         "sourcePath": "assets/raw/syntax/git/P02.실무-패턴.yaml",
         "language": "shell",
@@ -1075,7 +1075,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-git-temp",
-        "title": "P03.커밋-메시지-규칙",
+        "title": "커밋 메시지 규칙",
         "fileName": "P03.커밋-메시지-규칙.yaml",
         "sourcePath": "assets/raw/syntax/git/P03.커밋-메시지-규칙.yaml",
         "language": "shell",
@@ -1156,7 +1156,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-git-p04",
-        "title": "P04.복구-정리",
+        "title": "복구 정리",
         "fileName": "P04.복구-정리.yaml",
         "sourcePath": "assets/raw/syntax/git/P04.복구-정리.yaml",
         "language": "shell",
@@ -1225,7 +1225,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-git-p05",
-        "title": "P05.실무-시나리오",
+        "title": "실무 시나리오",
         "fileName": "P05.실무-시나리오.yaml",
         "sourcePath": "assets/raw/syntax/git/P05.실무-시나리오.yaml",
         "language": "shell",
@@ -1264,7 +1264,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-git-p06",
-        "title": "P06.태그-복구-무시",
+        "title": "태그 복구 무시",
         "fileName": "P06.태그-복구-무시.yaml",
         "sourcePath": "assets/raw/syntax/git/P06.태그-복구-무시.yaml",
         "language": "shell",
@@ -1304,7 +1304,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-go-p01",
-        "title": "P01.기본-패턴",
+        "title": "기본 패턴",
         "fileName": "P01.기본-패턴.yaml",
         "sourcePath": "assets/raw/syntax/go/P01.기본-패턴.yaml",
         "language": "go",
@@ -1409,7 +1409,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-go-p02",
-        "title": "P02.실무-패턴",
+        "title": "실무 패턴",
         "fileName": "P02.실무-패턴.yaml",
         "sourcePath": "assets/raw/syntax/go/P02.실무-패턴.yaml",
         "language": "go",
@@ -1502,7 +1502,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-go-p03",
-        "title": "P03.동시성-에러-JSON",
+        "title": "동시성 에러 JSON",
         "fileName": "P03.동시성-에러-JSON.yaml",
         "sourcePath": "assets/raw/syntax/go/P03.동시성-에러-JSON.yaml",
         "language": "go",
@@ -1560,7 +1560,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-gradle-p01",
-        "title": "P01.빌드설정-Kotlin-DSL",
+        "title": "빌드설정 Kotlin DSL",
         "fileName": "P01.빌드설정-Kotlin-DSL.yaml",
         "sourcePath": "assets/raw/syntax/gradle/P01.빌드설정-Kotlin-DSL.yaml",
         "language": "java",
@@ -1605,7 +1605,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-gradle-p02",
-        "title": "P02.명령어",
+        "title": "명령어",
         "fileName": "P02.명령어.yaml",
         "sourcePath": "assets/raw/syntax/gradle/P02.명령어.yaml",
         "language": "shell",
@@ -1645,7 +1645,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-html-p01",
-        "title": "P01.문서-시맨틱-폼",
+        "title": "문서 시맨틱 폼",
         "fileName": "P01.문서-시맨틱-폼.yaml",
         "sourcePath": "assets/raw/syntax/html/P01.문서-시맨틱-폼.yaml",
         "language": "html",
@@ -1721,7 +1721,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-java-p01",
-        "title": "P01.기본-패턴",
+        "title": "기본 패턴",
         "fileName": "P01.기본-패턴.yaml",
         "sourcePath": "assets/raw/syntax/java/P01.기본-패턴.yaml",
         "language": "java",
@@ -1802,7 +1802,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-java-p02",
-        "title": "P02.실무-패턴",
+        "title": "실무 패턴",
         "fileName": "P02.실무-패턴.yaml",
         "sourcePath": "assets/raw/syntax/java/P02.실무-패턴.yaml",
         "language": "java",
@@ -1895,7 +1895,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-java-p03",
-        "title": "P03.모던-자바",
+        "title": "모던 자바",
         "fileName": "P03.모던-자바.yaml",
         "sourcePath": "assets/raw/syntax/java/P03.모던-자바.yaml",
         "language": "java",
@@ -1947,7 +1947,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-javascript-p01",
-        "title": "P01.변수-구조분해",
+        "title": "변수 구조분해",
         "fileName": "P01.변수-구조분해.yaml",
         "sourcePath": "assets/raw/syntax/javascript/P01.변수-구조분해.yaml",
         "language": "javascript",
@@ -2034,7 +2034,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-javascript-p02",
-        "title": "P02.배열",
+        "title": "배열",
         "fileName": "P02.배열.yaml",
         "sourcePath": "assets/raw/syntax/javascript/P02.배열.yaml",
         "language": "javascript",
@@ -2133,7 +2133,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-javascript-p03",
-        "title": "P03.객체",
+        "title": "객체",
         "fileName": "P03.객체.yaml",
         "sourcePath": "assets/raw/syntax/javascript/P03.객체.yaml",
         "language": "javascript",
@@ -2238,7 +2238,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-javascript-p04",
-        "title": "P04.함수",
+        "title": "함수",
         "fileName": "P04.함수.yaml",
         "sourcePath": "assets/raw/syntax/javascript/P04.함수.yaml",
         "language": "javascript",
@@ -2349,7 +2349,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-javascript-p05",
-        "title": "P05.문자열",
+        "title": "문자열",
         "fileName": "P05.문자열.yaml",
         "sourcePath": "assets/raw/syntax/javascript/P05.문자열.yaml",
         "language": "javascript",
@@ -2460,7 +2460,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-javascript-p06",
-        "title": "P06.클래스",
+        "title": "클래스",
         "fileName": "P06.클래스.yaml",
         "sourcePath": "assets/raw/syntax/javascript/P06.클래스.yaml",
         "language": "javascript",
@@ -2523,7 +2523,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-javascript-p07",
-        "title": "P07.비동기",
+        "title": "비동기",
         "fileName": "P07.비동기.yaml",
         "sourcePath": "assets/raw/syntax/javascript/P07.비동기.yaml",
         "language": "javascript",
@@ -2622,7 +2622,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-javascript-p08",
-        "title": "P08.컬렉션-심볼",
+        "title": "컬렉션 심볼",
         "fileName": "P08.컬렉션-심볼.yaml",
         "sourcePath": "assets/raw/syntax/javascript/P08.컬렉션-심볼.yaml",
         "language": "javascript",
@@ -2703,7 +2703,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-javascript-p09",
-        "title": "P09.정규식",
+        "title": "정규식",
         "fileName": "P09.정규식.yaml",
         "sourcePath": "assets/raw/syntax/javascript/P09.정규식.yaml",
         "language": "javascript",
@@ -2778,7 +2778,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-javascript-p10-proxy-reflect",
-        "title": "P10.Proxy-Reflect",
+        "title": "Proxy Reflect",
         "fileName": "P10.Proxy-Reflect.yaml",
         "sourcePath": "assets/raw/syntax/javascript/P10.Proxy-Reflect.yaml",
         "language": "javascript",
@@ -2811,7 +2811,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-javascript-p11",
-        "title": "P11.모듈-브라우저API",
+        "title": "모듈 브라우저API",
         "fileName": "P11.모듈-브라우저API.yaml",
         "sourcePath": "assets/raw/syntax/javascript/P11.모듈-브라우저API.yaml",
         "language": "javascript",
@@ -2887,7 +2887,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-lodash-p01",
-        "title": "P01.핵심-메서드",
+        "title": "핵심 메서드",
         "fileName": "P01.핵심-메서드.yaml",
         "sourcePath": "assets/raw/syntax/lodash/P01.핵심-메서드.yaml",
         "language": "javascript",
@@ -2986,7 +2986,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-lodash-p02",
-        "title": "P02.체인-변환",
+        "title": "체인 변환",
         "fileName": "P02.체인-변환.yaml",
         "sourcePath": "assets/raw/syntax/lodash/P02.체인-변환.yaml",
         "language": "javascript",
@@ -3050,7 +3050,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-postgresql-p01",
-        "title": "P01.기본-패턴",
+        "title": "기본 패턴",
         "fileName": "P01.기본-패턴.yaml",
         "sourcePath": "assets/raw/syntax/postgresql/P01.기본-패턴.yaml",
         "language": "sql",
@@ -3101,7 +3101,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-postgresql-p02",
-        "title": "P02.실무-패턴",
+        "title": "실무 패턴",
         "fileName": "P02.실무-패턴.yaml",
         "sourcePath": "assets/raw/syntax/postgresql/P02.실무-패턴.yaml",
         "language": "sql",
@@ -3135,7 +3135,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-python-p01",
-        "title": "P01.기본-패턴",
+        "title": "기본 패턴",
         "fileName": "P01.기본-패턴.yaml",
         "sourcePath": "assets/raw/syntax/python/P01.기본-패턴.yaml",
         "language": "python",
@@ -3204,7 +3204,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-python-p02",
-        "title": "P02.실무-패턴",
+        "title": "실무 패턴",
         "fileName": "P02.실무-패턴.yaml",
         "sourcePath": "assets/raw/syntax/python/P02.실무-패턴.yaml",
         "language": "python",
@@ -3285,7 +3285,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-python-p03",
-        "title": "P03.문자열-파일-비동기",
+        "title": "문자열 파일 비동기",
         "fileName": "P03.문자열-파일-비동기.yaml",
         "sourcePath": "assets/raw/syntax/python/P03.문자열-파일-비동기.yaml",
         "language": "python",
@@ -3349,7 +3349,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-react-p01",
-        "title": "P01.immer-상태업데이트",
+        "title": "immer 상태업데이트",
         "fileName": "P01.immer-상태업데이트.yaml",
         "sourcePath": "assets/raw/syntax/react/P01.immer-상태업데이트.yaml",
         "language": "typescript",
@@ -3406,7 +3406,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-react-p02",
-        "title": "P02.훅-컴포넌트",
+        "title": "훅 컴포넌트",
         "fileName": "P02.훅-컴포넌트.yaml",
         "sourcePath": "assets/raw/syntax/react/P02.훅-컴포넌트.yaml",
         "language": "typescript",
@@ -3530,7 +3530,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-regex-for-javascript-p01",
-        "title": "P01.핵심-패턴",
+        "title": "핵심 패턴",
         "fileName": "P01.핵심-패턴.yaml",
         "sourcePath": "assets/raw/syntax/regex-for-javascript/P01.핵심-패턴.yaml",
         "language": "javascript",
@@ -3617,7 +3617,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-regex-for-javascript-p02",
-        "title": "P02.실무-추출",
+        "title": "실무 추출",
         "fileName": "P02.실무-추출.yaml",
         "sourcePath": "assets/raw/syntax/regex-for-javascript/P02.실무-추출.yaml",
         "language": "javascript",
@@ -3662,7 +3662,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-regex-for-javascript-p03",
-        "title": "P03.VSCode-실무검색",
+        "title": "VSCode 실무검색",
         "fileName": "P03.VSCode-실무검색.yaml",
         "sourcePath": "assets/raw/syntax/regex-for-javascript/P03.VSCode-실무검색.yaml",
         "language": "javascript",
@@ -3738,7 +3738,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-rust-p01",
-        "title": "P01.기본-문법",
+        "title": "기본 문법",
         "fileName": "P01.기본-문법.yaml",
         "sourcePath": "assets/raw/syntax/rust/P01.기본-문법.yaml",
         "language": "rust",
@@ -3795,7 +3795,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-rust-p02",
-        "title": "P02.소유권-구조체",
+        "title": "소유권 구조체",
         "fileName": "P02.소유권-구조체.yaml",
         "sourcePath": "assets/raw/syntax/rust/P02.소유권-구조체.yaml",
         "language": "rust",
@@ -3858,7 +3858,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-rust-p03",
-        "title": "P03.컬렉션-모듈",
+        "title": "컬렉션 모듈",
         "fileName": "P03.컬렉션-모듈.yaml",
         "sourcePath": "assets/raw/syntax/rust/P03.컬렉션-모듈.yaml",
         "language": "rust",
@@ -3916,7 +3916,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-spring-boot-p01",
-        "title": "P01.요청-응답",
+        "title": "요청 응답",
         "fileName": "P01.요청-응답.yaml",
         "sourcePath": "assets/raw/syntax/spring-boot/P01.요청-응답.yaml",
         "language": "java",
@@ -3973,7 +3973,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-spring-boot-p02",
-        "title": "P02.계층-트랜잭션",
+        "title": "계층 트랜잭션",
         "fileName": "P02.계층-트랜잭션.yaml",
         "sourcePath": "assets/raw/syntax/spring-boot/P02.계층-트랜잭션.yaml",
         "language": "java",
@@ -4018,7 +4018,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-spring-boot-p03",
-        "title": "P03.JPA",
+        "title": "JPA",
         "fileName": "P03.JPA.yaml",
         "sourcePath": "assets/raw/syntax/spring-boot/P03.JPA.yaml",
         "language": "java",
@@ -4075,7 +4075,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-spring-boot-p04",
-        "title": "P04.설정파일",
+        "title": "설정파일",
         "fileName": "P04.설정파일.yaml",
         "sourcePath": "assets/raw/syntax/spring-boot/P04.설정파일.yaml",
         "language": "shell",
@@ -4096,7 +4096,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-spring-boot-p05",
-        "title": "P05.설정-테스트",
+        "title": "설정 테스트",
         "fileName": "P05.설정-테스트.yaml",
         "sourcePath": "assets/raw/syntax/spring-boot/P05.설정-테스트.yaml",
         "language": "java",
@@ -4135,7 +4135,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-spring-boot-p06",
-        "title": "P06.게이트웨이-설정",
+        "title": "게이트웨이 설정",
         "fileName": "P06.게이트웨이-설정.yaml",
         "sourcePath": "assets/raw/syntax/spring-boot/P06.게이트웨이-설정.yaml",
         "language": "shell",
@@ -4168,7 +4168,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-spring-boot-p07",
-        "title": "P07.게이트웨이-코드",
+        "title": "게이트웨이 코드",
         "fileName": "P07.게이트웨이-코드.yaml",
         "sourcePath": "assets/raw/syntax/spring-boot/P07.게이트웨이-코드.yaml",
         "language": "java",
@@ -4208,7 +4208,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-sql-p01",
-        "title": "P01.기본-패턴",
+        "title": "기본 패턴",
         "fileName": "P01.기본-패턴.yaml",
         "sourcePath": "assets/raw/syntax/sql/P01.기본-패턴.yaml",
         "language": "sql",
@@ -4295,7 +4295,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-sql-p02",
-        "title": "P02.실무-조회",
+        "title": "실무 조회",
         "fileName": "P02.실무-조회.yaml",
         "sourcePath": "assets/raw/syntax/sql/P02.실무-조회.yaml",
         "language": "sql",
@@ -4358,7 +4358,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-sql-p03",
-        "title": "P03.조인-패턴",
+        "title": "조인 패턴",
         "fileName": "P03.조인-패턴.yaml",
         "sourcePath": "assets/raw/syntax/sql/P03.조인-패턴.yaml",
         "language": "sql",
@@ -4409,7 +4409,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-sql-p04",
-        "title": "P04.구조-트랜잭션-분석",
+        "title": "구조 트랜잭션 분석",
         "fileName": "P04.구조-트랜잭션-분석.yaml",
         "sourcePath": "assets/raw/syntax/sql/P04.구조-트랜잭션-분석.yaml",
         "language": "sql",
@@ -4479,7 +4479,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-typescript-p01",
-        "title": "P01.기본-패턴",
+        "title": "기본 패턴",
         "fileName": "P01.기본-패턴.yaml",
         "sourcePath": "assets/raw/syntax/typescript/P01.기본-패턴.yaml",
         "language": "typescript",
@@ -4548,7 +4548,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-typescript-p02",
-        "title": "P02.실무-패턴",
+        "title": "실무 패턴",
         "fileName": "P02.실무-패턴.yaml",
         "sourcePath": "assets/raw/syntax/typescript/P02.실무-패턴.yaml",
         "language": "typescript",
@@ -4617,7 +4617,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-typescript-p03",
-        "title": "P03.유틸-API-패턴",
+        "title": "유틸 API 패턴",
         "fileName": "P03.유틸-API-패턴.yaml",
         "sourcePath": "assets/raw/syntax/typescript/P03.유틸-API-패턴.yaml",
         "language": "typescript",
@@ -4686,7 +4686,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-typescript-p04",
-        "title": "P04.타입-심화",
+        "title": "타입 심화",
         "fileName": "P04.타입-심화.yaml",
         "sourcePath": "assets/raw/syntax/typescript/P04.타입-심화.yaml",
         "language": "typescript",
@@ -4750,7 +4750,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-vscode-p01",
-        "title": "P01.참조-검색",
+        "title": "참조 검색",
         "fileName": "P01.참조-검색.yaml",
         "sourcePath": "assets/raw/syntax/vscode/P01.참조-검색.yaml",
         "language": "shell",
@@ -4826,7 +4826,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-yaml-p01",
-        "title": "P01.기본-문법",
+        "title": "기본 문법",
         "fileName": "P01.기본-문법.yaml",
         "sourcePath": "assets/raw/syntax/yaml/P01.기본-문법.yaml",
         "language": "shell",
@@ -4871,7 +4871,7 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         "id": "language-yaml-p02",
-        "title": "P02.실무-패턴",
+        "title": "실무 패턴",
         "fileName": "P02.실무-패턴.yaml",
         "sourcePath": "assets/raw/syntax/yaml/P02.실무-패턴.yaml",
         "language": "shell",
@@ -4905,7 +4905,7 @@ export const languageTracks: LanguageTrack[] = [
     "lessons": [
       {
         "id": "language-yup-p01",
-        "title": "P01.기본-패턴",
+        "title": "기본 패턴",
         "fileName": "P01.기본-패턴.yaml",
         "sourcePath": "assets/raw/syntax/yup/P01.기본-패턴.yaml",
         "language": "typescript",

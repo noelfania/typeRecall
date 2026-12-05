@@ -73,6 +73,23 @@ test.describe("아키텍처 판단 훈련", () => {
     await expect(tocLinks.first()).toHaveClass(/isActive/);
   });
 
+  test("계층 노트는 계층도와 오가는 데이터를 그린다", async ({ page }) => {
+    await page.getByRole("tab", { name: "노트" }).click();
+    await page
+      .getByRole("navigation", { name: "노트·파일 선택" })
+      .getByRole("button", { name: /스프링 부트 계층/ })
+      .click();
+
+    const diagram = page.locator(".noteCard.isActive [data-testid='layer-diagram']");
+    await expect(diagram).toBeVisible();
+    await expect(diagram.locator(".layerBox")).toHaveCount(5);
+    await expect(diagram.locator(".layerLink")).toHaveCount(4);
+    // DTO는 Controller↔Service 사이, Entity는 그 아래
+    await expect(diagram.locator(".layerZone-dto.layerLink")).toContainText("CreateUserRequest");
+    await expect(diagram.locator(".layerZone-entity.layerLink")).toContainText("User");
+    await page.screenshot({ path: "test-results/spring-layers.png", fullPage: false });
+  });
+
   test("노트의 마크다운과 범위를 렌더링한다", async ({ page }) => {
     await page.getByRole("tab", { name: "노트" }).click();
     await page

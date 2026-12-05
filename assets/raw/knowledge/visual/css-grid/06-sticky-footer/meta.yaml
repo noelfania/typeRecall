@@ -28,8 +28,6 @@ explanation:
     
     - `auto` — 콘텐츠 높이만큼만
     - `1fr` — 남은 공간을 흡수
-    
-    figcaption: 「콘텐츠가 부족하면 어색한 모습…」→「Grid로 화면 높이를 최소한 유지」
 
 typingUnits:
   - id: unit-caption-1

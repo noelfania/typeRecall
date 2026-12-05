@@ -2,7 +2,7 @@ id: knowledge-notes-rest-patterns
 category: knowledge
 kind: note
 topic: rest
-title: REST 통신 필수 패턴 (고빈도만)
+title: REST 통신 필수 패턴
 source:
   origin: chat-raw REST 공부방 2026-07-18
   note: 특수 케이스 제외. 용어 카드는 terms/rest-terms.yaml. 아래는 실무 흐름·Express 예시 참고.

@@ -18,10 +18,6 @@ export const noteTracks: NoteTrack[] = [
             "blocks": [
               {
                 "type": "prose",
-                "text": "✅ BFF vs API Gateway vs Nested Query vs Schema Federation\n✅ 언제 쓰고 / 어디 두지 / 화면 설계와 어떻게 맞는지\n❌ CQRS·Saga·자격증 전 범위"
-              },
-              {
-                "type": "prose",
                 "text": "화면 명세가 갈라지면 **BFF**, 횡단(인증·라우팅·제한)은 **API Gateway**,\n한 백엔드 안에서 연관을 묶으면 **Nested Query**,\n팀·스키마가 갈라진 그래프를 합치면 **Schema Federation**."
               }
             ],
@@ -52,21 +48,21 @@ export const noteTracks: NoteTrack[] = [
                 "trackId": "notes-architecture",
                 "lessonId": "knowledge-notes-architecture-scenarios",
                 "partId": "knowledge-notes-architecture-scenarios__개요",
-                "title": "아키텍처 판단 시나리오 (고빈도만)"
+                "title": "아키텍처 판단 시나리오"
               },
               {
                 "kind": "note",
                 "trackId": "notes-architecture",
                 "lessonId": "knowledge-notes-project-structure",
                 "partId": "knowledge-notes-project-structure__개요",
-                "title": "백엔드·프론트엔드 프로젝트 폴더 구조 (고빈도만)"
+                "title": "백엔드·프론트엔드 프로젝트 폴더 구조"
               },
               {
                 "kind": "note",
                 "trackId": "notes-frontend",
                 "lessonId": "knowledge-notes-frontend-design-process",
                 "partId": "knowledge-notes-frontend-design-process__개요",
-                "title": "프론트엔드 화면 상세설계 방식 (고빈도만)"
+                "title": "프론트엔드 화면 상세설계 방식"
               },
               {
                 "kind": "lexicon",
@@ -153,7 +149,7 @@ export const noteTracks: NoteTrack[] = [
       },
       {
         "id": "knowledge-notes-architecture-scenarios",
-        "title": "아키텍처 판단 시나리오 (고빈도만)",
+        "title": "아키텍처 판단 시나리오",
         "fileName": "architecture-scenarios.yaml",
         "sourcePath": "assets/raw/knowledge/notes/architecture-scenarios.yaml",
         "parts": [
@@ -161,10 +157,6 @@ export const noteTracks: NoteTrack[] = [
             "id": "knowledge-notes-architecture-scenarios__개요",
             "title": "개요",
             "blocks": [
-              {
-                "type": "prose",
-                "text": "✅ 화면·업무 증상 → 후보 패턴 비교 → 기본안·whenAvoid\n✅ BFF·Gateway·Nested Query·배포 단위·Headless·Federation\n❌ 자격증 전 범위, Saga 등 시나리오 미작성 패턴\n참고: CQRS·N+1 등은 terms 카드만. 비교 표는 architecture-boundary-map.yaml."
-              },
               {
                 "type": "prose",
                 "text": "정답 암기가 아니다. 후보를 고른 뒤 기본안·탈락 조건과 맞춰 본다."
@@ -420,7 +412,7 @@ export const noteTracks: NoteTrack[] = [
       },
       {
         "id": "knowledge-notes-project-structure",
-        "title": "백엔드·프론트엔드 프로젝트 폴더 구조 (고빈도만)",
+        "title": "백엔드·프론트엔드 프로젝트 폴더 구조",
         "fileName": "project-structure.yaml",
         "sourcePath": "assets/raw/knowledge/notes/project-structure.yaml",
         "parts": [
@@ -430,11 +422,16 @@ export const noteTracks: NoteTrack[] = [
             "blocks": [
               {
                 "type": "prose",
-                "text": "✅ feature 단위 폴더 (user / order / payment)\n✅ BE: controller · service · repository · dto · entity\n✅ FE: api · hooks · components · types\n❌ 프레임워크별 세부 컨벤션, monorepo 도구, 희귀 아키텍처"
-              },
-              {
-                "type": "prose",
                 "text": "도메인(기능)별로 폴더를 먼저 나누면 관련 코드가 한곳에 모인다.\n각 feature 안에서는 역할(요청 처리 / 비즈니스 / 저장 / 전송 형태)을 계층으로 분리한다."
+              }
+            ],
+            "relatedLinks": [
+              {
+                "kind": "note",
+                "trackId": "notes-architecture",
+                "lessonId": "knowledge-notes-spring-boot-layers",
+                "partId": "knowledge-notes-spring-boot-layers__한-장-그림",
+                "title": "스프링 부트 계층 (Controller · Service · Repository · Entity)"
               }
             ]
           },
@@ -528,6 +525,272 @@ export const noteTracks: NoteTrack[] = [
             ]
           }
         ]
+      },
+      {
+        "id": "knowledge-notes-spring-boot-layers",
+        "title": "스프링 부트 계층 (Controller · Service · Repository · Entity)",
+        "fileName": "spring-boot-layers.yaml",
+        "sourcePath": "assets/raw/knowledge/notes/spring-boot-layers.yaml",
+        "parts": [
+          {
+            "id": "knowledge-notes-spring-boot-layers__한-장-그림",
+            "title": "한 장 그림",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "요청은 위에서 아래로 내려가고, 응답은 같은 길로 올라온다.\n**선 색이 바뀌는 곳이 변환하는 곳**이다. Controller는 JSON↔DTO, Service는 DTO↔Entity를 바꾼다."
+              },
+              {
+                "type": "layers",
+                "layers": [
+                  {
+                    "name": "Client",
+                    "label": "브라우저 · 앱",
+                    "role": "HTTP 요청을 보내고 JSON 응답을 받는다",
+                    "code": "POST /api/users  {\"name\": \"kim\", \"email\": \"kim@a.com\"}",
+                    "outside": true
+                  },
+                  {
+                    "name": "Controller",
+                    "label": "입출력 창구",
+                    "role": "URL을 메서드에 연결하고 JSON을 DTO로 바꾼다. 입력 형식 검증(@Valid)까지만, 업무 판단은 Service에 맡긴다",
+                    "code": "create(@Valid @RequestBody CreateUserRequest request)"
+                  },
+                  {
+                    "name": "Service",
+                    "label": "업무 규칙 · 트랜잭션",
+                    "role": "규칙을 검사하고 Repository를 조합한다. DTO를 Entity로, Entity를 DTO로 바꾼다. @Transactional 경계",
+                    "code": "userRepository.save(new User(request.name(), request.email()))"
+                  },
+                  {
+                    "name": "Repository",
+                    "label": "DB 접근",
+                    "role": "저장 · 조회만 한다. 메서드 이름(findByEmail)으로 쿼리가 만들어진다",
+                    "code": "interface UserRepository extends JpaRepository<User, Long>"
+                  },
+                  {
+                    "name": "Database",
+                    "label": "users 테이블",
+                    "role": "Entity 필드 하나 = 컬럼 하나",
+                    "code": "users (id, name, email)",
+                    "outside": true
+                  }
+                ],
+                "links": [
+                  {
+                    "down": "JSON 본문",
+                    "up": "201 Created + JSON",
+                    "zone": "http"
+                  },
+                  {
+                    "down": "CreateUserRequest",
+                    "up": "UserResponse",
+                    "zone": "dto"
+                  },
+                  {
+                    "down": "User (id 없음)",
+                    "up": "User (id 채워짐)",
+                    "zone": "entity"
+                  },
+                  {
+                    "down": "INSERT INTO users",
+                    "up": "생성된 행",
+                    "zone": "sql"
+                  }
+                ]
+              },
+              {
+                "type": "prose",
+                "text": "- **파란 선(DTO)** 은 Controller와 Service 사이에만 있다. API가 약속한 모양이다\n- **초록 선(Entity)** 은 Service 아래에만 있다. Controller까지 올라오지 않는다\n- Entity는 계층이 아니다. Service와 Repository 사이를 오가는 **데이터**다"
+              }
+            ],
+            "relatedLinks": [
+              {
+                "kind": "note",
+                "trackId": "notes-architecture",
+                "lessonId": "knowledge-notes-project-structure",
+                "partId": "knowledge-notes-project-structure__개요",
+                "title": "백엔드·프론트엔드 프로젝트 폴더 구조"
+              },
+              {
+                "kind": "note",
+                "trackId": "notes-rest",
+                "lessonId": "knowledge-notes-rest-patterns",
+                "partId": "knowledge-notes-rest-patterns__패턴1-로그인-요청",
+                "title": "REST 통신 필수 패턴"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-architecture",
+                "lessonId": "knowledge-terms-architecture",
+                "partId": "arch-layered",
+                "title": "계층형 아키텍처"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-architecture",
+                "lessonId": "knowledge-terms-architecture",
+                "partId": "arch-controller",
+                "title": "컨트롤러"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-architecture",
+                "lessonId": "knowledge-terms-architecture",
+                "partId": "arch-service",
+                "title": "서비스"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-architecture",
+                "lessonId": "knowledge-terms-architecture",
+                "partId": "arch-repository",
+                "title": "리포지토리"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-architecture",
+                "lessonId": "knowledge-terms-architecture",
+                "partId": "arch-dto",
+                "title": "전송 객체"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-architecture",
+                "lessonId": "knowledge-terms-architecture",
+                "partId": "arch-entity",
+                "title": "엔티티"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-architecture",
+                "lessonId": "knowledge-terms-architecture",
+                "partId": "arch-mapper",
+                "title": "매퍼"
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-spring-boot-layers__계층마다-하는-일-하지-않는-일",
+            "title": "계층마다 하는 일 · 하지 않는 일",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [
+                  "계층",
+                  "하는 일",
+                  "하지 않는 일",
+                  "붙는 어노테이션"
+                ],
+                "rows": [
+                  [
+                    "Controller",
+                    "URL 매핑, JSON↔DTO, 입력 형식 검증, 상태 코드 결정",
+                    "업무 규칙 판단, Repository 직접 호출",
+                    "`@RestController` `@GetMapping` `@Valid`"
+                  ],
+                  [
+                    "Service",
+                    "업무 규칙, 여러 Repository 조합, DTO↔Entity 변환, 트랜잭션",
+                    "HTTP 다루기(요청 객체·상태 코드)",
+                    "`@Service` `@Transactional`"
+                  ],
+                  [
+                    "Repository",
+                    "저장 · 조회 · 삭제",
+                    "업무 규칙, 다른 Repository 호출",
+                    "`JpaRepository` 상속 (구현 클래스 없음)"
+                  ],
+                  [
+                    "Entity",
+                    "테이블 구조 표현, 자기 값을 바꾸는 메서드(`rename`)",
+                    "API 응답으로 그대로 나가기",
+                    "`@Entity` `@Id` `@Column`"
+                  ],
+                  [
+                    "DTO",
+                    "계층 사이 전달 모양 고정",
+                    "저장 · 업무 로직",
+                    "`record` + 검증 어노테이션"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-spring-boot-layers__요청-한-번-따라가기",
+            "title": "요청 한 번 따라가기",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "`POST /api/users` 로 사용자를 만드는 요청이 지나가는 순서다. 번호가 그림의 위→아래→위 순서다."
+              },
+              {
+                "type": "pre",
+                "text": "// ① Controller — JSON을 DTO로 받고, 결과 DTO를 201로 돌려준다\n@PostMapping\npublic ResponseEntity<UserResponse> create(@Valid @RequestBody CreateUserRequest request) {\n    UserResponse user = userService.create(request);              // ② Service에 맡김\n    return ResponseEntity.created(URI.create(\"/api/users/\" + user.id())).body(user); // ⑦ 201 + JSON\n}\n\n// ③ Service — 트랜잭션 안에서 규칙 검사 후 Entity로 바꿔 저장\n@Transactional\npublic UserResponse create(CreateUserRequest request) {\n    if (userRepository.existsByEmail(request.email())) {         // 업무 규칙\n        throw new DuplicateEmailException(request.email());       // → 예외 흐름(아래)\n    }\n    User saved = userRepository.save(new User(request.name(), request.email())); // ④ DTO → Entity, ⑤ INSERT\n    return UserResponse.from(saved);                              // ⑥ Entity → DTO (트랜잭션 안에서)\n}\n\n// ⑤ Repository — 구현 없이 인터페이스만\npublic interface UserRepository extends JpaRepository<User, Long> {\n    boolean existsByEmail(String email);                          // 이름으로 쿼리 생성\n}"
+              },
+              {
+                "type": "prose",
+                "text": "**예외가 나면** 같은 길을 거슬러 올라가지 않고 `@RestControllerAdvice` 가 가로채 상태 코드로 바꾼다.\nService → (예외) → ExceptionHandler → `409 Conflict` + 에러 JSON. Controller에 try/catch를 쓰지 않는다."
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-spring-boot-layers__데이터-모양-세-가지",
+            "title": "데이터 모양 세 가지",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [
+                  "모양",
+                  "예",
+                  "만드는 곳",
+                  "어디까지 가나"
+                ],
+                "rows": [
+                  [
+                    "JSON",
+                    "`{\"name\": \"kim\"}`",
+                    "Client · 스프링이 자동 변환",
+                    "Client ↔ Controller"
+                  ],
+                  [
+                    "DTO",
+                    "`CreateUserRequest`, `UserResponse`",
+                    "Controller(요청) · Service(응답)",
+                    "Controller ↔ Service"
+                  ],
+                  [
+                    "Entity",
+                    "`User`",
+                    "Service · Repository",
+                    "Service ↔ Repository ↔ DB"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-spring-boot-layers__왜-entity를-controller-밖으로-내보내지-않나",
+            "title": "왜 Entity를 Controller 밖으로 내보내지 않나",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "- **필요 없는 필드 노출**: `password`, 내부 상태 컬럼이 응답에 그대로 실린다. 응답 DTO에는 보여 줄 필드만 둔다\n- **순환 참조**: 양방향 연관(`User ↔ Order`)을 JSON으로 바꾸면 서로를 끝없이 따라가 `StackOverflowError`가 난다\n- **강한 결합**: 컬럼 이름을 바꾸면 API 응답이 깨지고, API 요구로 Entity 구조를 바꾸게 된다. DTO가 사이에서 충격을 흡수한다\n- **지연 로딩 예외**: 트랜잭션이 끝난 뒤 `user.getOrders()`를 읽으면 `LazyInitializationException`. 스프링 부트 기본값(`spring.jpa.open-in-view=true`)은 이를 숨겨 주지만 DB 연결을 응답 끝까지 잡고 있어 끄는 것을 권장한다. 그래서 DTO 변환은 **Service의 트랜잭션 안에서** 끝낸다"
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-spring-boot-layers__자가-점검",
+            "title": "자가 점검",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "- Controller에 `if`로 업무 규칙을 판단하는 코드가 있지 않은가? → Service로\n- Controller 메서드가 `User`(Entity)를 반환하지 않는가? → `UserResponse`로\n- Service가 `HttpServletRequest`나 `ResponseEntity`를 다루지 않는가? → Controller로\n- 저장 후 다시 조회하는 로직이 Controller에 흩어져 있지 않은가? → 한 Service 메서드 + `@Transactional`\n- 예외를 Controller마다 try/catch 하지 않는가? → `@RestControllerAdvice` 한 곳"
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -538,7 +801,7 @@ export const noteTracks: NoteTrack[] = [
     "lessons": [
       {
         "id": "knowledge-notes-frontend-design-process",
-        "title": "프론트엔드 화면 상세설계 방식 (고빈도만)",
+        "title": "프론트엔드 화면 상세설계 방식",
         "fileName": "frontend-design-process.yaml",
         "sourcePath": "assets/raw/knowledge/notes/frontend-design-process.yaml",
         "parts": [
@@ -546,10 +809,6 @@ export const noteTracks: NoteTrack[] = [
             "id": "knowledge-notes-frontend-design-process__개요",
             "title": "개요",
             "blocks": [
-              {
-                "type": "prose",
-                "text": "✅ 4레이어(UX/Figma, API 명세, 프론트 기술설계, Design System)\n✅ 화면 상세설계서에 넣을 개요·API·상태·validation·예외\n✅ 서버 상태 vs 클라이언트 상태, Empty/Loading, 코드 분할\n❌ 특정 회사 내부 툴명, 희귀 패턴, 프레임워크 전용 API 나열"
-              },
               {
                 "type": "prose",
                 "text": "유수 대기업 프론트엔드에서는 두꺼운 화면 상세설계서 한 장보다\nFigma + API Schema(OpenAPI) + 구현 코드 + PR 리뷰가 곧 설계다.\n문서는 의사결정·예외·권한처럼 코드만으로는 안 보이는 합의를 짧게 남긴다."
@@ -1376,20 +1635,10 @@ export const noteTracks: NoteTrack[] = [
     "lessons": [
       {
         "id": "knowledge-notes-rest-patterns",
-        "title": "REST 통신 필수 패턴 (고빈도만)",
+        "title": "REST 통신 필수 패턴",
         "fileName": "rest-patterns.yaml",
         "sourcePath": "assets/raw/knowledge/notes/rest-patterns.yaml",
         "parts": [
-          {
-            "id": "knowledge-notes-rest-patterns__범위",
-            "title": "범위",
-            "blocks": [
-              {
-                "type": "prose",
-                "text": "✅ GET/POST/PUT/PATCH/DELETE, 200·201·400·401·403·404·500\n✅ Header: Content-Type, Authorization, Accept, Cookie\n✅ Body: application/json, form-urlencoded, multipart/form-data\n✅ cookie / localStorage / sessionStorage, Session, JWT Bearer\n✅ CORS, Same-Origin, Preflight(OPTIONS), Allow-Origin\n❌ 난해한 캐시 헤더 조합, 희귀 상태 코드, 특수 프록시 설정"
-              }
-            ]
-          },
           {
             "id": "knowledge-notes-rest-patterns__패턴1-로그인-요청",
             "title": "패턴1 - 로그인 요청",

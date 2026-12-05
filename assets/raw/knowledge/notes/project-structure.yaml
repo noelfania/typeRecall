@@ -2,7 +2,7 @@ id: knowledge-notes-project-structure
 category: knowledge
 kind: note
 topic: architecture
-title: 백엔드·프론트엔드 프로젝트 폴더 구조 (고빈도만)
+title: 백엔드·프론트엔드 프로젝트 폴더 구조
 source:
   origin: chat-raw 프로젝트 폴더 구조 2026-07-18
   note: |
@@ -13,6 +13,8 @@ scope: |
   ✅ BE: controller · service · repository · dto · entity
   ✅ FE: api · hooks · components · types
   ❌ 프레임워크별 세부 컨벤션, monorepo 도구, 희귀 아키텍처
+relatedNoteIds:
+  - knowledge-notes-spring-boot-layers
 
 # 핵심: 기능[Feature]으로 묶고, 그 안에서 계층[Layer]을 나눈다
 idea: |

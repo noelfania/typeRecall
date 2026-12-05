@@ -26,7 +26,8 @@ test.describe("개발 예문 타이핑 연습", () => {
     ).toBeAttached();
     await expect(page.getByLabel("문서 탐색")).toBeVisible();
     await expect(page.getByLabel("현재 레슨 파트")).toBeVisible();
-    await expect(page.getByLabel("원문")).toBeVisible();
+    // 처음 방문하면 CSS Grid 미리보기 카드부터 시작한다
+    await expect(page.getByLabel("시각 참고")).toBeVisible();
     await expect(page.locator(".typingCard.isActive")).toBeVisible();
     await expect(page.getByLabel("정확도")).toContainText(/\d+\/\d+/);
     await expect(page.getByRole("button", { name: "다시 시작" })).toBeVisible();
@@ -50,7 +51,6 @@ test.describe("개발 예문 타이핑 연습", () => {
       ".typingCard.isActive",
       ".btnPrimary",
       ".btnGhost",
-      ".controlBarInner",
     ]);
 
     for (const item of radii) {
@@ -131,8 +131,10 @@ test.describe("개발 예문 타이핑 연습", () => {
 
     await expect(page.getByRole("tab", { name: "언어" })).toBeVisible();
     await expect(page.getByRole("tab", { name: "용어" })).toBeVisible();
-    await expect(page.getByLabel("원문")).toBeVisible();
+    // 처음 방문하면 CSS Grid 미리보기 카드부터 시작한다
+    await expect(page.getByLabel("시각 참고")).toBeVisible();
 
+    const languagePart = await page.locator(".typingCard.isActive").getAttribute("data-part-id");
     await page.getByRole("tab", { name: "용어" }).click();
     await expect(
       page.getByRole("heading", { name: "실무 용어 타이핑 연습" }),
@@ -141,6 +143,11 @@ test.describe("개발 예문 타이핑 연습", () => {
     await expect(page.locator(".lexiconCard.isActive")).toBeVisible();
     await expect(page.locator(".lexiconCard.isActive .lexiconPrompt")).toBeVisible();
     await expect(page.locator(".lexiconCard.isActive .lexiconExample")).toBeVisible();
+
+    // 언어 탭으로 돌아오면 보던 파트로 돌아온다
+    await page.getByRole("tab", { name: "언어" }).click();
+    await expect(page.locator(".typingCard.isActive")).toHaveAttribute("data-part-id", languagePart ?? "");
+    await page.getByRole("tab", { name: "용어" }).click();
 
     await page.screenshot({
       path: testInfo.outputPath("lexicon-tab-light.png"),
@@ -155,7 +162,7 @@ test.describe("개발 예문 타이핑 연습", () => {
     await page.getByRole("tab", { name: "언어" }).click();
     await page
       .getByRole("navigation", { name: "언어·파일 선택" })
-      .getByRole("button", { name: "Grid", exact: true })
+      .getByRole("button", { name: "Grid 레이아웃 실전", exact: true })
       .click();
 
     await expect(page.getByLabel("시각 참고")).toBeVisible();
@@ -174,6 +181,13 @@ test.describe("개발 예문 타이핑 연습", () => {
 
     await expect(page.locator(".visualCard.isActive .visualCaption")).toBeVisible();
     await expect(page.locator(".visualCard.isActive .visualCode")).toBeVisible();
+
+    // 긴 설명은 접혀 있어 치는 코드가 미리보기 바로 아래에 온다. 펼치면 `코드`가 서식으로 보인다
+    const more = page.locator(".visualCard.isActive .visualMore");
+    await expect(more).not.toHaveAttribute("open", "");
+    await more.locator("summary").click();
+    await expect(more.locator(".visualExplanation code").first()).toBeVisible();
+    await expect(more).not.toContainText("figcaption");
 
     // 섹션 제목은 왼쪽 네비가 아니라 오른쪽 TOC에 있다
     await expect(
