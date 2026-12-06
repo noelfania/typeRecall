@@ -390,7 +390,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"ruler\">160px</div>\n<div class=\"box\">width: 160px</div>\n",
               "baseCss": ".ruler { width: 160px; border-bottom: 2px solid #ef4444; color: #ef4444; font-size: 11px; margin-bottom: 6px; }\n.box { width: 160px; padding: 16px; border: 6px solid #93c5fd; background: #eff6ff; }\n",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           },
           {
@@ -402,7 +403,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"page\">\n  <span class=\"chip\">강조</span>\n  <span class=\"chip\">강조</span>\n</div>\n",
               "baseCss": ".page { display: flex; gap: var(--gap-size, 2px); padding: 12px; background: var(--bg-color, #ffffff); border: 1px solid #e5e7eb; }\n.chip { padding: 6px 10px; border-radius: 6px; color: #ffffff; background: var(--accent-color, #9ca3af); }\n",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           },
           {
@@ -414,7 +416,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
               "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           },
           {
@@ -426,7 +429,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
               "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           },
           {
@@ -438,7 +442,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
               "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}\n.page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           },
           {
@@ -450,7 +455,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
               "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}\n.page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}\n.card-grid {\n  width: min(900px, 100%);\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: var(--gap-size);\n}",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           },
           {
@@ -462,7 +468,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
               "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}\n.page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}\n.card-grid {\n  width: min(900px, 100%);\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: var(--gap-size);\n}\n.card-item {\n  background: #ffffff;\n  border: 1px solid #dbe3f0;\n  border-radius: 16px;\n  padding: 20px;\n  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);\n}",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           },
           {
@@ -474,7 +481,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
               "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}\n.page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}\n.card-grid {\n  width: min(900px, 100%);\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: var(--gap-size);\n}\n.card-item {\n  background: #ffffff;\n  border: 1px solid #dbe3f0;\n  border-radius: 16px;\n  padding: 20px;\n  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);\n}\n.card-item.is-active {\n  border-color: var(--accent-color);\n  transform: translateY(-4px);\n}",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           },
           {
@@ -486,7 +494,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
               "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}\n.page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}\n.card-grid {\n  width: min(900px, 100%);\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: var(--gap-size);\n}\n.card-item {\n  background: #ffffff;\n  border: 1px solid #dbe3f0;\n  border-radius: 16px;\n  padding: 20px;\n  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);\n}\n.card-item.is-active {\n  border-color: var(--accent-color);\n  transform: translateY(-4px);\n}\n.primary-button:hover {\n  opacity: 0.9;\n}\n\n.primary-button:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           },
           {
@@ -498,7 +507,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
               "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}\n.page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}\n.card-grid {\n  width: min(900px, 100%);\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: var(--gap-size);\n}\n.card-item {\n  background: #ffffff;\n  border: 1px solid #dbe3f0;\n  border-radius: 16px;\n  padding: 20px;\n  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);\n}\n.card-item.is-active {\n  border-color: var(--accent-color);\n  transform: translateY(-4px);\n}\n.primary-button:hover {\n  opacity: 0.9;\n}\n\n.primary-button:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n.badge-text::before {\n  content: \"#\";\n  margin-right: 4px;\n  color: var(--accent-color);\n}",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           }
         ]
@@ -519,7 +529,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<p class=\"text-left\">왼쪽 정렬</p>\n<p class=\"text-center\">가운데 정렬</p>\n<p class=\"text-right\">오른쪽 정렬</p>\n",
               "baseCss": "p { margin: 4px 0; padding: 4px; background: #f1f5f9; }\n",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           },
           {
@@ -531,7 +542,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"row-parent\">\n  <div class=\"box\">A</div>\n  <div class=\"box tall\">B</div>\n  <div class=\"box\">C</div>\n</div>\n",
               "baseCss": ".row-parent { border: 1px dashed #94a3b8; padding: 6px; }\n.box { padding: 8px 14px; border-radius: 6px; background: #bfdbfe; }\n.box.tall { padding-block: 24px; }\n",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           },
           {
@@ -543,7 +555,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"center-parent\">\n  <div class=\"box\">가운데</div>\n</div>\n",
               "baseCss": ".center-parent { border: 1px dashed #94a3b8; }\n.box { padding: 8px 14px; border-radius: 6px; background: #bfdbfe; }\n",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           },
           {
@@ -555,7 +568,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"column-parent\">\n  <div class=\"box\">A</div>\n  <div class=\"box\">B (내용이 조금 김)</div>\n  <div class=\"box\">C</div>\n</div>\n",
               "baseCss": ".column-parent { border: 1px dashed #94a3b8; padding: 6px; min-height: 180px; }\n.box { padding: 8px 14px; border-radius: 6px; background: #bfdbfe; }\n",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           },
           {
@@ -567,7 +581,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"grid-parent\">\n  <div class=\"box\">1</div><div class=\"box\">2</div><div class=\"box\">3</div>\n  <div class=\"box\">4</div><div class=\"box\">5</div>\n</div>\n",
               "baseCss": ".grid-parent { border: 1px dashed #94a3b8; padding: 6px; }\n.box { padding: 8px 14px; border-radius: 6px; background: #bfdbfe; text-align: center; }\n",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           },
           {
@@ -579,7 +594,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"grid-center\">\n  <div class=\"box\">가운데</div>\n</div>\n",
               "baseCss": ".grid-center { border: 1px dashed #94a3b8; }\n.box { padding: 8px 14px; border-radius: 6px; background: #bfdbfe; }\n",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           },
           {
@@ -606,7 +622,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"card\">\n  카드 본문\n  <span class=\"card__badge\">NEW</span>\n</div>\n",
               "baseCss": ".card { margin-top: 8px; padding: 24px 16px; border: 1px solid #cbd5e1; border-radius: 8px; }\n.card__badge { padding: 2px 8px; border-radius: 999px; background: #ef4444; color: #fff; font-size: 12px; }\n",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           },
           {
@@ -618,7 +635,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"scroller\">\n  <div class=\"header\">헤더 (안쪽을 스크롤해 보세요)</div>\n  <p>본문 1</p><p>본문 2</p><p>본문 3</p><p>본문 4</p>\n  <p>본문 5</p><p>본문 6</p><p>본문 7</p><p>본문 8</p>\n</div>\n",
               "baseCss": ".scroller { height: 150px; overflow: auto; border: 1px dashed #94a3b8; }\n.header { padding: 8px; background: #bfdbfe; }\np { margin: 0; padding: 8px; }\n",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           },
           {
@@ -630,7 +648,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<button class=\"button\">마우스를 올려 보세요</button>\n",
               "baseCss": ".button { padding: 8px 16px; border: 0; border-radius: 6px; background-color: #2563eb; color: #fff; }\n",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           },
           {
@@ -642,7 +661,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"panel\">\n  <p>줄 1</p><p>줄 2</p><p>줄 3</p><p>줄 4</p><p>줄 5</p>\n  <p>줄 6</p><p>줄 7</p><p>줄 8</p><p>줄 9</p><p>줄 10</p>\n</div>\n",
               "baseCss": ".panel { border: 1px dashed #94a3b8; }\np { margin: 0; padding: 4px 8px; }\n",
               "wrap": "",
-              "resizable": false
+              "resizable": false,
+              "htmlOpen": false
             }
           },
           {
@@ -654,7 +674,8 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<p class=\"title\">아주 긴 상품 제목이 한 줄을 넘어가면 말줄임표로 잘립니다</p>\n",
               "baseCss": ".title { max-width: 220px; margin: 0; padding: 4px; border: 1px dashed #94a3b8; }\n",
               "wrap": "",
-              "resizable": true
+              "resizable": true,
+              "htmlOpen": false
             }
           }
         ]

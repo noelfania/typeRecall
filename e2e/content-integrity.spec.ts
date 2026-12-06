@@ -4,6 +4,7 @@ import { languageTracks } from "../src/generated/languageLessons";
 import { lexiconTracks } from "../src/generated/lexiconLessons";
 import { visualTracks } from "../src/generated/visualLessons";
 import { annotateCode } from "../src/lib/codeAnnotations";
+import { openTagLines } from "../src/lib/htmlSource";
 import { typingTarget } from "./helpers";
 
 const KEYBOARD_ONLY =
@@ -234,4 +235,28 @@ test.describe("콘텐츠 무결성", () => {
   test("CSS 주석은 입력 대상에서 빠진다", () => {
     expect(typingTarget("/* 설명 */\na { color: red; }", "css")).toBe("a{color:red;}");
   });
+});
+
+// 원문 줄 강조는 "원문 여는 태그 순서 = 브라우저가 만든 요소 순서"일 때만 켜진다.
+// 브라우저가 요소를 끼워 넣는 HTML(tbody 등)이 들어오면 그 레슨만 강조가 꺼지므로 여기서 잡는다
+test("모든 CSS 미리보기 HTML은 원문 태그 순서와 화면 요소 순서가 같다", async ({ page }) => {
+  const previews: { id: string; html: string }[] = [];
+  for (const track of [...visualTracks, ...languageTracks]) {
+    for (const lesson of track.lessons) {
+      for (const part of lesson.parts as { id: string; preview?: { html: string } }[]) {
+        if (part.preview) previews.push({ id: part.id, html: part.preview.html });
+      }
+    }
+  }
+  expect(previews.length).toBeGreaterThan(40);
+  const broken: string[] = [];
+  for (const preview of previews) {
+    const tags = await page.evaluate((html) => {
+      const doc = new DOMParser().parseFromString(`<!DOCTYPE html><html><head></head><body>${html}</body></html>`, "text/html");
+      return [...doc.body.querySelectorAll("*")].map((el) => el.tagName.toLowerCase());
+    }, preview.html);
+    const source = openTagLines(preview.html).map((tag) => tag.tag);
+    if (tags.join(",") !== source.join(",")) broken.push(`${preview.id}: ${source.join(",")} ≠ ${tags.join(",")}`);
+  }
+  expect(broken, broken.join("\n")).toEqual([]);
 });

@@ -128,12 +128,18 @@ function addLine(doc: Document, layer: HTMLElement, styles: Record<string, strin
 
 // —— 셀렉터 일치 ——
 
-/** 셀렉터가 고른 요소에 초록 박스. 쓰다 만 셀렉터(문법 오류)면 null을 돌려 직전 표시를 유지한다 */
-export function drawMatches(doc: Document, selector: string): number | null {
+/** 예제 HTML이 만든 요소 전부 (문서 순서, 오버레이 제외) — 원문 줄과 짝지을 때 쓴다 */
+export function bodyElements(doc: Document): Element[] {
+  if (!doc.body) return [];
+  return [...doc.body.querySelectorAll("*")].filter((el) => !isOverlay(doc, el));
+}
+
+/** 셀렉터가 고른 요소에 초록 박스를 그리고 그 요소들을 돌려준다. 쓰다 만 셀렉터(문법 오류)면 null을 돌려 직전 표시를 유지한다 */
+export function drawMatches(doc: Document, selector: string): Element[] | null {
   const layer = getLayer(doc, "matches");
   if (!selector) {
     layer.replaceChildren();
-    return 0;
+    return [];
   }
   let found: Element[];
   try {
@@ -145,7 +151,7 @@ export function drawMatches(doc: Document, selector: string): number | null {
   for (const el of found) {
     addBox(doc, layer, el, COLORS.match);
   }
-  return found.length;
+  return found;
 }
 
 // —— 변경 감지 ——

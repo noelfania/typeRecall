@@ -167,12 +167,14 @@ ${part.typing}`;
   });
 }
 
-function toPreview(preview) {
+/** htmlOpen: 대상 HTML 원문을 펼친 채로 보여 줄지 — 셀렉터 레슨은 HTML이 곧 주제다 */
+function toPreview(preview, { htmlOpen = false } = {}) {
   return {
     html: String(preview.html ?? ''),
     baseCss: String(preview.baseCss ?? ''),
     wrap: preview.wrap ? String(preview.wrap) : '',
     resizable: Boolean(preview.resizable),
+    htmlOpen,
   };
 }
 
@@ -209,7 +211,7 @@ async function buildVisualTracks() {
         content,
         displayContent: content,
         language: codeUnits[0]?.language ?? (codeContents.length > 0 ? 'css' : 'text'),
-        ...(meta.preview ? { preview: toPreview(meta.preview) } : {}),
+        ...(meta.preview ? { preview: toPreview(meta.preview, { htmlOpen: folderSlug === "css-selector" }) } : {}),
         caption,
         explanation: meta.explanation?.ko ?? '',
         displayCaptions: (meta.typingUnits ?? [])

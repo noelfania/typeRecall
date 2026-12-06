@@ -1,7 +1,9 @@
-import { Show, createEffect, createSignal, on, onCleanup } from "solid-js";
+import { For, Show, createEffect, createSignal, on, onCleanup } from "solid-js";
 import type { CssPreview } from "../data/cssPreviewTypes";
+import { matchedSourceLines, tokenizeHtmlLines } from "../lib/htmlSource";
 import { closeCompleted } from "../lib/liveCss";
 import {
+  bodyElements,
   diffSnapshots,
   drawLayoutGuides,
   drawMatches,
@@ -35,6 +37,8 @@ type FrameProps = {
   selector?: string;
   trackChanges?: boolean;
   onMatchCount?: (count: number) => void;
+  // 고른 요소가 대상 HTML 원문의 몇 번째 줄인지 (짝이 안 맞으면 null)
+  onMatchLines?: (lines: Set<number> | null) => void;
   onChanged?: (count: number) => void;
 };
 
@@ -61,8 +65,11 @@ function PreviewFrame(props: FrameProps) {
     fitHeight();
     drawLayoutGuides(current, props.showGuides);
     if (props.selector !== undefined) {
-      const count = drawMatches(current, props.selector);
-      if (count !== null) props.onMatchCount?.(count);
+      const found = drawMatches(current, props.selector);
+      if (found !== null) {
+        props.onMatchCount?.(found.length);
+        props.onMatchLines?.(matchedSourceLines(props.preview.html, bodyElements(current), found));
+      }
     }
   };
 
@@ -140,6 +147,11 @@ export function CssLivePreview(props: CssLivePreviewProps) {
   const [showGuides, setShowGuides] = createSignal(true);
   const [matchCount, setMatchCount] = createSignal(0);
   const [changedCount, setChangedCount] = createSignal<number | null>(null);
+  const [matchLines, setMatchLines] = createSignal<Set<number> | null>(null);
+  const htmlLines = tokenizeHtmlLines(props.preview.html);
+  // 치는 중인 셀렉터가 있을 때만 원문 줄을 칠한다
+  const isMatchLine = (index: number) =>
+    props.liveCss !== null && !!props.selector && (matchLines()?.has(index) ?? false);
 
   let rootRef: HTMLDivElement | undefined;
   // 슬라이더·체크박스가 포커스를 가져가면 타이핑이 끊긴다 — 조작이 끝나면 앱 입력으로 돌려준다
@@ -162,6 +174,11 @@ export function CssLivePreview(props: CssLivePreviewProps) {
         const target = event.target;
         if (target instanceof HTMLInputElement) {
           returnFocus(target);
+        }
+        // 대상 HTML 접기/펼치기도 포커스를 가져가지 않게
+        const summary = target instanceof Element ? target.closest("summary") : null;
+        if (summary instanceof HTMLElement) {
+          queueMicrotask(() => returnFocus(summary));
         }
       }}
     >
@@ -197,11 +214,27 @@ export function CssLivePreview(props: CssLivePreviewProps) {
               selector={props.selector ?? ""}
               trackChanges
               onMatchCount={setMatchCount}
+              onMatchLines={setMatchLines}
               onChanged={setChangedCount}
             />
           </figure>
         </Show>
       </div>
+      <details class="previewHtml" open={props.preview.htmlOpen} data-testid="preview-html">
+        <summary>대상 HTML</summary>
+        <pre class="previewHtmlCode">
+          <For each={htmlLines}>
+            {(line, index) => (
+              <span
+                class={isMatchLine(index()) ? "previewHtmlLine isMatch" : "previewHtmlLine"}
+                data-match={isMatchLine(index()) ? "true" : undefined}
+              >
+                <For each={line}>{(token) => <span class={`htmlTok-${token.kind}`}>{token.text}</span>}</For>
+              </span>
+            )}
+          </For>
+        </pre>
+      </details>
       <Show when={isLive() && props.lastNote}>
         {(lastNote) => (
           <p class="livePreviewNote" data-testid="preview-note">

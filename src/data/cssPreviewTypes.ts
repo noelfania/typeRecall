@@ -6,4 +6,6 @@ export type CssPreview = {
   wrap: string;
   // 폭 슬라이더 표시 여부 (반응형 예제)
   resizable: boolean;
+  // 대상 HTML 원문을 처음부터 펼쳐 둘지 (셀렉터 레슨)
+  htmlOpen: boolean;
 };

@@ -79,3 +79,36 @@ test.describe("CSS 미리보기 선언 단위 변화", () => {
     });
   }
 });
+
+test.describe("대상 HTML 원문", () => {
+  test("셀렉터 레슨은 원문이 펼쳐져 있고, 치는 셀렉터가 고른 줄이 칠해진다", async ({ page }) => {
+    await openAtPart(page, "css-selector-02-basic-selectors");
+    const panel = page.locator('.visualCard.isActive [data-testid="preview-html"]');
+    await expect(panel).toHaveAttribute("open", "");
+    // id는 #, class는 . 으로 고른다 — 원문에서 이름이 따로 칠해져 있다
+    await expect(panel.locator(".htmlTok-id")).toHaveText('"main"');
+    await expect(panel.locator(".htmlTok-class").first()).toHaveText('"note"');
+
+    await page.keyboard.type("p {");
+    const matched = panel.locator(".previewHtmlLine.isMatch");
+    await expect(matched).toHaveCount(3);
+    for (const line of await matched.allTextContents()) {
+      expect(line.trim().startsWith("<p")).toBe(true);
+    }
+  });
+
+  test("그 밖의 CSS 미리보기는 원문이 접혀 있고, 열어도 타이핑이 이어진다", async ({ page }) => {
+    await openAtPart(page, "language-css-p02-part-1");
+    const panel = page.locator('.typingCard.isActive [data-testid="preview-html"]');
+    await expect(panel).not.toHaveAttribute("open", "");
+    await panel.locator("summary").click();
+    await expect(panel).toHaveAttribute("open", "");
+    await expect(panel.locator(".previewHtmlCode")).toContainText("text-center");
+
+    await page.keyboard.type(".text-left   { text-align: left;");
+    await expect(page.locator('.typingCard.isActive [data-testid="preview-note"]')).toContainText(
+      "text-align: left;",
+    );
+    await expect(panel.locator(".previewHtmlLine.isMatch")).toHaveCount(1);
+  });
+});
