@@ -7,6 +7,14 @@ let mermaidLoad: Promise<Mermaid> | undefined;
 const loadMermaid = () => (mermaidLoad ??= import("mermaid").then((mod) => mod.default));
 
 const FONT = '"Segoe UI", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif';
+// neutral 테마의 마인드맵 가지는 회색 단계라 연한 가지가 거의 안 보인다 — 밝은 카드엔 색 가지를 준다
+const BRANCH_COLORS = ["#bfdbfe", "#bbf7d0", "#fde68a", "#fecaca", "#ddd6fe", "#a5f3fc", "#fed7aa", "#fbcfe8"];
+const LIGHT_BRANCHES = Object.fromEntries(
+  BRANCH_COLORS.flatMap((color, i) => [
+    [`cScale${i}`, color],
+    [`cScaleLabel${i}`, "#27272a"],
+  ]),
+);
 const cache = new Map<string, string>();
 // initialize는 전역 설정이라 테마가 다른 렌더가 섞이지 않게 한 줄로 세운다
 let queue: Promise<unknown> = Promise.resolve();
@@ -23,7 +31,7 @@ export function renderMermaid(code: string, dark: boolean): Promise<string> {
       securityLevel: "strict",
       theme: dark ? "dark" : "neutral",
       fontFamily: FONT,
-      themeVariables: { fontFamily: FONT, fontSize: "14px" },
+      themeVariables: { fontFamily: FONT, fontSize: "14px", ...(dark ? {} : LIGHT_BRANCHES) },
       flowchart: { htmlLabels: false, curve: "basis" },
       sequence: { mirrorActors: false, useMaxWidth: true },
     });

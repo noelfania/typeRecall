@@ -525,6 +525,16 @@ function convertProjectStructure(doc) {
   return parts;
 }
 
+// 랜딩 섹션 역할 묶음을 마인드맵으로 — 데이터(roleGroups)에서 바로 만든다
+function roleGroupsMindmap(roleGroups) {
+  const lines = ['mindmap', '  root((랜딩 섹션 역할))'];
+  for (const group of roleGroups) {
+    lines.push(`    ${group.label}`);
+    for (const item of group.items ?? []) lines.push(`      ${item}`);
+  }
+  return lines.join('\n');
+}
+
 function convertUiTaxonomy(doc) {
   const parts = [];
   for (const [index, group] of (doc.taxonomy ?? []).entries()) {
@@ -541,6 +551,7 @@ function convertUiTaxonomy(doc) {
   }
   if (doc.roleGroups?.length) {
     const blocks = [];
+    pushMermaid(blocks, roleGroupsMindmap(doc.roleGroups));
     for (const group of doc.roleGroups) {
       pushHeading(blocks, `${group.label} (${group.role})`);
       pushList(blocks, group.items);
@@ -726,6 +737,7 @@ function convertArchitectureScenarios(doc) {
         title: scenario.title,
         context: scenario.context,
         symptom: scenario.symptom,
+        ...(trimText(scenario.symptomDiagram) ? { symptomDiagram: trimText(scenario.symptomDiagram) } : {}),
         options: (scenario.options ?? []).map((option) => ({
           id: option.id,
           label: option.label,
@@ -734,6 +746,7 @@ function convertArchitectureScenarios(doc) {
         })),
         defaultPick: scenario.defaultPick,
         rationale: scenario.rationale,
+        ...(trimText(scenario.answerDiagram) ? { answerDiagram: trimText(scenario.answerDiagram) } : {}),
         relatedTermIds: scenario.relatedTermIds ?? [],
       },
     });

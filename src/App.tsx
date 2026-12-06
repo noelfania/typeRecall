@@ -522,6 +522,9 @@ function ScenarioDrillCard(props: ScenarioDrillCardProps) {
         <div class="noteProse">
           <p>{scenario().symptom}</p>
         </div>
+        <Show when={scenario().symptomDiagram}>
+          {(code) => <MermaidDiagram code={code()} dark={props.isActive} />}
+        </Show>
         <h3 class="noteHeading">후보를 고르세요</h3>
         <div class="scenarioOptions" role="group" aria-label="아키텍처 후보">
           <For each={scenario().options}>
@@ -579,6 +582,9 @@ function ScenarioDrillCard(props: ScenarioDrillCardProps) {
               <div class="noteProse">
                 <p>{scenario().rationale}</p>
               </div>
+              <Show when={scenario().answerDiagram}>
+                {(code) => <MermaidDiagram code={code()} dark={props.isActive} />}
+              </Show>
               <Show when={!matchesDefault() && defaultOption()}>
                 {(def) => (
                   <>

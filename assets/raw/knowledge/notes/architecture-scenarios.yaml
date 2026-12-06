@@ -27,6 +27,20 @@ scenarios:
     symptom: |
       FE가 주문 응답의 id로 나머지를 이어 호출해 요청 워터폴[Request Waterfall]이 길다.
       첫 페인트는 빠르지만 하단 영역 Empty→Loading이 계단처럼 이어진다.
+    symptomDiagram: |
+      sequenceDiagram
+        participant F as 프론트(브라우저)
+        participant A as 서비스 API들
+        F->>A: GET /orders/{id}
+        A-->>F: 주문 (id·상태)
+        Note over F: 응답을 받아야 다음 요청
+        F->>A: GET /order-items?orderId
+        A-->>F: 상품 라인
+        F->>A: GET /shipments?orderId
+        A-->>F: 배송지
+        F->>A: GET /payments?orderId
+        A-->>F: 결제수단
+        Note over F: 왕복 4번이 계단처럼 쌓임
     options:
       - id: nested-query
         label: Nested Query
@@ -42,6 +56,24 @@ scenarios:
         whenAvoid: 호출이 서로 의존해 대기 시간이 계단처럼 쌓일 때.
     defaultPick: bff
     rationale: 화면 전용 DTO로 맞추면 BFF가 기본안. 백엔드가 하나면 Nested Query로 같은 효과를 낼 수 있다.
+    answerDiagram: |
+      sequenceDiagram
+        participant F as 프론트(브라우저)
+        participant B as 웹 BFF
+        participant A as 서비스 API들
+        F->>B: GET /screens/order-detail/{id}
+        B->>A: 주문 조회
+        A-->>B: 주문
+        par 서버 안에서 동시에
+          B->>A: 상품 라인
+        and
+          B->>A: 배송지
+        and
+          B->>A: 결제수단
+        end
+        A-->>B: 결과 모음
+        B-->>F: 화면 DTO 한 번에
+        Note over F: 브라우저 왕복은 1번
     relatedTermIds:
       - arch-request-waterfall
       - arch-nested-query
@@ -70,6 +102,16 @@ scenarios:
         whenAvoid: 팀·트래픽 규모가 작아 계층이 운영 부담만 키울 때.
     defaultPick: both
     rationale: Gateway는 횡단, BFF는 화면 조립. 웹/앱 명세가 갈라지면 둘을 나누는 편이 경계가 맑다.
+    answerDiagram: |
+      flowchart LR
+        W[웹] --> G{{API Gateway<br/>인증·라우팅·제한}}
+        A[앱] --> G
+        G --> BW[웹 BFF<br/>리뷰 탭 조립]
+        G --> BA[앱 BFF<br/>하단 시트 조립]
+        BW --> S1[상품 서비스]
+        BW --> S2[리뷰 서비스]
+        BA --> S1
+        BA --> S2
     relatedTermIds:
       - arch-bff
       - arch-api-gateway
@@ -99,6 +141,14 @@ scenarios:
         whenAvoid: 초기 제품에서 네트워크·관측·배포 비용이 기능보다 클 때.
     defaultPick: modular-monolith
     rationale: MVP·단일 OpenAPI 단계에서는 Modular monolith로 경계를 연습하고, 증거가 쌓이면 뺀다.
+    answerDiagram: |
+      flowchart LR
+        C[클라이언트] --> APP
+        subgraph APP[배포 하나 · OpenAPI 하나]
+          U[user 모듈] -->|공개 인터페이스만| O[order 모듈]
+          O -->|공개 인터페이스만| P[payment 모듈]
+        end
+        APP --> DB[(DB · 모듈별 스키마)]
     relatedTermIds:
       - arch-monolith
       - arch-modular-monolith
@@ -128,6 +178,11 @@ scenarios:
         whenAvoid: CMS/콘텐츠 아키텍처 선택과 혼동할 때(다른 층의 문제).
     defaultPick: headless
     rationale: 다중 채널·다중 Figma면 Headless CMS가 기본안. Headless UI는 컴포넌트 층이라 별개다.
+    answerDiagram: |
+      flowchart LR
+        CMS[(Headless CMS<br/>배너·상품 문구)] -->|콘텐츠 API| W[마케팅 랜딩<br/>웹 컴포넌트]
+        CMS -->|콘텐츠 API| A[앱 홈<br/>앱 컴포넌트]
+        CMS -->|콘텐츠 API| K[키오스크<br/>키오스크 UI]
     relatedTermIds:
       - arch-headless
       - dev-extra-headless-ui
@@ -155,6 +210,12 @@ scenarios:
         whenAvoid: 클라이언트가 필드 단위로 그래프를 깊게 골라야 할 때.
     defaultPick: rest-bff
     rationale: 화면 조립이 목표면 REST+BFF가 싸다. Federation은 스키마·팀 분산이 이미 명확할 때.
+    answerDiagram: |
+      flowchart LR
+        F[상품 상세 화면] -->|REST 한 번| B[BFF<br/>화면 조립]
+        B --> P[상품 서비스]
+        B --> S[재고 서비스]
+        B --> R[리뷰 서비스]
     relatedTermIds:
       - arch-schema-federation
       - arch-graphql

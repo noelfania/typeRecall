@@ -52,9 +52,13 @@ export type NoteScenario = {
   title: string;
   context: string;
   symptom: string;
+  /** 증상을 그린 도식 (답을 드러내지 않는다) */
+  symptomDiagram?: string;
   options: ScenarioOption[];
   defaultPick: string;
   rationale: string;
+  /** 기본안 구조 — 고른 뒤에만 보인다 */
+  answerDiagram?: string;
   relatedTermIds: string[];
 };
 

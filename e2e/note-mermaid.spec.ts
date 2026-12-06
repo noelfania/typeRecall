@@ -39,3 +39,31 @@ test.describe("노트 mermaid 도식", () => {
     });
   }
 });
+
+const scenarioParts = noteTracks
+  .flatMap((track) => track.lessons.flatMap((lesson) => lesson.parts))
+  .filter((part) => part.scenario?.symptomDiagram || part.scenario?.answerDiagram);
+
+test("판단 시나리오: 증상 도식은 바로, 기본안 도식은 고른 뒤에만 보인다", async ({ page }) => {
+  expect(scenarioParts.length).toBeGreaterThanOrEqual(5);
+  await page.goto("/");
+  await page.getByRole("tab", { name: "노트" }).click();
+  await page.getByRole("navigation", { name: "노트·파일 선택" }).getByRole("button", { name: /아키텍처 판단 시나리오/ }).click();
+
+  for (const part of scenarioParts) {
+    const card = page.locator(`article[data-part-id="${part.id}"]`);
+    await card.scrollIntoViewIfNeeded();
+    const diagrams = card.locator('[data-testid="mermaid"]');
+    const before = part.scenario!.symptomDiagram ? 1 : 0;
+    await expect(diagrams).toHaveCount(before);
+
+    await card.locator(".scenarioOption").first().click();
+    const after = before + (part.scenario!.answerDiagram ? 1 : 0);
+    await expect(diagrams).toHaveCount(after);
+    for (let i = 0; i < after; i += 1) {
+      await diagrams.nth(i).scrollIntoViewIfNeeded();
+      await expect(diagrams.nth(i)).toHaveAttribute("data-state", "done", { timeout: 15_000 });
+    }
+  }
+  await expect(page.locator(".mermaidError")).toHaveCount(0);
+});

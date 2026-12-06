@@ -189,6 +189,7 @@ export const noteTracks: NoteTrack[] = [
               "title": "클라이언트 워터폴을 서버에서 묶기",
               "context": "주문 상세 화면 설계서에 헤더(주문번호·상태)·상품 라인·배송지·결제수단이 한 뷰로 잡혀 있다.\nOpenAPI에는 GET /orders/{id}, /order-items, /shipments, /payments 가 각각 있고,\nFigma에는 Loading 스켈레톤 후 영역별 순차 채움으로 그려져 있다.\n",
               "symptom": "FE가 주문 응답의 id로 나머지를 이어 호출해 요청 워터폴[Request Waterfall]이 길다.\n첫 페인트는 빠르지만 하단 영역 Empty→Loading이 계단처럼 이어진다.\n",
+              "symptomDiagram": "sequenceDiagram\n  participant F as 프론트(브라우저)\n  participant A as 서비스 API들\n  F->>A: GET /orders/{id}\n  A-->>F: 주문 (id·상태)\n  Note over F: 응답을 받아야 다음 요청\n  F->>A: GET /order-items?orderId\n  A-->>F: 상품 라인\n  F->>A: GET /shipments?orderId\n  A-->>F: 배송지\n  F->>A: GET /payments?orderId\n  A-->>F: 결제수단\n  Note over F: 왕복 4번이 계단처럼 쌓임",
               "options": [
                 {
                   "id": "nested-query",
@@ -211,6 +212,7 @@ export const noteTracks: NoteTrack[] = [
               ],
               "defaultPick": "bff",
               "rationale": "화면 전용 DTO로 맞추면 BFF가 기본안. 백엔드가 하나면 Nested Query로 같은 효과를 낼 수 있다.",
+              "answerDiagram": "sequenceDiagram\n  participant F as 프론트(브라우저)\n  participant B as 웹 BFF\n  participant A as 서비스 API들\n  F->>B: GET /screens/order-detail/{id}\n  B->>A: 주문 조회\n  A-->>B: 주문\n  par 서버 안에서 동시에\n    B->>A: 상품 라인\n  and\n    B->>A: 배송지\n  and\n    B->>A: 결제수단\n  end\n  A-->>B: 결과 모음\n  B-->>F: 화면 DTO 한 번에\n  Note over F: 브라우저 왕복은 1번",
               "relatedTermIds": [
                 "arch-request-waterfall",
                 "arch-nested-query",
@@ -258,6 +260,7 @@ export const noteTracks: NoteTrack[] = [
               ],
               "defaultPick": "both",
               "rationale": "Gateway는 횡단, BFF는 화면 조립. 웹/앱 명세가 갈라지면 둘을 나누는 편이 경계가 맑다.",
+              "answerDiagram": "flowchart LR\n  W[웹] --> G{{API Gateway<br/>인증·라우팅·제한}}\n  A[앱] --> G\n  G --> BW[웹 BFF<br/>리뷰 탭 조립]\n  G --> BA[앱 BFF<br/>하단 시트 조립]\n  BW --> S1[상품 서비스]\n  BW --> S2[리뷰 서비스]\n  BA --> S1\n  BA --> S2",
               "relatedTermIds": [
                 "arch-bff",
                 "arch-api-gateway",
@@ -305,6 +308,7 @@ export const noteTracks: NoteTrack[] = [
               ],
               "defaultPick": "modular-monolith",
               "rationale": "MVP·단일 OpenAPI 단계에서는 Modular monolith로 경계를 연습하고, 증거가 쌓이면 뺀다.",
+              "answerDiagram": "flowchart LR\n  C[클라이언트] --> APP\n  subgraph APP[배포 하나 · OpenAPI 하나]\n    U[user 모듈] -->|공개 인터페이스만| O[order 모듈]\n    O -->|공개 인터페이스만| P[payment 모듈]\n  end\n  APP --> DB[(DB · 모듈별 스키마)]",
               "relatedTermIds": [
                 "arch-monolith",
                 "arch-modular-monolith",
@@ -353,6 +357,7 @@ export const noteTracks: NoteTrack[] = [
               ],
               "defaultPick": "headless",
               "rationale": "다중 채널·다중 Figma면 Headless CMS가 기본안. Headless UI는 컴포넌트 층이라 별개다.",
+              "answerDiagram": "flowchart LR\n  CMS[(Headless CMS<br/>배너·상품 문구)] -->|콘텐츠 API| W[마케팅 랜딩<br/>웹 컴포넌트]\n  CMS -->|콘텐츠 API| A[앱 홈<br/>앱 컴포넌트]\n  CMS -->|콘텐츠 API| K[키오스크<br/>키오스크 UI]",
               "relatedTermIds": [
                 "arch-headless",
                 "dev-extra-headless-ui"
@@ -399,6 +404,7 @@ export const noteTracks: NoteTrack[] = [
               ],
               "defaultPick": "rest-bff",
               "rationale": "화면 조립이 목표면 REST+BFF가 싸다. Federation은 스키마·팀 분산이 이미 명확할 때.",
+              "answerDiagram": "flowchart LR\n  F[상품 상세 화면] -->|REST 한 번| B[BFF<br/>화면 조립]\n  B --> P[상품 서비스]\n  B --> S[재고 서비스]\n  B --> R[리뷰 서비스]",
               "relatedTermIds": [
                 "arch-schema-federation",
                 "arch-graphql",
@@ -1398,6 +1404,10 @@ export const noteTracks: NoteTrack[] = [
             "id": "knowledge-notes-ui-taxonomy__역할-그룹",
             "title": "역할 그룹",
             "blocks": [
+              {
+                "type": "mermaid",
+                "code": "mindmap\n  root((랜딩 섹션 역할))\n    소개\n      Hero\n      About\n      Content\n    신뢰\n      Logo Cloud\n      Testimonials\n      Stats\n    기능\n      Features\n      Bento Grid\n    판매\n      Pricing\n      CTA\n    지원\n      FAQ\n      Contact\n      Newsletter\n    공통 UI\n      Header\n      Footer\n      Banner\n      Flyout Menu\n      Navigation\n      Sidebar"
+              },
               {
                 "type": "heading",
                 "text": "소개 (Introduction)"
