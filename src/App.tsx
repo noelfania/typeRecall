@@ -1117,6 +1117,9 @@ function LexiconCard(props: LexiconCardProps) {
       <Show when={props.part.sketch}>
         <pre class="lexiconSketch" aria-label={`${props.part.title} 장면 그림`}>{props.part.sketch}</pre>
       </Show>
+      <Show when={props.part.diagram}>
+        {(code) => <MermaidDiagram code={code()} dark={props.isActive} />}
+      </Show>
       <p class="practiceText lexiconAnswer" aria-hidden={!props.isActive}>
         <Show
           when={props.isActive}

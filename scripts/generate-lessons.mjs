@@ -129,6 +129,7 @@ async function buildLexiconTracks(drillsByTerm = new Map()) {
         aliases: term.aliases ?? [],
         example: term.example ? `예: ${term.example}` : '',
         ...(term.sketch ? { sketch: String(term.sketch).replace(/\s+$/, '') } : {}),
+        ...(term.diagram ? { diagram: String(term.diagram).trim() } : {}),
         relatedDrills: drillsByTerm.get(term.id) ?? [],
       })),
     });

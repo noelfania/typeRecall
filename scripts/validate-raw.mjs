@@ -98,6 +98,13 @@ function validateTerms(file, doc) {
     // 촬영 용어는 구도·무브라 그림 없이는 감이 오지 않는다
     if (doc.topic === "camera" && !String(term.sketch ?? "").trim()) fail(file, `camera term sketch 누락: ${term.id}`);
     if (/	/.test(String(term.sketch ?? ""))) fail(file, `sketch에 탭 금지 (정렬이 깨짐): ${term.id}`);
+    // 도식은 치기 전에 보이므로 답을 담으면 안 된다
+    if (term.diagram) {
+      const diagram = String(term.diagram).toLowerCase();
+      for (const word of [term.answer, ...(term.aliases ?? [])]) {
+        if (word && diagram.includes(String(word).toLowerCase())) fail(file, `diagram에 답이 보임 (${word}): ${term.id}`);
+      }
+    }
   }
   stats.terms += doc.terms.length;
 }

@@ -21,6 +21,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Layered architecture",
             "aliases": [],
             "example": "예: 계층형 아키텍처[Layered architecture]에서 Controller는 Service만 호출한다.",
+            "diagram": "flowchart TD\n  R([요청]) --> C[Controller · 요청 처리]\n  C --> S[Service · 비즈니스]\n  S --> P[Repository · 데이터 접근]\n  P --> D[(DB)]",
             "relatedDrills": []
           },
           {
@@ -72,6 +73,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Modular monolith",
             "aliases": [],
             "example": "예: 모듈러 모놀리스[Modular monolith]는 모듈 간 직접 DB 공유를 피한다.",
+            "diagram": "flowchart LR\n  subgraph ONE[배포 단위 1개]\n    U[user 모듈] -->|공개 API만| O[order 모듈]\n    O -->|공개 API만| P[payment 모듈]\n  end\n  ONE --> D[(DB · 모듈별 스키마)]",
             "relatedDrills": [
               {
                 "kind": "note",
@@ -94,6 +96,7 @@ export const lexiconTracks: LexiconTrack[] = [
               "MSA"
             ],
             "example": "예: 결제만 따로 배포하려면 마이크로서비스[Microservice]로 분리한다.",
+            "diagram": "flowchart LR\n  C[클라이언트] --> U[회원 서비스]\n  C --> O[주문 서비스]\n  O -->|API·메시지| P[결제 서비스]\n  U --- DU[(회원 DB)]\n  O --- DO[(주문 DB)]\n  P --- DP[(결제 DB)]",
             "relatedDrills": [
               {
                 "kind": "note",
@@ -155,6 +158,7 @@ export const lexiconTracks: LexiconTrack[] = [
               "Backend For Frontend"
             ],
             "example": "예: 모바일 화면용 필드를 한 번에 받으려면 BFF[Backend For Frontend]에서 조합한다.",
+            "diagram": "flowchart LR\n  W[웹] --> X1[? 웹 전용]\n  A[앱] --> X2[? 앱 전용]\n  X1 --> S1[상품 API]\n  X1 --> S2[리뷰 API]\n  X2 --> S1\n  X2 --> S2",
             "relatedDrills": [
               {
                 "kind": "note",
@@ -188,6 +192,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "API Gateway",
             "aliases": [],
             "example": "예: API 게이트웨이[API Gateway]가 `/users`는 user 서비스로 넘긴다.",
+            "diagram": "flowchart LR\n  W[웹] --> X{{? 공통 진입<br/>인증·라우팅·제한}}\n  A[앱] --> X\n  X --> S1[주문 서비스]\n  X --> S2[회원 서비스]\n  X --> S3[상품 서비스]",
             "relatedDrills": [
               {
                 "kind": "note",
@@ -207,6 +212,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Reverse proxy",
             "aliases": [],
             "example": "예: nginx 리버스 프록시[Reverse proxy]로 `/api`는 백엔드, 나머지는 SPA로 보낸다.",
+            "diagram": "flowchart LR\n  C[클라이언트] -->|example.com| X[? 중계 서버]\n  X -->|/api| APP[앱 서버 :8080]\n  X -->|/static| ST[정적 파일 서버]",
             "relatedDrills": []
           },
           {
@@ -218,6 +224,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Middleware",
             "aliases": [],
             "example": "예: 인증 미들웨어[Middleware]를 컨트롤러보다 먼저 실행한다.",
+            "diagram": "flowchart LR\n  R([요청]) --> M1[? 인증] --> M2[? 로깅] --> H[핸들러]\n  H --> RS([응답])",
             "relatedDrills": []
           },
           {
@@ -310,6 +317,7 @@ export const lexiconTracks: LexiconTrack[] = [
               "Ports and Adapters"
             ],
             "example": "예: 헥사고날 아키텍처[Hexagonal architecture]면 DB를 바꿔도 도메인 코드는 그대로다.",
+            "diagram": "flowchart LR\n  WEB[웹 컨트롤러] -->|입력 포트| CORE((도메인 핵심))\n  CLI[배치·CLI] -->|입력 포트| CORE\n  CORE -->|출력 포트| DB[DB 어댑터]\n  CORE -->|출력 포트| MAIL[메일 어댑터]",
             "relatedDrills": []
           },
           {
@@ -323,6 +331,7 @@ export const lexiconTracks: LexiconTrack[] = [
               "EDA"
             ],
             "example": "예: 주문 완료 후 메일 발송은 이벤트 기반 아키텍처[Event-driven architecture]로 분리한다.",
+            "diagram": "flowchart LR\n  O[주문 서비스] -->|주문완료 발행| BUS[[이벤트 버스]]\n  BUS -->|구독| P[포인트 서비스]\n  BUS -->|구독| N[알림 서비스]\n  BUS -->|구독| S[배송 서비스]",
             "relatedDrills": []
           },
           {
@@ -355,6 +364,7 @@ export const lexiconTracks: LexiconTrack[] = [
               "Waterfall"
             ],
             "example": "예: user 후 posts를 또 부르면 요청 워터폴[Request Waterfall]이 생긴다.",
+            "diagram": "sequenceDiagram\n  participant F as 프론트\n  participant A as API\n  F->>A: 주문\n  A-->>F: id\n  F->>A: 상품(id)\n  A-->>F: 상품\n  F->>A: 배송(id)\n  A-->>F: 배송\n  Note over F: 대기가 계단처럼 쌓임",
             "relatedDrills": [
               {
                 "kind": "note",
@@ -464,6 +474,7 @@ export const lexiconTracks: LexiconTrack[] = [
               "Strangler Pattern"
             ],
             "example": "예: 결제만 새 서비스로 빼며 교살무화과 패턴[Strangler Fig]으로 이관한다.",
+            "diagram": "flowchart LR\n  C[클라이언트] --> R{라우팅}\n  R -->|/orders 옮김| NEW[새 시스템]\n  R -->|나머지| OLD[레거시]\n  NEW -.->|기능을 하나씩 가져옴| OLD",
             "relatedDrills": []
           },
           {
@@ -477,6 +488,7 @@ export const lexiconTracks: LexiconTrack[] = [
               "N+1"
             ],
             "example": "예: 게시글 목록 후 작성자를 행마다 부르면 N+1 문제[N+1 Problem]다.",
+            "diagram": "sequenceDiagram\n  participant S as 서버\n  participant D as DB\n  S->>D: SELECT 주문 목록 (1번)\n  D-->>S: 주문 3건\n  S->>D: 주문1의 항목\n  S->>D: 주문2의 항목\n  S->>D: 주문3의 항목\n  Note over S,D: 목록 1번 + 행마다 1번씩",
             "relatedDrills": []
           },
           {
@@ -501,6 +513,7 @@ export const lexiconTracks: LexiconTrack[] = [
               "Command Query Responsibility Segregation"
             ],
             "example": "예: 복잡한 대시보드 조회는 CQRS[CQRS]로 읽기 모델을 따로 둔다.",
+            "diagram": "flowchart LR\n  U[사용자] -->|쓰기 명령| W[쓰기 모델] --> WD[(쓰기 DB)]\n  WD -.->|동기화| RD[(읽기 DB)]\n  U -->|조회| R[읽기 모델] --> RD",
             "relatedDrills": []
           },
           {
@@ -514,6 +527,7 @@ export const lexiconTracks: LexiconTrack[] = [
               "Cache"
             ],
             "example": "예: 상품 상세는 캐싱[Caching]으로 DB 부하를 줄인다.",
+            "diagram": "sequenceDiagram\n  participant A as 앱\n  participant C as 빠른 저장소(Redis)\n  participant D as DB\n  A->>C: 있나?\n  alt 있음\n    C-->>A: 바로 반환\n  else 없음\n    A->>D: 원본 조회\n    D-->>A: 데이터\n    A->>C: 잠시 보관\n  end",
             "relatedDrills": []
           },
           {
@@ -527,6 +541,7 @@ export const lexiconTracks: LexiconTrack[] = [
               "MQ"
             ],
             "example": "예: 메일 발송은 메시지 큐[Message Queue]에 넣고 API는 바로 응답한다.",
+            "diagram": "flowchart LR\n  P[생산자<br/>주문 서비스] -->|넣기| Q[[? 버퍼<br/>메시지 대기열]]\n  Q -->|나중에 꺼냄| C1[소비자 1]\n  Q -->|나중에 꺼냄| C2[소비자 2]",
             "relatedDrills": []
           },
           {
@@ -538,6 +553,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Circuit Breaker",
             "aliases": [],
             "example": "예: 결제 연동이 죽으면 서킷 브레이커[Circuit Breaker]로 빠르게 실패한다.",
+            "diagram": "stateDiagram-v2\n  [*] --> 닫힘\n  닫힘 --> 열림: 실패율이 기준 넘음\n  열림 --> 반열림: 대기 시간 지남\n  반열림 --> 닫힘: 시험 호출 성공\n  반열림 --> 열림: 시험 호출 실패\n  note right of 열림: 호출하지 않고 바로 실패 반환",
             "relatedDrills": []
           },
           {
@@ -549,6 +565,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Webhook",
             "aliases": [],
             "example": "예: 결제 완료 시 웹훅[Webhook]으로 주문 서비스에 알린다.",
+            "diagram": "sequenceDiagram\n  participant M as 내 서버\n  participant P as 결제사\n  M->>P: 콜백 URL 등록 (한 번)\n  Note over P: 결제 완료 사건 발생\n  P->>M: POST /callbacks/payment\n  M-->>P: 200",
             "relatedDrills": []
           },
           {
@@ -600,6 +617,7 @@ export const lexiconTracks: LexiconTrack[] = [
               "Canary Release"
             ],
             "example": "예: 결제 변경은 카나리 배포[Canary Deployment]로 1%만 먼저 본다.",
+            "diagram": "flowchart LR\n  U[트래픽 100%] --> LB{분배}\n  LB -->|95%| V1[기존 v1]\n  LB -->|5%| V2[새 v2]\n  V2 -.->|지표 괜찮으면 비율 확대| LB",
             "relatedDrills": []
           },
           {
@@ -3012,6 +3030,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "세션[Session]",
             "aliases": [],
             "example": "예: 서버는 세션[Session] 저장소에서 로그인 상태를 확인한다.",
+            "diagram": "sequenceDiagram\n  participant B as 브라우저\n  participant S as 서버\n  participant R as 저장소\n  B->>S: 로그인\n  S->>R: sid=abc → kim 저장\n  S-->>B: 쿠키 sid=abc\n  B->>S: 다음 요청 (sid=abc)\n  S->>R: abc는 누구?\n  R-->>S: kim (로그인 상태)",
             "relatedDrills": []
           },
           {
@@ -3056,6 +3075,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "동일 출처 정책[Same-Origin Policy]",
             "aliases": [],
             "example": "예: 포트가 다르면 동일 출처 정책[Same-Origin Policy]에 걸릴 수 있다.",
+            "diagram": "flowchart LR\n  P[페이지<br/>a.com] -->|같은 출처 a.com| OK[허용]\n  P -->|다른 출처 b.com| BL[브라우저가 응답 읽기 차단<br/>CORS 허용 시만 통과]",
             "relatedDrills": []
           },
           {
@@ -3078,6 +3098,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "프리플라이트 요청[Preflight Request]",
             "aliases": [],
             "example": "예: `OPTIONS` 메서드로 프리플라이트 요청[Preflight Request]이 먼저 간다.",
+            "diagram": "sequenceDiagram\n  participant B as 브라우저\n  participant S as 다른 출처 API\n  B->>S: OPTIONS /orders (? 사전 확인)\n  S-->>B: 허용 출처·메서드·헤더\n  B->>S: POST /orders (본 요청)\n  S-->>B: 201",
             "relatedDrills": []
           },
           {
@@ -3111,6 +3132,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "멱등성[Idempotency]",
             "aliases": [],
             "example": "예: 같은 삭제 요청을 두 번 보내도 최종 상태는 같아야 한다.",
+            "diagram": "flowchart LR\n  A[PUT /users/1 name=kim] -->|1번| R[name=kim]\n  A -->|3번 반복| R\n  B[POST /orders] -->|1번| R1[주문 1건]\n  B -->|3번 반복| R3[주문 3건]",
             "relatedDrills": []
           },
           {
@@ -3291,6 +3313,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "변경 없음[304 Not Modified]",
             "aliases": [],
             "example": "예: 변경 없음[304 Not Modified]이면 본문을 받지 않는다.",
+            "diagram": "sequenceDiagram\n  participant B as 브라우저\n  participant S as 서버\n  B->>S: GET /logo.png\n  S-->>B: 200 + ETag: v7\n  B->>S: GET /logo.png (If-None-Match: v7)\n  S-->>B: 본문 없음 — 그대로 써라\n  Note over B: 저장해 둔 사본 사용",
             "relatedDrills": []
           },
           {
@@ -3379,6 +3402,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "오어스[OAuth]",
             "aliases": [],
             "example": "예: 구글 로그인은 오어스[OAuth]로 연동한다.",
+            "diagram": "sequenceDiagram\n  participant U as 사용자\n  participant A as 내 앱\n  participant G as 구글\n  U->>A: 구글로 로그인\n  A->>G: 권한 요청 (리다이렉트)\n  U->>G: 구글에서 로그인·동의\n  G-->>A: 인가 코드\n  A->>G: 코드 → 액세스 토큰 교환\n  Note over A: 비밀번호는 받지 않음",
             "relatedDrills": []
           },
           {
@@ -3390,6 +3414,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "통합 로그인[SSO]",
             "aliases": [],
             "example": "예: 사내 도구는 통합 로그인[SSO]으로 묶었다.",
+            "diagram": "flowchart LR\n  U[사용자] -->|한 번 로그인| IDP[(통합 인증 서버)]\n  IDP -->|인증 확인| M[메일]\n  IDP -->|인증 확인| W[위키]\n  IDP -->|인증 확인| H[인사 시스템]",
             "relatedDrills": []
           },
           {
@@ -3401,6 +3426,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "리프레시 토큰[Refresh Token]",
             "aliases": [],
             "example": "예: 리프레시 토큰[Refresh Token]은 HttpOnly 쿠키에 둔다.",
+            "diagram": "sequenceDiagram\n  participant B as 브라우저\n  participant S as API\n  B->>S: 요청 + 액세스 토큰\n  S-->>B: 401 만료\n  B->>S: POST /token (? 긴 수명 토큰)\n  S-->>B: 새 액세스 토큰\n  B->>S: 원래 요청 재시도\n  S-->>B: 200",
             "relatedDrills": []
           },
           {
@@ -3423,6 +3449,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "교차 사이트 요청 위조[CSRF]",
             "aliases": [],
             "example": "예: 쿠키 인증이면 교차 사이트 요청 위조[CSRF] 방어가 필요하다.",
+            "diagram": "sequenceDiagram\n  participant U as 사용자 브라우저\n  participant E as 악성 사이트\n  participant B as 은행\n  Note over U,B: 은행에 로그인된 상태 (쿠키 있음)\n  U->>E: 악성 페이지 방문\n  E-->>U: 숨은 폼 자동 제출\n  U->>B: POST /transfer (쿠키 자동 첨부)\n  Note over B: 본인 요청인 줄 알고 처리",
             "relatedDrills": []
           },
           {
@@ -3467,6 +3494,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "도메인 이름 시스템[DNS]",
             "aliases": [],
             "example": "예: 도메인을 옮긴 뒤 도메인 이름 시스템[DNS] 전파를 기다렸다.",
+            "diagram": "sequenceDiagram\n  participant B as 브라우저\n  participant R as 이름 서버\n  participant S as 웹 서버\n  B->>R: example.com 주소는?\n  R-->>B: 93.184.216.34\n  B->>S: 93.184.216.34로 접속",
             "relatedDrills": []
           },
           {

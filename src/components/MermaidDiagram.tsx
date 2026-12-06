@@ -1,4 +1,4 @@
-import { Show, createEffect, createSignal, onCleanup } from "solid-js";
+import { Show, createEffect, createSignal, onCleanup, onMount } from "solid-js";
 
 type Mermaid = typeof import("mermaid").default;
 
@@ -53,10 +53,32 @@ type Props = {
 export function MermaidDiagram(props: Props) {
   const [svg, setSvg] = createSignal<string>();
   const [error, setError] = createSignal<string>();
+  // 용어 레슨은 카드가 수십 장 — 화면 근처에 온 도식만 그린다
+  const [seen, setSeen] = createSignal(false);
+  let figureRef: HTMLElement | undefined;
   let alive = true;
   onCleanup(() => (alive = false));
 
+  onMount(() => {
+    if (!figureRef || typeof IntersectionObserver === "undefined") {
+      setSeen(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setSeen(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    observer.observe(figureRef);
+    onCleanup(() => observer.disconnect());
+  });
+
   createEffect(() => {
+    if (!seen()) return;
     const code = props.code;
     const dark = props.dark;
     renderMermaid(code, dark).then(
@@ -73,7 +95,7 @@ export function MermaidDiagram(props: Props) {
   });
 
   return (
-    <figure class="mermaidDiagram" data-testid="mermaid" data-state={error() ? "error" : svg() ? "done" : "loading"}>
+    <figure ref={figureRef} class="mermaidDiagram" data-testid="mermaid" data-state={error() ? "error" : svg() ? "done" : "loading"}>
       <Show
         when={!error()}
         fallback={

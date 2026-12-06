@@ -19,6 +19,12 @@ terms:
     prompt: 요청 처리·비즈니스·데이터 접근처럼 역할을 층으로 나누는 구조.
     answer: Layered architecture
     example: 계층형 아키텍처[Layered architecture]에서 Controller는 Service만 호출한다.
+    diagram: |
+      flowchart TD
+        R([요청]) --> C[Controller · 요청 처리]
+        C --> S[Service · 비즈니스]
+        S --> P[Repository · 데이터 접근]
+        P --> D[(DB)]
 
   - id: arch-feature-based
     section: 구조
@@ -42,6 +48,13 @@ terms:
     prompt: 배포는 하나지만 도메인 모듈 경계를 강하게 나눠 나중에 분리하기 쉽게 만든 구조.
     answer: Modular monolith
     example: 모듈러 모놀리스[Modular monolith]는 모듈 간 직접 DB 공유를 피한다.
+    diagram: |
+      flowchart LR
+        subgraph ONE[배포 단위 1개]
+          U[user 모듈] -->|공개 API만| O[order 모듈]
+          O -->|공개 API만| P[payment 모듈]
+        end
+        ONE --> D[(DB · 모듈별 스키마)]
 
   - id: arch-microservice
     section: 구조
@@ -52,6 +65,14 @@ terms:
       - Microservices
       - MSA
     example: 결제만 따로 배포하려면 마이크로서비스[Microservice]로 분리한다.
+    diagram: |
+      flowchart LR
+        C[클라이언트] --> U[회원 서비스]
+        C --> O[주문 서비스]
+        O -->|API·메시지| P[결제 서비스]
+        U --- DU[(회원 DB)]
+        O --- DO[(주문 DB)]
+        P --- DP[(결제 DB)]
 
   - id: arch-serverless
     section: 구조
@@ -78,6 +99,14 @@ terms:
     aliases:
       - Backend For Frontend
     example: 모바일 화면용 필드를 한 번에 받으려면 BFF[Backend For Frontend]에서 조합한다.
+    diagram: |
+      flowchart LR
+        W[웹] --> X1[? 웹 전용]
+        A[앱] --> X2[? 앱 전용]
+        X1 --> S1[상품 API]
+        X1 --> S2[리뷰 API]
+        X2 --> S1
+        X2 --> S2
 
   - id: arch-api-gateway
     section: 연동·경계
@@ -85,6 +114,13 @@ terms:
     prompt: 여러 서비스 앞단의 공통 진입점. 라우팅·인증·제한 등을 한곳에서 처리한다.
     answer: API Gateway
     example: API 게이트웨이[API Gateway]가 `/users`는 user 서비스로 넘긴다.
+    diagram: |
+      flowchart LR
+        W[웹] --> X{{? 공통 진입<br/>인증·라우팅·제한}}
+        A[앱] --> X
+        X --> S1[주문 서비스]
+        X --> S2[회원 서비스]
+        X --> S3[상품 서비스]
 
   - id: arch-reverse-proxy
     section: 연동·경계
@@ -92,6 +128,11 @@ terms:
     prompt: 클라이언트 요청을 받아 뒤쪽 앱·정적 서버로 대신 전달하는 중계 서버.
     answer: Reverse proxy
     example: nginx 리버스 프록시[Reverse proxy]로 `/api`는 백엔드, 나머지는 SPA로 보낸다.
+    diagram: |
+      flowchart LR
+        C[클라이언트] -->|example.com| X[? 중계 서버]
+        X -->|/api| APP[앱 서버 :8080]
+        X -->|/static| ST[정적 파일 서버]
 
   - id: arch-middleware
     section: 연동·경계
@@ -99,6 +140,10 @@ terms:
     prompt: 요청·응답 파이프라인에서 인증·로깅처럼 공통 처리를 끼워 넣는 계층.
     answer: Middleware
     example: 인증 미들웨어[Middleware]를 컨트롤러보다 먼저 실행한다.
+    diagram: |
+      flowchart LR
+        R([요청]) --> M1[? 인증] --> M2[? 로깅] --> H[핸들러]
+        H --> RS([응답])
 
   - id: arch-controller
     section: 백엔드 계층
@@ -159,6 +204,12 @@ terms:
     aliases:
       - Ports and Adapters
     example: 헥사고날 아키텍처[Hexagonal architecture]면 DB를 바꿔도 도메인 코드는 그대로다.
+    diagram: |
+      flowchart LR
+        WEB[웹 컨트롤러] -->|입력 포트| CORE((도메인 핵심))
+        CLI[배치·CLI] -->|입력 포트| CORE
+        CORE -->|출력 포트| DB[DB 어댑터]
+        CORE -->|출력 포트| MAIL[메일 어댑터]
 
   - id: arch-event-driven
     section: 표현 패턴
@@ -168,6 +219,12 @@ terms:
     aliases:
       - EDA
     example: 주문 완료 후 메일 발송은 이벤트 기반 아키텍처[Event-driven architecture]로 분리한다.
+    diagram: |
+      flowchart LR
+        O[주문 서비스] -->|주문완료 발행| BUS[[이벤트 버스]]
+        BUS -->|구독| P[포인트 서비스]
+        BUS -->|구독| N[알림 서비스]
+        BUS -->|구독| S[배송 서비스]
 
   - id: arch-graphql
     section: GraphQL·조회
@@ -184,6 +241,17 @@ terms:
     aliases:
       - Waterfall
     example: user 후 posts를 또 부르면 요청 워터폴[Request Waterfall]이 생긴다.
+    diagram: |
+      sequenceDiagram
+        participant F as 프론트
+        participant A as API
+        F->>A: 주문
+        A-->>F: id
+        F->>A: 상품(id)
+        A-->>F: 상품
+        F->>A: 배송(id)
+        A-->>F: 배송
+        Note over F: 대기가 계단처럼 쌓임
 
   - id: arch-nested-query
     section: 조회·연동
@@ -237,6 +305,12 @@ terms:
       - Strangler Fig Pattern
       - Strangler Pattern
     example: 결제만 새 서비스로 빼며 교살무화과 패턴[Strangler Fig]으로 이관한다.
+    diagram: |
+      flowchart LR
+        C[클라이언트] --> R{라우팅}
+        R -->|/orders 옮김| NEW[새 시스템]
+        R -->|나머지| OLD[레거시]
+        NEW -.->|기능을 하나씩 가져옴| OLD
 
   - id: arch-n-plus-one
     section: 데이터·일관성
@@ -246,6 +320,16 @@ terms:
     aliases:
       - N+1
     example: 게시글 목록 후 작성자를 행마다 부르면 N+1 문제[N+1 Problem]다.
+    diagram: |
+      sequenceDiagram
+        participant S as 서버
+        participant D as DB
+        S->>D: SELECT 주문 목록 (1번)
+        D-->>S: 주문 3건
+        S->>D: 주문1의 항목
+        S->>D: 주문2의 항목
+        S->>D: 주문3의 항목
+        Note over S,D: 목록 1번 + 행마다 1번씩
 
   - id: arch-eventual-consistency
     section: 데이터·일관성
@@ -262,6 +346,11 @@ terms:
     aliases:
       - Command Query Responsibility Segregation
     example: 복잡한 대시보드 조회는 CQRS[CQRS]로 읽기 모델을 따로 둔다.
+    diagram: |
+      flowchart LR
+        U[사용자] -->|쓰기 명령| W[쓰기 모델] --> WD[(쓰기 DB)]
+        WD -.->|동기화| RD[(읽기 DB)]
+        U -->|조회| R[읽기 모델] --> RD
 
   - id: arch-caching
     section: 데이터·일관성
@@ -271,6 +360,19 @@ terms:
     aliases:
       - Cache
     example: 상품 상세는 캐싱[Caching]으로 DB 부하를 줄인다.
+    diagram: |
+      sequenceDiagram
+        participant A as 앱
+        participant C as 빠른 저장소(Redis)
+        participant D as DB
+        A->>C: 있나?
+        alt 있음
+          C-->>A: 바로 반환
+        else 없음
+          A->>D: 원본 조회
+          D-->>A: 데이터
+          A->>C: 잠시 보관
+        end
 
   - id: arch-message-queue
     section: 연동·신뢰성
@@ -280,6 +382,11 @@ terms:
     aliases:
       - MQ
     example: 메일 발송은 메시지 큐[Message Queue]에 넣고 API는 바로 응답한다.
+    diagram: |
+      flowchart LR
+        P[생산자<br/>주문 서비스] -->|넣기| Q[[? 버퍼<br/>메시지 대기열]]
+        Q -->|나중에 꺼냄| C1[소비자 1]
+        Q -->|나중에 꺼냄| C2[소비자 2]
 
   - id: arch-circuit-breaker
     section: 연동·신뢰성
@@ -287,6 +394,14 @@ terms:
     prompt: 장애 난 의존 호출을 잠시 끊어, 연쇄 실패와 대기 폭주를 막는 패턴.
     answer: Circuit Breaker
     example: 결제 연동이 죽으면 서킷 브레이커[Circuit Breaker]로 빠르게 실패한다.
+    diagram: |
+      stateDiagram-v2
+        [*] --> 닫힘
+        닫힘 --> 열림: 실패율이 기준 넘음
+        열림 --> 반열림: 대기 시간 지남
+        반열림 --> 닫힘: 시험 호출 성공
+        반열림 --> 열림: 시험 호출 실패
+        note right of 열림: 호출하지 않고 바로 실패 반환
 
   - id: arch-webhook
     section: 연동·신뢰성
@@ -294,6 +409,14 @@ terms:
     prompt: 사건이 나면 상대 시스템이 등록해 둔 URL로 HTTP 콜백을 보내는 연동 방식.
     answer: Webhook
     example: 결제 완료 시 웹훅[Webhook]으로 주문 서비스에 알린다.
+    diagram: |
+      sequenceDiagram
+        participant M as 내 서버
+        participant P as 결제사
+        M->>P: 콜백 URL 등록 (한 번)
+        Note over P: 결제 완료 사건 발생
+        P->>M: POST /callbacks/payment
+        M-->>P: 200
 
   - id: arch-rate-limiting
     section: 연동·신뢰성
@@ -329,6 +452,12 @@ terms:
     aliases:
       - Canary Release
     example: 결제 변경은 카나리 배포[Canary Deployment]로 1%만 먼저 본다.
+    diagram: |
+      flowchart LR
+        U[트래픽 100%] --> LB{분배}
+        LB -->|95%| V1[기존 v1]
+        LB -->|5%| V2[새 v2]
+        V2 -.->|지표 괜찮으면 비율 확대| LB
 
   - id: arch-feature-flag
     section: 관측·배포

@@ -146,6 +146,17 @@ terms:
     answer: Session
     answerDisplay: 세션[Session]
     example: 서버는 세션[Session] 저장소에서 로그인 상태를 확인한다.
+    diagram: |
+      sequenceDiagram
+        participant B as 브라우저
+        participant S as 서버
+        participant R as 저장소
+        B->>S: 로그인
+        S->>R: sid=abc → kim 저장
+        S-->>B: 쿠키 sid=abc
+        B->>S: 다음 요청 (sid=abc)
+        S->>R: abc는 누구?
+        R-->>S: kim (로그인 상태)
   - id: rule-rest-readme-rest-term-21
     section: 인증 / 세션 / 토큰
     title: 토큰 인증
@@ -174,6 +185,10 @@ terms:
     answer: Same-Origin Policy
     answerDisplay: 동일 출처 정책[Same-Origin Policy]
     example: 포트가 다르면 동일 출처 정책[Same-Origin Policy]에 걸릴 수 있다.
+    diagram: |
+      flowchart LR
+        P[페이지<br/>a.com] -->|같은 출처 a.com| OK[허용]
+        P -->|다른 출처 b.com| BL[브라우저가 응답 읽기 차단<br/>CORS 허용 시만 통과]
   - id: rule-rest-readme-rest-term-25
     section: CORS / 브라우저 보안
     title: 교차 출처 리소스 공유
@@ -188,6 +203,14 @@ terms:
     answer: Preflight Request
     answerDisplay: 프리플라이트 요청[Preflight Request]
     example: "`OPTIONS` 메서드로 프리플라이트 요청[Preflight Request]이 먼저 간다."
+    diagram: |
+      sequenceDiagram
+        participant B as 브라우저
+        participant S as 다른 출처 API
+        B->>S: OPTIONS /orders (? 사전 확인)
+        S-->>B: 허용 출처·메서드·헤더
+        B->>S: POST /orders (본 요청)
+        S-->>B: 201
   - id: rule-rest-readme-rest-term-27
     section: CORS / 브라우저 보안
     title: 출처 허용 헤더
@@ -209,6 +232,12 @@ terms:
     answer: Idempotency
     answerDisplay: 멱등성[Idempotency]
     example: 같은 삭제 요청을 두 번 보내도 최종 상태는 같아야 한다.
+    diagram: |
+      flowchart LR
+        A[PUT /users/1 name=kim] -->|1번| R[name=kim]
+        A -->|3번 반복| R
+        B[POST /orders] -->|1번| R1[주문 1건]
+        B -->|3번 반복| R3[주문 3건]
   - id: rest-content-type
     section: 주요 헤더
     title: Content-Type
@@ -318,6 +347,15 @@ terms:
     answer: 304 Not Modified
     answerDisplay: 변경 없음[304 Not Modified]
     example: 변경 없음[304 Not Modified]이면 본문을 받지 않는다.
+    diagram: |
+      sequenceDiagram
+        participant B as 브라우저
+        participant S as 서버
+        B->>S: GET /logo.png
+        S-->>B: 200 + ETag: v7
+        B->>S: GET /logo.png (If-None-Match: v7)
+        S-->>B: 본문 없음 — 그대로 써라
+        Note over B: 저장해 둔 사본 사용
   - id: rest-status-409
     section: 자주 보는 상태 코드
     title: 충돌
@@ -374,6 +412,17 @@ terms:
     answer: OAuth
     answerDisplay: 오어스[OAuth]
     example: 구글 로그인은 오어스[OAuth]로 연동한다.
+    diagram: |
+      sequenceDiagram
+        participant U as 사용자
+        participant A as 내 앱
+        participant G as 구글
+        U->>A: 구글로 로그인
+        A->>G: 권한 요청 (리다이렉트)
+        U->>G: 구글에서 로그인·동의
+        G-->>A: 인가 코드
+        A->>G: 코드 → 액세스 토큰 교환
+        Note over A: 비밀번호는 받지 않음
   - id: rest-security-sso
     section: 보안
     title: 통합 로그인
@@ -381,6 +430,12 @@ terms:
     answer: SSO
     answerDisplay: 통합 로그인[SSO]
     example: 사내 도구는 통합 로그인[SSO]으로 묶었다.
+    diagram: |
+      flowchart LR
+        U[사용자] -->|한 번 로그인| IDP[(통합 인증 서버)]
+        IDP -->|인증 확인| M[메일]
+        IDP -->|인증 확인| W[위키]
+        IDP -->|인증 확인| H[인사 시스템]
   - id: rest-security-refresh-token
     section: 보안
     title: 리프레시 토큰
@@ -388,6 +443,16 @@ terms:
     answer: Refresh Token
     answerDisplay: 리프레시 토큰[Refresh Token]
     example: 리프레시 토큰[Refresh Token]은 HttpOnly 쿠키에 둔다.
+    diagram: |
+      sequenceDiagram
+        participant B as 브라우저
+        participant S as API
+        B->>S: 요청 + 액세스 토큰
+        S-->>B: 401 만료
+        B->>S: POST /token (? 긴 수명 토큰)
+        S-->>B: 새 액세스 토큰
+        B->>S: 원래 요청 재시도
+        S-->>B: 200
   - id: rest-security-xss
     section: 보안
     title: 교차 사이트 스크립팅
@@ -402,6 +467,16 @@ terms:
     answer: CSRF
     answerDisplay: 교차 사이트 요청 위조[CSRF]
     example: 쿠키 인증이면 교차 사이트 요청 위조[CSRF] 방어가 필요하다.
+    diagram: |
+      sequenceDiagram
+        participant U as 사용자 브라우저
+        participant E as 악성 사이트
+        participant B as 은행
+        Note over U,B: 은행에 로그인된 상태 (쿠키 있음)
+        U->>E: 악성 페이지 방문
+        E-->>U: 숨은 폼 자동 제출
+        U->>B: POST /transfer (쿠키 자동 첨부)
+        Note over B: 본인 요청인 줄 알고 처리
   - id: rest-security-sql-injection
     section: 보안
     title: SQL 삽입
@@ -430,6 +505,14 @@ terms:
     answer: DNS
     answerDisplay: 도메인 이름 시스템[DNS]
     example: 도메인을 옮긴 뒤 도메인 이름 시스템[DNS] 전파를 기다렸다.
+    diagram: |
+      sequenceDiagram
+        participant B as 브라우저
+        participant R as 이름 서버
+        participant S as 웹 서버
+        B->>R: example.com 주소는?
+        R-->>B: 93.184.216.34
+        B->>S: 93.184.216.34로 접속
   - id: rest-network-cdn
     section: 네트워크
     title: 콘텐츠 전송 네트워크
