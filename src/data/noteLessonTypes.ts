@@ -33,6 +33,7 @@ export type NoteBlock =
   | { type: "layers"; layers: LayerBox[]; links: LayerLink[] }
   | { type: "prose"; text: string }
   | { type: "pre"; text: string }
+  | { type: "mermaid"; code: string }
   | { type: "list"; items: string[] }
   | { type: "kv"; rows: { key: string; value: string }[] }
   | { type: "table"; headers: string[]; rows: string[][] }

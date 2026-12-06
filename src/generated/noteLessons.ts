@@ -19,6 +19,10 @@ export const noteTracks: NoteTrack[] = [
               {
                 "type": "prose",
                 "text": "화면 명세가 갈라지면 **BFF**, 횡단(인증·라우팅·제한)은 **API Gateway**,\n한 백엔드 안에서 연관을 묶으면 **Nested Query**,\n팀·스키마가 갈라진 그래프를 합치면 **Schema Federation**."
+              },
+              {
+                "type": "mermaid",
+                "code": "flowchart LR\n  W[웹 화면] --> BW[웹 BFF]\n  A[앱 화면] --> BA[앱 BFF]\n  BW --> G{{API Gateway<br/>인증·라우팅·제한}}\n  BA --> G\n  G --> O[주문 서비스]\n  G --> U[회원 서비스]\n  G --> P[상품 서비스]\n  O -.-> N[(주문+항목<br/>Nested Query)]"
               }
             ],
             "relatedLinks": [
@@ -142,6 +146,10 @@ export const noteTracks: NoteTrack[] = [
               {
                 "type": "prose",
                 "text": "1. 웹·앱 **화면 명세**가 다른가? → 다르면 BFF 후보\n2. 하고 싶은 일이 **조립**인가 **통과·보안**인가? → 후자면 Gateway\n3. 데이터가 **한 배포 단위** 안에 있는가? → Nested Query 가능\n4. 스키마·팀이 **이미 갈라져** 한 그래프처럼 치고 싶은가? → Federation (아니면 REST+BFF가 싸움)"
+              },
+              {
+                "type": "mermaid",
+                "code": "flowchart LR\n  Q1(웹·앱 화면 명세가<br/>서로 다른가?) -- 예 --> BFF[[BFF]]\n  Q1 -- 아니오 --> Q2(하려는 일이<br/>통과·보안인가?)\n  Q2 -- 예 --> GW[[API Gateway]]\n  Q2 -- 조립 --> Q3(데이터가 한 배포<br/>단위 안에 있나?)\n  Q3 -- 예 --> NQ[[Nested Query]]\n  Q3 -- 아니오 --> Q4(스키마·팀이 이미<br/>갈라졌나?)\n  Q4 -- 예 --> FED[[Schema Federation]]\n  Q4 -- 아니오 --> RB[[REST + BFF]]"
               }
             ]
           }
@@ -812,6 +820,10 @@ export const noteTracks: NoteTrack[] = [
               {
                 "type": "prose",
                 "text": "유수 대기업 프론트엔드에서는 두꺼운 화면 상세설계서 한 장보다\nFigma + API Schema(OpenAPI) + 구현 코드 + PR 리뷰가 곧 설계다.\n문서는 의사결정·예외·권한처럼 코드만으로는 안 보이는 합의를 짧게 남긴다."
+              },
+              {
+                "type": "mermaid",
+                "code": "flowchart LR\n  UX[UX / Figma<br/>화면·플로우·상태별 화면] --> API[API 명세<br/>OpenAPI 계약]\n  UX --> FE[프론트 기술설계<br/>라우트·상태·분할]\n  API --> FE\n  DS[Design System<br/>컴포넌트·토큰] --> UX\n  DS --> FE\n  FE --> PR[구현 코드 + PR 리뷰]"
               }
             ]
           },
@@ -983,6 +995,10 @@ export const noteTracks: NoteTrack[] = [
               {
                 "type": "heading",
                 "text": "상태"
+              },
+              {
+                "type": "mermaid",
+                "code": "stateDiagram-v2\n  [*] --> Loading: 화면 진입\n  Loading --> Success: 데이터 있음\n  Loading --> Empty: 빈 목록\n  Loading --> Error: 4xx·5xx·타임아웃\n  Error --> Loading: 재시도\n  Empty --> Loading: 새로고침\n  Success --> Loading: 필터·페이지 변경"
               },
               {
                 "type": "list",
@@ -1644,6 +1660,10 @@ export const noteTracks: NoteTrack[] = [
             "title": "패턴1 - 로그인 요청",
             "blocks": [
               {
+                "type": "mermaid",
+                "code": "sequenceDiagram\n  participant B as 브라우저\n  participant S as API 서버\n  B->>S: POST /login (Content-Type: application/json)\n  Note right of B: body { id, pw }\n  alt 아이디·비밀번호 맞음\n    S-->>B: 200 + token (또는 Set-Cookie)\n  else 틀림\n    S-->>B: 401 Unauthorized\n  end"
+              },
+              {
                 "type": "list",
                 "items": [
                   "POST /login",
@@ -1660,6 +1680,10 @@ export const noteTracks: NoteTrack[] = [
             "title": "패턴2 - 토큰을 헤더에 넣어 API 호출",
             "blocks": [
               {
+                "type": "mermaid",
+                "code": "sequenceDiagram\n  participant B as 브라우저\n  participant S as API 서버\n  Note over B: localStorage 등에 token 보관\n  B->>S: GET /orders + Authorization: Bearer jwt\n  S->>S: 서명·만료 검사\n  alt 유효\n    S-->>B: 200 + 데이터\n  else 없음 또는 만료\n    S-->>B: 401\n    Note over B: 다시 로그인 (또는 토큰 갱신)\n  end"
+              },
+              {
                 "type": "list",
                 "items": [
                   "Authorization: Bearer <jwt>",
@@ -1674,6 +1698,10 @@ export const noteTracks: NoteTrack[] = [
             "title": "패턴3 - 쿠키 저장 후 자동 인증",
             "blocks": [
               {
+                "type": "mermaid",
+                "code": "sequenceDiagram\n  participant B as 브라우저\n  participant S as API 서버\n  participant R as 세션 저장소\n  B->>S: POST /login\n  S->>R: 세션 생성 (sid → 사용자)\n  S-->>B: 200 + Set-Cookie: sid (HttpOnly)\n  Note over B: 쿠키 저장 — JS로 못 읽음\n  B->>S: GET /me (Cookie: sid 자동 첨부)\n  S->>R: sid 조회\n  R-->>S: 로그인한 사용자\n  S-->>B: 200 + 내 정보"
+              },
+              {
                 "type": "list",
                 "items": [
                   "로그인 응답 Set-Cookie (가능하면 HttpOnly)",
@@ -1687,6 +1715,10 @@ export const noteTracks: NoteTrack[] = [
             "id": "knowledge-notes-rest-patterns__패턴4-다른-도메인-cors",
             "title": "패턴4 - 다른 도메인 + CORS",
             "blocks": [
+              {
+                "type": "mermaid",
+                "code": "sequenceDiagram\n  participant B as 브라우저 (localhost:3000)\n  participant S as API (localhost:4000)\n  Note over B,S: 출처(포트)가 다름 → CORS 검사\n  B->>S: OPTIONS /orders (Preflight)\n  S-->>B: 204 + Access-Control-Allow-Origin: localhost:3000\n  alt 허용된 출처\n    B->>S: POST /orders (실제 요청)\n    S-->>B: 201 + Allow-Origin\n  else 허용 안 됨\n    Note over B: 브라우저가 응답을 막음 (CORS 오류)\n  end"
+              },
               {
                 "type": "list",
                 "items": [

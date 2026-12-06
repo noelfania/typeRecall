@@ -33,6 +33,18 @@ body: |
   한 백엔드 안에서 연관을 묶으면 **Nested Query**,
   팀·스키마가 갈라진 그래프를 합치면 **Schema Federation**.
 
+  ```mermaid
+  flowchart LR
+    W[웹 화면] --> BW[웹 BFF]
+    A[앱 화면] --> BA[앱 BFF]
+    BW --> G{{API Gateway<br/>인증·라우팅·제한}}
+    BA --> G
+    G --> O[주문 서비스]
+    G --> U[회원 서비스]
+    G --> P[상품 서비스]
+    O -.-> N[(주문+항목<br/>Nested Query)]
+  ```
+
   ## 비교표
 
   | 패턴 | 한 줄 | 주로 두는 곳 | 화면 상세설계와 |
@@ -48,3 +60,15 @@ body: |
   2. 하고 싶은 일이 **조립**인가 **통과·보안**인가? → 후자면 Gateway
   3. 데이터가 **한 배포 단위** 안에 있는가? → Nested Query 가능
   4. 스키마·팀이 **이미 갈라져** 한 그래프처럼 치고 싶은가? → Federation (아니면 REST+BFF가 싸움)
+
+  ```mermaid
+  flowchart LR
+    Q1(웹·앱 화면 명세가<br/>서로 다른가?) -- 예 --> BFF[[BFF]]
+    Q1 -- 아니오 --> Q2(하려는 일이<br/>통과·보안인가?)
+    Q2 -- 예 --> GW[[API Gateway]]
+    Q2 -- 조립 --> Q3(데이터가 한 배포<br/>단위 안에 있나?)
+    Q3 -- 예 --> NQ[[Nested Query]]
+    Q3 -- 아니오 --> Q4(스키마·팀이 이미<br/>갈라졌나?)
+    Q4 -- 예 --> FED[[Schema Federation]]
+    Q4 -- 아니오 --> RB[[REST + BFF]]
+  ```

@@ -2536,3 +2536,42 @@ html.dark .btnPrimary {
     backdrop-filter: none;
   }
 }
+
+/* —— 노트 도식 (```mermaid) —— */
+.mermaidDiagram {
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: rgba(0, 0, 0, 0.02);
+  box-shadow: inset 0 0 0 1px var(--border);
+  overflow-x: auto;
+}
+
+.typingCard.isActive .mermaidDiagram {
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 0 0 1px var(--code-border);
+}
+
+.mermaidSvg {
+  display: flex;
+  justify-content: center;
+}
+
+.mermaidSvg svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.mermaidLoading {
+  min-height: 6rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.mermaidError p {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  color: #dc2626;
+}

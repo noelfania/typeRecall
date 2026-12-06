@@ -15,6 +15,7 @@
     "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {
+    "mermaid": "^11.17.2",
     "solid-js": "^1.9.14"
   },
   "devDependencies": {

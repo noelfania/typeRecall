@@ -17,6 +17,17 @@ scope: |
 patterns:
   - id: login-json
     title: 패턴1 - 로그인 요청
+    diagram: |
+      sequenceDiagram
+        participant B as 브라우저
+        participant S as API 서버
+        B->>S: POST /login (Content-Type: application/json)
+        Note right of B: body { id, pw }
+        alt 아이디·비밀번호 맞음
+          S-->>B: 200 + token (또는 Set-Cookie)
+        else 틀림
+          S-->>B: 401 Unauthorized
+        end
     steps:
       - "POST /login"
       - "Content-Type: application/json"
@@ -25,18 +36,57 @@ patterns:
       - "실패 → 401"
   - id: bearer-call
     title: 패턴2 - 토큰을 헤더에 넣어 API 호출
+    diagram: |
+      sequenceDiagram
+        participant B as 브라우저
+        participant S as API 서버
+        Note over B: localStorage 등에 token 보관
+        B->>S: GET /orders + Authorization: Bearer jwt
+        S->>S: 서명·만료 검사
+        alt 유효
+          S-->>B: 200 + 데이터
+        else 없음 또는 만료
+          S-->>B: 401
+          Note over B: 다시 로그인 (또는 토큰 갱신)
+        end
     steps:
       - "Authorization: Bearer <jwt>"
       - "보호된 GET/POST 호출"
       - "없거나 만료 → 401"
   - id: cookie-session
     title: 패턴3 - 쿠키 저장 후 자동 인증
+    diagram: |
+      sequenceDiagram
+        participant B as 브라우저
+        participant S as API 서버
+        participant R as 세션 저장소
+        B->>S: POST /login
+        S->>R: 세션 생성 (sid → 사용자)
+        S-->>B: 200 + Set-Cookie: sid (HttpOnly)
+        Note over B: 쿠키 저장 — JS로 못 읽음
+        B->>S: GET /me (Cookie: sid 자동 첨부)
+        S->>R: sid 조회
+        R-->>S: 로그인한 사용자
+        S-->>B: 200 + 내 정보
     steps:
       - "로그인 응답 Set-Cookie (가능하면 HttpOnly)"
       - "이후 같은 출처 요청에 쿠키 자동 첨부"
       - "서버는 세션 저장소에서 로그인 상태 확인"
   - id: cors-allow
     title: 패턴4 - 다른 도메인 + CORS
+    diagram: |
+      sequenceDiagram
+        participant B as 브라우저 (localhost:3000)
+        participant S as API (localhost:4000)
+        Note over B,S: 출처(포트)가 다름 → CORS 검사
+        B->>S: OPTIONS /orders (Preflight)
+        S-->>B: 204 + Access-Control-Allow-Origin: localhost:3000
+        alt 허용된 출처
+          B->>S: POST /orders (실제 요청)
+          S-->>B: 201 + Allow-Origin
+        else 허용 안 됨
+          Note over B: 브라우저가 응답을 막음 (CORS 오류)
+        end
     steps:
       - "프론트 localhost:3000 / API localhost:4000 → 다른 출처"
       - "브라우저가 Preflight OPTIONS 먼저 보낼 수 있음"

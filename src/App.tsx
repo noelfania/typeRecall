@@ -25,6 +25,7 @@ import {
 } from "./lib/liveCss";
 import { CssLivePreview } from "./components/CssLivePreview";
 import { LayerDiagram } from "./components/LayerDiagram";
+import { MermaidDiagram } from "./components/MermaidDiagram";
 import { RegexMatchPanel } from "./components/RegexMatchPanel";
 import { ShellIoPanel } from "./components/ShellIoPanel";
 import { SqlTablePanel } from "./components/SqlTablePanel";
@@ -336,8 +337,11 @@ function groupProse(text: string): ProseGroup[] {
   return groups;
 }
 
-function NoteBlockView(props: { block: NoteBlock }) {
+function NoteBlockView(props: { block: NoteBlock; dark: boolean }) {
   const block = props.block;
+  if (block.type === "mermaid") {
+    return <MermaidDiagram code={block.code} dark={props.dark} />;
+  }
   if (block.type === "layers") {
     return <LayerDiagram layers={block.layers} links={block.links} />;
   }
@@ -444,7 +448,7 @@ function NoteCard(props: NoteCardProps) {
       </div>
       <div class="noteBody">
         <For each={props.part.blocks}>
-          {(block) => <NoteBlockView block={block} />}
+          {(block) => <NoteBlockView block={block} dark={props.isActive} />}
         </For>
         <ContentLinkRow
           heading="이어가기"

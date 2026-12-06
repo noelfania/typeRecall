@@ -320,6 +320,11 @@ function pushPre(blocks, text) {
   if (value) blocks.push({ type: 'pre', text: value });
 }
 
+function pushMermaid(blocks, code) {
+  const value = trimText(code);
+  if (value) blocks.push({ type: 'mermaid', code: value });
+}
+
 function pushList(blocks, items) {
   const cleaned = (items ?? []).map((item) => String(item).trim()).filter(Boolean);
   if (cleaned.length) blocks.push({ type: 'list', items: cleaned });
@@ -392,7 +397,8 @@ function sectionsFromMarkdownBody(lessonId, title, body) {
     if (match.index > last) {
       chunks.push({ kind: 'md', text: text.slice(last, match.index) });
     }
-    chunks.push({ kind: match[1] === 'layers' ? 'layers' : 'pre', text: match[2] });
+    const kind = match[1] === 'layers' || match[1] === 'mermaid' ? match[1] : 'pre';
+    chunks.push({ kind, text: match[2] });
     last = match.index + match[0].length;
   }
   if (last < text.length) {
@@ -456,6 +462,8 @@ function sectionsFromMarkdownBody(lessonId, title, body) {
   for (const chunk of chunks) {
     if (chunk.kind === 'layers') {
       current().blocks.push(toLayersBlock(lessonId, chunk.text));
+    } else if (chunk.kind === 'mermaid') {
+      pushMermaid(current().blocks, chunk.text);
     } else if (chunk.kind === 'pre') {
       pushPre(current().blocks, chunk.text);
     } else {
@@ -614,6 +622,7 @@ function convertRestPatterns(doc) {
   const parts = [];
   for (const [index, pattern] of (doc.patterns ?? []).entries()) {
     const blocks = [];
+    pushMermaid(blocks, pattern.diagram);
     pushList(blocks, pattern.steps);
     parts.push({
       id: sectionId(doc.id, pattern.title, index + 1),
@@ -647,6 +656,7 @@ function convertFrontendDesign(doc) {
   {
     const blocks = [];
     pushProse(blocks, doc.trend);
+    pushMermaid(blocks, doc.diagram);
     parts.push({
       id: sectionId(doc.id, '개요', 0),
       title: '개요',
@@ -670,6 +680,7 @@ function convertFrontendDesign(doc) {
     const blocks = [];
     for (const section of doc.specTemplate) {
       pushHeading(blocks, section.section);
+      pushMermaid(blocks, section.diagram);
       pushList(blocks, section.items);
     }
     parts.push({
