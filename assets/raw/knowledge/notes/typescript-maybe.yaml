@@ -17,6 +17,16 @@ body: |
   type Data = Maybe<Maybe<string[]>>;
   ```
 
+  ```mermaid
+  flowchart LR
+    D["data: Maybe#lt;Maybe#lt;string[]#gt;#gt;"] --> Q1{null 또는<br/>undefined?}
+    Q1 -- 예 --> F["?? 기본값<br/>[] 또는 'default'"]
+    Q1 -- 아니오 --> A["string[] 확정"]
+    A --> Q2{"[0]이 있나?"}
+    Q2 -- 없음 --> F
+    Q2 -- 있음 --> V[string 값]
+  ```
+
   접근할 때는 옵셔널 체이닝[optional chaining]과 널 병합[nullish coalescing]으로
   단계마다 없음을 처리한다:
 

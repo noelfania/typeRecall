@@ -495,6 +495,7 @@ function convertProjectStructure(doc) {
     const blocks = [];
     pushProse(blocks, doc.backend.title);
     pushPre(blocks, doc.backend.tree);
+    pushMermaid(blocks, doc.backend.flow);
     pushKv(blocks, doc.backend.layers);
     parts.push({
       id: sectionId(doc.id, '백엔드', 1),
@@ -506,6 +507,7 @@ function convertProjectStructure(doc) {
     const blocks = [];
     pushProse(blocks, doc.frontend.title);
     pushPre(blocks, doc.frontend.tree);
+    pushMermaid(blocks, doc.frontend.flow);
     pushKv(blocks, doc.frontend.folders);
     parts.push({
       id: sectionId(doc.id, '프론트엔드', 2),

@@ -50,6 +50,14 @@ backend:
      │   └ dto
      │
      └ payment
+  flow: |
+    flowchart LR
+      C([HTTP 요청]) -->|Request DTO| CT[controller<br/>UserController]
+      CT --> SV[service<br/>UserService]
+      SV --> RP[repository<br/>UserRepository]
+      RP <-->|entity User| DB[(DB)]
+      SV -.->|entity → Response DTO| CT
+      CT -->|JSON| R([HTTP 응답])
   layers:
     - { name: Controller, role: "HTTP 요청 수신·응답. 검증·라우팅만, 비즈니스는 Service로" }
     - { name: Service, role: "비즈니스 로직[Business Logic]. 트랜잭션·규칙·여러 Repository 조합" }
@@ -82,6 +90,14 @@ frontend:
      │   └ components
      │
      └ payment
+  flow: |
+    flowchart LR
+      CP[components<br/>UserList] -->|useUser 호출| HK[hooks<br/>useUser]
+      HK -->|fetch·캐시| API[api<br/>userApi]
+      API <-->|HTTP| BE[(백엔드)]
+      TY[types<br/>user.ts] -.-> API
+      TY -.-> HK
+      TY -.-> CP
   folders:
     - { name: api, role: "엔드포인트 호출·클라이언트 래퍼" }
     - { name: hooks, role: "데이터 fetch·상태·사이드이펙트를 훅으로 묶음" }

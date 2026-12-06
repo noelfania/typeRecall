@@ -462,6 +462,10 @@ export const noteTracks: NoteTrack[] = [
                 "text": "src\n ├ user\n │   ├ controller\n │   │   └ UserController.java\n │   │\n │   ├ service\n │   │   └ UserService.java\n │   │\n │   ├ repository\n │   │   └ UserRepository.java\n │   │\n │   ├ dto\n │   │   ├ UserCreateRequest.java\n │   │   └ UserResponse.java\n │   │\n │   └ entity\n │       └ User.java\n │\n ├ order\n │   ├ controller\n │   ├ service\n │   ├ repository\n │   └ dto\n │\n └ payment"
               },
               {
+                "type": "mermaid",
+                "code": "flowchart LR\n  C([HTTP 요청]) -->|Request DTO| CT[controller<br/>UserController]\n  CT --> SV[service<br/>UserService]\n  SV --> RP[repository<br/>UserRepository]\n  RP <-->|entity User| DB[(DB)]\n  SV -.->|entity → Response DTO| CT\n  CT -->|JSON| R([HTTP 응답])"
+              },
+              {
                 "type": "kv",
                 "rows": [
                   {
@@ -499,6 +503,10 @@ export const noteTracks: NoteTrack[] = [
               {
                 "type": "pre",
                 "text": "src\n ├ user\n │   ├ api\n │   │   └ userApi.ts\n │   │\n │   ├ hooks\n │   │   └ useUser.ts\n │   │\n │   ├ components\n │   │   ├ UserList.tsx\n │   │   └ UserProfileCard.tsx\n │   │\n │   └ types\n │       └ user.ts\n │\n ├ order\n │   ├ api\n │   ├ hooks\n │   └ components\n │\n └ payment"
+              },
+              {
+                "type": "mermaid",
+                "code": "flowchart LR\n  CP[components<br/>UserList] -->|useUser 호출| HK[hooks<br/>useUser]\n  HK -->|fetch·캐시| API[api<br/>userApi]\n  API <-->|HTTP| BE[(백엔드)]\n  TY[types<br/>user.ts] -.-> API\n  TY -.-> HK\n  TY -.-> CP"
               },
               {
                 "type": "kv",
@@ -2126,6 +2134,10 @@ export const noteTracks: NoteTrack[] = [
               {
                 "type": "pre",
                 "text": "type Maybe<T> = T | null | undefined;\ntype Data = Maybe<Maybe<string[]>>;"
+              },
+              {
+                "type": "mermaid",
+                "code": "flowchart LR\n  D[\"data: Maybe#lt;Maybe#lt;string[]#gt;#gt;\"] --> Q1{null 또는<br/>undefined?}\n  Q1 -- 예 --> F[\"?? 기본값<br/>[] 또는 'default'\"]\n  Q1 -- 아니오 --> A[\"string[] 확정\"]\n  A --> Q2{\"[0]이 있나?\"}\n  Q2 -- 없음 --> F\n  Q2 -- 있음 --> V[string 값]"
               },
               {
                 "type": "prose",
