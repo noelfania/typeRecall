@@ -97,9 +97,11 @@ test.describe("대상 HTML 원문", () => {
     }
   });
 
-  test("그 밖의 CSS 미리보기는 원문이 접혀 있고, 열어도 타이핑이 이어진다", async ({ page }) => {
+  test("다른 CSS 미리보기도 원문이 펼쳐져 있고, 접었다 펴도 타이핑이 이어진다", async ({ page }) => {
     await openAtPart(page, "language-css-p02-part-1");
     const panel = page.locator('.typingCard.isActive [data-testid="preview-html"]');
+    await expect(panel).toHaveAttribute("open", "");
+    await panel.locator("summary").click();
     await expect(panel).not.toHaveAttribute("open", "");
     await panel.locator("summary").click();
     await expect(panel).toHaveAttribute("open", "");

@@ -18,6 +18,15 @@ parts:
     typing: git status
   - id: language-git-p01-part-2
     title: 차이 확인[git diff]
+    sketch: |2
+       working          staging            HEAD
+          |                |                 |
+          +---- git diff --+                 |
+                           +- diff --staged -+
+
+      working = 고치는 중인 파일
+      staging = git add로 올려 둔 것
+      HEAD    = 마지막 커밋
     display: |-
       # 차이 확인[git diff]
       git diff # 아직 add 안 한 변경 내용
@@ -28,6 +37,12 @@ parts:
       git diff --staged
   - id: language-git-p01-part-3
     title: 스테이징[git add]
+    sketch: |2
+       working        staging        HEAD
+       app.ts* --add--> app.ts
+
+      * = 고친 파일. add = 다음 커밋에 넣을 것으로 올린다
+      add . = 바뀐 파일 전부
     display: |-
       # 스테이징[git add]
       git add src/app.ts # 이 파일만 커밋 대상(스테이지)에 올림
@@ -38,6 +53,13 @@ parts:
       git add .
   - id: language-git-p01-part-4
     title: 커밋[git commit]
+    sketch: |2
+      [전]
+      A---B       <- main, HEAD
+      [후]
+      A---B---C   <- main, HEAD
+
+      C = staging에 올린 내용으로 만든 새 커밋
     display: |-
       # 커밋[git commit]
       git commit -m "fix: handle null user response"
@@ -45,6 +67,14 @@ parts:
     typing: 'git commit -m "fix: handle null user response"'
   - id: language-git-p01-part-5
     title: 푸시[git push]
+    sketch: |2
+      [전]
+      local   A---B---C   feature/login
+      origin  A---B
+      [후]
+      origin  A---B---C   origin/feature/login
+
+      내 커밋 C를 원격(origin)에 올린다
     display: |-
       # 푸시[git push]
       git push origin feature/login
@@ -52,6 +82,14 @@ parts:
     typing: git push origin feature/login
   - id: language-git-p01-part-6
     title: 풀[git pull]
+    sketch: |2
+      [전]
+      origin  A---B---C---D   main
+      local   A---B           main
+      [후]
+      local   A---B---C---D   main
+
+      pull = fetch(받기) + merge(합치기)
     display: |-
       # 풀[git pull]
       git pull origin main
@@ -59,6 +97,11 @@ parts:
     typing: git pull origin main
   - id: language-git-p01-part-7
     title: 브랜치 생성[git branch]
+    sketch: |2
+      A---B---C   main, feature/profile-page
+
+      같은 커밋 C를 가리키는 이름표가 하나 더 생길 뿐
+      (이동은 안 한다 — 이동은 switch)
     display: |-
       # 브랜치 생성[git branch]
       git branch feature/profile-page # 브랜치 생성만 (이동은 안 함)
@@ -83,6 +126,13 @@ parts:
     typing: git checkout -b feature/cart
   - id: language-git-p01-part-10
     title: 스위치[git switch]
+    sketch: |2
+      A---B---C        main
+               \
+                D      feature/search   <- HEAD
+
+      switch = HEAD(지금 위치)를 옮긴다
+      -c = 브랜치를 만들면서 옮긴다
     display: |-
       # 스위치[git switch]
       git switch main # main 브랜치로 이동
@@ -93,6 +143,17 @@ parts:
       git switch -c feature/search
   - id: language-git-p01-part-11
     title: 머지[git merge]
+    sketch: |2
+      [전]
+      A---B---C           main   <- HEAD
+           \
+            D---E         feature/cart
+      [후]
+      A---B---C-------M   main   <- HEAD
+           \         /
+            D-------E     feature/cart
+
+      M = 두 갈래를 합친 머지 커밋
     display: |-
       # 머지[git merge]
       git merge feature/cart
@@ -100,6 +161,17 @@ parts:
     typing: git merge feature/cart
   - id: language-git-p01-part-12
     title: 리베이스[git rebase]
+    sketch: |2
+      [전]
+      A---B---C            main
+           \
+            D---E          feature   <- HEAD
+      [후]
+      A---B---C            main
+               \
+                D'---E'    feature   <- HEAD
+
+      D', E' = 같은 변경을 C 위에 다시 쌓은 새 커밋 (해시가 바뀐다)
     display: |-
       # 리베이스[git rebase]
       git rebase main
@@ -119,6 +191,13 @@ parts:
       git commit -m "fix: resolve merge conflict"
   - id: language-git-p01-part-14
     title: 리셋[git reset]
+    sketch: |2
+      [전]
+      A---B---C   <- HEAD
+      [후]
+      A---B       <- HEAD
+
+      C의 변경은 staging에 그대로 남는다 (바로 다시 커밋 가능)
     display: |-
       # 리셋[git reset]
       git reset --soft HEAD~1
@@ -126,6 +205,14 @@ parts:
     typing: git reset --soft HEAD~1
   - id: language-git-p01-part-15
     title: 리버트[git revert]
+    sketch: |2
+      [전]
+      A---B---C        <- HEAD
+      [후]
+      A---B---C---B'   <- HEAD
+
+      B' = B를 반대로 되돌리는 새 커밋
+      기록을 지우지 않아 이미 push한 브랜치에도 안전하다
     display: |-
       # 리버트[git revert]
       git revert abc1234
@@ -133,6 +220,12 @@ parts:
     typing: git revert abc1234
   - id: language-git-p01-part-16
     title: 체리픽[git cherry-pick]
+    sketch: |2
+      A---B---C---D'   main      <- HEAD
+           \
+            D---E      feature
+
+      D' = feature의 커밋 D 하나만 복사해 main에 얹은 것
     display: |-
       # 체리픽[git cherry-pick]
       git cherry-pick abc1234

@@ -7,6 +7,7 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
+import { buildSqlViews } from './sql-views.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -48,6 +49,8 @@ async function buildLanguageTracks() {
         lessons: [],
       });
     }
+    // SQL 레슨: 샘플 DB로 각 파트의 쿼리를 돌려 표를 만든다
+    const sqlViews = buildSqlViews(doc);
     trackMap.get(trackId).lessons.push({
       id: doc.id,
       title: displayLessonTitle(doc.title),
@@ -60,6 +63,10 @@ async function buildLanguageTracks() {
         content: part.typing,
         displayContent: part.display,
         ...(preview ? { preview } : {}),
+        ...(part.sketch ? { sketch: String(part.sketch).replace(/\s+$/, "") } : {}),
+        ...(part.io ? { io: toShellIo(part.io) } : {}),
+        ...(sqlViews.has(part.id) ? { sqlView: sqlViews.get(part.id) } : {}),
+        ...(part.sheet ? { sheet: toSheetSpec(part.sheet) } : {}),
       })),
     });
   }
@@ -167,14 +174,43 @@ ${part.typing}`;
   });
 }
 
-/** htmlOpen: 대상 HTML 원문을 펼친 채로 보여 줄지 — 셀렉터 레슨은 HTML이 곧 주제다 */
-function toPreview(preview, { htmlOpen = false } = {}) {
+/** 엑셀 예시 시트: 빈 칸은 null. 첫 시트에 수식이 들어간다 */
+function toSheetSpec(sheet) {
+  const cell = (value) => (value === undefined || value === null || value === '' ? null : value);
+  return {
+    sheets: sheet.sheets.map((s) => ({
+      name: String(s.name),
+      rows: (s.rows ?? []).map((row) => (row ?? []).map(cell)),
+      ...(s.tables ? { tables: s.tables } : {}),
+    })),
+    formulaCell: String(sheet.formulaCell),
+    ...(sheet.fill ? { fill: String(sheet.fill) } : {}),
+    expect: (sheet.expect ?? []).map(cell),
+  };
+}
+
+/** io.input은 파일(name) 또는 앞 명령(cmd)의 출력 */
+function toShellIo(io) {
+  const trim = (text) => String(text ?? '').replace(/\s+$/, '');
+  return {
+    input: {
+      label: io.input.cmd ? `$ ${io.input.cmd}` : String(io.input.name),
+      text: trim(io.input.text),
+    },
+    steps: io.steps.map((step) => ({
+      cmd: String(step.cmd),
+      text: trim(step.text),
+      ...(step.note ? { note: String(step.note) } : {}),
+    })),
+  };
+}
+
+function toPreview(preview) {
   return {
     html: String(preview.html ?? ''),
     baseCss: String(preview.baseCss ?? ''),
     wrap: preview.wrap ? String(preview.wrap) : '',
     resizable: Boolean(preview.resizable),
-    htmlOpen,
   };
 }
 
@@ -211,7 +247,7 @@ async function buildVisualTracks() {
         content,
         displayContent: content,
         language: codeUnits[0]?.language ?? (codeContents.length > 0 ? 'css' : 'text'),
-        ...(meta.preview ? { preview: toPreview(meta.preview, { htmlOpen: folderSlug === "css-selector" }) } : {}),
+        ...(meta.preview ? { preview: toPreview(meta.preview) } : {}),
         caption,
         explanation: meta.explanation?.ko ?? '',
         displayCaptions: (meta.typingUnits ?? [])

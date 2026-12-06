@@ -32,6 +32,14 @@ parts:
       git clone https://github.com/user/repo.git
   - id: language-git-p04-part-3
     title: 마지막 커밋에 덧붙이기[git commit --amend]
+    sketch: |2
+      [전]
+      A---B---C    <- HEAD
+      [후]
+      A---B---C'   <- HEAD
+
+      C' = C에 staging 내용을 더해 다시 만든 커밋 (해시가 바뀐다)
+      --no-edit = 메시지는 그대로
     display: |-
       # 마지막 커밋에 덧붙이기[git commit --amend]
       git commit --amend --no-edit # 직전 커밋에 스테이지 내용 합침, 메시지는 그대로
@@ -45,6 +53,14 @@ parts:
       git commit --amend
   - id: language-git-p04-part-4
     title: 커밋 취소 - 변경 유지[git reset HEAD~1]
+    sketch: |2
+      [전]
+      A---B---C   <- HEAD
+      [후]
+      A---B       <- HEAD
+
+      C의 변경은 파일에 남는다 (staging에서는 내려감)
+      --soft = staging에도 남김, --hard = 파일에서도 지움
     display: |-
       # 커밋 취소 - 변경 유지[git reset HEAD~1]
       git reset HEAD~1 # 직전 커밋 취소, 변경은 파일에 남김
@@ -58,6 +74,14 @@ parts:
       git reset HEAD~3
   - id: language-git-p04-part-5
     title: 커밋 취소 - 변경 폐기[git reset --hard]
+    sketch: |2
+      [전]
+      A---B---C   <- HEAD
+      [후]
+      A---B       <- HEAD
+
+      C의 변경이 파일에서도 사라진다
+      되살리려면 reflog (P06)
     display: |-
       # 커밋 취소 - 변경 폐기[git reset --hard]
       git reset HEAD~1 --hard
@@ -66,6 +90,14 @@ parts:
       git reset HEAD~1 --hard
   - id: language-git-p04-part-6
     title: 원격 상태로 초기화[reset --hard origin]
+    sketch: |2
+      origin/main  A---B---X---Y
+      [전]
+      main    A---B---C---D   <- HEAD
+      [후]
+      main    A---B---X---Y   <- HEAD
+
+      C, D = 원격에 없는 내 커밋 → 버려진다
     display: |-
       # 원격 상태로 초기화[reset --hard origin]
       git fetch origin # 원격 이력만 받아 옴 (합치지 않음)

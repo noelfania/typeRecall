@@ -22,8 +22,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"grid\">\n  <div class=\"grid__img\">사진 A</div>\n  <div class=\"grid__text\">설명 A</div>\n  <div class=\"grid__img _reverse\">사진 B</div>\n  <div class=\"grid__text\">설명 B</div>\n</div>\n",
               "baseCss": ".grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }\n.grid > div { padding: 18px 10px; border-radius: 6px; text-align: center; }\n.grid__img { background: #bfdbfe; }\n.grid__text { background: #e5e7eb; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             },
             "caption": "짝수 행의 이미지·텍스트 열을 뒤집어 지그재그 레이아웃을 만듭니다.",
             "explanation": "`grid-column: 2`만 주면 사진 B는 오른쪽 칸으로 가지만, 자동 배치 순서 때문에 설명 B가 다음 줄로 밀립니다.\n`grid-row: 2`로 행까지 고정하면 Grid는 행이 정해진 아이템을 먼저 놓으므로, 설명 B가 왼쪽 빈칸으로 돌아옵니다.\n끝 라인 번호를 생략한 `grid-column: 2`는 `grid-column: 2 / 3`(한 칸)과 같습니다.\n",
@@ -42,8 +41,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"grid\">\n  <div class=\"card\">카드 1</div>\n  <div class=\"card\">카드 2</div>\n  <div class=\"card\">카드 3</div>\n  <div class=\"card\">카드 4</div>\n  <div class=\"card\">카드 5</div>\n  <div class=\"card\">카드 6</div>\n</div>\n",
               "baseCss": ".grid { display: grid; gap: 8px; }\n.card { padding: 16px 8px; border-radius: 6px; background: #bfdbfe; text-align: center; }\n",
               "wrap": ".grid",
-              "resizable": true,
-              "htmlOpen": false
+              "resizable": true
             },
             "caption": "미디어 쿼리 없이 브라우저 너비에 맞춰 카드가 1~3열로 유연하게 배치됩니다.",
             "explanation": "핵심 한 줄: `grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));`\n\n세 개념이 겹칩니다.\n- `minmax(120px, 1fr)` — 칸은 최소 120px, 최대는 남는 공간을 균등 분배(1fr)\n- `auto-fill` — 컨테이너에 들어갈 수 있는 만큼 칸을 채움. 남는 좁은 폭은 다음 줄로\n- `repeat()` — 위 패턴을 반복\n\n미디어 쿼리로 768px·992px마다 열 수를 지정하는 방식보다 짧지만,\n브레이크포인트별 “정확히 N열” 제어는 어렵다는 트레이드오프가 있습니다.\n",
@@ -63,8 +61,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"c-product\">\n  <div class=\"c-product__img\">이미지</div>\n  <div class=\"c-product__body\">\n    <p>상품 설명이 들어가는 본문입니다.</p>\n    <div class=\"c-product__btns\">\n      <a>장바구니</a>\n      <a>바로 구매</a>\n    </div>\n  </div>\n</div>\n",
               "baseCss": ".c-product { display: grid; gap: 10px; }\n.c-product__img { min-height: 180px; border-radius: 6px; background: #bfdbfe; display: grid; place-items: center; }\n.c-product__body { display: grid; gap: 8px; }\n.c-product__body p { margin: 0; }\n.c-product__btns { display: grid; gap: 6px; }\n.c-product__btns a { padding: 6px; border-radius: 4px; background: #2563eb; color: #fff; text-align: center; }\n",
               "wrap": "",
-              "resizable": true,
-              "htmlOpen": false
+              "resizable": true
             },
             "caption": "이미지 열은 고정, 텍스트·버튼은 가변. 버튼은 셀 오른쪽 아래·반응형 2열→1열.",
             "explanation": "`grid-template-columns: 100px 1fr`로 이미지(고정)와 본문(가변)을 나눕니다.\n\n버튼 묶음이 셀 아래에 붙도록 `align-self: end`를 씁니다 (위쪽이면 start).\nGrid에서도 Flex에서 쓰던 정렬 속성을 쓸 수 있습니다.\n\n버튼 줄에는 `repeat(auto-fill, minmax(70px, 1fr))`를 재사용해\n70px 이하가 되면 2열→1열로 접히게 합니다. `gap`은 아이템 사이에만 여백을 만듭니다.\n",
@@ -82,8 +79,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"tiles\">\n  <div class=\"tile\">A</div>\n  <div class=\"tile\">B</div>\n  <div class=\"tile\">C</div>\n</div>\n",
               "baseCss": ".tiles { display: grid; gap: 8px; min-height: 140px; border: 1px dashed #94a3b8; padding: 6px; }\n.tile { padding: 12px 18px; border-radius: 6px; background: #bfdbfe; }\n",
               "wrap": ".tiles",
-              "resizable": true,
-              "htmlOpen": false
+              "resizable": true
             },
             "caption": "박스를 타일처럼 깔고, 너비에 따라 4→3→2→1열로 자연스럽게 줄어듭니다.",
             "explanation": "`repeat(auto-fit, minmax(80px, 1fr))`로 타일 열을 만듭니다.\n\n`auto-fill`은 빈 트랙을 남겨 최소폭 열이 여러 개처럼 보이고,\n`auto-fit`은 빈 트랙을 접어 남은 칸을 아이템이 나눠 가집니다.\n타일처럼 “남는 공간을 꽉 채울” 때는 `auto-fit`이 맞는 경우가 많습니다.\n\n중앙 배치는 `place-items: center`(또는 align-items + justify-items)로\n한 줄에 상하좌우 가운데 정렬할 수 있습니다.\n",
@@ -101,8 +97,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"post\">\n  <article class=\"post__main\">main (마크업 1번째)</article>\n  <aside class=\"post__side\">side (2번째)</aside>\n  <div class=\"post__sns\">sns</div>\n</div>\n",
               "baseCss": ".post { display: grid; gap: 6px; }\n.post > * { padding: 14px 6px; border-radius: 6px; }\n.post__main { background: #e5e7eb; }\n.post__side { background: #bfdbfe; }\n.post__sns { background: #fde68a; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             },
             "caption": "영역 이름을 붙여 side·main·sns를 배치하고, 그리드 안에서만 따라다니는 SNS를 만듭니다.",
             "explanation": "`grid-template-areas`로 셀 묶음(영역)에 이름을 붙입니다.\n\n`grid-template-areas: \"side main sns\";`\n자식에는 `grid-area: side;`처럼 이름만 지정하면 됩니다.\n라인 번호(`grid-row`/`grid-column`)보다 읽기 쉽고,\n미디어 쿼리에서 areas 문자열만 바꿔 재배치하기 좋습니다.\n\n스크롤 시 SNS만 따라가게 할 때도, 그리드 영역 안에서 sticky/고정 패턴을\n조합하는 해설이 HTM에 이어집니다.\n",
@@ -120,8 +115,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"l-wrapper\">\n  <header>헤더</header>\n  <main>짧은 본문</main>\n  <footer>푸터</footer>\n</div>\n",
               "baseCss": ".l-wrapper { border: 1px dashed #94a3b8; }\nheader, footer { padding: 8px; background: #bfdbfe; }\nmain { padding: 8px; background: #f1f5f9; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             },
             "caption": "본문이 짧아도 푸터가 화면 아래에 붙도록 행 높이를 분배합니다.",
             "explanation": "문의 완료 페이지처럼 콘텐츠가 적으면 푸터가 중간에 떠 보기 흉합니다.\n\n`grid-template-rows: auto 1fr auto` + 컨테이너 `min-height: 100vh`(미리보기에서는 240px)로\n헤더·본문·푸터를 나누면, 가운데 `1fr`이 남는 세로 공간을 채웁니다.\n\n- `auto` — 콘텐츠 높이만큼만\n- `1fr` — 남은 공간을 흡수\n",
@@ -148,8 +142,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<p>셀렉터 p가 고른 문단</p>\n<span>span은 그대로</span>\n",
               "baseCss": "p { margin: 4px 0; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "CSS 규칙은 셀렉터·프로퍼티[property]·값[value] 세 요소로 구성됩니다.",
             "explanation": "CSS 한 줄은 세 부분으로 나뉩니다.\n\n① 셀렉터[selector] — 어떤 요소에 적용할지\n② 프로퍼티[property] — 무엇을 바꿀지\n③ 값[value] — 어떻게 바꿀지\n\n예: `p { color: #e11d48; }` 에서 `p`가 셀렉터, `color`가 프로퍼티, `#e11d48`이 값입니다.\n이후 섹션은 이 셀렉터 자리의 패턴을 하나씩 연습합니다.\n",
@@ -168,8 +161,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<h3>h3 제목</h3>\n<p>그냥 p</p>\n<p class=\"note\">p.note</p>\n<p id=\"main\">p#main</p>\n<span class=\"tag\">span.tag</span>\n",
               "baseCss": "h3 { font-size: 1rem; margin: 4px 0; }\np { margin: 4px 0; padding: 2px 6px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "태그명, class, id, 복수 요소 지정 등 가장 자주 쓰는 셀렉터입니다.",
             "explanation": "실무에서 가장 먼저 익히는 네 가지입니다.\n\n- 태그명 `p` — 해당 HTML 태그 전부\n- class `.className` — class 속성이 일치하는 요소\n- id `#idName` — 문서에서 유일한 id\n- 쉼표 `p, div, .class` — 여러 대상에 같은 스타일\n\nid는 한 페이지에 하나, class는 여러 요소에 재사용하는 것이 일반적입니다.\n",
@@ -188,8 +180,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<p><a href=\"#none\">마우스를 올리고 눌러 보는 링크</a></p>\n",
               "baseCss": "a { padding: 2px 4px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "링크 상태별로 다른 스타일을 줄 때 씁니다. LVHA 순서를 기억하세요.",
             "explanation": "앵커 `a`의 상태에 따라 스타일을 나눕니다.\n\n- `:link` — 아직 방문하지 않은 링크\n- `:visited` — 방문한 링크\n- `:hover` — 마우스 올린 상태\n- `:active` — 클릭하는 순간\n\n특이도[specificity] 때문에 보통 LVHA(`:link` → `:visited` → `:hover` → `:active`) 순으로 씁니다.\n",
@@ -208,8 +199,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"scope\">\n  <p>div의 자식 p</p>\n  <section><p>div의 손자 p</p></section>\n</div>\n<p>div 밖의 p</p>\n",
               "baseCss": "p { margin: 4px 0; padding: 2px 6px; }\n.scope { border: 1px dashed #94a3b8; padding: 6px; }\nsection { padding-left: 16px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "지정 요소 안의 모든 하위(손자 포함) 요소가 대상입니다.",
             "explanation": "공백으로 연결하면 깊이에 상관없이 자손을 모두 선택합니다.\n\n`div p` → div 안의 모든 p (손자 p 포함)\n직계 자식만 필요할 때는 다음 섹션의 `>`를 씁니다.\n",
@@ -227,8 +217,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"scope\">\n  <p>div의 자식 p</p>\n  <section><p>div의 손자 p</p></section>\n</div>\n<p>div 밖의 p</p>\n",
               "baseCss": "p { margin: 4px 0; padding: 2px 6px; }\n.scope { border: 1px dashed #94a3b8; padding: 6px; }\nsection { padding-left: 16px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "바로 아래 한 단계 자식만 대상입니다. 손자는 제외됩니다.",
             "explanation": "`>`는 직계 자식만 고릅니다.\n\n`div > p` → div의 바로 아래 p만 (더 깊은 p는 제외)\n자손 공백 셀렉터보다 범위가 좁아 의도치 않은 스타일 확산을 줄입니다.\n",
@@ -246,8 +235,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<p>h3 앞의 p</p>\n<h3>h3 제목</h3>\n<p>h3 바로 뒤 p</p>\n<span>사이의 span</span>\n<p>떨어진 뒤쪽 p</p>\n",
               "baseCss": "p, h3, span { display: block; margin: 4px 0; padding: 2px 6px; }\nh3 { font-size: 1rem; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "같은 부모 아래, 앞 요소 뒤에 나오는 형제가 대상입니다.",
             "explanation": "`~`는 지정 요소보다 뒤에 나오는 같은 레벨 형제를 모두 선택합니다.\n\n`h3 ~ p` → 어떤 h3 뒤에 오는 p들\n바로 다음 하나만 필요하면 `+`를 씁니다.\n",
@@ -265,8 +253,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<p>h3 앞의 p</p>\n<h3>h3 제목</h3>\n<p>h3 바로 뒤 p</p>\n<span>사이의 span</span>\n<p>떨어진 뒤쪽 p</p>\n",
               "baseCss": "p, h3, span { display: block; margin: 4px 0; padding: 2px 6px; }\nh3 { font-size: 1rem; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "바로 다음에 붙은 형제 요소 하나만 대상입니다.",
             "explanation": "그 요소의 바로 뒤 이웃만 셀렉터로 삼습니다.\n\n`h3 + p` → h3 바로 다음 p 하나\n※ 완전히 인접한 요소가 아니면 동작하지 않습니다. 사이에 다른 태그가 끼면 매칭되지 않습니다.\n`~`보다 범위가 좁아 제목 바로 아래 문단만 꾸밀 때 유용합니다.\n",
@@ -285,8 +272,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"box\">\n  <p>첫째 p</p>\n  <p>둘째 p</p>\n  <p>셋째 p</p>\n</div>\n<div class=\"box\">\n  <span>span이 첫째</span>\n  <p>둘째 p</p>\n</div>\n",
               "baseCss": "p, span { display: block; margin: 4px 0; padding: 2px 6px; }\n.box { border: 1px dashed #94a3b8; padding: 6px; margin-bottom: 6px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "부모의 첫 번째 자식인 요소를 선택합니다.",
             "explanation": "`p:first-child`는 부모의 첫 자식이면서 p일 때만 맞습니다.\n\n앞에 다른 태그가 있으면 첫 자식이 아니므로 선택되지 않습니다.\n태그 종류만 보면 `:first-of-type`이 더 정확할 수 있습니다.\n",
@@ -304,8 +290,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"box\">\n  <p>첫째 p</p>\n  <p>둘째 p</p>\n  <p>마지막 p</p>\n</div>\n<div class=\"box\">\n  <p>첫째 p</p>\n  <span>span이 마지막</span>\n</div>\n",
               "baseCss": "p, span { display: block; margin: 4px 0; padding: 2px 6px; }\n.box { border: 1px dashed #94a3b8; padding: 6px; margin-bottom: 6px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "부모의 마지막 자식인 요소를 선택합니다.",
             "explanation": "`p:last-child`는 부모의 마지막 자식이면서 p일 때 적용됩니다.\n\n목록 마지막 항목의 구분선 제거 등에 자주 씁니다.\n타입 기준이면 `:last-of-type`을 검토하세요.\n",
@@ -323,8 +308,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"box\"><p>혼자인 p</p></div>\n<div class=\"box\">\n  <p>형제가 있는 p</p>\n  <span>span</span>\n</div>\n",
               "baseCss": "p, span { display: block; margin: 4px 0; padding: 2px 6px; }\n.box { border: 1px dashed #94a3b8; padding: 6px; margin-bottom: 6px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "형제가 없는 유일한 자식 요소를 선택합니다.",
             "explanation": "지정한 요소에 형제 요소가 없을 때만 적용됩니다.\n\n`p:only-child`는 부모 아래 자식이 하나뿐일 때 그 요소가 p이면 선택됩니다.\n형제가 하나라도 생기면 더 이상 매칭되지 않습니다.\n",
@@ -343,8 +327,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"box\">\n  <span>span (첫째 자식)</span>\n  <p>첫 번째 p</p>\n  <p>두 번째 p</p>\n</div>\n",
               "baseCss": "p, span { display: block; margin: 4px 0; padding: 2px 6px; }\n.box { border: 1px dashed #94a3b8; padding: 6px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "같은 태그 종류 중 첫 번째 요소를 선택합니다.",
             "explanation": "`p:first-of-type`은 형제 중 첫 번째 p를 고릅니다.\n\n앞에 h2 등이 있어도 p만 보면 첫 번째이면 선택됩니다.\n핀포인트로 특정 태그를 고를 때는 `:first-child`보다 이쪽이 추천됩니다.\n",
@@ -363,8 +346,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"box\">\n  <p>첫 번째 p</p>\n  <p>마지막 p</p>\n  <span>span (마지막 자식)</span>\n</div>\n",
               "baseCss": "p, span { display: block; margin: 4px 0; padding: 2px 6px; }\n.box { border: 1px dashed #94a3b8; padding: 6px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "같은 태그 종류 중 마지막 요소를 선택합니다.",
             "explanation": "`p:last-of-type`은 형제 중 마지막 p를 고릅니다.\n\n뒤에 다른 태그가 있어도 p 기준으로 마지막이면 선택됩니다.\n",
@@ -383,8 +365,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"box\">\n  <p>p는 나 하나</p>\n  <span>span</span>\n  <span>span</span>\n</div>\n<div class=\"box\">\n  <p>p 1</p>\n  <p>p 2</p>\n</div>\n",
               "baseCss": "p, span { display: block; margin: 4px 0; padding: 2px 6px; }\n.box { border: 1px dashed #94a3b8; padding: 6px; margin-bottom: 6px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "같은 태그 형제가 없을 때 선택합니다.",
             "explanation": "`p:only-of-type`은 부모 안에 p가 하나뿐일 때 적용됩니다.\n\n다른 태그 형제는 있어도 되고, 같은 태그 형제가 없어야 합니다.\n",
@@ -402,8 +383,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"box\">\n  <span>span</span>\n  <p>p 1</p>\n  <p>p 2</p>\n  <p>p 3</p>\n</div>\n",
               "baseCss": "p, span { display: block; margin: 4px 0; padding: 2px 6px; }\n.box { border: 1px dashed #94a3b8; padding: 6px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "타입 기준 n번째 요소를 선택합니다. (1)이면 첫 번째입니다.",
             "explanation": "`p:nth-of-type(2)`는 형제 중 두 번째 p를 선택합니다.\n\n괄호에는 1부터의 반각 숫자를 넣습니다. `(1)`이면 첫 요소입니다.\n",
@@ -421,8 +401,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"box\">\n  <p>p 1</p>\n  <p>p 2</p>\n  <p>p 3 (뒤에서 2번째)</p>\n  <p>p 4</p>\n</div>\n",
               "baseCss": "p { margin: 4px 0; padding: 2px 6px; }\n.box { border: 1px dashed #94a3b8; padding: 6px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "끝에서 세어 n번째 요소를 선택합니다. (1)이면 마지막입니다.",
             "explanation": "`p:nth-last-of-type(2)`는 끝에서 두 번째 p를 선택합니다.\n\n`(1)`이면 마지막 요소입니다. 앞에서 세는 `:nth-of-type`과 대칭입니다.\n",
@@ -440,8 +419,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"box\">\n  <p>p 1</p>\n  <p>p 2</p>\n  <p>p 3</p>\n  <p>p 4</p>\n  <p>p 5</p>\n  <p>p 6</p>\n</div>\n",
               "baseCss": "p { margin: 2px 0; padding: 2px 6px; }\n.box { border: 1px dashed #94a3b8; padding: 6px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "1, 3, 5… 홀수 위치 요소를 선택합니다.",
             "explanation": "숫자 자리에 `odd`를 쓰면 홀수 번째입니다.\n\n줄무늬 테이블·카드 교차 배경에 자주 씁니다. `2n+1`과 같습니다.\n",
@@ -459,8 +437,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"box\">\n  <p>p 1</p>\n  <p>p 2</p>\n  <p>p 3</p>\n  <p>p 4</p>\n  <p>p 5</p>\n  <p>p 6</p>\n</div>\n",
               "baseCss": "p { margin: 2px 0; padding: 2px 6px; }\n.box { border: 1px dashed #94a3b8; padding: 6px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "2, 4, 6… 짝수 위치 요소를 선택합니다.",
             "explanation": "숫자 자리에 `even`을 쓰면 짝수 번째입니다.\n\n`odd`와 짝을 이뤄 교차 스타일을 만듭니다. `2n`과 같습니다.\n",
@@ -478,8 +455,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"box\">\n  <p>p 1</p>\n  <p>p 2</p>\n  <p>p 3</p>\n  <p>p 4</p>\n  <p>p 5</p>\n  <p>p 6</p>\n</div>\n",
               "baseCss": "p { margin: 2px 0; padding: 2px 6px; }\n.box { border: 1px dashed #94a3b8; padding: 6px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "3, 6, 9…처럼 n배수 위치를 선택합니다.",
             "explanation": "`3n`은 3의 배수 위치입니다.\n\n`2n+1`(홀수), `3n-1`(3열 가운데)처럼 An+B 패턴으로 확장합니다.\n",
@@ -497,8 +473,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<ul>\n  <li>1</li><li>2</li><li>3</li>\n  <li>4</li><li>5</li><li>6</li>\n  <li>7</li><li>8</li><li>9</li>\n</ul>\n",
               "baseCss": "ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; list-style: none; padding: 0; margin: 0; }\nli { border: 1px solid #cbd5e1; padding: 6px; text-align: center; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "3열 그리드의 가운데 열(2, 5, 8…)만 선택합니다.",
             "explanation": "`li:nth-of-type(3n-1)`은 2, 5, 8… 위치에 해당합니다.\n\n3열 레이아웃에서 가운데 열만 강조할 때 쓰는 패턴입니다.\n",
@@ -516,8 +491,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<p class=\"lead\">class=\"lead\"</p>\n<p>class 없음</p>\n<p class=\"ttl\">class=\"ttl\"</p>\n",
               "baseCss": "p { margin: 4px 0; padding: 2px 6px; font-family: monospace; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "지정한 속성을 가진 요소를 선택합니다.",
             "explanation": "`[class]`, `[href]`, `[src]`처럼 속성 유무만으로 선택할 수 있습니다.\n\n`p[class]`는 class 속성이 있는 p만 대상입니다. 값 일치가 필요하면 *= ^= $= 를 씁니다.\n",
@@ -535,8 +509,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<p class=\"ttl-main\">class=\"ttl-main\"</p>\n<p class=\"sub-ttl\">class=\"sub-ttl\"</p>\n<p class=\"title\">class=\"title\"</p>\n",
               "baseCss": "p { margin: 4px 0; padding: 2px 6px; font-family: monospace; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "속성 값 어딘가에 문자열이 포함되면 선택합니다.",
             "explanation": "`*=`는 부분 일치입니다.\n\n`p[class*=\"ttl\"]` → class에 ttl이 포함된 p\n파일명·클래스 접두/접미가 섞인 경우에도 잡을 수 있습니다.\n",
@@ -554,8 +527,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<p class=\"ttl-main\">class=\"ttl-main\"</p>\n<p class=\"sub-ttl\">class=\"sub-ttl\"</p>\n<p class=\"title\">class=\"title\"</p>\n",
               "baseCss": "p { margin: 4px 0; padding: 2px 6px; font-family: monospace; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "속성 값이 지정 문자열로 시작하면 선택합니다.",
             "explanation": "`^=`는 접두사[prefix] 일치입니다.\n\n`p[class^=\"ttl\"]` → class가 ttl로 시작하는 p\n프로토콜·경로 접두 구분에도 씁니다.\n",
@@ -573,8 +545,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<p class=\"item-one\">class=\"item-one\"</p>\n<p class=\"one-item\">class=\"one-item\"</p>\n<p class=\"phone\">class=\"phone\"</p>\n",
               "baseCss": "p { margin: 4px 0; padding: 2px 6px; font-family: monospace; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "속성 값이 지정 문자열로 끝나면 선택합니다.",
             "explanation": "`$=`는 접미사[suffix] 일치입니다.\n\n`p[class$=\"one\"]` → class가 one으로 끝나는 p\n확장자(`.pdf`, `.png`) 링크 스타일에 자주 씁니다.\n",
@@ -592,8 +563,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<p>첫 줄에만 스타일이 들어갑니다. 폭이 좁아져 줄이 바뀌면 둘째 줄부터는 원래 모양으로 돌아갑니다.</p>\n",
               "baseCss": "p { max-width: 240px; margin: 0; }\n",
               "wrap": "",
-              "resizable": true,
-              "htmlOpen": true
+              "resizable": true
             },
             "caption": "블록 요소의 첫 줄에만 스타일을 적용합니다.",
             "explanation": "`::first-line`은 가상 요소[pseudo-element]로 문단 첫 줄만 꾸밉니다.\n\n줄바꿈 위치에 따라 적용 범위가 달라지며, 블록 요소에서 의미가 있습니다.\n",
@@ -611,8 +581,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<p>첫 글자만 강조됩니다.</p>\n<p>Drop cap처럼 씁니다.</p>\n",
               "baseCss": "p { margin: 4px 0; font-size: 1.1rem; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "블록 요소의 첫 글자에만 스타일을 적용합니다. (블록 전용)",
             "explanation": "`::first-letter`로 드롭 캡[drop cap]처럼 첫 글자만 강조합니다.\n\n※ 블록 요소에만 적용됩니다. 인라인에는 기대와 다르게 동작할 수 있습니다.\n",
@@ -630,8 +599,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<p>p</p>\n<p class=\"text\">p.text (제외)</p>\n<p>p</p>\n",
               "baseCss": "p { margin: 4px 0; padding: 2px 6px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "조건에 맞지 않는 요소를 선택합니다.",
             "explanation": "`p:not(.text)`는 class가 .text가 아닌 p를 선택합니다.\n\n`not(조건)`으로 예외를 빼면, 공통 스타일 후 일부만 다르게 주기 쉽습니다.\n",
@@ -649,8 +617,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<ul><li>항목이 있는 ul</li></ul>\n<ul></ul>\n<p>↑ 빈 ul (점선 칸)</p>\n",
               "baseCss": "ul { border: 2px dashed #94a3b8; min-height: 24px; margin: 6px 0; padding: 6px 24px; }\np { margin: 0; font-size: 0.85rem; color: #64748b; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "자식·텍스트가 없는 요소를 선택합니다.",
             "explanation": "`ul:empty { display: none; }`처럼 빈 목록을 숨길 때 유용합니다.\n\n공백만 있어도 비어 있지 않은 것으로 보는 브라우저가 있으니 주의합니다.\n",
@@ -668,8 +635,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<h3>제목 h3</h3>\n<p>문단 <span>안의 span</span></p>\n<ul><li>목록 li</li></ul>\n",
               "baseCss": "h3 { font-size: 1rem; margin: 4px 0; }\np, ul { margin: 4px 0; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "문서의 모든 요소를 선택합니다.",
             "explanation": "`*`는 HTML에 적힌 모든 요소를 대상으로 합니다.\n\n리셋 CSS나 전역 `box-sizing` 지정에 쓰이지만, 남용하면 성능·특이도에 불리합니다.\n",
@@ -687,8 +653,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<p class=\"text\">변수를 쓰는 .text 문단</p>\n<p>일반 문단</p>\n",
               "baseCss": "p { margin: 4px 0; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "문서 최상위에 CSS 변수[custom property]를 선언합니다.",
             "explanation": "`:root`에 `--color-text` 같은 변수를 두고 `var(--color-text)`로 참조합니다.\n\n테마 색·간격 토큰을 한곳에서 관리할 때 표준 패턴입니다.\n",
@@ -707,8 +672,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<h2>제목 h2</h2>\n",
               "baseCss": "h2 { font-size: 1.1rem; margin: 4px 0; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "요소 앞뒤에 장식·아이콘·말풍선 꼬리 등을 추가합니다.",
             "explanation": "`::before` / `::after`는 HTML을 늘리지 않고 앞뒤 콘텐츠를 삽입합니다.\n\n`content`가 있어야 보이며, 아이콘·따옴표·말풍선 삼각형 등에 씁니다.\n",
@@ -727,8 +691,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<div class=\"form\">\n  <input type=\"text\" value=\"텍스트 입력\">\n  <textarea>메모</textarea>\n  <select><option>선택</option></select>\n  <label><input type=\"checkbox\" checked> 체크됨</label>\n  <label><input type=\"checkbox\"> 안 됨</label>\n  <input type=\"submit\" value=\"전송\">\n</div>\n",
               "baseCss": ".form { display: grid; gap: 6px; justify-items: start; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "입력 필드·체크박스·라디오·제출 버튼 등 폼 요소를 타입별로 지정합니다.",
             "explanation": "폼 UI는 type과 상태로 세밀하게 고릅니다.\n\n- `input[type=\"text\"]`, `textarea`, `select`\n- `input[type=\"checkbox\"]`, `input[type=\"radio\"]`\n- `:checked` — 체크/선택된 상태\n- `input[type=\"submit\"]` — 전송 버튼\n\n타입 속성 셀렉터와 상태 가상 클래스를 조합하는 것이 핵심입니다.\n",
@@ -747,8 +710,7 @@ export const visualTracks: VisualTrack[] = [
               "html": "<p><a href=\"#modal\">모달 열기</a> · <a href=\"#close\">닫기</a></p>\n<div id=\"modal\">모달 내용 (#modal)</div>\n",
               "baseCss": "p { margin: 4px 0; }\n#modal { border: 1px solid #94a3b8; border-radius: 6px; padding: 12px; background: #f1f5f9; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": true
+              "resizable": false
             },
             "caption": "앵커[anchor]로 이동한 대상 요소에 스타일을 적용합니다.",
             "explanation": "`#modal:target`은 URL 해시가 `#modal`일 때 그 요소를 선택합니다.\n\n클릭 전 `display: none`, 클릭 후 `:target`에서 `display: block`처럼\n모달·탭을 JS 없이 제어하는 패턴에 쓰입니다.\n",

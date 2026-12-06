@@ -25,6 +25,11 @@ import {
 } from "./lib/liveCss";
 import { CssLivePreview } from "./components/CssLivePreview";
 import { LayerDiagram } from "./components/LayerDiagram";
+import { RegexMatchPanel } from "./components/RegexMatchPanel";
+import { ShellIoPanel } from "./components/ShellIoPanel";
+import { SqlTablePanel } from "./components/SqlTablePanel";
+import { ExcelSheetPanel } from "./components/ExcelSheetPanel";
+import { codeWithoutComments, extractRegexCases } from "./lib/regexCases";
 import type { LiveNote } from "./components/CssLivePreview";
 import type { AnnotatedLine } from "./lib/codeAnnotations";
 import type { HighlightChar } from "./lib/codeHighlight";
@@ -45,6 +50,13 @@ type SavedPosition = {
 };
 
 const FIRST_VISIT_POSITION = { trackId: "css", lessonId: "visual-css-grid" };
+// 예문이 "대상 문자열 + 패턴"이라 대상 문자열 칸을 붙이는 레슨
+const REGEX_PANEL_LESSONS = new Set([
+  "language-regex-for-javascript-p01",
+  "language-regex-for-javascript-p02",
+  "language-regex-for-javascript-p03",
+  "language-javascript-p09",
+]);
 
 function readSavedPosition(): SavedPosition | null {
   try {
@@ -912,11 +924,32 @@ type TypingCardProps = {
   liveCss: string;
   liveSelector: string;
   liveNote: LiveNote | null;
+  /** 정규식 레슨이면 대상 문자열 칸을 붙인다 */
+  showRegex: boolean;
+  /** 표시문 몇 글자째까지 쳤는지 (정규식 칸이 치는 중 패턴을 자를 때) */
+  typedDisplayLength: number;
   setCardRef: (partId: string, el: HTMLElement | undefined) => void;
   onActivate: (partId: string) => void;
 };
 
 function TypingCard(props: TypingCardProps) {
+  // 엑셀 시트 칸: 표시문에서 = 로 시작하는 마지막 줄이 수식
+  const sheetFormula = createMemo(() => {
+    if (!props.part.sheet) return null;
+    const text = props.part.displayContent || props.part.content;
+    const line = text.split("\n").filter((item) => item.trim().startsWith("=")).pop();
+    if (!line) return null;
+    const formula = line.trim();
+    return { text: formula, offset: text.indexOf(line) + line.indexOf(formula) };
+  });
+  const regexCases = createMemo(() =>
+    props.showRegex
+      ? extractRegexCases(
+          codeWithoutComments(buildHighlightChars(props.part.displayContent || props.part.content, props.language)),
+        )
+      : [],
+  );
+
   const lines = createMemo(() =>
     annotateCode(
       props.part.displayContent || props.part.content,
@@ -953,6 +986,25 @@ function TypingCard(props: TypingCardProps) {
             lastNote={props.liveNote}
           />
         )}
+      </Show>
+      <Show when={props.part.sketch}>
+        <pre class="partSketch" aria-label={`${props.part.title} 그림`}>{props.part.sketch}</pre>
+      </Show>
+      <Show when={props.part.io}>{(io) => <ShellIoPanel io={io()} />}</Show>
+      <Show when={props.part.sqlView}>{(view) => <SqlTablePanel view={view()} />}</Show>
+      <Show when={props.part.sheet && sheetFormula()}>
+        <ExcelSheetPanel
+          spec={props.part.sheet!}
+          formula={sheetFormula()!.text}
+          formulaOffset={sheetFormula()!.offset}
+          typedLength={props.isActive ? props.typedDisplayLength : null}
+        />
+      </Show>
+      <Show when={regexCases().length > 0}>
+        <RegexMatchPanel
+          cases={regexCases()}
+          typedLength={props.isActive ? props.typedDisplayLength : null}
+        />
       </Show>
       <AnnotatedCode
         lines={lines()}
@@ -1545,6 +1597,9 @@ function App() {
     return wrapCss(toLiveCss(displayChars(), typedCount()), preview.wrap);
   });
 
+  // 정규식 칸: 활성 카드에서 표시문 몇 글자째까지 쳤는지
+  const typedDisplayLength = createMemo(() => typedDisplayPrefix(displayChars(), typedCount()).length);
+
   const livePreviewSpec = () => selectedVisualPart()?.preview ?? selectedLanguagePart()?.preview;
 
   // 지금 치는 규칙의 셀렉터 — 미리보기에서 고른 요소를 표시한다
@@ -2088,6 +2143,8 @@ function App() {
                               liveSelector={liveSelector()}
                               liveNote={liveNote()}
                               language={practiceLanguage()}
+                              showRegex={REGEX_PANEL_LESSONS.has(selectedLessonId())}
+                              typedDisplayLength={typedDisplayLength()}
                               setCardRef={setCardRef}
                               onActivate={setSelectedPartId}
                             />

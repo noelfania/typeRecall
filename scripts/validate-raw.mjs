@@ -59,6 +59,23 @@ function validateParts(file, doc) {
     checkId(file, part.id);
     if (!part.title) fail(file, `part title 누락: ${part.id}`);
     if (!part.display || !part.typing) fail(file, `part display/typing 누락: ${part.id}`);
+    if (/\t/.test(String(part.sketch ?? ""))) fail(file, `sketch에 탭 금지 (정렬이 깨짐): ${part.id}`);
+    if (part.tableQuery !== undefined && typeof part.tableQuery !== "string") fail(file, `tableQuery는 문자열: ${part.id}`);
+    if (part.tableQuery && !doc.sampleData) fail(file, `tableQuery인데 레슨에 sampleData 없음: ${part.id}`);
+    if (part.sheet) {
+      const sheet = part.sheet;
+      if (!Array.isArray(sheet.sheets) || sheet.sheets.length === 0) fail(file, `sheet.sheets 비어 있음: ${part.id}`);
+      if (!/^[A-Z]{1,3}\d+$/.test(String(sheet.formulaCell ?? ""))) fail(file, `sheet.formulaCell 형식 오류: ${part.id}`);
+      if (!Array.isArray(sheet.expect) || sheet.expect.length === 0) fail(file, `sheet.expect 필요 (결과 검사용): ${part.id}`);
+    }
+    if (part.io) {
+      const io = part.io;
+      if (!io.input?.text || !(io.input.name || io.input.cmd)) fail(file, `io.input에 text와 name/cmd 필요: ${part.id}`);
+      if (!Array.isArray(io.steps) || io.steps.length === 0) fail(file, `io.steps 비어 있음: ${part.id}`);
+      for (const step of io.steps ?? []) {
+        if (!step.cmd || step.text === undefined) fail(file, `io step에 cmd/text 필요: ${part.id}`);
+      }
+    }
     if (part.preview?.page) {
       if (!doc.previewPage?.html?.trim()) fail(file, `preview.page인데 previewPage.html 없음: ${part.id}`);
     } else {

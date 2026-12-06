@@ -220,7 +220,8 @@ export function CssLivePreview(props: CssLivePreviewProps) {
           </figure>
         </Show>
       </div>
-      <details class="previewHtml" open={props.preview.htmlOpen} data-testid="preview-html">
+      {/* CSS가 고르는 대상이라 늘 펼쳐 둔다 — 접는 건 사용자 몫 */}
+      <details class="previewHtml" open data-testid="preview-html">
         <summary>대상 HTML</summary>
         <pre class="previewHtmlCode">
           <For each={htmlLines}>

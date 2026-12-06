@@ -50,7 +50,7 @@ parts:
       // 123abc.mp4 → abc
       "123abc.mp4".match(/(?<=\d+)[A-Za-z]+(?=\.)/)[0];
       // 결과: abc
-    typing: '"123abc.mp4".match(/(?<=\\d+)[A-Za-z]+(?=\\.)/)[0];'
+    typing: '"123abc.mp4".match(/(?<=\d+)[A-Za-z]+(?=\.)/)[0];'
   - id: language-regex-for-javascript-p03-part-5
     title: Day2 - 여러 줄 함수[\\s\\S]
     display: |-
@@ -115,4 +115,4 @@ parts:
       // 치환 - 날짜 포맷[replace]
       "2026-03-18".replace(/(\d{4})-(\d{2})-(\d{2})/, "$3/$2/$1");
       // 결과: 18/03/2026
-    typing: '"2026-03-18".replace(/(\\d{4})-(\\d{2})-(\\d{2})/, "$3/$2/$1");'
+    typing: '"2026-03-18".replace(/(\d{4})-(\d{2})-(\d{2})/, "$3/$2/$1");'

@@ -9,6 +9,24 @@ title: P04.구조-트랜잭션-분석
 source:
   origin: 자료 부족·과잉 점검 2026-10-31
   note: 고빈도 핵심 문법 보강.
+# 표 보기용 샘플 DB — 생성기가 각 파트의 쿼리를 이 데이터로 실제로 돌린다
+sampleData: |
+  CREATE TABLE users (user_id INTEGER PRIMARY KEY, user_name TEXT, email TEXT);
+  INSERT INTO users VALUES (1, 'kim', 'kim@a.com');
+  INSERT INTO users VALUES (2, 'lee', 'lee@a.com');
+  INSERT INTO users VALUES (3, 'park', 'park@a.com');
+  CREATE TABLE orders (order_id INTEGER PRIMARY KEY, user_id INTEGER, total_price INTEGER);
+  INSERT INTO orders VALUES (101, 1, 3000);
+  INSERT INTO orders VALUES (102, 1, 7000);
+  INSERT INTO orders VALUES (103, 2, 5000);
+  INSERT INTO orders VALUES (104, 1, 1200);
+  -- kim@a.com은 users와 admins 양쪽에 있다 — UNION이 중복을 지운다
+  CREATE TABLE admins (email TEXT);
+  INSERT INTO admins VALUES ('root@a.com');
+  INSERT INTO admins VALUES ('kim@a.com');
+  CREATE TABLE accounts (id INTEGER PRIMARY KEY, balance INTEGER);
+  INSERT INTO accounts VALUES (1, 500);
+  INSERT INTO accounts VALUES (2, 300);
 parts:
   - id: language-sql-p04-part-1
     title: 중복 제거[DISTINCT]

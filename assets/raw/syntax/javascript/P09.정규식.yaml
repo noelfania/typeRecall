@@ -153,7 +153,8 @@ parts:
       // URL 프로토콜 추출
       'https://example.com'.match(/^(https?):\/\//)
       // ['https://', 'https']
-    typing: "'https:"
+    typing: |-
+      'https://example.com'.match(/^(https?):\/\//)
   - id: language-javascript-p09-part-19
     title: 단어 경계[word boundary]로 정확히 매치
     display: |-

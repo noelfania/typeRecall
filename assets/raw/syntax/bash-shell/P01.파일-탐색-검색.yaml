@@ -73,6 +73,19 @@ parts:
       tail -f app.log
   - id: language-bash-shell-p01-part-7
     title: 검색[grep]
+    io:
+      input:
+        name: "file.txt"
+        text: |2
+          apple pie
+          keyword: banana
+          cherry tart
+          the keyword is here
+      steps:
+        - cmd: "grep \"keyword\" file.txt"
+          text: |2
+            keyword: banana
+            the keyword is here
     display: |-
       # 검색[grep]
       grep "keyword" file.txt # keyword가 들어간 줄만 출력
@@ -101,6 +114,21 @@ parts:
       echo "log" >> app.log
   - id: language-bash-shell-p01-part-10
     title: 파이프[|]
+    io:
+      input:
+        cmd: "ls -al"
+        text: |2
+          drwxr-xr-x  5 kim staff  160 Mar 18 09:00 .
+          -rw-r--r--  1 kim staff  220 Mar 18 09:00 README.md
+          -rwxr-xr-x  1 kim staff  512 Mar 18 09:01 deploy.sh
+          -rw-r--r--  1 kim staff 1024 Mar 18 09:02 notes.txt
+          -rwxr-xr-x  1 kim staff  256 Mar 18 09:03 build.sh
+      steps:
+        - cmd: "grep \".sh\""
+          text: |2
+            -rwxr-xr-x  1 kim staff  512 Mar 18 09:01 deploy.sh
+            -rwxr-xr-x  1 kim staff  256 Mar 18 09:03 build.sh
+          note: "| 앞 명령의 출력이 grep의 입력이 된다"
     display: |-
       # 파이프[|]
       ls -al | grep ".sh" # | 앞 명령의 출력을 뒤 명령의 입력으로 넘김

@@ -30,6 +30,22 @@ parts:
       sudo chown -R www-data:www-data /var/www/app
   - id: language-bash-shell-p02-part-3
     title: 프로세스[ps kill]
+    io:
+      input:
+        cmd: "ps aux"
+        text: |2
+          USER   PID  COMMAND
+          root   812  nginx: master process
+          www    813  nginx: worker process
+          kim    901  node server.js
+          kim   1207  grep nginx
+      steps:
+        - cmd: "grep nginx"
+          text: |2
+            root   812  nginx: master process
+            www    813  nginx: worker process
+            kim   1207  grep nginx
+          note: "마지막 줄은 grep 자기 자신이다. 프로세스 번호(PID)는 812·813만 보면 된다"
     display: |-
       # 프로세스[ps kill]
       ps aux | grep nginx # 실행 중인 전체 프로세스 목록에서 찾기
@@ -65,6 +81,21 @@ parts:
       curl -s https://example.com/api/health
   - id: language-bash-shell-p02-part-6
     title: 포트 확인[ss]
+    io:
+      input:
+        cmd: "ss -tulpn"
+        text: |2
+          Netid State  Local:Port      Process
+          tcp   LISTEN 0.0.0.0:22      users:(("sshd",pid=600))
+          tcp   LISTEN 0.0.0.0:80      users:(("nginx",pid=812))
+          tcp   LISTEN 127.0.0.1:8080  users:(("java",pid=930))
+          tcp   LISTEN 127.0.0.1:5432  users:(("postgres",pid=700))
+      steps:
+        - cmd: "grep 80"
+          text: |2
+            tcp   LISTEN 0.0.0.0:80      users:(("nginx",pid=812))
+            tcp   LISTEN 127.0.0.1:8080  users:(("java",pid=930))
+          note: "8080도 걸린다 — 80번만 보려면 grep \":80 \""
     display: |-
       # 포트 확인[ss]
       # netstat 대신 ss를 자주 쓴다
@@ -104,6 +135,21 @@ parts:
       export PATH="$JAVA_HOME/bin:$PATH"
   - id: language-bash-shell-p02-part-10
     title: 히스토리[history]
+    io:
+      input:
+        cmd: "history"
+        text: |2
+            101  git status
+            102  curl -I https://example.com
+            103  ls -al
+            104  curl -s https://example.com/api/health
+            105  history
+      steps:
+        - cmd: "grep curl"
+          text: |2
+              102  curl -I https://example.com
+              104  curl -s https://example.com/api/health
+          note: "!102 = 102번 명령 다시 실행"
     display: |-
       # 히스토리[history]
       # Ctrl+R = 이전 명령 검색, Ctrl+C = 중단

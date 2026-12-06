@@ -12,6 +12,12 @@ source:
 parts:
   - id: language-docker-p02-part-1
     title: 접속[docker exec]
+    sketch: |2
+        my terminal                        container: web
+        $ docker exec -it web bash  -----> root@web:/# ls
+
+      이미 돌고 있는 컨테이너 안에서 명령을 실행한다
+      -it = 키보드 입력을 받는 터미널로 붙기, 나갈 땐 exit
     display: |-
       # 접속[docker exec]
       # -it 대화형 터미널
@@ -25,6 +31,13 @@ parts:
     typing: docker logs -f web
   - id: language-docker-p02-part-3
     title: 볼륨 마운트[-v]
+    sketch: |2
+        my PC                         container: web
+        /data/html/   <=========>     /usr/share/nginx/html/
+          index.html                    index.html
+
+      -v 내 폴더:컨테이너 폴더 = 같은 폴더를 양쪽에서 본다
+      내 PC에서 고치면 바로 반영, 컨테이너를 지워도 파일은 남는다
     display: |-
       # 볼륨 마운트[-v]
       # 호스트 경로:컨테이너 경로
@@ -32,6 +45,12 @@ parts:
     typing: docker run -d -v /data/html:/usr/share/nginx/html --name web nginx
   - id: language-docker-p02-part-4
     title: 볼륨 관리[volume]
+    sketch: |2
+        docker volume: app-data   <=====>   container: db
+                                            /var/lib/postgresql/data
+
+      볼륨 = Docker가 관리하는 저장 공간. 경로 대신 이름으로 쓴다
+      컨테이너를 지우고 다시 만들어도 데이터가 남는다
     display: |-
       # 볼륨 관리[volume]
       docker volume create app-data # 컨테이너를 지워도 남는 저장 공간
@@ -41,6 +60,14 @@ parts:
       docker volume ls
   - id: language-docker-p02-part-5
     title: 네트워크[network]
+    sketch: |2
+        network: app-net
+        +----------------------------------------+
+        |  [web]  -- http://api:3000 -->  [api]  |
+        +----------------------------------------+
+
+      같은 네트워크에 붙은 컨테이너끼리는 이름으로 찾는다
+      network create = 이런 네트워크를 새로 만든다
     display: |-
       # 네트워크[network]
       docker network ls # 네트워크 목록 (bridge가 기본)
@@ -50,12 +77,28 @@ parts:
       docker network create app-net
   - id: language-docker-p02-part-6
     title: 네트워크 연결[--network]
+    sketch: |2
+        network: app-net
+        +---------------------------+
+        |  [web]  <-------->  [db]  |
+        +---------------------------+
+
+      --network app-net = 이 네트워크에 붙여 실행
+      web 안에서 db라는 이름으로 접속할 수 있다
     display: |-
       # 네트워크 연결[--network]
       docker run -d --network app-net --name web nginx # -d 백그라운드, --name 이름, --network 연결할 네트워크
     typing: docker run -d --network app-net --name web nginx
   - id: language-docker-p02-part-7
     title: Compose 기동[compose up]
+    sketch: |2
+        compose.yaml           docker compose up -d
+        services:            --------------------->
+          web                     [web]   [db]
+          db                      network, volume 자동 생성
+
+      파일 하나로 여러 컨테이너를 한 번에 띄운다
+      down = 한 번에 내린다 (볼륨은 남김)
     display: |-
       # Compose 기동[compose up]
       docker compose up -d # -d 백그라운드. compose 파일의 서비스를 모두 띄움
@@ -83,6 +126,15 @@ parts:
     typing: docker stats
   - id: language-docker-p02-part-11
     title: 디스크·정리[system df prune]
+    sketch: |2
+        prune이 지우는 것
+        - 멈춘 컨테이너
+        - 안 쓰는 네트워크
+        - 이름 없는 이미지 (<none>)
+        - 빌드 캐시
+
+      볼륨은 지우지 않는다 (지우려면 --volumes)
+      system df = 무엇이 용량을 쓰는지 먼저 확인
     display: |-
       # 디스크·정리[system df prune]
       docker system df # 이미지·컨테이너·볼륨이 쓰는 용량

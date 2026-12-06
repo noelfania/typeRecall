@@ -5,6 +5,7 @@ import { lexiconTracks } from "../src/generated/lexiconLessons";
 import { visualTracks } from "../src/generated/visualLessons";
 import { annotateCode } from "../src/lib/codeAnnotations";
 import { openTagLines } from "../src/lib/htmlSource";
+import { parseStep, simulate } from "../src/lib/shellIo";
 import { typingTarget } from "./helpers";
 
 const KEYBOARD_ONLY =
@@ -259,4 +260,50 @@ test("모든 CSS 미리보기 HTML은 원문 태그 순서와 화면 요소 순�
     if (tags.join(",") !== source.join(",")) broken.push(`${preview.id}: ${source.join(",")} ≠ ${tags.join(",")}`);
   }
   expect(broken, broken.join("\n")).toEqual([]);
+});
+
+// 원본 typing 필드가 표시문에서 치는 글자와 어긋나면(잘린 문자열, 이중 역슬래시 등) 데이터가 깨진 것이다
+test("언어 파트의 typing 필드는 표시문의 입력 글자와 같다", () => {
+  const mismatched: string[] = [];
+  for (const track of languageTracks) {
+    for (const lesson of track.lessons) {
+      for (const part of lesson.parts) {
+        if (!part.displayContent) continue;
+        if (typingTarget(part.displayContent, lesson.language) !== typingTarget(part.content, lesson.language)) {
+          mismatched.push(part.id);
+        }
+      }
+    }
+  }
+  expect(mismatched, mismatched.join(", ")).toEqual([]);
+});
+
+
+// 셸 입력 → 출력 예시는 손으로 적는다 — 명령을 흉내 내 적은 출력이 맞는지 확인한다
+test("셸 입력 → 출력 예시의 단계별 출력이 실제 명령 결과와 같다", () => {
+  const wrong: string[] = [];
+  let checked = 0;
+  for (const track of languageTracks) {
+    for (const lesson of track.lessons) {
+      for (const part of lesson.parts) {
+        if (!part.io) continue;
+        let lines = part.io.input.text.split("\n");
+        for (const step of part.io.steps) {
+          const result = simulate(parseStep(step.cmd), lines);
+          if (result === null) {
+            wrong.push(`${part.id}: 흉내 낼 수 없는 명령 ${step.cmd}`);
+            break;
+          }
+          const written = step.text.split("\n");
+          if (JSON.stringify(result) !== JSON.stringify(written)) {
+            wrong.push(`${part.id} / ${step.cmd}: 기대 ${JSON.stringify(result)} / 적힘 ${JSON.stringify(written)}`);
+          }
+          lines = written;
+          checked += 1;
+        }
+      }
+    }
+  }
+  expect(checked).toBeGreaterThan(5);
+  expect(wrong, wrong.join(" | ")).toEqual([]);
 });

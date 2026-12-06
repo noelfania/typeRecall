@@ -53,7 +53,19 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-bash-shell-p01-part-7",
             "title": "검색[grep]",
             "content": "grep \"keyword\" file.txt\ngrep -rn \"keyword\" src",
-            "displayContent": "# 검색[grep]\ngrep \"keyword\" file.txt # keyword가 들어간 줄만 출력\ngrep -rn \"keyword\" src # -r 하위 폴더까지, -n 줄 번호 표시"
+            "displayContent": "# 검색[grep]\ngrep \"keyword\" file.txt # keyword가 들어간 줄만 출력\ngrep -rn \"keyword\" src # -r 하위 폴더까지, -n 줄 번호 표시",
+            "io": {
+              "input": {
+                "label": "file.txt",
+                "text": "apple pie\nkeyword: banana\ncherry tart\nthe keyword is here"
+              },
+              "steps": [
+                {
+                  "cmd": "grep \"keyword\" file.txt",
+                  "text": "keyword: banana\nthe keyword is here"
+                }
+              ]
+            }
           },
           {
             "id": "language-bash-shell-p01-part-8",
@@ -71,7 +83,20 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-bash-shell-p01-part-10",
             "title": "파이프[|]",
             "content": "ls -al | grep \".sh\"\nps aux | grep nginx",
-            "displayContent": "# 파이프[|]\nls -al | grep \".sh\" # | 앞 명령의 출력을 뒤 명령의 입력으로 넘김\nps aux | grep nginx # 전체 프로세스 → nginx가 있는 줄만"
+            "displayContent": "# 파이프[|]\nls -al | grep \".sh\" # | 앞 명령의 출력을 뒤 명령의 입력으로 넘김\nps aux | grep nginx # 전체 프로세스 → nginx가 있는 줄만",
+            "io": {
+              "input": {
+                "label": "$ ls -al",
+                "text": "drwxr-xr-x  5 kim staff  160 Mar 18 09:00 .\n-rw-r--r--  1 kim staff  220 Mar 18 09:00 README.md\n-rwxr-xr-x  1 kim staff  512 Mar 18 09:01 deploy.sh\n-rw-r--r--  1 kim staff 1024 Mar 18 09:02 notes.txt\n-rwxr-xr-x  1 kim staff  256 Mar 18 09:03 build.sh"
+              },
+              "steps": [
+                {
+                  "cmd": "grep \".sh\"",
+                  "text": "-rwxr-xr-x  1 kim staff  512 Mar 18 09:01 deploy.sh\n-rwxr-xr-x  1 kim staff  256 Mar 18 09:03 build.sh",
+                  "note": "| 앞 명령의 출력이 grep의 입력이 된다"
+                }
+              ]
+            }
           }
         ]
       },
@@ -98,7 +123,20 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-bash-shell-p02-part-3",
             "title": "프로세스[ps kill]",
             "content": "ps aux | grep nginx\nkill 12345\nkill -9 12345",
-            "displayContent": "# 프로세스[ps kill]\nps aux | grep nginx # 실행 중인 전체 프로세스 목록에서 찾기\nkill 12345 # 정상 종료 요청\nkill -9 12345 # 강제 종료. 정리 작업 없이 끝나므로 마지막 수단"
+            "displayContent": "# 프로세스[ps kill]\nps aux | grep nginx # 실행 중인 전체 프로세스 목록에서 찾기\nkill 12345 # 정상 종료 요청\nkill -9 12345 # 강제 종료. 정리 작업 없이 끝나므로 마지막 수단",
+            "io": {
+              "input": {
+                "label": "$ ps aux",
+                "text": "USER   PID  COMMAND\nroot   812  nginx: master process\nwww    813  nginx: worker process\nkim    901  node server.js\nkim   1207  grep nginx"
+              },
+              "steps": [
+                {
+                  "cmd": "grep nginx",
+                  "text": "root   812  nginx: master process\nwww    813  nginx: worker process\nkim   1207  grep nginx",
+                  "note": "마지막 줄은 grep 자기 자신이다. 프로세스 번호(PID)는 812·813만 보면 된다"
+                }
+              ]
+            }
           },
           {
             "id": "language-bash-shell-p02-part-4",
@@ -116,7 +154,20 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-bash-shell-p02-part-6",
             "title": "포트 확인[ss]",
             "content": "ss -tulpn\nss -tulpn | grep 80",
-            "displayContent": "# 포트 확인[ss]\n# netstat 대신 ss를 자주 쓴다\nss -tulpn\nss -tulpn | grep 80 # 열린 포트 목록 → 80 포함 줄"
+            "displayContent": "# 포트 확인[ss]\n# netstat 대신 ss를 자주 쓴다\nss -tulpn\nss -tulpn | grep 80 # 열린 포트 목록 → 80 포함 줄",
+            "io": {
+              "input": {
+                "label": "$ ss -tulpn",
+                "text": "Netid State  Local:Port      Process\ntcp   LISTEN 0.0.0.0:22      users:((\"sshd\",pid=600))\ntcp   LISTEN 0.0.0.0:80      users:((\"nginx\",pid=812))\ntcp   LISTEN 127.0.0.1:8080  users:((\"java\",pid=930))\ntcp   LISTEN 127.0.0.1:5432  users:((\"postgres\",pid=700))"
+              },
+              "steps": [
+                {
+                  "cmd": "grep 80",
+                  "text": "tcp   LISTEN 0.0.0.0:80      users:((\"nginx\",pid=812))\ntcp   LISTEN 127.0.0.1:8080  users:((\"java\",pid=930))",
+                  "note": "8080도 걸린다 — 80번만 보려면 grep \":80 \""
+                }
+              ]
+            }
           },
           {
             "id": "language-bash-shell-p02-part-7",
@@ -140,7 +191,20 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-bash-shell-p02-part-10",
             "title": "히스토리[history]",
             "content": "history\nhistory | grep curl\n!!",
-            "displayContent": "# 히스토리[history]\n# Ctrl+R = 이전 명령 검색, Ctrl+C = 중단\nhistory\nhistory | grep curl # 예전에 친 curl 명령 찾기\n!! # 직전 명령 다시 실행"
+            "displayContent": "# 히스토리[history]\n# Ctrl+R = 이전 명령 검색, Ctrl+C = 중단\nhistory\nhistory | grep curl # 예전에 친 curl 명령 찾기\n!! # 직전 명령 다시 실행",
+            "io": {
+              "input": {
+                "label": "$ history",
+                "text": "  101  git status\n  102  curl -I https://example.com\n  103  ls -al\n  104  curl -s https://example.com/api/health\n  105  history"
+              },
+              "steps": [
+                {
+                  "cmd": "grep curl",
+                  "text": "  102  curl -I https://example.com\n  104  curl -s https://example.com/api/health",
+                  "note": "!102 = 102번 명령 다시 실행"
+                }
+              ]
+            }
           }
         ]
       },
@@ -236,13 +300,54 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-bash-shell-p04-part-3",
             "title": "문자열 치환[sed]",
             "content": "sed -i 's/localhost/example.com/g' config.txt",
-            "displayContent": "# 문자열 치환[sed]\nsed -i 's/localhost/example.com/g' config.txt # -i 파일을 직접 수정, s/찾기/바꾸기/g 줄 안의 모두 치환"
+            "displayContent": "# 문자열 치환[sed]\nsed -i 's/localhost/example.com/g' config.txt # -i 파일을 직접 수정, s/찾기/바꾸기/g 줄 안의 모두 치환",
+            "io": {
+              "input": {
+                "label": "config.txt",
+                "text": "host=localhost\ndb_url=postgres://localhost:5432/app\ncors=http://localhost:3000,http://localhost:5173"
+              },
+              "steps": [
+                {
+                  "cmd": "sed -i 's/localhost/example.com/g' config.txt",
+                  "text": "host=example.com\ndb_url=postgres://example.com:5432/app\ncors=http://example.com:3000,http://example.com:5173",
+                  "note": "-i라서 화면에 찍는 대신 config.txt 자체가 이렇게 바뀐다. g가 없으면 줄마다 첫 번째만 바뀐다"
+                }
+              ]
+            }
           },
           {
             "id": "language-bash-shell-p04-part-4",
             "title": "정렬·개수 세기[sort / wc]",
             "content": "sort access.log | uniq -c | sort -rn | head -n 10\nwc -l access.log",
-            "displayContent": "# 정렬·개수 세기[sort / wc]\nsort access.log | uniq -c | sort -rn | head -n 10 # uniq -c는 붙어 있는 중복만 세므로 먼저 정렬. 많이 나온 순 10개\nwc -l access.log # -l 줄 수"
+            "displayContent": "# 정렬·개수 세기[sort / wc]\nsort access.log | uniq -c | sort -rn | head -n 10 # uniq -c는 붙어 있는 중복만 세므로 먼저 정렬. 많이 나온 순 10개\nwc -l access.log # -l 줄 수",
+            "io": {
+              "input": {
+                "label": "access.log",
+                "text": "/login\n/home\n/login\n/api/users\n/home\n/login\n/about"
+              },
+              "steps": [
+                {
+                  "cmd": "sort",
+                  "text": "/about\n/api/users\n/home\n/home\n/login\n/login\n/login",
+                  "note": "같은 줄끼리 붙여 놓는다"
+                },
+                {
+                  "cmd": "uniq -c",
+                  "text": "      1 /about\n      1 /api/users\n      2 /home\n      3 /login",
+                  "note": "붙어 있는 같은 줄을 하나로 줄이고 개수를 앞에 붙인다"
+                },
+                {
+                  "cmd": "sort -rn",
+                  "text": "      3 /login\n      2 /home\n      1 /api/users\n      1 /about",
+                  "note": "-n 숫자로, -r 큰 순서로"
+                },
+                {
+                  "cmd": "head -n 10",
+                  "text": "      3 /login\n      2 /home\n      1 /api/users\n      1 /about",
+                  "note": "많이 나온 순 상위 10줄 (여기선 4줄뿐)"
+                }
+              ]
+            }
           }
         ]
       }
@@ -390,8 +495,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"ruler\">160px</div>\n<div class=\"box\">width: 160px</div>\n",
               "baseCss": ".ruler { width: 160px; border-bottom: 2px solid #ef4444; color: #ef4444; font-size: 11px; margin-bottom: 6px; }\n.box { width: 160px; padding: 16px; border: 6px solid #93c5fd; background: #eff6ff; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           },
           {
@@ -403,8 +507,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"page\">\n  <span class=\"chip\">강조</span>\n  <span class=\"chip\">강조</span>\n</div>\n",
               "baseCss": ".page { display: flex; gap: var(--gap-size, 2px); padding: 12px; background: var(--bg-color, #ffffff); border: 1px solid #e5e7eb; }\n.chip { padding: 6px 10px; border-radius: 6px; color: #ffffff; background: var(--accent-color, #9ca3af); }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           },
           {
@@ -416,8 +519,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
               "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           },
           {
@@ -429,8 +531,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
               "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           },
           {
@@ -442,8 +543,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
               "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}\n.page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           },
           {
@@ -455,8 +555,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
               "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}\n.page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}\n.card-grid {\n  width: min(900px, 100%);\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: var(--gap-size);\n}",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           },
           {
@@ -468,8 +567,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
               "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}\n.page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}\n.card-grid {\n  width: min(900px, 100%);\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: var(--gap-size);\n}\n.card-item {\n  background: #ffffff;\n  border: 1px solid #dbe3f0;\n  border-radius: 16px;\n  padding: 20px;\n  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);\n}",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           },
           {
@@ -481,8 +579,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
               "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}\n.page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}\n.card-grid {\n  width: min(900px, 100%);\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: var(--gap-size);\n}\n.card-item {\n  background: #ffffff;\n  border: 1px solid #dbe3f0;\n  border-radius: 16px;\n  padding: 20px;\n  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);\n}\n.card-item.is-active {\n  border-color: var(--accent-color);\n  transform: translateY(-4px);\n}",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           },
           {
@@ -494,8 +591,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
               "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}\n.page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}\n.card-grid {\n  width: min(900px, 100%);\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: var(--gap-size);\n}\n.card-item {\n  background: #ffffff;\n  border: 1px solid #dbe3f0;\n  border-radius: 16px;\n  padding: 20px;\n  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);\n}\n.card-item.is-active {\n  border-color: var(--accent-color);\n  transform: translateY(-4px);\n}\n.primary-button:hover {\n  opacity: 0.9;\n}\n\n.primary-button:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           },
           {
@@ -507,8 +603,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
               "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}\n.page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}\n.card-grid {\n  width: min(900px, 100%);\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: var(--gap-size);\n}\n.card-item {\n  background: #ffffff;\n  border: 1px solid #dbe3f0;\n  border-radius: 16px;\n  padding: 20px;\n  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);\n}\n.card-item.is-active {\n  border-color: var(--accent-color);\n  transform: translateY(-4px);\n}\n.primary-button:hover {\n  opacity: 0.9;\n}\n\n.primary-button:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n.badge-text::before {\n  content: \"#\";\n  margin-right: 4px;\n  color: var(--accent-color);\n}",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           }
         ]
@@ -529,8 +624,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<p class=\"text-left\">왼쪽 정렬</p>\n<p class=\"text-center\">가운데 정렬</p>\n<p class=\"text-right\">오른쪽 정렬</p>\n",
               "baseCss": "p { margin: 4px 0; padding: 4px; background: #f1f5f9; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           },
           {
@@ -542,8 +636,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"row-parent\">\n  <div class=\"box\">A</div>\n  <div class=\"box tall\">B</div>\n  <div class=\"box\">C</div>\n</div>\n",
               "baseCss": ".row-parent { border: 1px dashed #94a3b8; padding: 6px; }\n.box { padding: 8px 14px; border-radius: 6px; background: #bfdbfe; }\n.box.tall { padding-block: 24px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           },
           {
@@ -555,8 +648,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"center-parent\">\n  <div class=\"box\">가운데</div>\n</div>\n",
               "baseCss": ".center-parent { border: 1px dashed #94a3b8; }\n.box { padding: 8px 14px; border-radius: 6px; background: #bfdbfe; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           },
           {
@@ -568,8 +660,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"column-parent\">\n  <div class=\"box\">A</div>\n  <div class=\"box\">B (내용이 조금 김)</div>\n  <div class=\"box\">C</div>\n</div>\n",
               "baseCss": ".column-parent { border: 1px dashed #94a3b8; padding: 6px; min-height: 180px; }\n.box { padding: 8px 14px; border-radius: 6px; background: #bfdbfe; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           },
           {
@@ -581,8 +672,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"grid-parent\">\n  <div class=\"box\">1</div><div class=\"box\">2</div><div class=\"box\">3</div>\n  <div class=\"box\">4</div><div class=\"box\">5</div>\n</div>\n",
               "baseCss": ".grid-parent { border: 1px dashed #94a3b8; padding: 6px; }\n.box { padding: 8px 14px; border-radius: 6px; background: #bfdbfe; text-align: center; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           },
           {
@@ -594,8 +684,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"grid-center\">\n  <div class=\"box\">가운데</div>\n</div>\n",
               "baseCss": ".grid-center { border: 1px dashed #94a3b8; }\n.box { padding: 8px 14px; border-radius: 6px; background: #bfdbfe; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           },
           {
@@ -622,8 +711,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"card\">\n  카드 본문\n  <span class=\"card__badge\">NEW</span>\n</div>\n",
               "baseCss": ".card { margin-top: 8px; padding: 24px 16px; border: 1px solid #cbd5e1; border-radius: 8px; }\n.card__badge { padding: 2px 8px; border-radius: 999px; background: #ef4444; color: #fff; font-size: 12px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           },
           {
@@ -635,8 +723,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"scroller\">\n  <div class=\"header\">헤더 (안쪽을 스크롤해 보세요)</div>\n  <p>본문 1</p><p>본문 2</p><p>본문 3</p><p>본문 4</p>\n  <p>본문 5</p><p>본문 6</p><p>본문 7</p><p>본문 8</p>\n</div>\n",
               "baseCss": ".scroller { height: 150px; overflow: auto; border: 1px dashed #94a3b8; }\n.header { padding: 8px; background: #bfdbfe; }\np { margin: 0; padding: 8px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           },
           {
@@ -648,8 +735,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<button class=\"button\">마우스를 올려 보세요</button>\n",
               "baseCss": ".button { padding: 8px 16px; border: 0; border-radius: 6px; background-color: #2563eb; color: #fff; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           },
           {
@@ -661,8 +747,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<div class=\"panel\">\n  <p>줄 1</p><p>줄 2</p><p>줄 3</p><p>줄 4</p><p>줄 5</p>\n  <p>줄 6</p><p>줄 7</p><p>줄 8</p><p>줄 9</p><p>줄 10</p>\n</div>\n",
               "baseCss": ".panel { border: 1px dashed #94a3b8; }\np { margin: 0; padding: 4px 8px; }\n",
               "wrap": "",
-              "resizable": false,
-              "htmlOpen": false
+              "resizable": false
             }
           },
           {
@@ -674,8 +759,7 @@ export const languageTracks: LanguageTrack[] = [
               "html": "<p class=\"title\">아주 긴 상품 제목이 한 줄을 넘어가면 말줄임표로 잘립니다</p>\n",
               "baseCss": ".title { max-width: 220px; margin: 0; padding: 4px; border: 1px dashed #94a3b8; }\n",
               "wrap": "",
-              "resizable": true,
-              "htmlOpen": false
+              "resizable": true
             }
           }
         ]
@@ -698,7 +782,8 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-docker-p01-part-1",
             "title": "실행[docker run]",
             "content": "docker run -d -p 8080:80 --name web nginx",
-            "displayContent": "# 실행[docker run]\n# -d 백그라운드, -p 호스트:컨테이너 포트\ndocker run -d -p 8080:80 --name web nginx"
+            "displayContent": "# 실행[docker run]\n# -d 백그라운드, -p 호스트:컨테이너 포트\ndocker run -d -p 8080:80 --name web nginx",
+            "sketch": "   my PC (host)              container: web\n  +-------------+           +------------------+\n  | :8080       |---------->| :80   nginx      |\n  +-------------+           +------------------+\n\n-p 8080:80 = 내 PC 8080번 → 컨테이너 80번\n브라우저에서 localhost:8080 으로 접속한다\n-d = 뒤에서 실행, --name web = 이름 붙이기"
           },
           {
             "id": "language-docker-p01-part-2",
@@ -710,19 +795,22 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-docker-p01-part-3",
             "title": "중지·시작·재시작[stop start restart]",
             "content": "docker stop web\ndocker start web\ndocker restart web",
-            "displayContent": "# 중지·시작·재시작[stop start restart]\ndocker stop web # 정상 종료 요청 후 대기\ndocker start web # 멈춘 컨테이너 재실행. 새로 만들지 않음\ndocker restart web # 중지 후 다시 시작"
+            "displayContent": "# 중지·시작·재시작[stop start restart]\ndocker stop web # 정상 종료 요청 후 대기\ndocker start web # 멈춘 컨테이너 재실행. 새로 만들지 않음\ndocker restart web # 중지 후 다시 시작",
+            "sketch": "            stop\n  running --------> exited\n     ^                 |\n     +-----------------+\n            start\n\nrestart = stop 후 start\nexited 상태도 docker ps -a 에는 보인다"
           },
           {
             "id": "language-docker-p01-part-4",
             "title": "삭제[docker rm]",
             "content": "docker rm web\ndocker rm -f web",
-            "displayContent": "# 삭제[docker rm]\n# 중지된 컨테이너만 삭제 가능 (-f 강제)\ndocker rm web\ndocker rm -f web # -f = 실행 중이어도 강제로 중지 후 삭제"
+            "displayContent": "# 삭제[docker rm]\n# 중지된 컨테이너만 삭제 가능 (-f 강제)\ndocker rm web\ndocker rm -f web # -f = 실행 중이어도 강제로 중지 후 삭제",
+            "sketch": "  running --stop--> exited --rm--> (없음)\n  running ------- rm -f -------->  (없음)\n\nrm은 멈춘 컨테이너만 지운다. -f = 돌고 있어도 강제로\n이미지(nginx)는 그대로 남는다"
           },
           {
             "id": "language-docker-p01-part-5",
             "title": "이미지 받기[docker pull]",
             "content": "docker pull nginx\ndocker pull nginx:1.27",
-            "displayContent": "# 이미지 받기[docker pull]\ndocker pull nginx # 태그 생략 시 nginx:latest\ndocker pull nginx:1.27 # 태그로 버전 고정. 없으면 latest"
+            "displayContent": "# 이미지 받기[docker pull]\ndocker pull nginx # 태그 생략 시 nginx:latest\ndocker pull nginx:1.27 # 태그로 버전 고정. 없으면 latest",
+            "sketch": "  Docker Hub                      my PC\n  nginx:latest   ---- pull ---->  nginx:latest\n  nginx:1.27     ---- pull ---->  nginx:1.27\n\n태그를 안 쓰면 :latest\n운영에서는 1.27처럼 버전을 고정하는 편이 안전하다"
           },
           {
             "id": "language-docker-p01-part-6",
@@ -734,13 +822,15 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-docker-p01-part-7",
             "title": "이미지 삭제[docker rmi]",
             "content": "docker rmi nginx\ndocker rmi nginx:1.27",
-            "displayContent": "# 이미지 삭제[docker rmi]\ndocker rmi nginx # 그 이미지로 만든 컨테이너가 있으면 실패\ndocker rmi nginx:1.27 # 사용 중인 컨테이너가 있으면 먼저 지워야 함"
+            "displayContent": "# 이미지 삭제[docker rmi]\ndocker rmi nginx # 그 이미지로 만든 컨테이너가 있으면 실패\ndocker rmi nginx:1.27 # 사용 중인 컨테이너가 있으면 먼저 지워야 함",
+            "sketch": "  image nginx  <---- container web (exited)\n\n컨테이너가 쓰고 있는 이미지는 rmi가 거절된다\n먼저 docker rm web → 그다음 docker rmi nginx"
           },
           {
             "id": "language-docker-p01-part-8",
             "title": "이미지 빌드[docker build]",
             "content": "docker build -t my-app:1.0 .",
-            "displayContent": "# 이미지 빌드[docker build]\n# -t 태그, . 는 Dockerfile 있는 현재 디렉터리\ndocker build -t my-app:1.0 ."
+            "displayContent": "# 이미지 빌드[docker build]\n# -t 태그, . 는 Dockerfile 있는 현재 디렉터리\ndocker build -t my-app:1.0 .",
+            "sketch": "  Dockerfile, ./  ---- build ---->  image my-app:1.0\n                                        |\n                                        |  docker run\n                                        v\n                                    container\n\n이미지 = 실행 설계도(읽기 전용), 컨테이너 = 그걸 띄운 것\n마지막 . (./) = 빌드할 폴더(컨텍스트)"
           }
         ]
       },
@@ -755,7 +845,8 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-docker-p02-part-1",
             "title": "접속[docker exec]",
             "content": "docker exec -it web bash",
-            "displayContent": "# 접속[docker exec]\n# -it 대화형 터미널\ndocker exec -it web bash"
+            "displayContent": "# 접속[docker exec]\n# -it 대화형 터미널\ndocker exec -it web bash",
+            "sketch": "  my terminal                        container: web\n  $ docker exec -it web bash  -----> root@web:/# ls\n\n이미 돌고 있는 컨테이너 안에서 명령을 실행한다\n-it = 키보드 입력을 받는 터미널로 붙기, 나갈 땐 exit"
           },
           {
             "id": "language-docker-p02-part-2",
@@ -767,31 +858,36 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-docker-p02-part-3",
             "title": "볼륨 마운트[-v]",
             "content": "docker run -d -v /data/html:/usr/share/nginx/html --name web nginx",
-            "displayContent": "# 볼륨 마운트[-v]\n# 호스트 경로:컨테이너 경로\ndocker run -d -v /data/html:/usr/share/nginx/html --name web nginx"
+            "displayContent": "# 볼륨 마운트[-v]\n# 호스트 경로:컨테이너 경로\ndocker run -d -v /data/html:/usr/share/nginx/html --name web nginx",
+            "sketch": "  my PC                         container: web\n  /data/html/   <=========>     /usr/share/nginx/html/\n    index.html                    index.html\n\n-v 내 폴더:컨테이너 폴더 = 같은 폴더를 양쪽에서 본다\n내 PC에서 고치면 바로 반영, 컨테이너를 지워도 파일은 남는다"
           },
           {
             "id": "language-docker-p02-part-4",
             "title": "볼륨 관리[volume]",
             "content": "docker volume create app-data\ndocker volume ls",
-            "displayContent": "# 볼륨 관리[volume]\ndocker volume create app-data # 컨테이너를 지워도 남는 저장 공간\ndocker volume ls # 볼륨 목록"
+            "displayContent": "# 볼륨 관리[volume]\ndocker volume create app-data # 컨테이너를 지워도 남는 저장 공간\ndocker volume ls # 볼륨 목록",
+            "sketch": "  docker volume: app-data   <=====>   container: db\n                                      /var/lib/postgresql/data\n\n볼륨 = Docker가 관리하는 저장 공간. 경로 대신 이름으로 쓴다\n컨테이너를 지우고 다시 만들어도 데이터가 남는다"
           },
           {
             "id": "language-docker-p02-part-5",
             "title": "네트워크[network]",
             "content": "docker network ls\ndocker network create app-net",
-            "displayContent": "# 네트워크[network]\ndocker network ls # 네트워크 목록 (bridge가 기본)\ndocker network create app-net # 같은 네트워크 컨테이너끼리 이름으로 통신"
+            "displayContent": "# 네트워크[network]\ndocker network ls # 네트워크 목록 (bridge가 기본)\ndocker network create app-net # 같은 네트워크 컨테이너끼리 이름으로 통신",
+            "sketch": "  network: app-net\n  +----------------------------------------+\n  |  [web]  -- http://api:3000 -->  [api]  |\n  +----------------------------------------+\n\n같은 네트워크에 붙은 컨테이너끼리는 이름으로 찾는다\nnetwork create = 이런 네트워크를 새로 만든다"
           },
           {
             "id": "language-docker-p02-part-6",
             "title": "네트워크 연결[--network]",
             "content": "docker run -d --network app-net --name web nginx",
-            "displayContent": "# 네트워크 연결[--network]\ndocker run -d --network app-net --name web nginx # -d 백그라운드, --name 이름, --network 연결할 네트워크"
+            "displayContent": "# 네트워크 연결[--network]\ndocker run -d --network app-net --name web nginx # -d 백그라운드, --name 이름, --network 연결할 네트워크",
+            "sketch": "  network: app-net\n  +---------------------------+\n  |  [web]  <-------->  [db]  |\n  +---------------------------+\n\n--network app-net = 이 네트워크에 붙여 실행\nweb 안에서 db라는 이름으로 접속할 수 있다"
           },
           {
             "id": "language-docker-p02-part-7",
             "title": "Compose 기동[compose up]",
             "content": "docker compose up -d",
-            "displayContent": "# Compose 기동[compose up]\ndocker compose up -d # -d 백그라운드. compose 파일의 서비스를 모두 띄움"
+            "displayContent": "# Compose 기동[compose up]\ndocker compose up -d # -d 백그라운드. compose 파일의 서비스를 모두 띄움",
+            "sketch": "  compose.yaml           docker compose up -d\n  services:            --------------------->\n    web                     [web]   [db]\n    db                      network, volume 자동 생성\n\n파일 하나로 여러 컨테이너를 한 번에 띄운다\ndown = 한 번에 내린다 (볼륨은 남김)"
           },
           {
             "id": "language-docker-p02-part-8",
@@ -815,7 +911,8 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-docker-p02-part-11",
             "title": "디스크·정리[system df prune]",
             "content": "docker system df\ndocker system prune",
-            "displayContent": "# 디스크·정리[system df prune]\ndocker system df # 이미지·컨테이너·볼륨이 쓰는 용량\ndocker system prune # 멈춘 컨테이너, 안 쓰는 네트워크·이미지 삭제"
+            "displayContent": "# 디스크·정리[system df prune]\ndocker system df # 이미지·컨테이너·볼륨이 쓰는 용량\ndocker system prune # 멈춘 컨테이너, 안 쓰는 네트워크·이미지 삭제",
+            "sketch": "  prune이 지우는 것\n  - 멈춘 컨테이너\n  - 안 쓰는 네트워크\n  - 이름 없는 이미지 (<none>)\n  - 빌드 캐시\n\n볼륨은 지우지 않는다 (지우려면 --volumes)\nsystem df = 무엇이 용량을 쓰는지 먼저 확인"
           }
         ]
       },
@@ -830,13 +927,15 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-docker-p03-part-1",
             "title": "Dockerfile 기본[Dockerfile]",
             "content": "FROM node:22-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]",
-            "displayContent": "# Dockerfile 기본[Dockerfile]\nFROM node:22-alpine # 기반 이미지. alpine은 크기가 작다\nWORKDIR /app # 이후 명령의 작업 폴더 (없으면 생성)\nCOPY package*.json ./ # 의존성 파일 먼저 복사하면 코드만 바뀔 때 설치 캐시 재사용\nRUN npm ci # RUN은 빌드 때 실행\nCOPY . . # 나머지 소스 전체를 /app으로\nEXPOSE 3000 # 문서용 표시. 실제 공개는 run -p\nCMD [\"node\", \"server.js\"] # 컨테이너 시작 때 실행"
+            "displayContent": "# Dockerfile 기본[Dockerfile]\nFROM node:22-alpine # 기반 이미지. alpine은 크기가 작다\nWORKDIR /app # 이후 명령의 작업 폴더 (없으면 생성)\nCOPY package*.json ./ # 의존성 파일 먼저 복사하면 코드만 바뀔 때 설치 캐시 재사용\nRUN npm ci # RUN은 빌드 때 실행\nCOPY . . # 나머지 소스 전체를 /app으로\nEXPOSE 3000 # 문서용 표시. 실제 공개는 run -p\nCMD [\"node\", \"server.js\"] # 컨테이너 시작 때 실행",
+            "sketch": "  +-----------------------------+\n  | CMD node server.js          |  <- 실행 명령 (레이어 아님)\n  | COPY . .                    |  <- 소스가 바뀌면 여기부터 다시\n  | RUN npm ci                  |  <- package.json이 같으면 캐시\n  | COPY package*.json ./       |\n  | WORKDIR /app                |\n  | FROM node:22-alpine         |  <- 바탕 이미지\n  +-----------------------------+\n\n아래부터 한 줄씩 레이어가 쌓인다\n자주 바뀌는 소스 복사를 나중에 두면 npm ci를 캐시로 건너뛴다"
           },
           {
             "id": "language-docker-p03-part-2",
             "title": "멀티 스테이지 빌드[multi-stage]",
             "content": "FROM node:22-alpine AS builder\nWORKDIR /app\nCOPY . .\nRUN npm ci && npm run build\n\nFROM nginx:alpine\nCOPY --from=builder /app/dist /usr/share/nginx/html",
-            "displayContent": "# 멀티 스테이지 빌드[multi-stage]\nFROM node:22-alpine AS builder # AS 이 단계에 이름 붙이기\nWORKDIR /app # 작업 폴더\nCOPY . . # 소스 복사\nRUN npm ci && npm run build # 설치 후 빌드 → dist 생성\n\nFROM nginx:alpine # 두 번째 단계만 최종 이미지가 됨\nCOPY --from=builder /app/dist /usr/share/nginx/html # 빌드 결과만 가져와 이미지 크기를 줄임"
+            "displayContent": "# 멀티 스테이지 빌드[multi-stage]\nFROM node:22-alpine AS builder # AS 이 단계에 이름 붙이기\nWORKDIR /app # 작업 폴더\nCOPY . . # 소스 복사\nRUN npm ci && npm run build # 설치 후 빌드 → dist 생성\n\nFROM nginx:alpine # 두 번째 단계만 최종 이미지가 됨\nCOPY --from=builder /app/dist /usr/share/nginx/html # 빌드 결과만 가져와 이미지 크기를 줄임",
+            "sketch": "  [builder: node:22-alpine]          [final: nginx:alpine]\n   src + node_modules + dist  ---->  /usr/share/nginx/html\n                      COPY --from=builder\n\n빌드 도구는 builder 단계에만 있고 최종 이미지엔 결과물만 담긴다\n→ 이미지가 훨씬 작아진다"
           },
           {
             "id": "language-docker-p03-part-3",
@@ -848,19 +947,22 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-docker-p03-part-4",
             "title": "Compose 파일[compose.yaml]",
             "content": "services:\n  web:\n    build: .\n    ports:\n      - \"3000:3000\"\n    depends_on:\n      - db\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: example\n    volumes:\n      - db-data:/var/lib/postgresql/data\n\nvolumes:\n  db-data:",
-            "displayContent": "# Compose 파일[compose.yaml]\nservices: # 실행할 컨테이너 목록\n  web: # 서비스 이름 = 다른 서비스가 부를 호스트명\n    build: . # 현재 폴더 Dockerfile로 이미지 빌드\n    ports: # 호스트:컨테이너 포트 연결\n      - \"3000:3000\" # 호스트:컨테이너 포트\n    depends_on: # db를 먼저 시작 (준비 완료까지는 아님)\n      - db # 시작 순서만 보장. 준비 완료까지 기다리지는 않음\n  db: # DB 서비스, web에서 db:5432로 접속\n    image: postgres:16 # 빌드 없이 이미지 사용\n    environment: # 컨테이너 환경 변수\n      POSTGRES_PASSWORD: example # postgres 이미지 필수 값\n    volumes: # 데이터 보관 위치 연결\n      - db-data:/var/lib/postgresql/data # 이름 있는 볼륨으로 DB 데이터 보존\n\nvolumes:\n  db-data: # 이름 있는 볼륨 선언"
+            "displayContent": "# Compose 파일[compose.yaml]\nservices: # 실행할 컨테이너 목록\n  web: # 서비스 이름 = 다른 서비스가 부를 호스트명\n    build: . # 현재 폴더 Dockerfile로 이미지 빌드\n    ports: # 호스트:컨테이너 포트 연결\n      - \"3000:3000\" # 호스트:컨테이너 포트\n    depends_on: # db를 먼저 시작 (준비 완료까지는 아님)\n      - db # 시작 순서만 보장. 준비 완료까지 기다리지는 않음\n  db: # DB 서비스, web에서 db:5432로 접속\n    image: postgres:16 # 빌드 없이 이미지 사용\n    environment: # 컨테이너 환경 변수\n      POSTGRES_PASSWORD: example # postgres 이미지 필수 값\n    volumes: # 데이터 보관 위치 연결\n      - db-data:/var/lib/postgresql/data # 이름 있는 볼륨으로 DB 데이터 보존\n\nvolumes:\n  db-data: # 이름 있는 볼륨 선언",
+            "sketch": "  [web] --build .     :3000 ----> 내 PC :3000\n    |\n    | depends_on (db를 먼저 띄움)\n    v\n  [db] postgres:16  <====>  volume db-data\n\nweb 안에서는 db라는 이름으로 접속한다"
           },
           {
             "id": "language-docker-p03-part-5",
             "title": "이미지 태그[docker tag]",
             "content": "docker tag my-app:latest registry.example.com/my-app:1.0.0",
-            "displayContent": "# 이미지 태그[docker tag]\ndocker tag my-app:latest registry.example.com/my-app:1.0.0 # 복사가 아니라 같은 이미지에 이름 추가"
+            "displayContent": "# 이미지 태그[docker tag]\ndocker tag my-app:latest registry.example.com/my-app:1.0.0 # 복사가 아니라 같은 이미지에 이름 추가",
+            "sketch": "  my-app:latest  ---- tag ---->  registry.example.com/my-app:1.0.0\n        \\                                   /\n         +------ same image (same ID) -----+\n\ntag = 복사가 아니라 같은 이미지에 이름표를 하나 더 붙인다\n올릴 저장소 주소를 이름 앞에 붙여야 push할 수 있다"
           },
           {
             "id": "language-docker-p03-part-6",
             "title": "이미지 올리기[docker push]",
             "content": "docker login registry.example.com\ndocker push registry.example.com/my-app:1.0.0",
-            "displayContent": "# 이미지 올리기[docker push]\ndocker login registry.example.com # push 전에 레지스트리 로그인\ndocker push registry.example.com/my-app:1.0.0 # 레지스트리 주소가 든 태그여야 그곳으로 올라감"
+            "displayContent": "# 이미지 올리기[docker push]\ndocker login registry.example.com # push 전에 레지스트리 로그인\ndocker push registry.example.com/my-app:1.0.0 # 레지스트리 주소가 든 태그여야 그곳으로 올라감",
+            "sketch": "  my PC                                                registry.example.com\n  registry.example.com/my-app:1.0.0  ---- push ---->   my-app:1.0.0\n\nlogin으로 인증한 뒤 올린다\n다른 서버에서는 docker pull 로 같은 이미지를 받는다"
           }
         ]
       }
@@ -888,43 +990,328 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-excel-p01-part-2",
             "title": "MATCH - 위치 찾기[match]",
             "content": "=MATCH(B7, A2:A100, 0)",
-            "displayContent": "# MATCH - 위치 찾기[match]\n# =MATCH(찾을값, 찾을범위, 0)\n# 0 = 완전 일치. \"몇 번째 행/열인지\" 숫자를 돌려준다\n=MATCH(B7, A2:A100, 0)"
+            "displayContent": "# MATCH - 위치 찾기[match]\n# =MATCH(찾을값, 찾을범위, 0)\n# 0 = 완전 일치. \"몇 번째 행/열인지\" 숫자를 돌려준다\n=MATCH(B7, A2:A100, 0)",
+            "sheet": {
+              "sheets": [
+                {
+                  "name": "사원",
+                  "rows": [
+                    [
+                      "사원ID",
+                      "성명",
+                      "부서"
+                    ],
+                    [
+                      101,
+                      "kim",
+                      "dev"
+                    ],
+                    [
+                      102,
+                      "lee",
+                      "sales"
+                    ],
+                    [
+                      103,
+                      "park",
+                      "hr"
+                    ],
+                    [
+                      104,
+                      "choi",
+                      "dev"
+                    ],
+                    [
+                      105,
+                      "kang",
+                      "sales"
+                    ],
+                    [
+                      "찾는 ID",
+                      103
+                    ]
+                  ],
+                  "tables": {
+                    "사원목록": "A1:C6"
+                  }
+                }
+              ],
+              "formulaCell": "C7",
+              "expect": [
+                3
+              ]
+            }
           },
           {
             "id": "language-excel-p01-part-3",
             "title": "INDEX - 값 꺼내기[index]",
             "content": "=INDEX(C2:C100, 3)",
-            "displayContent": "# INDEX - 값 꺼내기[index]\n# =INDEX(꺼낼범위, 행번호, [열번호])\n# 지정한 행·열 위치의 값을 가져온다. 한 열이면 열번호는 생략 가능\n=INDEX(C2:C100, 3)"
+            "displayContent": "# INDEX - 값 꺼내기[index]\n# =INDEX(꺼낼범위, 행번호, [열번호])\n# 지정한 행·열 위치의 값을 가져온다. 한 열이면 열번호는 생략 가능\n=INDEX(C2:C100, 3)",
+            "sheet": {
+              "sheets": [
+                {
+                  "name": "사원",
+                  "rows": [
+                    [
+                      "사원ID",
+                      "성명",
+                      "부서"
+                    ],
+                    [
+                      101,
+                      "kim",
+                      "dev"
+                    ],
+                    [
+                      102,
+                      "lee",
+                      "sales"
+                    ],
+                    [
+                      103,
+                      "park",
+                      "hr"
+                    ],
+                    [
+                      104,
+                      "choi",
+                      "dev"
+                    ],
+                    [
+                      105,
+                      "kang",
+                      "sales"
+                    ],
+                    [
+                      "3번째 부서"
+                    ]
+                  ],
+                  "tables": {
+                    "사원목록": "A1:C6"
+                  }
+                }
+              ],
+              "formulaCell": "C7",
+              "expect": [
+                "hr"
+              ]
+            }
           },
           {
             "id": "language-excel-p01-part-4",
             "title": "INDEX+MATCH 조합[vlookup 대체]",
             "content": "=INDEX(사원목록[성명], MATCH(B7, 사원목록[사원ID], 0))",
-            "displayContent": "# INDEX+MATCH 조합[vlookup 대체]\n# MATCH로 위치를 찾고, INDEX로 그 위치의 값을 꺼낸다\n# 표 열: 사원목록[사원ID], 사원목록[성명]\n=INDEX(사원목록[성명], MATCH(B7, 사원목록[사원ID], 0))"
+            "displayContent": "# INDEX+MATCH 조합[vlookup 대체]\n# MATCH로 위치를 찾고, INDEX로 그 위치의 값을 꺼낸다\n# 표 열: 사원목록[사원ID], 사원목록[성명]\n=INDEX(사원목록[성명], MATCH(B7, 사원목록[사원ID], 0))",
+            "sheet": {
+              "sheets": [
+                {
+                  "name": "사원",
+                  "rows": [
+                    [
+                      "사원ID",
+                      "성명",
+                      "부서"
+                    ],
+                    [
+                      101,
+                      "kim",
+                      "dev"
+                    ],
+                    [
+                      102,
+                      "lee",
+                      "sales"
+                    ],
+                    [
+                      103,
+                      "park",
+                      "hr"
+                    ],
+                    [
+                      104,
+                      "choi",
+                      "dev"
+                    ],
+                    [
+                      105,
+                      "kang",
+                      "sales"
+                    ],
+                    [
+                      "찾는 ID",
+                      103
+                    ]
+                  ],
+                  "tables": {
+                    "사원목록": "A1:C6"
+                  }
+                }
+              ],
+              "formulaCell": "C7",
+              "expect": [
+                "park"
+              ]
+            }
           },
           {
             "id": "language-excel-p01-part-5",
             "title": "COUNTIF - 개수 세기[countif]",
             "content": "=COUNTIF(D4:F4, \"●\")",
-            "displayContent": "# COUNTIF - 개수 세기[countif]\n# =COUNTIF(범위, 조건)\n# 범위 안에서 조건과 같은 칸이 몇 개인지 센다\n=COUNTIF(D4:F4, \"●\")"
+            "displayContent": "# COUNTIF - 개수 세기[countif]\n# =COUNTIF(범위, 조건)\n# 범위 안에서 조건과 같은 칸이 몇 개인지 센다\n=COUNTIF(D4:F4, \"●\")",
+            "sheet": {
+              "sheets": [
+                {
+                  "name": "출석",
+                  "rows": [
+                    [
+                      "출석표"
+                    ],
+                    [],
+                    [
+                      "이름",
+                      "팀",
+                      "메모",
+                      "월",
+                      "화",
+                      "수",
+                      "결과"
+                    ],
+                    [
+                      "kim",
+                      "dev",
+                      null,
+                      "●",
+                      null,
+                      "●"
+                    ]
+                  ]
+                }
+              ],
+              "formulaCell": "G4",
+              "expect": [
+                2
+              ]
+            }
           },
           {
             "id": "language-excel-p01-part-6",
             "title": "IF+COUNTIF - 하나라도 있으면[if countif]",
             "content": "=IF(COUNTIF(D4:F4, \"●\") > 0, \"●\", \"\")",
-            "displayContent": "# IF+COUNTIF - 하나라도 있으면[if countif]\n# D4:F4에 ●이 1개 이상이면 ●, 없으면 빈칸\n=IF(COUNTIF(D4:F4, \"●\") > 0, \"●\", \"\")"
+            "displayContent": "# IF+COUNTIF - 하나라도 있으면[if countif]\n# D4:F4에 ●이 1개 이상이면 ●, 없으면 빈칸\n=IF(COUNTIF(D4:F4, \"●\") > 0, \"●\", \"\")",
+            "sheet": {
+              "sheets": [
+                {
+                  "name": "출석",
+                  "rows": [
+                    [
+                      "출석표"
+                    ],
+                    [],
+                    [
+                      "이름",
+                      "팀",
+                      "메모",
+                      "월",
+                      "화",
+                      "수",
+                      "결과"
+                    ],
+                    [
+                      "kim",
+                      "dev",
+                      null,
+                      "●",
+                      null,
+                      null
+                    ]
+                  ]
+                }
+              ],
+              "formulaCell": "G4",
+              "expect": [
+                "●"
+              ]
+            }
           },
           {
             "id": "language-excel-p01-part-7",
             "title": "IF+COUNTIF 두 기호[● 또는 ※]",
             "content": "=IF(COUNTIF(D4:F4, \"●\") + COUNTIF(D4:F4, \"※\") > 0, \"●\", \"\")",
-            "displayContent": "# IF+COUNTIF 두 기호[● 또는 ※]\n# ● 또는 ※가 하나라도 있으면 ● 표시\n=IF(COUNTIF(D4:F4, \"●\") + COUNTIF(D4:F4, \"※\") > 0, \"●\", \"\")"
+            "displayContent": "# IF+COUNTIF 두 기호[● 또는 ※]\n# ● 또는 ※가 하나라도 있으면 ● 표시\n=IF(COUNTIF(D4:F4, \"●\") + COUNTIF(D4:F4, \"※\") > 0, \"●\", \"\")",
+            "sheet": {
+              "sheets": [
+                {
+                  "name": "출석",
+                  "rows": [
+                    [
+                      "출석표"
+                    ],
+                    [],
+                    [
+                      "이름",
+                      "팀",
+                      "메모",
+                      "월",
+                      "화",
+                      "수",
+                      "결과"
+                    ],
+                    [
+                      "kim",
+                      "dev",
+                      null,
+                      null,
+                      "※",
+                      null
+                    ]
+                  ]
+                }
+              ],
+              "formulaCell": "G4",
+              "expect": [
+                "●"
+              ]
+            }
           },
           {
             "id": "language-excel-p01-part-8",
             "title": "COUNTIF 배열 - 기호 추가 쉽게[array]",
             "content": "=IF(SUM(COUNTIF(D4:F4, {\"●\", \"※\"})) > 0, \"●\", \"\")",
-            "displayContent": "# COUNTIF 배열 - 기호 추가 쉽게[array]\n# {} 안에 기호만 더하면 유지보수가 쉽다\n=IF(SUM(COUNTIF(D4:F4, {\"●\", \"※\"})) > 0, \"●\", \"\")"
+            "displayContent": "# COUNTIF 배열 - 기호 추가 쉽게[array]\n# {} 안에 기호만 더하면 유지보수가 쉽다\n=IF(SUM(COUNTIF(D4:F4, {\"●\", \"※\"})) > 0, \"●\", \"\")",
+            "sheet": {
+              "sheets": [
+                {
+                  "name": "출석",
+                  "rows": [
+                    [
+                      "출석표"
+                    ],
+                    [],
+                    [
+                      "이름",
+                      "팀",
+                      "메모",
+                      "월",
+                      "화",
+                      "수",
+                      "결과"
+                    ],
+                    [
+                      "kim",
+                      "dev",
+                      null,
+                      null,
+                      "※",
+                      null
+                    ]
+                  ]
+                }
+              ],
+              "formulaCell": "G4",
+              "expect": [
+                "●"
+              ]
+            }
           }
         ]
       },
@@ -939,19 +1326,166 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-excel-p02-part-1",
             "title": "XLOOKUP - 부서명 붙이기[left join]",
             "content": "=XLOOKUP(B2, 부서목록[부서ID], 부서목록[부서명], \"\")",
-            "displayContent": "# XLOOKUP - 부서명 붙이기[left join]\n# =XLOOKUP(찾을값, 찾을범위, 반환범위, [없으면값])\n# SQL LEFT JOIN처럼 없으면 빈칸(또는 지정값)\n=XLOOKUP(B2, 부서목록[부서ID], 부서목록[부서명], \"\")"
+            "displayContent": "# XLOOKUP - 부서명 붙이기[left join]\n# =XLOOKUP(찾을값, 찾을범위, 반환범위, [없으면값])\n# SQL LEFT JOIN처럼 없으면 빈칸(또는 지정값)\n=XLOOKUP(B2, 부서목록[부서ID], 부서목록[부서명], \"\")",
+            "sheet": {
+              "sheets": [
+                {
+                  "name": "사원",
+                  "rows": [
+                    [
+                      "성명",
+                      "부서ID",
+                      "부서명"
+                    ],
+                    [
+                      "kim",
+                      10
+                    ],
+                    [
+                      "lee",
+                      20
+                    ],
+                    [
+                      "choi",
+                      99
+                    ]
+                  ]
+                },
+                {
+                  "name": "부서목록",
+                  "rows": [
+                    [
+                      "부서ID",
+                      "부서명"
+                    ],
+                    [
+                      10,
+                      "dev"
+                    ],
+                    [
+                      20,
+                      "sales"
+                    ],
+                    [
+                      30,
+                      "hr"
+                    ]
+                  ],
+                  "tables": {
+                    "부서목록": "A1:B4"
+                  }
+                }
+              ],
+              "formulaCell": "C2",
+              "fill": "C2:C4",
+              "expect": [
+                "dev",
+                "sales",
+                null
+              ]
+            }
           },
           {
             "id": "language-excel-p02-part-2",
             "title": "IFERROR+VLOOKUP[left join]",
             "content": "=IFERROR(VLOOKUP(B2, 부서목록!A:B, 2, FALSE), \"\")",
-            "displayContent": "# IFERROR+VLOOKUP[left join]\n# VLOOKUP 실패(N/A)를 빈칸으로 — LEFT JOIN과 같은 느낌\n=IFERROR(VLOOKUP(B2, 부서목록!A:B, 2, FALSE), \"\")"
+            "displayContent": "# IFERROR+VLOOKUP[left join]\n# VLOOKUP 실패(N/A)를 빈칸으로 — LEFT JOIN과 같은 느낌\n=IFERROR(VLOOKUP(B2, 부서목록!A:B, 2, FALSE), \"\")",
+            "sheet": {
+              "sheets": [
+                {
+                  "name": "사원",
+                  "rows": [
+                    [
+                      "성명",
+                      "부서ID",
+                      "부서명"
+                    ],
+                    [
+                      "kim",
+                      10
+                    ],
+                    [
+                      "lee",
+                      20
+                    ],
+                    [
+                      "choi",
+                      99
+                    ]
+                  ]
+                },
+                {
+                  "name": "부서목록",
+                  "rows": [
+                    [
+                      "부서ID",
+                      "부서명"
+                    ],
+                    [
+                      10,
+                      "dev"
+                    ],
+                    [
+                      20,
+                      "sales"
+                    ],
+                    [
+                      30,
+                      "hr"
+                    ]
+                  ],
+                  "tables": {
+                    "부서목록": "A1:B4"
+                  }
+                }
+              ],
+              "formulaCell": "C2",
+              "fill": "C2:C4",
+              "expect": [
+                "dev",
+                "sales",
+                null
+              ]
+            }
           },
           {
             "id": "language-excel-p02-part-3",
             "title": "복합키 헬퍼[composite key]",
             "content": "=A2&B2",
-            "displayContent": "# 복합키 헬퍼[composite key]\n# 두 열을 이어 하나의 키로 만든다 (조회 보조열)\n=A2&B2"
+            "displayContent": "# 복합키 헬퍼[composite key]\n# 두 열을 이어 하나의 키로 만든다 (조회 보조열)\n=A2&B2",
+            "sheet": {
+              "sheets": [
+                {
+                  "name": "주문",
+                  "rows": [
+                    [
+                      "주문번호",
+                      "매장",
+                      "키"
+                    ],
+                    [
+                      1,
+                      "A"
+                    ],
+                    [
+                      2,
+                      "A"
+                    ],
+                    [
+                      1,
+                      "B"
+                    ]
+                  ]
+                }
+              ],
+              "formulaCell": "C2",
+              "fill": "C2:C4",
+              "expect": [
+                "1A",
+                "2A",
+                "1B"
+              ]
+            }
           }
         ]
       }
@@ -979,37 +1513,43 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-git-p01-part-2",
             "title": "차이 확인[git diff]",
             "content": "git diff\ngit diff --staged",
-            "displayContent": "# 차이 확인[git diff]\ngit diff # 아직 add 안 한 변경 내용\ngit diff --staged\n# 결과: 작업 트리와 스테이징 차이 확인"
+            "displayContent": "# 차이 확인[git diff]\ngit diff # 아직 add 안 한 변경 내용\ngit diff --staged\n# 결과: 작업 트리와 스테이징 차이 확인",
+            "sketch": " working          staging            HEAD\n    |                |                 |\n    +---- git diff --+                 |\n                     +- diff --staged -+\n\nworking = 고치는 중인 파일\nstaging = git add로 올려 둔 것\nHEAD    = 마지막 커밋"
           },
           {
             "id": "language-git-p01-part-3",
             "title": "스테이징[git add]",
             "content": "git add src/app.ts\ngit add .",
-            "displayContent": "# 스테이징[git add]\ngit add src/app.ts # 이 파일만 커밋 대상(스테이지)에 올림\ngit add .\n# 결과: 지정 파일 또는 전체 변경을 스테이징"
+            "displayContent": "# 스테이징[git add]\ngit add src/app.ts # 이 파일만 커밋 대상(스테이지)에 올림\ngit add .\n# 결과: 지정 파일 또는 전체 변경을 스테이징",
+            "sketch": " working        staging        HEAD\n app.ts* --add--> app.ts\n\n* = 고친 파일. add = 다음 커밋에 넣을 것으로 올린다\nadd . = 바뀐 파일 전부"
           },
           {
             "id": "language-git-p01-part-4",
             "title": "커밋[git commit]",
             "content": "git commit -m \"fix: handle null user response\"",
-            "displayContent": "# 커밋[git commit]\ngit commit -m \"fix: handle null user response\"\n# 결과: 변경 이력을 메시지와 함께 저장"
+            "displayContent": "# 커밋[git commit]\ngit commit -m \"fix: handle null user response\"\n# 결과: 변경 이력을 메시지와 함께 저장",
+            "sketch": "[전]\nA---B       <- main, HEAD\n[후]\nA---B---C   <- main, HEAD\n\nC = staging에 올린 내용으로 만든 새 커밋"
           },
           {
             "id": "language-git-p01-part-5",
             "title": "푸시[git push]",
             "content": "git push origin feature/login",
-            "displayContent": "# 푸시[git push]\ngit push origin feature/login\n# 결과: 현재 브랜치 변경을 원격 저장소에 반영"
+            "displayContent": "# 푸시[git push]\ngit push origin feature/login\n# 결과: 현재 브랜치 변경을 원격 저장소에 반영",
+            "sketch": "[전]\nlocal   A---B---C   feature/login\norigin  A---B\n[후]\norigin  A---B---C   origin/feature/login\n\n내 커밋 C를 원격(origin)에 올린다"
           },
           {
             "id": "language-git-p01-part-6",
             "title": "풀[git pull]",
             "content": "git pull origin main",
-            "displayContent": "# 풀[git pull]\ngit pull origin main\n# 결과: 원격 main 최신 이력을 가져와 현재 브랜치에 반영"
+            "displayContent": "# 풀[git pull]\ngit pull origin main\n# 결과: 원격 main 최신 이력을 가져와 현재 브랜치에 반영",
+            "sketch": "[전]\norigin  A---B---C---D   main\nlocal   A---B           main\n[후]\nlocal   A---B---C---D   main\n\npull = fetch(받기) + merge(합치기)"
           },
           {
             "id": "language-git-p01-part-7",
             "title": "브랜치 생성[git branch]",
             "content": "git branch feature/profile-page\ngit branch",
-            "displayContent": "# 브랜치 생성[git branch]\ngit branch feature/profile-page # 브랜치 생성만 (이동은 안 함)\ngit branch\n# 결과: 새 브랜치 생성 후 목록 확인"
+            "displayContent": "# 브랜치 생성[git branch]\ngit branch feature/profile-page # 브랜치 생성만 (이동은 안 함)\ngit branch\n# 결과: 새 브랜치 생성 후 목록 확인",
+            "sketch": "A---B---C   main, feature/profile-page\n\n같은 커밋 C를 가리키는 이름표가 하나 더 생길 뿐\n(이동은 안 한다 — 이동은 switch)"
           },
           {
             "id": "language-git-p01-part-8",
@@ -1027,19 +1567,22 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-git-p01-part-10",
             "title": "스위치[git switch]",
             "content": "git switch main\ngit switch -c feature/search",
-            "displayContent": "# 스위치[git switch]\ngit switch main # main 브랜치로 이동\ngit switch -c feature/search\n# 결과: 브랜치 이동 또는 생성 후 이동"
+            "displayContent": "# 스위치[git switch]\ngit switch main # main 브랜치로 이동\ngit switch -c feature/search\n# 결과: 브랜치 이동 또는 생성 후 이동",
+            "sketch": "A---B---C        main\n         \\\n          D      feature/search   <- HEAD\n\nswitch = HEAD(지금 위치)를 옮긴다\n-c = 브랜치를 만들면서 옮긴다"
           },
           {
             "id": "language-git-p01-part-11",
             "title": "머지[git merge]",
             "content": "git merge feature/cart",
-            "displayContent": "# 머지[git merge]\ngit merge feature/cart\n# 결과: feature/cart 내용을 현재 브랜치에 병합"
+            "displayContent": "# 머지[git merge]\ngit merge feature/cart\n# 결과: feature/cart 내용을 현재 브랜치에 병합",
+            "sketch": "[전]\nA---B---C           main   <- HEAD\n     \\\n      D---E         feature/cart\n[후]\nA---B---C-------M   main   <- HEAD\n     \\         /\n      D-------E     feature/cart\n\nM = 두 갈래를 합친 머지 커밋"
           },
           {
             "id": "language-git-p01-part-12",
             "title": "리베이스[git rebase]",
             "content": "git rebase main",
-            "displayContent": "# 리베이스[git rebase]\ngit rebase main\n# 결과: 현재 커밋을 최신 main 위로 다시 정렬"
+            "displayContent": "# 리베이스[git rebase]\ngit rebase main\n# 결과: 현재 커밋을 최신 main 위로 다시 정렬",
+            "sketch": "[전]\nA---B---C            main\n     \\\n      D---E          feature   <- HEAD\n[후]\nA---B---C            main\n         \\\n          D'---E'    feature   <- HEAD\n\nD', E' = 같은 변경을 C 위에 다시 쌓은 새 커밋 (해시가 바뀐다)"
           },
           {
             "id": "language-git-p01-part-13",
@@ -1051,19 +1594,22 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-git-p01-part-14",
             "title": "리셋[git reset]",
             "content": "git reset --soft HEAD~1",
-            "displayContent": "# 리셋[git reset]\ngit reset --soft HEAD~1\n# 결과: 마지막 커밋만 취소하고 변경 내용은 유지"
+            "displayContent": "# 리셋[git reset]\ngit reset --soft HEAD~1\n# 결과: 마지막 커밋만 취소하고 변경 내용은 유지",
+            "sketch": "[전]\nA---B---C   <- HEAD\n[후]\nA---B       <- HEAD\n\nC의 변경은 staging에 그대로 남는다 (바로 다시 커밋 가능)"
           },
           {
             "id": "language-git-p01-part-15",
             "title": "리버트[git revert]",
             "content": "git revert abc1234",
-            "displayContent": "# 리버트[git revert]\ngit revert abc1234\n# 결과: 특정 커밋을 되돌리는 새 커밋 생성"
+            "displayContent": "# 리버트[git revert]\ngit revert abc1234\n# 결과: 특정 커밋을 되돌리는 새 커밋 생성",
+            "sketch": "[전]\nA---B---C        <- HEAD\n[후]\nA---B---C---B'   <- HEAD\n\nB' = B를 반대로 되돌리는 새 커밋\n기록을 지우지 않아 이미 push한 브랜치에도 안전하다"
           },
           {
             "id": "language-git-p01-part-16",
             "title": "체리픽[git cherry-pick]",
             "content": "git cherry-pick abc1234",
-            "displayContent": "# 체리픽[git cherry-pick]\ngit cherry-pick abc1234\n# 결과: 필요한 커밋 하나만 현재 브랜치에 가져옴"
+            "displayContent": "# 체리픽[git cherry-pick]\ngit cherry-pick abc1234\n# 결과: 필요한 커밋 하나만 현재 브랜치에 가져옴",
+            "sketch": "A---B---C---D'   main      <- HEAD\n     \\\n      D---E      feature\n\nD' = feature의 커밋 D 하나만 복사해 main에 얹은 것"
           },
           {
             "id": "language-git-p01-part-17",
@@ -1102,19 +1648,22 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-git-p02-part-10",
             "title": "페치[git fetch]",
             "content": "git fetch origin",
-            "displayContent": "# 페치[git fetch]\ngit fetch origin\n# 결과: 원격 저장소 최신 이력을 가져옴"
+            "displayContent": "# 페치[git fetch]\ngit fetch origin\n# 결과: 원격 저장소 최신 이력을 가져옴",
+            "sketch": "GitHub       A---B---C---D\norigin/main  A---B---C---D   <- fetch로 갱신\nmain         A---B           <- 그대로\n\nfetch = 받아만 온다. 내 브랜치는 바뀌지 않는다"
           },
           {
             "id": "language-git-p02-part-12",
             "title": "원격 삭제 브랜치 정리[git fetch --prune]",
             "content": "git fetch --prune origin",
-            "displayContent": "# 원격 삭제 브랜치 정리[git fetch --prune]\ngit fetch --prune origin\n# 결과: 원격에서 이미 삭제된 origin/* 추적 브랜치를 정리"
+            "displayContent": "# 원격 삭제 브랜치 정리[git fetch --prune]\ngit fetch --prune origin\n# 결과: 원격에서 이미 삭제된 origin/* 추적 브랜치를 정리",
+            "sketch": "GitHub              main\n[전]\norigin/        main  feature/old\n[후]\norigin/        main\n\nGitHub에서 이미 지운 브랜치의 이름표(origin/feature/old)를 정리한다"
           },
           {
             "id": "language-git-p02-part-14",
             "title": "로그 비교[git log --oneline --graph]",
             "content": "git log --oneline --graph --decorate",
-            "displayContent": "# 로그 비교[git log --oneline --graph]\ngit log --oneline --graph --decorate\n# 결과: 브랜치 이력 구조를 한눈에 확인"
+            "displayContent": "# 로그 비교[git log --oneline --graph]\ngit log --oneline --graph --decorate\n# 결과: 브랜치 이력 구조를 한눈에 확인",
+            "sketch": "* 9f1c2ab (HEAD -> main) merge feature/cart\n|\\\n| * 4d5e6f7 (feature/cart) add cart\n* | 1a2b3c4 fix header\n|/\n* 0aa11bb init\n\n* = 커밋, | / \\ = 브랜치 갈래 (출력 예시)"
           },
           {
             "id": "language-git-p02-part-15",
@@ -1132,7 +1681,8 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-git-p02-part-17",
             "title": "스태시[git stash]",
             "content": "git stash",
-            "displayContent": "# 스태시[git stash]\ngit stash\n# 결과: 현재 변경을 임시로 치움"
+            "displayContent": "# 스태시[git stash]\ngit stash\n# 결과: 현재 변경을 임시로 치움",
+            "sketch": "[전]\nworking    app.ts*   <- 고치는 중\n[후]\nworking    (깨끗함)\nstash@{0}  app.ts*   <- 서랍에 보관\n\n급한 일로 브랜치를 옮기기 전에 하던 걸 잠시 치운다"
           },
           {
             "id": "language-git-p02-part-18",
@@ -1144,7 +1694,8 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-git-p02-part-19",
             "title": "스태시 복원[git stash pop]",
             "content": "git stash pop",
-            "displayContent": "# 스태시 복원[git stash pop]\ngit stash pop\n# 결과: 마지막 스태시를 복원하고 목록에서 제거"
+            "displayContent": "# 스태시 복원[git stash pop]\ngit stash pop\n# 결과: 마지막 스태시를 복원하고 목록에서 제거",
+            "sketch": "[전]\nstash@{0}  app.ts*\nworking    (깨끗함)\n[후]\nworking    app.ts*   <- 꺼내 옴\n\npop = 꺼내면서 서랍에서 지운다 (apply는 서랍에 남긴다)"
           }
         ]
       },
@@ -1252,25 +1803,29 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-git-p04-part-3",
             "title": "마지막 커밋에 덧붙이기[git commit --amend]",
             "content": "git commit --amend --no-edit\n\ngit commit --amend",
-            "displayContent": "# 마지막 커밋에 덧붙이기[git commit --amend]\ngit commit --amend --no-edit # 직전 커밋에 스테이지 내용 합침, 메시지는 그대로\n# 결과: 메시지 수정 없이 방금 변경분을 마지막 커밋에 합침\n\ngit commit --amend\n# 결과: 마지막 커밋 메시지를 수정"
+            "displayContent": "# 마지막 커밋에 덧붙이기[git commit --amend]\ngit commit --amend --no-edit # 직전 커밋에 스테이지 내용 합침, 메시지는 그대로\n# 결과: 메시지 수정 없이 방금 변경분을 마지막 커밋에 합침\n\ngit commit --amend\n# 결과: 마지막 커밋 메시지를 수정",
+            "sketch": "[전]\nA---B---C    <- HEAD\n[후]\nA---B---C'   <- HEAD\n\nC' = C에 staging 내용을 더해 다시 만든 커밋 (해시가 바뀐다)\n--no-edit = 메시지는 그대로"
           },
           {
             "id": "language-git-p04-part-4",
             "title": "커밋 취소 - 변경 유지[git reset HEAD~1]",
             "content": "git reset HEAD~1\n\ngit reset HEAD~3",
-            "displayContent": "# 커밋 취소 - 변경 유지[git reset HEAD~1]\ngit reset HEAD~1 # 직전 커밋 취소, 변경은 파일에 남김\n# 결과: 최근 커밋 1개를 취소하고 변경 내용은 남김\n\ngit reset HEAD~3\n# 결과: 최근 커밋 3개를 취소하고 변경 내용은 남김"
+            "displayContent": "# 커밋 취소 - 변경 유지[git reset HEAD~1]\ngit reset HEAD~1 # 직전 커밋 취소, 변경은 파일에 남김\n# 결과: 최근 커밋 1개를 취소하고 변경 내용은 남김\n\ngit reset HEAD~3\n# 결과: 최근 커밋 3개를 취소하고 변경 내용은 남김",
+            "sketch": "[전]\nA---B---C   <- HEAD\n[후]\nA---B       <- HEAD\n\nC의 변경은 파일에 남는다 (staging에서는 내려감)\n--soft = staging에도 남김, --hard = 파일에서도 지움"
           },
           {
             "id": "language-git-p04-part-5",
             "title": "커밋 취소 - 변경 폐기[git reset --hard]",
             "content": "git reset HEAD~1 --hard",
-            "displayContent": "# 커밋 취소 - 변경 폐기[git reset --hard]\ngit reset HEAD~1 --hard\n# 결과: 최근 커밋과 변경 내용을 모두 버림 (복구 어려움, 주의)"
+            "displayContent": "# 커밋 취소 - 변경 폐기[git reset --hard]\ngit reset HEAD~1 --hard\n# 결과: 최근 커밋과 변경 내용을 모두 버림 (복구 어려움, 주의)",
+            "sketch": "[전]\nA---B---C   <- HEAD\n[후]\nA---B       <- HEAD\n\nC의 변경이 파일에서도 사라진다\n되살리려면 reflog (P06)"
           },
           {
             "id": "language-git-p04-part-6",
             "title": "원격 상태로 초기화[reset --hard origin]",
             "content": "git fetch origin\ngit reset --hard origin/main",
-            "displayContent": "# 원격 상태로 초기화[reset --hard origin]\ngit fetch origin # 원격 이력만 받아 옴 (합치지 않음)\ngit reset --hard origin/main\n# 결과: 로컬 브랜치를 원격 main과 완전히 동일하게 맞춤"
+            "displayContent": "# 원격 상태로 초기화[reset --hard origin]\ngit fetch origin # 원격 이력만 받아 옴 (합치지 않음)\ngit reset --hard origin/main\n# 결과: 로컬 브랜치를 원격 main과 완전히 동일하게 맞춤",
+            "sketch": "origin/main  A---B---X---Y\n[전]\nmain    A---B---C---D   <- HEAD\n[후]\nmain    A---B---X---Y   <- HEAD\n\nC, D = 원격에 없는 내 커밋 → 버려진다"
           },
           {
             "id": "language-git-p04-part-7",
@@ -1309,7 +1864,8 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-git-p05-part-1",
             "title": "페치로 최신 맞추기[fetch]",
             "content": "git fetch origin\ngit log --oneline HEAD..origin/main",
-            "displayContent": "# 페치로 최신 맞추기[fetch]\n# 원격 이력만 가져오고 작업 트리는 건드리지 않는다\ngit fetch origin\ngit log --oneline HEAD..origin/main # 원격에만 있는 커밋 목록"
+            "displayContent": "# 페치로 최신 맞추기[fetch]\n# 원격 이력만 가져오고 작업 트리는 건드리지 않는다\ngit fetch origin\ngit log --oneline HEAD..origin/main # 원격에만 있는 커밋 목록",
+            "sketch": "main         A---B           <- HEAD\norigin/main  A---B---C---D\n                     +---+\n\nHEAD..origin/main = 원격엔 있고 내겐 없는 커밋 (C, D)"
           },
           {
             "id": "language-git-p05-part-2",
@@ -1321,7 +1877,8 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-git-p05-part-6",
             "title": "커밋 스쿼시[squash]",
             "content": "git reset --soft HEAD~3\ngit commit -m \"feat(auth): add oauth login\"\ngit push --force-with-lease origin feature/login",
-            "displayContent": "# 커밋 스쿼시[squash]\n# 최근 커밋 3개를 스테이징에 풀어 한 커밋으로 다시 묶는다\ngit reset --soft HEAD~3\ngit commit -m \"feat(auth): add oauth login\" # 수정 커밋\ngit push --force-with-lease origin feature/login # 원격이 내가 본 상태일 때만 덮어씀"
+            "displayContent": "# 커밋 스쿼시[squash]\n# 최근 커밋 3개를 스테이징에 풀어 한 커밋으로 다시 묶는다\ngit reset --soft HEAD~3\ngit commit -m \"feat(auth): add oauth login\" # 수정 커밋\ngit push --force-with-lease origin feature/login # 원격이 내가 본 상태일 때만 덮어씀",
+            "sketch": "[전]\nA---B---C---D   <- HEAD\n[후]\nA---S           <- HEAD\n\nS = B, C, D를 하나로 합친 커밋\n이미 push한 브랜치라 --force-with-lease로 덮어쓴다"
           },
           {
             "id": "language-git-p05-part-9",
@@ -1348,19 +1905,22 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-git-p06-part-1",
             "title": "태그[git tag]",
             "content": "git tag -a v1.0.0 -m \"release 1.0.0\"\ngit push origin v1.0.0",
-            "displayContent": "# 태그[git tag]\ngit tag -a v1.0.0 -m \"release 1.0.0\" # -a 작성자·메시지가 있는 주석 태그\ngit push origin v1.0.0 # 태그는 일반 push로 안 올라가 따로 올림"
+            "displayContent": "# 태그[git tag]\ngit tag -a v1.0.0 -m \"release 1.0.0\" # -a 작성자·메시지가 있는 주석 태그\ngit push origin v1.0.0 # 태그는 일반 push로 안 올라가 따로 올림",
+            "sketch": "A---B---C---D   main\n        |\n     v1.0.0\n\n커밋 C에 붙인 이름표. 브랜치와 달리 움직이지 않는다"
           },
           {
             "id": "language-git-p06-part-2",
             "title": "변경 되돌리기[git restore]",
             "content": "git restore src/app.ts\ngit restore --staged src/app.ts",
-            "displayContent": "# 변경 되돌리기[git restore]\ngit restore src/app.ts # 작업 중 변경을 버림. 되돌릴 수 없음\ngit restore --staged src/app.ts # 스테이징만 취소. 파일 내용은 유지"
+            "displayContent": "# 변경 되돌리기[git restore]\ngit restore src/app.ts # 작업 중 변경을 버림. 되돌릴 수 없음\ngit restore --staged src/app.ts # 스테이징만 취소. 파일 내용은 유지",
+            "sketch": " working         staging         HEAD\n app.ts* <-----  app.ts  <-----  app.ts\n     restore         restore --staged\n\nrestore          = 고친 내용을 버린다\nrestore --staged = add만 취소한다 (고친 내용은 남음)"
           },
           {
             "id": "language-git-p06-part-3",
             "title": "이동 기록 복구[git reflog]",
             "content": "git reflog\ngit reset --hard HEAD@{1}",
-            "displayContent": "# 이동 기록 복구[git reflog]\ngit reflog # HEAD 이동 기록. reset으로 잃은 커밋도 찾을 수 있음\ngit reset --hard HEAD@{1} # HEAD의 직전 위치로 복구"
+            "displayContent": "# 이동 기록 복구[git reflog]\ngit reflog # HEAD 이동 기록. reset으로 잃은 커밋도 찾을 수 있음\ngit reset --hard HEAD@{1} # HEAD의 직전 위치로 복구",
+            "sketch": "[전]\nA---B       <- HEAD   (reset --hard로 C를 잃음)\n[후]\nA---B---C   <- HEAD   (HEAD@{1}로 되돌아감)\n\nreflog = HEAD가 지나간 자리 기록\nHEAD@{1} = 바로 전에 HEAD가 있던 커밋 (여기선 C)"
           },
           {
             "id": "language-git-p06-part-4",
@@ -2840,7 +3400,7 @@ export const languageTracks: LanguageTrack[] = [
           {
             "id": "language-javascript-p09-part-18",
             "title": "URL 프로토콜 추출",
-            "content": "'https:",
+            "content": "'https://example.com'.match(/^(https?):\\/\\//)",
             "displayContent": "// URL 프로토콜 추출\n'https://example.com'.match(/^(https?):\\/\\//)\n// ['https://', 'https']"
           },
           {
@@ -3763,7 +4323,7 @@ export const languageTracks: LanguageTrack[] = [
           {
             "id": "language-regex-for-javascript-p03-part-4",
             "title": "Day1 - 확장자 앞 글자[lookaround]",
-            "content": "\"123abc.mp4\".match(/(?<=\\\\d+)[A-Za-z]+(?=\\\\.)/)[0];",
+            "content": "\"123abc.mp4\".match(/(?<=\\d+)[A-Za-z]+(?=\\.)/)[0];",
             "displayContent": "// Day1 - 확장자 앞 글자[lookaround]\n// 123abc.mp4 → abc\n\"123abc.mp4\".match(/(?<=\\d+)[A-Za-z]+(?=\\.)/)[0];\n// 결과: abc"
           },
           {
@@ -3799,7 +4359,7 @@ export const languageTracks: LanguageTrack[] = [
           {
             "id": "language-regex-for-javascript-p03-part-10",
             "title": "치환 - 날짜 포맷[replace]",
-            "content": "\"2026-03-18\".replace(/(\\\\d{4})-(\\\\d{2})-(\\\\d{2})/, \"$3/$2/$1\");",
+            "content": "\"2026-03-18\".replace(/(\\d{4})-(\\d{2})-(\\d{2})/, \"$3/$2/$1\");",
             "displayContent": "// 치환 - 날짜 포맷[replace]\n\"2026-03-18\".replace(/(\\d{4})-(\\d{2})-(\\d{2})/, \"$3/$2/$1\");\n// 결과: 18/03/2026"
           }
         ]
@@ -4304,67 +4864,880 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-sql-p01-part-3",
             "title": "조회[select]",
             "content": "SELECT *\nFROM users;",
-            "displayContent": "-- 조회[select]\nSELECT * -- * = 모든 컬럼\nFROM users;\n-- 결과:\n-- 1, kim, 30, 2026-03-18\n-- 2, lee, 25, 2026-03-18"
+            "displayContent": "-- 조회[select]\nSELECT * -- * = 모든 컬럼\nFROM users;\n-- 결과:\n-- 1, kim, 30, 2026-03-18\n-- 2, lee, 25, 2026-03-18",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p01-part-4",
             "title": "조건 조회[where]",
             "content": "SELECT user_name, user_age\nFROM users\nWHERE user_age >= 30;",
-            "displayContent": "-- 조건 조회[where]\nSELECT user_name, user_age -- 가져올 컬럼\nFROM users -- 대상 테이블\nWHERE user_age >= 30;\n-- 결과:\n-- kim, 30"
+            "displayContent": "-- 조건 조회[where]\nSELECT user_name, user_age -- 가져올 컬럼\nFROM users -- 대상 테이블\nWHERE user_age >= 30;\n-- 결과:\n-- kim, 30",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ],
+                  "marked": [
+                    0,
+                    3
+                  ],
+                  "tone": "picked"
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_name",
+                    "user_age"
+                  ],
+                  "rows": [
+                    [
+                      "kim",
+                      30
+                    ],
+                    [
+                      "kang",
+                      41
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p01-part-5",
             "title": "정렬[order by]",
             "content": "SELECT user_name, user_age\nFROM users\nORDER BY user_age DESC;",
-            "displayContent": "-- 정렬[order by]\nSELECT user_name, user_age -- 가져올 컬럼\nFROM users -- 대상 테이블\nORDER BY user_age DESC;\n-- 결과: 나이 내림차순"
+            "displayContent": "-- 정렬[order by]\nSELECT user_name, user_age -- 가져올 컬럼\nFROM users -- 대상 테이블\nORDER BY user_age DESC;\n-- 결과: 나이 내림차순",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_name",
+                    "user_age"
+                  ],
+                  "rows": [
+                    [
+                      "kang",
+                      41
+                    ],
+                    [
+                      "kim",
+                      30
+                    ],
+                    [
+                      "lee",
+                      25
+                    ],
+                    [
+                      "park",
+                      null
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p01-part-6",
             "title": "개수 제한[limit]",
             "content": "SELECT *\nFROM users\nORDER BY user_id\nFETCH FIRST 1 ROWS ONLY;",
-            "displayContent": "-- 개수 제한[limit]\nSELECT * -- 모든 컬럼\nFROM users -- 대상 테이블\nORDER BY user_id -- 정렬한 뒤 잘라야 결과가 일정\nFETCH FIRST 1 ROWS ONLY;\n-- 결과: 첫 행 1개"
+            "displayContent": "-- 개수 제한[limit]\nSELECT * -- 모든 컬럼\nFROM users -- 대상 테이블\nORDER BY user_id -- 정렬한 뒤 잘라야 결과가 일정\nFETCH FIRST 1 ROWS ONLY;\n-- 결과: 첫 행 1개",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p01-part-7",
             "title": "수정[update]",
             "content": "UPDATE users\nSET user_age = 31\nWHERE user_id = 1;",
-            "displayContent": "-- 수정[update]\nUPDATE users -- 수정할 테이블\nSET user_age = 31 -- 컬럼 = 새 값\nWHERE user_id = 1; -- WHERE를 빼면 모든 행이 바뀜"
+            "displayContent": "-- 수정[update]\nUPDATE users -- 수정할 테이블\nSET user_age = 31 -- 컬럼 = 새 값\nWHERE user_id = 1; -- WHERE를 빼면 모든 행이 바뀜",
+            "sqlView": {
+              "kind": "mutation",
+              "inputs": [
+                {
+                  "title": "users (전)",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "users (후)",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      31,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ],
+                  "marked": [
+                    0
+                  ],
+                  "tone": "changed"
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p01-part-8",
             "title": "삭제[delete]",
             "content": "DELETE FROM users\nWHERE user_id = 2;",
-            "displayContent": "-- 삭제[delete]\nDELETE FROM users -- 행을 지울 테이블\nWHERE user_id = 2; -- WHERE를 빼면 모든 행이 삭제됨"
+            "displayContent": "-- 삭제[delete]\nDELETE FROM users -- 행을 지울 테이블\nWHERE user_id = 2; -- WHERE를 빼면 모든 행이 삭제됨",
+            "sqlView": {
+              "kind": "mutation",
+              "inputs": [
+                {
+                  "title": "users (전)",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ],
+                  "marked": [
+                    1
+                  ],
+                  "tone": "removed"
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "users (후)",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p01-part-9",
             "title": "집계[aggregate]",
             "content": "SELECT COUNT(*) AS user_count,\n       AVG(user_age) AS avg_age\nFROM users;",
-            "displayContent": "-- 집계[aggregate]\nSELECT COUNT(*) AS user_count, -- 행 개수, AS = 결과 컬럼 이름\n       AVG(user_age) AS avg_age -- 나이 평균\nFROM users;\n-- 결과: 1, 31"
+            "displayContent": "-- 집계[aggregate]\nSELECT COUNT(*) AS user_count, -- 행 개수, AS = 결과 컬럼 이름\n       AVG(user_age) AS avg_age -- 나이 평균\nFROM users;\n-- 결과: 1, 31",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_count",
+                    "avg_age"
+                  ],
+                  "rows": [
+                    [
+                      4,
+                      32
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p01-part-10",
             "title": "그룹화[group by]",
             "content": "SELECT created_at, COUNT(*) AS row_count\nFROM users\nGROUP BY created_at;",
-            "displayContent": "-- 그룹화[group by]\nSELECT created_at, COUNT(*) AS row_count -- 날짜별 행 개수\nFROM users -- 대상 테이블\nGROUP BY created_at; -- SELECT의 집계 아닌 컬럼은 GROUP BY에도 있어야 함"
+            "displayContent": "-- 그룹화[group by]\nSELECT created_at, COUNT(*) AS row_count -- 날짜별 행 개수\nFROM users -- 대상 테이블\nGROUP BY created_at; -- SELECT의 집계 아닌 컬럼은 GROUP BY에도 있어야 함",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "created_at",
+                    "row_count"
+                  ],
+                  "rows": [
+                    [
+                      "2026-03-18",
+                      2
+                    ],
+                    [
+                      "2026-03-19",
+                      2
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p01-part-11",
             "title": "내부 조인[inner join]",
             "content": "SELECT u.user_name, o.total_price\nFROM users u\nINNER JOIN orders o\n  ON u.user_id = o.user_id;",
-            "displayContent": "-- 내부 조인[inner join]\n-- 조인 조건이 맞는 행만 합친다\nSELECT u.user_name, o.total_price\nFROM users u -- u = users의 별칭\nINNER JOIN orders o -- o = orders의 별칭\n  ON u.user_id = o.user_id;\n-- 결과: 주문이 있는 사용자만"
+            "displayContent": "-- 내부 조인[inner join]\n-- 조인 조건이 맞는 행만 합친다\nSELECT u.user_name, o.total_price\nFROM users u -- u = users의 별칭\nINNER JOIN orders o -- o = orders의 별칭\n  ON u.user_id = o.user_id;\n-- 결과: 주문이 있는 사용자만",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                },
+                {
+                  "title": "orders",
+                  "columns": [
+                    "order_id",
+                    "user_id",
+                    "total_price"
+                  ],
+                  "rows": [
+                    [
+                      101,
+                      1,
+                      3000
+                    ],
+                    [
+                      102,
+                      1,
+                      7000
+                    ],
+                    [
+                      103,
+                      2,
+                      5000
+                    ],
+                    [
+                      104,
+                      4,
+                      1200
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_name",
+                    "total_price"
+                  ],
+                  "rows": [
+                    [
+                      "kim",
+                      3000
+                    ],
+                    [
+                      "kim",
+                      7000
+                    ],
+                    [
+                      "lee",
+                      5000
+                    ],
+                    [
+                      "kang",
+                      1200
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p01-part-12",
             "title": "서브쿼리[subquery]",
             "content": "SELECT user_name\nFROM users\nWHERE user_id IN (\n    SELECT user_id\n    FROM orders\n    WHERE total_price >= 5000\n);",
-            "displayContent": "-- 서브쿼리[subquery]\nSELECT user_name -- 바깥 쿼리\nFROM users -- 사용자 중에서\nWHERE user_id IN ( -- 괄호 안 결과 목록에 있는 id만\n    SELECT user_id -- 안쪽 쿼리가 먼저 실행 → id 목록\n    FROM orders -- 주문 테이블에서\n    WHERE total_price >= 5000 -- 5000 이상 주문한 사람\n);\n-- 결과: kim"
+            "displayContent": "-- 서브쿼리[subquery]\nSELECT user_name -- 바깥 쿼리\nFROM users -- 사용자 중에서\nWHERE user_id IN ( -- 괄호 안 결과 목록에 있는 id만\n    SELECT user_id -- 안쪽 쿼리가 먼저 실행 → id 목록\n    FROM orders -- 주문 테이블에서\n    WHERE total_price >= 5000 -- 5000 이상 주문한 사람\n);\n-- 결과: kim",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                },
+                {
+                  "title": "orders",
+                  "columns": [
+                    "order_id",
+                    "user_id",
+                    "total_price"
+                  ],
+                  "rows": [
+                    [
+                      101,
+                      1,
+                      3000
+                    ],
+                    [
+                      102,
+                      1,
+                      7000
+                    ],
+                    [
+                      103,
+                      2,
+                      5000
+                    ],
+                    [
+                      104,
+                      4,
+                      1200
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_name"
+                  ],
+                  "rows": [
+                    [
+                      "kim"
+                    ],
+                    [
+                      "lee"
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p01-part-13",
             "title": "공통 테이블 식[CTE]",
             "content": "WITH order_sum AS (\n    SELECT user_id, SUM(total_price) AS total_amount\n    FROM orders\n    GROUP BY user_id\n)\nSELECT u.user_name, o.total_amount\nFROM users u\nJOIN order_sum o\n  ON u.user_id = o.user_id;",
-            "displayContent": "-- 공통 테이블 식[CTE]\nWITH order_sum AS ( -- 이름 붙인 임시 결과. 긴 서브쿼리를 읽기 쉽게\n    SELECT user_id, SUM(total_price) AS total_amount -- 사용자별 주문 합계\n    FROM orders -- 주문 테이블\n    GROUP BY user_id -- 사용자별로 묶음\n)\nSELECT u.user_name, o.total_amount -- 본 쿼리: 이름 + 합계\nFROM users u -- 사용자\nJOIN order_sum o -- CTE를 테이블처럼 조인\n  ON u.user_id = o.user_id; -- 같은 사용자끼리 연결"
+            "displayContent": "-- 공통 테이블 식[CTE]\nWITH order_sum AS ( -- 이름 붙인 임시 결과. 긴 서브쿼리를 읽기 쉽게\n    SELECT user_id, SUM(total_price) AS total_amount -- 사용자별 주문 합계\n    FROM orders -- 주문 테이블\n    GROUP BY user_id -- 사용자별로 묶음\n)\nSELECT u.user_name, o.total_amount -- 본 쿼리: 이름 + 합계\nFROM users u -- 사용자\nJOIN order_sum o -- CTE를 테이블처럼 조인\n  ON u.user_id = o.user_id; -- 같은 사용자끼리 연결",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "orders",
+                  "columns": [
+                    "order_id",
+                    "user_id",
+                    "total_price"
+                  ],
+                  "rows": [
+                    [
+                      101,
+                      1,
+                      3000
+                    ],
+                    [
+                      102,
+                      1,
+                      7000
+                    ],
+                    [
+                      103,
+                      2,
+                      5000
+                    ],
+                    [
+                      104,
+                      4,
+                      1200
+                    ]
+                  ]
+                },
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_name",
+                    "total_amount"
+                  ],
+                  "rows": [
+                    [
+                      "kim",
+                      10000
+                    ],
+                    [
+                      "lee",
+                      5000
+                    ],
+                    [
+                      "kang",
+                      1200
+                    ]
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -4379,43 +5752,519 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-sql-p02-part-1",
             "title": "조건 묶기[condition grouping]",
             "content": "SELECT user_name\nFROM users\nWHERE user_age >= 20\n  AND user_name LIKE 'k%';",
-            "displayContent": "-- 조건 묶기[condition grouping]\nSELECT user_name -- 이름만\nFROM users -- 대상 테이블\nWHERE user_age >= 20 -- 첫 조건\n  AND user_name LIKE 'k%';\n-- 결과: kim"
+            "displayContent": "-- 조건 묶기[condition grouping]\nSELECT user_name -- 이름만\nFROM users -- 대상 테이블\nWHERE user_age >= 20 -- 첫 조건\n  AND user_name LIKE 'k%';\n-- 결과: kim",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ],
+                  "marked": [
+                    0,
+                    3
+                  ],
+                  "tone": "picked"
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_name"
+                  ],
+                  "rows": [
+                    [
+                      "kim"
+                    ],
+                    [
+                      "kang"
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p02-part-2",
             "title": "범위 조회[between]",
             "content": "SELECT user_name\nFROM users\nWHERE user_age BETWEEN 20 AND 30;",
-            "displayContent": "-- 범위 조회[between]\nSELECT user_name -- 이름만\nFROM users -- 대상 테이블\nWHERE user_age BETWEEN 20 AND 30;\n-- 결과: 20~30 사이 사용자"
+            "displayContent": "-- 범위 조회[between]\nSELECT user_name -- 이름만\nFROM users -- 대상 테이블\nWHERE user_age BETWEEN 20 AND 30;\n-- 결과: 20~30 사이 사용자",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ],
+                  "marked": [
+                    0,
+                    1
+                  ],
+                  "tone": "picked"
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_name"
+                  ],
+                  "rows": [
+                    [
+                      "kim"
+                    ],
+                    [
+                      "lee"
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p02-part-3",
             "title": "포함 조회[in]",
             "content": "SELECT user_name\nFROM users\nWHERE user_id IN (1, 3, 5);",
-            "displayContent": "-- 포함 조회[in]\nSELECT user_name -- 이름만\nFROM users -- 대상 테이블\nWHERE user_id IN (1, 3, 5);\n-- 결과: 지정한 id만 조회"
+            "displayContent": "-- 포함 조회[in]\nSELECT user_name -- 이름만\nFROM users -- 대상 테이블\nWHERE user_id IN (1, 3, 5);\n-- 결과: 지정한 id만 조회",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ],
+                  "marked": [
+                    0,
+                    2
+                  ],
+                  "tone": "picked"
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_name"
+                  ],
+                  "rows": [
+                    [
+                      "kim"
+                    ],
+                    [
+                      "park"
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p02-part-4",
             "title": "널 처리[null handling]",
             "content": "SELECT user_name, COALESCE(user_age, 0) AS safe_age\nFROM users;",
-            "displayContent": "-- 널 처리[null handling]\nSELECT user_name, COALESCE(user_age, 0) AS safe_age -- 앞에서부터 NULL이 아닌 첫 값\nFROM users;\n-- 결과: null이면 0 대체"
+            "displayContent": "-- 널 처리[null handling]\nSELECT user_name, COALESCE(user_age, 0) AS safe_age -- 앞에서부터 NULL이 아닌 첫 값\nFROM users;\n-- 결과: null이면 0 대체",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_name",
+                    "safe_age"
+                  ],
+                  "rows": [
+                    [
+                      "kim",
+                      30
+                    ],
+                    [
+                      "lee",
+                      25
+                    ],
+                    [
+                      "park",
+                      0
+                    ],
+                    [
+                      "kang",
+                      41
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p02-part-5",
             "title": "왼쪽 조인[left join]",
             "content": "SELECT u.user_name, o.total_price\nFROM users u\nLEFT JOIN orders o\n  ON u.user_id = o.user_id;",
-            "displayContent": "-- 왼쪽 조인[left join]\nSELECT u.user_name, o.total_price -- 주문이 없으면 total_price는 NULL\nFROM users u -- 왼쪽 테이블 = 기준\nLEFT JOIN orders o -- 오른쪽은 있으면 붙임\n  ON u.user_id = o.user_id;\n-- 결과: 주문 없는 사용자도 포함"
+            "displayContent": "-- 왼쪽 조인[left join]\nSELECT u.user_name, o.total_price -- 주문이 없으면 total_price는 NULL\nFROM users u -- 왼쪽 테이블 = 기준\nLEFT JOIN orders o -- 오른쪽은 있으면 붙임\n  ON u.user_id = o.user_id;\n-- 결과: 주문 없는 사용자도 포함",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                },
+                {
+                  "title": "orders",
+                  "columns": [
+                    "order_id",
+                    "user_id",
+                    "total_price"
+                  ],
+                  "rows": [
+                    [
+                      101,
+                      1,
+                      3000
+                    ],
+                    [
+                      102,
+                      1,
+                      7000
+                    ],
+                    [
+                      103,
+                      2,
+                      5000
+                    ],
+                    [
+                      104,
+                      4,
+                      1200
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_name",
+                    "total_price"
+                  ],
+                  "rows": [
+                    [
+                      "kim",
+                      3000
+                    ],
+                    [
+                      "kim",
+                      7000
+                    ],
+                    [
+                      "lee",
+                      5000
+                    ],
+                    [
+                      "park",
+                      null
+                    ],
+                    [
+                      "kang",
+                      1200
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p02-part-6",
             "title": "그룹 조건[having]",
             "content": "SELECT user_id, COUNT(*) AS order_count\nFROM orders\nGROUP BY user_id\nHAVING COUNT(*) >= 1;",
-            "displayContent": "-- 그룹 조건[having]\nSELECT user_id, COUNT(*) AS order_count -- 사용자별 주문 수\nFROM orders -- 주문 테이블\nGROUP BY user_id -- 묶은 뒤 HAVING으로 그룹을 거름\nHAVING COUNT(*) >= 1;\n-- 결과: 주문 1개 이상 사용자"
+            "displayContent": "-- 그룹 조건[having]\nSELECT user_id, COUNT(*) AS order_count -- 사용자별 주문 수\nFROM orders -- 주문 테이블\nGROUP BY user_id -- 묶은 뒤 HAVING으로 그룹을 거름\nHAVING COUNT(*) >= 1;\n-- 결과: 주문 1개 이상 사용자",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "orders",
+                  "columns": [
+                    "order_id",
+                    "user_id",
+                    "total_price"
+                  ],
+                  "rows": [
+                    [
+                      101,
+                      1,
+                      3000
+                    ],
+                    [
+                      102,
+                      1,
+                      7000
+                    ],
+                    [
+                      103,
+                      2,
+                      5000
+                    ],
+                    [
+                      104,
+                      4,
+                      1200
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_id",
+                    "order_count"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      4,
+                      1
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p02-part-7",
             "title": "케이스[case]",
             "content": "SELECT user_name,\n       CASE\n           WHEN user_age >= 30 THEN 'senior'\n           ELSE 'junior'\n       END AS age_group\nFROM users;",
-            "displayContent": "-- 케이스[case]\nSELECT user_name, -- 이름과 계산 컬럼\n       CASE -- if처럼 위에서부터 검사\n           WHEN user_age >= 30 THEN 'senior' -- 30 이상이면 senior\n           ELSE 'junior' -- 나머지\n       END AS age_group -- CASE 끝 + 결과 컬럼 이름\nFROM users;\n-- 결과: 조건에 따라 문자열 분기"
+            "displayContent": "-- 케이스[case]\nSELECT user_name, -- 이름과 계산 컬럼\n       CASE -- if처럼 위에서부터 검사\n           WHEN user_age >= 30 THEN 'senior' -- 30 이상이면 senior\n           ELSE 'junior' -- 나머지\n       END AS age_group -- CASE 끝 + 결과 컬럼 이름\nFROM users;\n-- 결과: 조건에 따라 문자열 분기",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_name",
+                    "age_group"
+                  ],
+                  "rows": [
+                    [
+                      "kim",
+                      "senior"
+                    ],
+                    [
+                      "lee",
+                      "junior"
+                    ],
+                    [
+                      "park",
+                      "junior"
+                    ],
+                    [
+                      "kang",
+                      "senior"
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p02-part-8",
@@ -4442,43 +6291,660 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-sql-p03-part-1",
             "title": "내부 조인[inner join]",
             "content": "SELECT e.emp_name, d.dept_name\nFROM employees e\nINNER JOIN departments d\n  ON e.dept_id = d.dept_id;",
-            "displayContent": "-- 내부 조인[inner join]\n-- 양쪽에 매칭되는 행만 남긴다\nSELECT e.emp_name, d.dept_name\nFROM employees e\r -- 왼쪽 테이블\nINNER JOIN departments d\r -- 양쪽에 모두 있어야 결과에 남음\n  ON e.dept_id = d.dept_id;\r -- 연결 조건"
+            "displayContent": "-- 내부 조인[inner join]\n-- 양쪽에 매칭되는 행만 남긴다\nSELECT e.emp_name, d.dept_name\nFROM employees e\r -- 왼쪽 테이블\nINNER JOIN departments d\r -- 양쪽에 모두 있어야 결과에 남음\n  ON e.dept_id = d.dept_id;\r -- 연결 조건",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "employees",
+                  "columns": [
+                    "emp_id",
+                    "emp_name",
+                    "dept_id"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      10
+                    ],
+                    [
+                      2,
+                      "lee",
+                      20
+                    ],
+                    [
+                      3,
+                      "park",
+                      30
+                    ],
+                    [
+                      4,
+                      "choi",
+                      null
+                    ]
+                  ]
+                },
+                {
+                  "title": "departments",
+                  "columns": [
+                    "dept_id",
+                    "dept_name",
+                    "is_active"
+                  ],
+                  "rows": [
+                    [
+                      10,
+                      "dev",
+                      1
+                    ],
+                    [
+                      20,
+                      "sales",
+                      1
+                    ],
+                    [
+                      30,
+                      "hr",
+                      0
+                    ],
+                    [
+                      40,
+                      "design",
+                      1
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "emp_name",
+                    "dept_name"
+                  ],
+                  "rows": [
+                    [
+                      "kim",
+                      "dev"
+                    ],
+                    [
+                      "lee",
+                      "sales"
+                    ],
+                    [
+                      "park",
+                      "hr"
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p03-part-2",
             "title": "왼쪽 조인[left join]",
             "content": "SELECT e.emp_name, d.dept_name\nFROM employees e\nLEFT JOIN departments d\n  ON e.dept_id = d.dept_id;",
-            "displayContent": "-- 왼쪽 조인[left join]\n-- 왼쪽(employees)은 전부, 오른쪽 없으면 NULL\nSELECT e.emp_name, d.dept_name\nFROM employees e\r -- 기준 테이블 (전부 남음)\nLEFT JOIN departments d\r -- 없으면 d 컬럼이 NULL\n  ON e.dept_id = d.dept_id;\r -- 연결 조건"
+            "displayContent": "-- 왼쪽 조인[left join]\n-- 왼쪽(employees)은 전부, 오른쪽 없으면 NULL\nSELECT e.emp_name, d.dept_name\nFROM employees e\r -- 기준 테이블 (전부 남음)\nLEFT JOIN departments d\r -- 없으면 d 컬럼이 NULL\n  ON e.dept_id = d.dept_id;\r -- 연결 조건",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "employees",
+                  "columns": [
+                    "emp_id",
+                    "emp_name",
+                    "dept_id"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      10
+                    ],
+                    [
+                      2,
+                      "lee",
+                      20
+                    ],
+                    [
+                      3,
+                      "park",
+                      30
+                    ],
+                    [
+                      4,
+                      "choi",
+                      null
+                    ]
+                  ]
+                },
+                {
+                  "title": "departments",
+                  "columns": [
+                    "dept_id",
+                    "dept_name",
+                    "is_active"
+                  ],
+                  "rows": [
+                    [
+                      10,
+                      "dev",
+                      1
+                    ],
+                    [
+                      20,
+                      "sales",
+                      1
+                    ],
+                    [
+                      30,
+                      "hr",
+                      0
+                    ],
+                    [
+                      40,
+                      "design",
+                      1
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "emp_name",
+                    "dept_name"
+                  ],
+                  "rows": [
+                    [
+                      "kim",
+                      "dev"
+                    ],
+                    [
+                      "lee",
+                      "sales"
+                    ],
+                    [
+                      "park",
+                      "hr"
+                    ],
+                    [
+                      "choi",
+                      null
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p03-part-3",
             "title": "오른쪽 조인[right join]",
             "content": "SELECT e.emp_name, d.dept_name\nFROM employees e\nRIGHT JOIN departments d\n  ON e.dept_id = d.dept_id;",
-            "displayContent": "-- 오른쪽 조인[right join]\n-- 오른쪽(departments)은 전부 유지\nSELECT e.emp_name, d.dept_name\nFROM employees e\r -- 왼쪽\nRIGHT JOIN departments d\r -- 기준이 오른쪽 → 사원 없는 부서도 남음\n  ON e.dept_id = d.dept_id;\r -- 연결 조건"
+            "displayContent": "-- 오른쪽 조인[right join]\n-- 오른쪽(departments)은 전부 유지\nSELECT e.emp_name, d.dept_name\nFROM employees e\r -- 왼쪽\nRIGHT JOIN departments d\r -- 기준이 오른쪽 → 사원 없는 부서도 남음\n  ON e.dept_id = d.dept_id;\r -- 연결 조건",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "employees",
+                  "columns": [
+                    "emp_id",
+                    "emp_name",
+                    "dept_id"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      10
+                    ],
+                    [
+                      2,
+                      "lee",
+                      20
+                    ],
+                    [
+                      3,
+                      "park",
+                      30
+                    ],
+                    [
+                      4,
+                      "choi",
+                      null
+                    ]
+                  ]
+                },
+                {
+                  "title": "departments",
+                  "columns": [
+                    "dept_id",
+                    "dept_name",
+                    "is_active"
+                  ],
+                  "rows": [
+                    [
+                      10,
+                      "dev",
+                      1
+                    ],
+                    [
+                      20,
+                      "sales",
+                      1
+                    ],
+                    [
+                      30,
+                      "hr",
+                      0
+                    ],
+                    [
+                      40,
+                      "design",
+                      1
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "emp_name",
+                    "dept_name"
+                  ],
+                  "rows": [
+                    [
+                      "kim",
+                      "dev"
+                    ],
+                    [
+                      "lee",
+                      "sales"
+                    ],
+                    [
+                      "park",
+                      "hr"
+                    ],
+                    [
+                      null,
+                      "design"
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p03-part-4",
             "title": "완전 외부 조인[full outer join]",
             "content": "SELECT e.emp_name, d.dept_name\nFROM employees e\nFULL OUTER JOIN departments d\n  ON e.dept_id = d.dept_id;",
-            "displayContent": "-- 완전 외부 조인[full outer join]\n-- 양쪽 모두 유지, 없으면 NULL\nSELECT e.emp_name, d.dept_name\nFROM employees e\r -- 왼쪽\nFULL OUTER JOIN departments d\r -- LEFT + RIGHT 결과를 합친 것\n  ON e.dept_id = d.dept_id;\r -- 연결 조건"
+            "displayContent": "-- 완전 외부 조인[full outer join]\n-- 양쪽 모두 유지, 없으면 NULL\nSELECT e.emp_name, d.dept_name\nFROM employees e\r -- 왼쪽\nFULL OUTER JOIN departments d\r -- LEFT + RIGHT 결과를 합친 것\n  ON e.dept_id = d.dept_id;\r -- 연결 조건",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "employees",
+                  "columns": [
+                    "emp_id",
+                    "emp_name",
+                    "dept_id"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      10
+                    ],
+                    [
+                      2,
+                      "lee",
+                      20
+                    ],
+                    [
+                      3,
+                      "park",
+                      30
+                    ],
+                    [
+                      4,
+                      "choi",
+                      null
+                    ]
+                  ]
+                },
+                {
+                  "title": "departments",
+                  "columns": [
+                    "dept_id",
+                    "dept_name",
+                    "is_active"
+                  ],
+                  "rows": [
+                    [
+                      10,
+                      "dev",
+                      1
+                    ],
+                    [
+                      20,
+                      "sales",
+                      1
+                    ],
+                    [
+                      30,
+                      "hr",
+                      0
+                    ],
+                    [
+                      40,
+                      "design",
+                      1
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "emp_name",
+                    "dept_name"
+                  ],
+                  "rows": [
+                    [
+                      "kim",
+                      "dev"
+                    ],
+                    [
+                      "lee",
+                      "sales"
+                    ],
+                    [
+                      "park",
+                      "hr"
+                    ],
+                    [
+                      "choi",
+                      null
+                    ],
+                    [
+                      null,
+                      "design"
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p03-part-5",
             "title": "ON 다중 조건[composite key]",
             "content": "SELECT o.order_id, i.item_name\nFROM orders o\nINNER JOIN order_items i\n  ON o.order_id = i.order_id\n AND o.store_id = i.store_id;",
-            "displayContent": "-- ON 다중 조건[composite key]\n-- 복합키[composite key]는 AND로 묶는다\nSELECT o.order_id, i.item_name\nFROM orders o\r -- 주문\nINNER JOIN order_items i\r -- 주문 상세\n  ON o.order_id = i.order_id\r -- 키 1\n AND o.store_id = i.store_id;\r -- 키 2 → 둘 다 같아야 연결"
+            "displayContent": "-- ON 다중 조건[composite key]\n-- 복합키[composite key]는 AND로 묶는다\nSELECT o.order_id, i.item_name\nFROM orders o\r -- 주문\nINNER JOIN order_items i\r -- 주문 상세\n  ON o.order_id = i.order_id\r -- 키 1\n AND o.store_id = i.store_id;\r -- 키 2 → 둘 다 같아야 연결",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "orders",
+                  "columns": [
+                    "order_id",
+                    "store_id"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "A"
+                    ],
+                    [
+                      2,
+                      "A"
+                    ],
+                    [
+                      1,
+                      "B"
+                    ]
+                  ]
+                },
+                {
+                  "title": "order_items",
+                  "columns": [
+                    "order_id",
+                    "store_id",
+                    "item_name"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "A",
+                      "pen"
+                    ],
+                    [
+                      1,
+                      "B",
+                      "cup"
+                    ],
+                    [
+                      2,
+                      "A",
+                      "ink"
+                    ],
+                    [
+                      2,
+                      "B",
+                      "tape"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "order_id",
+                    "item_name"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "pen"
+                    ],
+                    [
+                      2,
+                      "ink"
+                    ],
+                    [
+                      1,
+                      "cup"
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p03-part-6",
             "title": "ON 필터[on filter]",
             "content": "SELECT e.emp_name, d.dept_name\nFROM employees e\nLEFT JOIN departments d\n  ON e.dept_id = d.dept_id\n AND d.is_active = 1;",
-            "displayContent": "-- ON 필터[on filter]\n-- WHERE에 오른쪽 컬럼 조건을 쓰면 LEFT가 INNER처럼 된다\n-- 필터는 ON에 두고 왼쪽 행을 지킨다\nSELECT e.emp_name, d.dept_name\nFROM employees e\r -- 사원은 전부 남음\nLEFT JOIN departments d\r -- 부서는 조건 맞을 때만\n  ON e.dept_id = d.dept_id\r -- 연결 조건\n AND d.is_active = 1;\r -- 비활성 부서면 NULL로 붙음 (행은 유지)"
+            "displayContent": "-- ON 필터[on filter]\n-- WHERE에 오른쪽 컬럼 조건을 쓰면 LEFT가 INNER처럼 된다\n-- 필터는 ON에 두고 왼쪽 행을 지킨다\nSELECT e.emp_name, d.dept_name\nFROM employees e\r -- 사원은 전부 남음\nLEFT JOIN departments d\r -- 부서는 조건 맞을 때만\n  ON e.dept_id = d.dept_id\r -- 연결 조건\n AND d.is_active = 1;\r -- 비활성 부서면 NULL로 붙음 (행은 유지)",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "employees",
+                  "columns": [
+                    "emp_id",
+                    "emp_name",
+                    "dept_id"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      10
+                    ],
+                    [
+                      2,
+                      "lee",
+                      20
+                    ],
+                    [
+                      3,
+                      "park",
+                      30
+                    ],
+                    [
+                      4,
+                      "choi",
+                      null
+                    ]
+                  ]
+                },
+                {
+                  "title": "departments",
+                  "columns": [
+                    "dept_id",
+                    "dept_name",
+                    "is_active"
+                  ],
+                  "rows": [
+                    [
+                      10,
+                      "dev",
+                      1
+                    ],
+                    [
+                      20,
+                      "sales",
+                      1
+                    ],
+                    [
+                      30,
+                      "hr",
+                      0
+                    ],
+                    [
+                      40,
+                      "design",
+                      1
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "emp_name",
+                    "dept_name"
+                  ],
+                  "rows": [
+                    [
+                      "kim",
+                      "dev"
+                    ],
+                    [
+                      "lee",
+                      "sales"
+                    ],
+                    [
+                      "park",
+                      null
+                    ],
+                    [
+                      "choi",
+                      null
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p03-part-7",
             "title": "미매칭 행[left join is null]",
             "content": "SELECT e.emp_name\nFROM employees e\nLEFT JOIN departments d\n  ON e.dept_id = d.dept_id\nWHERE d.dept_id IS NULL;",
-            "displayContent": "-- 미매칭 행[left join is null]\n-- 부서에 없는 사원만 찾는다\nSELECT e.emp_name\nFROM employees e\r -- 사원 전체\nLEFT JOIN departments d\r -- 부서를 붙여 봄\n  ON e.dept_id = d.dept_id\r -- 연결 조건\nWHERE d.dept_id IS NULL;\r -- 못 붙은 행 = 부서 없는 사원"
+            "displayContent": "-- 미매칭 행[left join is null]\n-- 부서에 없는 사원만 찾는다\nSELECT e.emp_name\nFROM employees e\r -- 사원 전체\nLEFT JOIN departments d\r -- 부서를 붙여 봄\n  ON e.dept_id = d.dept_id\r -- 연결 조건\nWHERE d.dept_id IS NULL;\r -- 못 붙은 행 = 부서 없는 사원",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "employees",
+                  "columns": [
+                    "emp_id",
+                    "emp_name",
+                    "dept_id"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      10
+                    ],
+                    [
+                      2,
+                      "lee",
+                      20
+                    ],
+                    [
+                      3,
+                      "park",
+                      30
+                    ],
+                    [
+                      4,
+                      "choi",
+                      null
+                    ]
+                  ]
+                },
+                {
+                  "title": "departments",
+                  "columns": [
+                    "dept_id",
+                    "dept_name",
+                    "is_active"
+                  ],
+                  "rows": [
+                    [
+                      10,
+                      "dev",
+                      1
+                    ],
+                    [
+                      20,
+                      "sales",
+                      1
+                    ],
+                    [
+                      30,
+                      "hr",
+                      0
+                    ],
+                    [
+                      40,
+                      "design",
+                      1
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "emp_name"
+                  ],
+                  "rows": [
+                    [
+                      "choi"
+                    ]
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -4493,25 +6959,285 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-sql-p04-part-1",
             "title": "중복 제거[DISTINCT]",
             "content": "SELECT DISTINCT user_id\nFROM orders;",
-            "displayContent": "-- 중복 제거[DISTINCT]\nSELECT DISTINCT user_id -- 선택한 컬럼 조합의 중복 행 제거\nFROM orders; -- 주문한 사용자 id 목록"
+            "displayContent": "-- 중복 제거[DISTINCT]\nSELECT DISTINCT user_id -- 선택한 컬럼 조합의 중복 행 제거\nFROM orders; -- 주문한 사용자 id 목록",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "orders",
+                  "columns": [
+                    "order_id",
+                    "user_id",
+                    "total_price"
+                  ],
+                  "rows": [
+                    [
+                      101,
+                      1,
+                      3000
+                    ],
+                    [
+                      102,
+                      1,
+                      7000
+                    ],
+                    [
+                      103,
+                      2,
+                      5000
+                    ],
+                    [
+                      104,
+                      1,
+                      1200
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_id"
+                  ],
+                  "rows": [
+                    [
+                      1
+                    ],
+                    [
+                      2
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p04-part-2",
             "title": "결과 합치기[UNION]",
             "content": "SELECT email FROM users\nUNION\nSELECT email FROM admins;",
-            "displayContent": "-- 결과 합치기[UNION]\nSELECT email FROM users -- 첫 결과\nUNION -- 중복을 제거해 합침. 그대로 합치려면 UNION ALL이 빠름\nSELECT email FROM admins; -- 컬럼 수·타입이 같아야 합칠 수 있음"
+            "displayContent": "-- 결과 합치기[UNION]\nSELECT email FROM users -- 첫 결과\nUNION -- 중복을 제거해 합침. 그대로 합치려면 UNION ALL이 빠름\nSELECT email FROM admins; -- 컬럼 수·타입이 같아야 합칠 수 있음",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "email"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      "kim@a.com"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      "lee@a.com"
+                    ],
+                    [
+                      3,
+                      "park",
+                      "park@a.com"
+                    ]
+                  ]
+                },
+                {
+                  "title": "admins",
+                  "columns": [
+                    "email"
+                  ],
+                  "rows": [
+                    [
+                      "root@a.com"
+                    ],
+                    [
+                      "kim@a.com"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "email"
+                  ],
+                  "rows": [
+                    [
+                      "kim@a.com"
+                    ],
+                    [
+                      "lee@a.com"
+                    ],
+                    [
+                      "park@a.com"
+                    ],
+                    [
+                      "root@a.com"
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p04-part-3",
             "title": "존재 확인[EXISTS]",
             "content": "SELECT u.user_name\nFROM users u\nWHERE EXISTS (\n  SELECT 1 FROM orders o WHERE o.user_id = u.user_id\n);",
-            "displayContent": "-- 존재 확인[EXISTS]\nSELECT u.user_name -- 주문한 적 있는 사용자\nFROM users u -- 바깥 행마다 안쪽을 검사\nWHERE EXISTS ( -- 조건에 맞는 행이 하나라도 있으면 참\n  SELECT 1 FROM orders o WHERE o.user_id = u.user_id -- 값은 쓰지 않으므로 1이면 충분\n);"
+            "displayContent": "-- 존재 확인[EXISTS]\nSELECT u.user_name -- 주문한 적 있는 사용자\nFROM users u -- 바깥 행마다 안쪽을 검사\nWHERE EXISTS ( -- 조건에 맞는 행이 하나라도 있으면 참\n  SELECT 1 FROM orders o WHERE o.user_id = u.user_id -- 값은 쓰지 않으므로 1이면 충분\n);",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "email"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      "kim@a.com"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      "lee@a.com"
+                    ],
+                    [
+                      3,
+                      "park",
+                      "park@a.com"
+                    ]
+                  ]
+                },
+                {
+                  "title": "orders",
+                  "columns": [
+                    "order_id",
+                    "user_id",
+                    "total_price"
+                  ],
+                  "rows": [
+                    [
+                      101,
+                      1,
+                      3000
+                    ],
+                    [
+                      102,
+                      1,
+                      7000
+                    ],
+                    [
+                      103,
+                      2,
+                      5000
+                    ],
+                    [
+                      104,
+                      1,
+                      1200
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_name"
+                  ],
+                  "rows": [
+                    [
+                      "kim"
+                    ],
+                    [
+                      "lee"
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p04-part-4",
             "title": "윈도 함수[ROW_NUMBER OVER]",
             "content": "SELECT user_id, total_price,\n  ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY total_price DESC) AS row_num\nFROM orders;",
-            "displayContent": "-- 윈도 함수[ROW_NUMBER OVER]\nSELECT user_id, total_price, -- 원래 컬럼 + 번호 컬럼\n  ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY total_price DESC) AS row_num -- PARTITION BY 사용자별로 나눠 ORDER BY 순으로 번호. 행 수는 줄지 않음\nFROM orders; -- row_num = 1이면 사용자별 최고 주문"
+            "displayContent": "-- 윈도 함수[ROW_NUMBER OVER]\nSELECT user_id, total_price, -- 원래 컬럼 + 번호 컬럼\n  ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY total_price DESC) AS row_num -- PARTITION BY 사용자별로 나눠 ORDER BY 순으로 번호. 행 수는 줄지 않음\nFROM orders; -- row_num = 1이면 사용자별 최고 주문",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "orders",
+                  "columns": [
+                    "order_id",
+                    "user_id",
+                    "total_price"
+                  ],
+                  "rows": [
+                    [
+                      101,
+                      1,
+                      3000
+                    ],
+                    [
+                      102,
+                      1,
+                      7000
+                    ],
+                    [
+                      103,
+                      2,
+                      5000
+                    ],
+                    [
+                      104,
+                      1,
+                      1200
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_id",
+                    "total_price",
+                    "row_num"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      7000,
+                      1
+                    ],
+                    [
+                      1,
+                      3000,
+                      2
+                    ],
+                    [
+                      1,
+                      1200,
+                      3
+                    ],
+                    [
+                      2,
+                      5000,
+                      1
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p04-part-5",
@@ -4535,7 +7261,53 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-sql-p04-part-8",
             "title": "트랜잭션[BEGIN]",
             "content": "BEGIN;\nUPDATE accounts SET balance = balance - 100 WHERE id = 1;\nUPDATE accounts SET balance = balance + 100 WHERE id = 2;\nCOMMIT;",
-            "displayContent": "-- 트랜잭션[BEGIN]\nBEGIN; -- 여기부터 한 덩어리. 전부 성공하거나 전부 취소\nUPDATE accounts SET balance = balance - 100 WHERE id = 1; -- 1번 계좌에서 100 출금\nUPDATE accounts SET balance = balance + 100 WHERE id = 2; -- 2번 계좌에 100 입금\nCOMMIT; -- 확정. 취소하려면 ROLLBACK"
+            "displayContent": "-- 트랜잭션[BEGIN]\nBEGIN; -- 여기부터 한 덩어리. 전부 성공하거나 전부 취소\nUPDATE accounts SET balance = balance - 100 WHERE id = 1; -- 1번 계좌에서 100 출금\nUPDATE accounts SET balance = balance + 100 WHERE id = 2; -- 2번 계좌에 100 입금\nCOMMIT; -- 확정. 취소하려면 ROLLBACK",
+            "sqlView": {
+              "kind": "mutation",
+              "inputs": [
+                {
+                  "title": "accounts (전)",
+                  "columns": [
+                    "id",
+                    "balance"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      500
+                    ],
+                    [
+                      2,
+                      300
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "accounts (후)",
+                  "columns": [
+                    "id",
+                    "balance"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      400
+                    ],
+                    [
+                      2,
+                      400
+                    ]
+                  ],
+                  "marked": [
+                    0,
+                    1
+                  ],
+                  "tone": "changed"
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p04-part-9",

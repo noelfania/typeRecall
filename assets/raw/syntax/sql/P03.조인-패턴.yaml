@@ -9,6 +9,29 @@ title: P03.조인-패턴
 source:
   origin: chat-raw MSSQL JOIN 심화 → 표준 SQL 2026-07-18
   note: INNER/LEFT는 P01·P02와 테이블만 달리 짧게. RIGHT/FULL·복합키·ON/WHERE·미매칭 행에 집중.
+# 표 보기용 샘플 DB — 생성기가 각 파트의 쿼리를 이 데이터로 실제로 돌린다
+sampleData: |
+  -- choi는 부서가 없고(NULL), design 부서는 사람이 없다, hr은 비활성 — 조인 종류마다 결과가 달라진다
+  CREATE TABLE departments (dept_id INTEGER PRIMARY KEY, dept_name TEXT, is_active INTEGER);
+  INSERT INTO departments VALUES (10, 'dev', 1);
+  INSERT INTO departments VALUES (20, 'sales', 1);
+  INSERT INTO departments VALUES (30, 'hr', 0);
+  INSERT INTO departments VALUES (40, 'design', 1);
+  CREATE TABLE employees (emp_id INTEGER PRIMARY KEY, emp_name TEXT, dept_id INTEGER);
+  INSERT INTO employees VALUES (1, 'kim', 10);
+  INSERT INTO employees VALUES (2, 'lee', 20);
+  INSERT INTO employees VALUES (3, 'park', 30);
+  INSERT INTO employees VALUES (4, 'choi', NULL);
+  -- 주문 번호는 매장마다 따로 매긴다 — (order_id, store_id) 둘 다 맞아야 같은 주문
+  CREATE TABLE orders (order_id INTEGER, store_id TEXT);
+  INSERT INTO orders VALUES (1, 'A');
+  INSERT INTO orders VALUES (2, 'A');
+  INSERT INTO orders VALUES (1, 'B');
+  CREATE TABLE order_items (order_id INTEGER, store_id TEXT, item_name TEXT);
+  INSERT INTO order_items VALUES (1, 'A', 'pen');
+  INSERT INTO order_items VALUES (1, 'B', 'cup');
+  INSERT INTO order_items VALUES (2, 'A', 'ink');
+  INSERT INTO order_items VALUES (2, 'B', 'tape');
 parts:
   - id: language-sql-p03-part-1
     title: 내부 조인[inner join]

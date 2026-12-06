@@ -12,6 +12,12 @@ source:
 parts:
   - id: language-git-p06-part-1
     title: 태그[git tag]
+    sketch: |2
+      A---B---C---D   main
+              |
+           v1.0.0
+
+      커밋 C에 붙인 이름표. 브랜치와 달리 움직이지 않는다
     display: |-
       # 태그[git tag]
       git tag -a v1.0.0 -m "release 1.0.0" # -a 작성자·메시지가 있는 주석 태그
@@ -21,6 +27,13 @@ parts:
       git push origin v1.0.0
   - id: language-git-p06-part-2
     title: 변경 되돌리기[git restore]
+    sketch: |2
+       working         staging         HEAD
+       app.ts* <-----  app.ts  <-----  app.ts
+           restore         restore --staged
+
+      restore          = 고친 내용을 버린다
+      restore --staged = add만 취소한다 (고친 내용은 남음)
     display: |-
       # 변경 되돌리기[git restore]
       git restore src/app.ts # 작업 중 변경을 버림. 되돌릴 수 없음
@@ -30,6 +43,14 @@ parts:
       git restore --staged src/app.ts
   - id: language-git-p06-part-3
     title: 이동 기록 복구[git reflog]
+    sketch: |2
+      [전]
+      A---B       <- HEAD   (reset --hard로 C를 잃음)
+      [후]
+      A---B---C   <- HEAD   (HEAD@{1}로 되돌아감)
+
+      reflog = HEAD가 지나간 자리 기록
+      HEAD@{1} = 바로 전에 HEAD가 있던 커밋 (여기선 C)
     display: |-
       # 이동 기록 복구[git reflog]
       git reflog # HEAD 이동 기록. reset으로 잃은 커밋도 찾을 수 있음

@@ -30,12 +30,69 @@ parts:
       scp user@server.example.com:/var/log/app.log ./
   - id: language-bash-shell-p04-part-3
     title: 문자열 치환[sed]
+    io:
+      input:
+        name: "config.txt"
+        text: |2
+          host=localhost
+          db_url=postgres://localhost:5432/app
+          cors=http://localhost:3000,http://localhost:5173
+      steps:
+        - cmd: "sed -i 's/localhost/example.com/g' config.txt"
+          text: |2
+            host=example.com
+            db_url=postgres://example.com:5432/app
+            cors=http://example.com:3000,http://example.com:5173
+          note: "-i라서 화면에 찍는 대신 config.txt 자체가 이렇게 바뀐다. g가 없으면 줄마다 첫 번째만 바뀐다"
     display: |-
       # 문자열 치환[sed]
       sed -i 's/localhost/example.com/g' config.txt # -i 파일을 직접 수정, s/찾기/바꾸기/g 줄 안의 모두 치환
     typing: sed -i 's/localhost/example.com/g' config.txt
   - id: language-bash-shell-p04-part-4
     title: 정렬·개수 세기[sort / wc]
+    io:
+      input:
+        name: "access.log"
+        text: |2
+          /login
+          /home
+          /login
+          /api/users
+          /home
+          /login
+          /about
+      steps:
+        - cmd: "sort"
+          text: |2
+            /about
+            /api/users
+            /home
+            /home
+            /login
+            /login
+            /login
+          note: "같은 줄끼리 붙여 놓는다"
+        - cmd: "uniq -c"
+          text: |2
+                  1 /about
+                  1 /api/users
+                  2 /home
+                  3 /login
+          note: "붙어 있는 같은 줄을 하나로 줄이고 개수를 앞에 붙인다"
+        - cmd: "sort -rn"
+          text: |2
+                  3 /login
+                  2 /home
+                  1 /api/users
+                  1 /about
+          note: "-n 숫자로, -r 큰 순서로"
+        - cmd: "head -n 10"
+          text: |2
+                  3 /login
+                  2 /home
+                  1 /api/users
+                  1 /about
+          note: "많이 나온 순 상위 10줄 (여기선 4줄뿐)"
     display: |-
       # 정렬·개수 세기[sort / wc]
       sort access.log | uniq -c | sort -rn | head -n 10 # uniq -c는 붙어 있는 중복만 세므로 먼저 정렬. 많이 나온 순 10개

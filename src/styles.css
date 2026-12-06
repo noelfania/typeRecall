@@ -762,8 +762,9 @@ html.dark .themeToggle .moonIcon {
   color: #d4d4d8;
 }
 
-/* 촬영 용어 장면 그림 — 문자로 그린 구도·카메라 무브 */
-.lexiconSketch {
+/* 문자 그림 — 촬영 용어의 구도·카메라 무브, git 커밋 그래프 등 */
+.lexiconSketch,
+.partSketch {
   margin: 0.25rem 1.25rem 0.5rem;
   padding: 0.75rem 1rem;
   overflow-x: auto;
@@ -780,7 +781,13 @@ html.dark .themeToggle .moonIcon {
   box-shadow: inset 0 0 0 1px var(--border);
 }
 
-.typingCard.isActive .lexiconSketch {
+/* 코드 카드에서는 제목 바로 아래에 온다 */
+.partSketch {
+  margin-top: 1rem;
+}
+
+.typingCard.isActive .lexiconSketch,
+.typingCard.isActive .partSketch {
   color: #e4e4e7;
   background: rgba(255, 255, 255, 0.04);
   box-shadow: inset 0 0 0 1px var(--code-border);
@@ -953,6 +960,447 @@ html.dark .themeToggle .moonIcon {
 .typingCard.isActive .htmlTok-value { color: #9ca3af; }
 .typingCard.isActive .htmlTok-id { color: #f87171; }
 .typingCard.isActive .htmlTok-class { color: #fbbf24; }
+/* 정규식 대상 문자열 — 치는 패턴이 고른 부분을 칠한다 (초록 = 일치, 파랑·보라·주황 = 캡처 그룹) */
+.regexPanel {
+  margin: 1rem 1.25rem 0;
+  border-radius: 0.375rem;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.typingCard.isActive .regexPanel {
+  box-shadow: inset 0 0 0 1px var(--code-border);
+}
+
+.regexPanel > summary {
+  padding: 0.375rem 0.625rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.regexCases {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0 0.625rem 0.625rem;
+}
+
+.regexCase {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.regexCase[data-state="pending"] {
+  opacity: 0.55;
+}
+
+.regexCaseHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.regexCasePattern {
+  font-family: ui-monospace, "Cascadia Code", "Consolas", monospace;
+  color: var(--muted-strong);
+  overflow-wrap: anywhere;
+}
+
+.regexCaseResult {
+  margin-left: auto;
+  font-family: ui-monospace, "Cascadia Code", "Consolas", "Noto Sans KR", monospace;
+  color: #059669;
+}
+
+.typingCard.isActive .regexCaseResult {
+  color: #34d399;
+}
+
+.regexSubject {
+  margin: 0;
+  padding: 0.375rem 0.5rem;
+  overflow-x: auto;
+  border-radius: 0.25rem;
+  font-family: ui-monospace, "Cascadia Code", "Consolas", "Noto Sans KR", monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  white-space: pre;
+  color: var(--muted-strong);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.typingCard.isActive .regexSubject {
+  color: #e4e4e7;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.regexHit {
+  border-radius: 0.15rem;
+  box-shadow: inset 0 -2px 0 currentColor;
+}
+
+.regexGroup-0 {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.2);
+}
+
+.regexGroup-1 {
+  color: #1d4ed8;
+  background: rgba(59, 130, 246, 0.22);
+}
+
+.regexGroup-2 {
+  color: #6d28d9;
+  background: rgba(139, 92, 246, 0.22);
+}
+
+.regexGroup-3 {
+  color: #c2410c;
+  background: rgba(249, 115, 22, 0.22);
+}
+
+.typingCard.isActive .regexGroup-0 { color: #6ee7b7; }
+.typingCard.isActive .regexGroup-1 { color: #93c5fd; }
+.typingCard.isActive .regexGroup-2 { color: #c4b5fd; }
+.typingCard.isActive .regexGroup-3 { color: #fdba74; }
+/* 셸 입력 → 출력 예시 — 다음 명령이 고를 줄·글자를 앞 칸에서 칠한다 */
+.shellIo {
+  margin: 1rem 1.25rem 0;
+  border-radius: 0.375rem;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.typingCard.isActive .shellIo {
+  box-shadow: inset 0 0 0 1px var(--code-border);
+}
+
+.shellIo > summary {
+  padding: 0.375rem 0.625rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.shellIoBoxes {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0 0.625rem 0.625rem;
+}
+
+.shellIoBox {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.shellIoLabel {
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.shellIoLabel code {
+  font-family: ui-monospace, "Cascadia Code", "Consolas", monospace;
+  color: var(--muted-strong);
+}
+
+.shellIoArrow {
+  color: #10b981;
+  font-weight: 700;
+}
+
+.shellIoText {
+  margin: 0;
+  padding: 0.375rem 0;
+  overflow-x: auto;
+  border-radius: 0.25rem;
+  font-family: ui-monospace, "Cascadia Code", "Consolas", "Noto Sans KR", monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: pre;
+  color: var(--muted-strong);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.typingCard.isActive .shellIoText {
+  color: #e4e4e7;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.shellIoLine {
+  display: block;
+  min-height: 1.5em;
+  padding: 0 0.5rem;
+  border-left: 3px solid transparent;
+}
+
+.shellIoLine.isPicked {
+  border-left-color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.shellIoHit {
+  border-radius: 0.15rem;
+  color: inherit;
+  background: rgba(16, 185, 129, 0.35);
+}
+
+.shellIoBox.isResult .shellIoText {
+  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.5);
+}
+
+.shellIoNote {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+/* 원문·데이터를 그대로 보여 주는 칸은 글자 합침(// → 한 글자 등)을 끈다 */
+.shellIoText,
+.regexSubject,
+.previewHtmlCode {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+/* SQL 표 — 샘플 데이터 → 결과. 초록 = WHERE에 걸린 행, 빨강 = 지워질 행, 주황 = 바뀐 행 */
+.sqlPanel {
+  margin: 1rem 1.25rem 0;
+  border-radius: 0.375rem;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.typingCard.isActive .sqlPanel {
+  box-shadow: inset 0 0 0 1px var(--code-border);
+}
+
+.sqlPanel > summary {
+  padding: 0.375rem 0.625rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.sqlPanelBody {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0 0.625rem 0.625rem;
+}
+
+.sqlTables {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.sqlTableBox {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+
+.sqlTableTitle {
+  font-family: ui-monospace, "Cascadia Code", "Consolas", "Noto Sans KR", monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.sqlTableScroll {
+  overflow-x: auto;
+}
+
+.sqlTable {
+  border-collapse: collapse;
+  font-family: ui-monospace, "Cascadia Code", "Consolas", "Noto Sans KR", monospace;
+  font-size: 0.78rem;
+  color: var(--muted-strong);
+}
+
+.typingCard.isActive .sqlTable {
+  color: #e4e4e7;
+}
+
+.sqlTable th,
+.sqlTable td {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.typingCard.isActive .sqlTable th,
+.typingCard.isActive .sqlTable td {
+  border-color: var(--code-border);
+}
+
+.sqlTable th {
+  font-weight: 600;
+  color: var(--muted);
+  background: rgba(127, 127, 127, 0.08);
+}
+
+.sqlTable tr.isMarked td:first-child {
+  box-shadow: inset 3px 0 0 var(--mark);
+}
+
+.sqlTable tr.isMarked td {
+  background: var(--mark-bg);
+}
+
+.sqlTable tr.tone-picked {
+  --mark: #10b981;
+  --mark-bg: rgba(16, 185, 129, 0.14);
+}
+
+.sqlTable tr.tone-changed {
+  --mark: #f59e0b;
+  --mark-bg: rgba(245, 158, 11, 0.16);
+}
+
+.sqlTable tr.tone-removed {
+  --mark: #ef4444;
+  --mark-bg: rgba(239, 68, 68, 0.14);
+}
+
+.sqlTable tr.tone-removed td {
+  text-decoration: line-through;
+}
+
+.sqlTableBox.isResult .sqlTable {
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.5);
+}
+
+.sqlNull {
+  font-style: italic;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.sqlArrow {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #10b981;
+  font-weight: 600;
+}
+/* 엑셀 시트 — 수식 속 참조와 같은 색으로 범위를 칠한다 (엑셀의 참조 색 테두리처럼) */
+.excelPanel {
+  margin: 1rem 1.25rem 0;
+  border-radius: 0.375rem;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.typingCard.isActive .excelPanel {
+  box-shadow: inset 0 0 0 1px var(--code-border);
+}
+
+.excelPanel > summary {
+  padding: 0.375rem 0.625rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.excelBody {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0 0.625rem 0.625rem;
+}
+
+.excelFormulaBar {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  overflow-x: auto;
+  font-size: 0.78rem;
+  background: rgba(127, 127, 127, 0.08);
+}
+
+.excelCellName {
+  font-family: ui-monospace, "Cascadia Code", "Consolas", monospace;
+  color: var(--muted);
+}
+
+.excelFx {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.excelFormula {
+  font-family: ui-monospace, "Cascadia Code", "Consolas", "Noto Sans KR", monospace;
+  white-space: pre;
+  color: var(--muted-strong);
+}
+
+.typingCard.isActive .excelFormula {
+  color: #e4e4e7;
+}
+
+.excelRefText {
+  font-weight: 700;
+}
+
+/* 어두운(활성) 카드에서는 참조 색을 밝혀 읽히게 */
+.typingCard.isActive .excelRefText {
+  filter: brightness(1.45);
+}
+
+.excelSheet {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.excelSheetName {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.excelScroll {
+  overflow-x: auto;
+}
+
+.excelGrid {
+  border-collapse: collapse;
+  font-family: ui-monospace, "Cascadia Code", "Consolas", "Noto Sans KR", monospace;
+  font-size: 0.78rem;
+  color: #1f2937;
+  background: #ffffff;
+}
+
+.excelGrid th,
+.excelGrid td {
+  min-width: 3.5rem;
+  height: 1.6rem;
+  padding: 0 0.4rem;
+  border: 1px solid #d1d5db;
+  white-space: nowrap;
+}
+
+.excelGrid th {
+  min-width: 1.75rem;
+  font-weight: 500;
+  text-align: center;
+  color: #6b7280;
+  background: #f3f4f6;
+}
+
+.excelGrid td.isRef {
+  background: color-mix(in srgb, var(--ref) 12%, #ffffff);
+}
+
+.excelGrid td.isResult {
+  font-weight: 700;
+  color: #065f46;
+  background: #ecfdf5;
+  box-shadow: inset 0 0 0 2px #10b981;
+}
 .livePreviewNote {
   margin: 0;
   padding: 0.375rem 0.5rem;

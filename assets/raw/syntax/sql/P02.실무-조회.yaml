@@ -8,6 +8,19 @@ track:
 title: P02.실무-조회
 source:
   origin: assets/typingSource/Language-SQL/P02.실무-조회.sql
+# 표 보기용 샘플 DB — 생성기가 각 파트의 쿼리를 이 데이터로 실제로 돌린다
+sampleData: |
+  -- park은 나이가 비어 있고(NULL) 주문이 없다 — COALESCE·LEFT JOIN에서 차이가 보인다
+  CREATE TABLE users (user_id INTEGER PRIMARY KEY, user_name TEXT, user_age INTEGER, created_at TEXT);
+  INSERT INTO users VALUES (1, 'kim', 30, '2026-03-18');
+  INSERT INTO users VALUES (2, 'lee', 25, '2026-03-18');
+  INSERT INTO users VALUES (3, 'park', NULL, '2026-03-19');
+  INSERT INTO users VALUES (4, 'kang', 41, '2026-03-19');
+  CREATE TABLE orders (order_id INTEGER PRIMARY KEY, user_id INTEGER, total_price INTEGER);
+  INSERT INTO orders VALUES (101, 1, 3000);
+  INSERT INTO orders VALUES (102, 1, 7000);
+  INSERT INTO orders VALUES (103, 2, 5000);
+  INSERT INTO orders VALUES (104, 4, 1200);
 parts:
   - id: language-sql-p02-part-1
     title: 조건 묶기[condition grouping]

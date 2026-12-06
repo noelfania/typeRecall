@@ -12,6 +12,18 @@ source:
 parts:
   - id: language-docker-p03-part-1
     title: Dockerfile 기본[Dockerfile]
+    sketch: |2
+        +-----------------------------+
+        | CMD node server.js          |  <- 실행 명령 (레이어 아님)
+        | COPY . .                    |  <- 소스가 바뀌면 여기부터 다시
+        | RUN npm ci                  |  <- package.json이 같으면 캐시
+        | COPY package*.json ./       |
+        | WORKDIR /app                |
+        | FROM node:22-alpine         |  <- 바탕 이미지
+        +-----------------------------+
+
+      아래부터 한 줄씩 레이어가 쌓인다
+      자주 바뀌는 소스 복사를 나중에 두면 npm ci를 캐시로 건너뛴다
     display: |-
       # Dockerfile 기본[Dockerfile]
       FROM node:22-alpine # 기반 이미지. alpine은 크기가 작다
@@ -31,6 +43,13 @@ parts:
       CMD ["node", "server.js"]
   - id: language-docker-p03-part-2
     title: 멀티 스테이지 빌드[multi-stage]
+    sketch: |2
+        [builder: node:22-alpine]          [final: nginx:alpine]
+         src + node_modules + dist  ---->  /usr/share/nginx/html
+                            COPY --from=builder
+
+      빌드 도구는 builder 단계에만 있고 최종 이미지엔 결과물만 담긴다
+      → 이미지가 훨씬 작아진다
     display: |-
       # 멀티 스테이지 빌드[multi-stage]
       FROM node:22-alpine AS builder # AS 이 단계에 이름 붙이기
@@ -63,6 +82,14 @@ parts:
       .env
   - id: language-docker-p03-part-4
     title: Compose 파일[compose.yaml]
+    sketch: |2
+        [web] --build .     :3000 ----> 내 PC :3000
+          |
+          | depends_on (db를 먼저 띄움)
+          v
+        [db] postgres:16  <====>  volume db-data
+
+      web 안에서는 db라는 이름으로 접속한다
     display: |-
       # Compose 파일[compose.yaml]
       services: # 실행할 컨테이너 목록
@@ -100,12 +127,25 @@ parts:
         db-data:
   - id: language-docker-p03-part-5
     title: 이미지 태그[docker tag]
+    sketch: |2
+        my-app:latest  ---- tag ---->  registry.example.com/my-app:1.0.0
+              \                                   /
+               +------ same image (same ID) -----+
+
+      tag = 복사가 아니라 같은 이미지에 이름표를 하나 더 붙인다
+      올릴 저장소 주소를 이름 앞에 붙여야 push할 수 있다
     display: |-
       # 이미지 태그[docker tag]
       docker tag my-app:latest registry.example.com/my-app:1.0.0 # 복사가 아니라 같은 이미지에 이름 추가
     typing: docker tag my-app:latest registry.example.com/my-app:1.0.0
   - id: language-docker-p03-part-6
     title: 이미지 올리기[docker push]
+    sketch: |2
+        my PC                                                registry.example.com
+        registry.example.com/my-app:1.0.0  ---- push ---->   my-app:1.0.0
+
+      login으로 인증한 뒤 올린다
+      다른 서버에서는 docker pull 로 같은 이미지를 받는다
     display: |-
       # 이미지 올리기[docker push]
       docker login registry.example.com # push 전에 레지스트리 로그인

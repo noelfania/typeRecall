@@ -12,6 +12,12 @@ source:
 parts:
   - id: language-git-p05-part-1
     title: 페치로 최신 맞추기[fetch]
+    sketch: |2
+      main         A---B           <- HEAD
+      origin/main  A---B---C---D
+                           +---+
+
+      HEAD..origin/main = 원격엔 있고 내겐 없는 커밋 (C, D)
     display: |-
       # 페치로 최신 맞추기[fetch]
       # 원격 이력만 가져오고 작업 트리는 건드리지 않는다
@@ -40,6 +46,14 @@ parts:
       git push origin main
   - id: language-git-p05-part-6
     title: 커밋 스쿼시[squash]
+    sketch: |2
+      [전]
+      A---B---C---D   <- HEAD
+      [후]
+      A---S           <- HEAD
+
+      S = B, C, D를 하나로 합친 커밋
+      이미 push한 브랜치라 --force-with-lease로 덮어쓴다
     display: |-
       # 커밋 스쿼시[squash]
       # 최근 커밋 3개를 스테이징에 풀어 한 커밋으로 다시 묶는다

@@ -25,6 +25,12 @@ parts:
     typing: git switch -c hotfix/login-error
   - id: language-git-p02-part-10
     title: 페치[git fetch]
+    sketch: |2
+      GitHub       A---B---C---D
+      origin/main  A---B---C---D   <- fetch로 갱신
+      main         A---B           <- 그대로
+
+      fetch = 받아만 온다. 내 브랜치는 바뀌지 않는다
     display: |-
       # 페치[git fetch]
       git fetch origin
@@ -32,6 +38,14 @@ parts:
     typing: git fetch origin
   - id: language-git-p02-part-12
     title: 원격 삭제 브랜치 정리[git fetch --prune]
+    sketch: |2
+      GitHub              main
+      [전]
+      origin/        main  feature/old
+      [후]
+      origin/        main
+
+      GitHub에서 이미 지운 브랜치의 이름표(origin/feature/old)를 정리한다
     display: |-
       # 원격 삭제 브랜치 정리[git fetch --prune]
       git fetch --prune origin
@@ -39,6 +53,15 @@ parts:
     typing: git fetch --prune origin
   - id: language-git-p02-part-14
     title: 로그 비교[git log --oneline --graph]
+    sketch: |2
+      * 9f1c2ab (HEAD -> main) merge feature/cart
+      |\
+      | * 4d5e6f7 (feature/cart) add cart
+      * | 1a2b3c4 fix header
+      |/
+      * 0aa11bb init
+
+      * = 커밋, | / \ = 브랜치 갈래 (출력 예시)
     display: |-
       # 로그 비교[git log --oneline --graph]
       git log --oneline --graph --decorate
@@ -60,6 +83,14 @@ parts:
     typing: git show HEAD~1
   - id: language-git-p02-part-17
     title: 스태시[git stash]
+    sketch: |2
+      [전]
+      working    app.ts*   <- 고치는 중
+      [후]
+      working    (깨끗함)
+      stash@{0}  app.ts*   <- 서랍에 보관
+
+      급한 일로 브랜치를 옮기기 전에 하던 걸 잠시 치운다
     display: |-
       # 스태시[git stash]
       git stash
@@ -74,6 +105,14 @@ parts:
     typing: git stash list
   - id: language-git-p02-part-19
     title: 스태시 복원[git stash pop]
+    sketch: |2
+      [전]
+      stash@{0}  app.ts*
+      working    (깨끗함)
+      [후]
+      working    app.ts*   <- 꺼내 옴
+
+      pop = 꺼내면서 서랍에서 지운다 (apply는 서랍에 남긴다)
     display: |-
       # 스태시 복원[git stash pop]
       git stash pop

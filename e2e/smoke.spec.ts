@@ -171,6 +171,32 @@ test.describe("개발 예문 타이핑 연습", () => {
     await sketch.screenshot({ path: testInfo.outputPath("camera-sketch.png") });
   });
 
+  test("git 파트는 명령이 커밋 그래프를 어떻게 바꾸는지 문자 그림으로 보여 준다", async ({ page }) => {
+    await openAtPart(page, "language-git-p01-part-11");
+    const sketch = page.locator(".typingCard.isActive .partSketch");
+    await expect(sketch).toBeVisible();
+    await expect(sketch).toContainText("[전]");
+    await expect(sketch).toContainText("A---B---C-------M");
+    // 그림은 치는 코드보다 위에 온다
+    const sketchBox = await sketch.boundingBox();
+    const codeBox = await page.locator(".typingCard.isActive .annotatedCode").boundingBox();
+    expect(sketchBox!.y).toBeLessThan(codeBox!.y);
+  });
+
+  test("셸 파이프 파트는 입력과 명령마다의 출력을 보여 주고, grep이 고를 줄을 칠한다", async ({ page }) => {
+    await openAtPart(page, "language-bash-shell-p01-part-10");
+    const io = page.locator('.typingCard.isActive [data-testid="shell-io"]');
+    await expect(io).toHaveAttribute("open", "");
+    const boxes = io.locator(".shellIoBox");
+    await expect(boxes).toHaveCount(2);
+    await expect(boxes.nth(0).locator(".shellIoLabel")).toHaveText("$ ls -al");
+    // 입력 칸: grep ".sh"가 고를 2줄과 걸린 글자
+    await expect(boxes.nth(0).locator(".shellIoLine.isPicked")).toHaveCount(2);
+    await expect(boxes.nth(0).locator(".shellIoHit")).toHaveText([".sh", ".sh"]);
+    await expect(boxes.nth(1)).toHaveClass(/isResult/);
+    await expect(boxes.nth(1).locator(".shellIoText")).toContainText("deploy.sh");
+  });
+
   test("CSS Grid 시각 레슨에서 미리보기·캡션·코드 카드를 표시한다", async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/");

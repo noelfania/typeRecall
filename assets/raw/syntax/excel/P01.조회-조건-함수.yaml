@@ -20,6 +20,20 @@ parts:
     typing: Ctrl+T
   - id: language-excel-p01-part-2
     title: MATCH - 위치 찾기[match]
+    sheet:
+      formulaCell: C7
+      expect: [3]
+      sheets:
+        - name: "사원"
+          rows:
+            - ["사원ID","성명","부서"]
+            - [101,"kim","dev"]
+            - [102,"lee","sales"]
+            - [103,"park","hr"]
+            - [104,"choi","dev"]
+            - [105,"kang","sales"]
+            - ["찾는 ID",103]
+          tables: {"사원목록":"A1:C6"}
     display: |-
       # MATCH - 위치 찾기[match]
       # =MATCH(찾을값, 찾을범위, 0)
@@ -29,6 +43,20 @@ parts:
       =MATCH(B7, A2:A100, 0)
   - id: language-excel-p01-part-3
     title: INDEX - 값 꺼내기[index]
+    sheet:
+      formulaCell: C7
+      expect: ["hr"]
+      sheets:
+        - name: "사원"
+          rows:
+            - ["사원ID","성명","부서"]
+            - [101,"kim","dev"]
+            - [102,"lee","sales"]
+            - [103,"park","hr"]
+            - [104,"choi","dev"]
+            - [105,"kang","sales"]
+            - ["3번째 부서"]
+          tables: {"사원목록":"A1:C6"}
     display: |-
       # INDEX - 값 꺼내기[index]
       # =INDEX(꺼낼범위, 행번호, [열번호])
@@ -38,6 +66,20 @@ parts:
       =INDEX(C2:C100, 3)
   - id: language-excel-p01-part-4
     title: INDEX+MATCH 조합[vlookup 대체]
+    sheet:
+      formulaCell: C7
+      expect: ["park"]
+      sheets:
+        - name: "사원"
+          rows:
+            - ["사원ID","성명","부서"]
+            - [101,"kim","dev"]
+            - [102,"lee","sales"]
+            - [103,"park","hr"]
+            - [104,"choi","dev"]
+            - [105,"kang","sales"]
+            - ["찾는 ID",103]
+          tables: {"사원목록":"A1:C6"}
     display: |-
       # INDEX+MATCH 조합[vlookup 대체]
       # MATCH로 위치를 찾고, INDEX로 그 위치의 값을 꺼낸다
@@ -47,6 +89,16 @@ parts:
       =INDEX(사원목록[성명], MATCH(B7, 사원목록[사원ID], 0))
   - id: language-excel-p01-part-5
     title: COUNTIF - 개수 세기[countif]
+    sheet:
+      formulaCell: G4
+      expect: [2]
+      sheets:
+        - name: "출석"
+          rows:
+            - ["출석표"]
+            - []
+            - ["이름","팀","메모","월","화","수","결과"]
+            - ["kim","dev",null,"●",null,"●"]
     display: |-
       # COUNTIF - 개수 세기[countif]
       # =COUNTIF(범위, 조건)
@@ -56,6 +108,16 @@ parts:
       =COUNTIF(D4:F4, "●")
   - id: language-excel-p01-part-6
     title: IF+COUNTIF - 하나라도 있으면[if countif]
+    sheet:
+      formulaCell: G4
+      expect: ["●"]
+      sheets:
+        - name: "출석"
+          rows:
+            - ["출석표"]
+            - []
+            - ["이름","팀","메모","월","화","수","결과"]
+            - ["kim","dev",null,"●",null,null]
     display: |-
       # IF+COUNTIF - 하나라도 있으면[if countif]
       # D4:F4에 ●이 1개 이상이면 ●, 없으면 빈칸
@@ -64,6 +126,16 @@ parts:
       =IF(COUNTIF(D4:F4, "●") > 0, "●", "")
   - id: language-excel-p01-part-7
     title: IF+COUNTIF 두 기호[● 또는 ※]
+    sheet:
+      formulaCell: G4
+      expect: ["●"]
+      sheets:
+        - name: "출석"
+          rows:
+            - ["출석표"]
+            - []
+            - ["이름","팀","메모","월","화","수","결과"]
+            - ["kim","dev",null,null,"※",null]
     display: |-
       # IF+COUNTIF 두 기호[● 또는 ※]
       # ● 또는 ※가 하나라도 있으면 ● 표시
@@ -72,6 +144,16 @@ parts:
       =IF(COUNTIF(D4:F4, "●") + COUNTIF(D4:F4, "※") > 0, "●", "")
   - id: language-excel-p01-part-8
     title: COUNTIF 배열 - 기호 추가 쉽게[array]
+    sheet:
+      formulaCell: G4
+      expect: ["●"]
+      sheets:
+        - name: "출석"
+          rows:
+            - ["출석표"]
+            - []
+            - ["이름","팀","메모","월","화","수","결과"]
+            - ["kim","dev",null,null,"※",null]
     display: |-
       # COUNTIF 배열 - 기호 추가 쉽게[array]
       # {} 안에 기호만 더하면 유지보수가 쉽다
