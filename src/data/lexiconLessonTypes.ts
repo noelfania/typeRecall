@@ -16,6 +16,8 @@ export type LexiconPart = {
   /** 참고용 다른 이름. 판정은 answer만 사용한다 */
   aliases: string[];
   example: string;
+  /** 문자로 그린 장면 — 구도·카메라 무브처럼 그림이 있어야 이해되는 용어 */
+  sketch?: string;
   /** 이 용어가 등장하는 판단 시나리오 */
   relatedDrills?: ContentLink[];
 };

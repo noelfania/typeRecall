@@ -1052,6 +1052,9 @@ function LexiconCard(props: LexiconCardProps) {
         </span>
       </div>
       <p class="lexiconPrompt">{renderInline(props.part.prompt)}</p>
+      <Show when={props.part.sketch}>
+        <pre class="lexiconSketch" aria-label={`${props.part.title} 장면 그림`}>{props.part.sketch}</pre>
+      </Show>
       <p class="practiceText lexiconAnswer" aria-hidden={!props.isActive}>
         <Show
           when={props.isActive}

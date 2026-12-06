@@ -54,12 +54,12 @@ async function buildLanguageTracks() {
       fileName: path.basename(file),
       sourcePath: relPath(file),
       language: doc.language ?? 'text',
-      parts: (doc.parts ?? []).map((part) => ({
+      parts: withPagePreviews(doc).map(({ part, preview }) => ({
         id: part.id,
         title: part.title,
         content: part.typing,
         displayContent: part.display,
-        ...(part.preview ? { preview: toPreview(part.preview) } : {}),
+        ...(preview ? { preview } : {}),
       })),
     });
   }
@@ -121,6 +121,7 @@ async function buildLexiconTracks(drillsByTerm = new Map()) {
         displayAnswer: term.answerDisplay ?? term.answer,
         aliases: term.aliases ?? [],
         example: term.example ? `예: ${term.example}` : '',
+        ...(term.sketch ? { sketch: String(term.sketch).replace(/\s+$/, '') } : {}),
         relatedDrills: drillsByTerm.get(term.id) ?? [],
       })),
     });
@@ -149,6 +150,23 @@ function displayLessonTitle(title) {
 }
 
 // CSS 실시간 미리보기 스펙: 예제 HTML + 바탕 CSS (+ 선언만 칠 때 감쌀 선택자, 폭 슬라이더)
+/**
+ * 레슨 공용 화면(previewPage)을 쓰는 파트(preview.page: true)는
+ * 앞서 친 파트들의 CSS가 이미 적용된 화면에서 시작한다 — 한 화면이 파트마다 완성되어 간다
+ */
+function withPagePreviews(doc) {
+  const page = doc.previewPage;
+  let stacked = String(page?.baseCss ?? "");
+  return (doc.parts ?? []).map((part) => {
+    if (!part.preview) return { part, preview: null };
+    if (!part.preview.page) return { part, preview: toPreview(part.preview) };
+    const preview = toPreview({ html: page.html, baseCss: stacked, resizable: part.preview.resizable });
+    stacked += `
+${part.typing}`;
+    return { part, preview };
+  });
+}
+
 function toPreview(preview) {
   return {
     html: String(preview.html ?? ''),

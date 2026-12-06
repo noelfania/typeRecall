@@ -171,14 +171,16 @@ const WATCHED_PROPS = [
   "outline-style",
   "outline-width",
   "outline-color",
+  "border-top-left-radius",
+  "box-shadow",
   "position",
   "z-index",
   "accent-color",
   "transition-duration",
 ];
 const PSEUDO_PROPS: [string, string[]][] = [
-  ["::before", ["content", "color"]],
-  ["::after", ["content", "color"]],
+  ["::before", ["content", "color", "margin-left", "margin-right"]],
+  ["::after", ["content", "color", "margin-left", "margin-right"]],
   ["::first-letter", ["color", "background-color", "font-size"]],
   ["::first-line", ["color", "background-color"]],
 ];

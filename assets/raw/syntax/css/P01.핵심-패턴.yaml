@@ -9,6 +9,34 @@ title: P01.핵심-패턴
 source:
   origin: assets/typingSource/Language-CSS/P01.핵심-패턴.html
   note: HTML 문서 통짜 예문을 개념 단위 스니펫으로 재구성 (2026-07-09)
+previewPage:
+  # 파트 3~10이 함께 쓰는 카드 화면. 각 파트는 앞 파트들의 CSS가 적용된 상태에서 시작한다
+  html: |
+    <div class="page-wrapper">
+      <div class="card-grid">
+        <article class="card-item">
+          <h1 class="title-text">카드 1</h1>
+          <p class="badge-text">new</p>
+          <button class="primary-button">확인</button>
+        </article>
+        <article class="card-item is-active">
+          <h1 class="title-text">카드 2</h1>
+          <p class="badge-text">active</p>
+          <button class="primary-button">확인</button>
+        </article>
+        <article class="card-item">
+          <h1 class="title-text">카드 3</h1>
+          <p class="badge-text">wait</p>
+          <button class="primary-button" disabled>대기</button>
+        </article>
+      </div>
+    </div>
+  baseCss: |
+    :root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }
+    body { color: #9ca3af; }
+    .title-text { margin: 0 0 4px; font-size: 16px; }
+    .badge-text { margin: 0 0 8px; font-size: 12px; }
+    .title-text, .primary-button { white-space: nowrap; }
 parts:
   - id: language-css-p01-part-1
     title: 박스 크기 기준[box-sizing] 통일
@@ -25,6 +53,13 @@ parts:
       *::after {
         box-sizing: border-box;
       }
+    preview:
+      html: |
+        <div class="ruler">160px</div>
+        <div class="box">width: 160px</div>
+      baseCss: |
+        .ruler { width: 160px; border-bottom: 2px solid #ef4444; color: #ef4444; font-size: 11px; margin-bottom: 6px; }
+        .box { width: 160px; padding: 16px; border: 6px solid #93c5fd; background: #eff6ff; }
   - id: language-css-p01-part-2
     title: 전역 변수[custom property] 정의
     display: |-
@@ -40,6 +75,15 @@ parts:
         --accent-color: #2563eb;
         --gap-size: 16px;
       }
+    preview:
+      html: |
+        <div class="page">
+          <span class="chip">강조</span>
+          <span class="chip">강조</span>
+        </div>
+      baseCss: |
+        .page { display: flex; gap: var(--gap-size, 2px); padding: 12px; background: var(--bg-color, #ffffff); border: 1px solid #e5e7eb; }
+        .chip { padding: 6px 10px; border-radius: 6px; color: #ffffff; background: var(--accent-color, #9ca3af); }
   - id: language-css-p01-part-3
     title: 전역 변수 사용[var()]
     display: |-
@@ -53,6 +97,8 @@ parts:
         background: var(--bg-color);
         color: var(--text-color, #1f2937);
       }
+    preview:
+      page: true
   - id: language-css-p01-part-4
     title: 화면 중앙 배치[place-items]
     display: |-
@@ -68,6 +114,8 @@ parts:
         display: grid;
         place-items: center;
       }
+    preview:
+      page: true
   - id: language-css-p01-part-5
     title: 카드 그리드[card grid]
     display: |-
@@ -85,6 +133,8 @@ parts:
         grid-template-columns: repeat(3, 1fr);
         gap: var(--gap-size);
       }
+    preview:
+      page: true
   - id: language-css-p01-part-6
     title: 카드 스타일[card surface]
     display: |-
@@ -104,6 +154,8 @@ parts:
         padding: 20px;
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
       }
+    preview:
+      page: true
   - id: language-css-p01-part-7
     title: 상태 변형[state modifier]
     display: |-
@@ -117,6 +169,8 @@ parts:
         border-color: var(--accent-color);
         transform: translateY(-4px);
       }
+    preview:
+      page: true
   - id: language-css-p01-part-8
     title: 버튼 상태[hover / disabled]
     display: |-
@@ -138,6 +192,8 @@ parts:
         opacity: 0.5;
         cursor: not-allowed;
       }
+    preview:
+      page: true
   - id: language-css-p01-part-9
     title: 의사 요소[pseudo element]
     display: |-
@@ -153,10 +209,12 @@ parts:
         margin-right: 4px;
         color: var(--accent-color);
       }
+    preview:
+      page: true
   - id: language-css-p01-part-10
     title: 반응형[media query]
     display: |-
-      /* 반응형[media query] — 모바일에서 1열로 */
+      /* 반응형[media query] — 모바일에서 1열로 (미리보기 창은 768px보다 좁아 바로 적용됨) */
       @media (max-width: 768px) {
         .card-grid { /* 768px 이하일 때만 적용되는 규칙 */
           grid-template-columns: 1fr; /* 3열 → 1열로 덮어씀 */
@@ -168,20 +226,5 @@ parts:
           grid-template-columns: 1fr;
         }
       }
-  - id: language-css-p01-part-11
-    title: 카드 마크업[card markup]
-    display: |-
-      /* 카드 마크업[card markup] — 위 스타일이 걸리는 구조 */
-      <article class="card-item is-active">
-        <h1 class="title-text">카드 1</h1> /* 카드 제목 */
-        <p class="badge-text">active</p> /* ::before로 # 이 앞에 붙음 */
-        <button class="primary-button">확인</button> /* :hover 대상 */
-        <button class="primary-button" disabled>대기</button> /* disabled 속성 → :disabled 스타일 */
-      </article>
-    typing: |-
-      <article class="card-item is-active">
-        <h1 class="title-text">카드 1</h1>
-        <p class="badge-text">active</p>
-        <button class="primary-button">확인</button>
-        <button class="primary-button" disabled>대기</button>
-      </article>
+    preview:
+      page: true

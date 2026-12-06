@@ -35,12 +35,15 @@ function lastTypedIndex(chars: HighlightChar[], typedCount: number) {
   return end;
 }
 
-/** 방금 끝낸 선언(`;`)이나 규칙(`}`)의 logicalIndex. 아직 없으면 null */
+/**
+ * 방금 끝낸 선언(`;`)의 logicalIndex. 아직 없으면 null.
+ * 닫는 `}`는 미리보기가 이미 대신 닫아 주므로 화면을 바꾸지 않는다 — 안내는 마지막 선언에 머문다
+ */
 export function lastCompletedLogical(chars: HighlightChar[], typedCount: number): number | null {
   const end = lastTypedIndex(chars, typedCount);
   for (let index = end; index >= 0; index -= 1) {
     const item = chars[index];
-    if (item.tone !== "comment" && item.logicalIndex !== null && (item.char === ";" || item.char === "}")) {
+    if (item.tone !== "comment" && item.logicalIndex !== null && item.char === ";") {
       return item.logicalIndex;
     }
   }

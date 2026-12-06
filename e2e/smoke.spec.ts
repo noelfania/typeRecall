@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openAtPart } from "./helpers";
 
 
 async function readRadii(page: import("@playwright/test").Page, selectors: string[]) {
@@ -153,6 +154,21 @@ test.describe("개발 예문 타이핑 연습", () => {
       path: testInfo.outputPath("lexicon-tab-light.png"),
       fullPage: true,
     });
+  });
+
+  test("촬영 용어 카드는 장면을 문자 그림으로 보여 준다", async ({ page }, testInfo) => {
+    await openAtPart(page, "camera-low-angle");
+    const sketch = page.locator(".lexiconCard.isActive .lexiconSketch");
+    await expect(sketch).toBeVisible();
+    await expect(sketch).toContainText("[C]");
+    // 그림은 설명 바로 아래, 정답보다 위에 온다
+    const promptBox = await page.locator(".lexiconCard.isActive .lexiconPrompt").boundingBox();
+    const sketchBox = await sketch.boundingBox();
+    expect(sketchBox!.y).toBeGreaterThan(promptBox!.y);
+    // 고정폭 글꼴이라야 줄이 맞는다
+    const font = await sketch.evaluate((el) => getComputedStyle(el).fontFamily);
+    expect(font).toMatch(/monospace|Consolas|Cascadia/);
+    await sketch.screenshot({ path: testInfo.outputPath("camera-sketch.png") });
   });
 
   test("CSS Grid 시각 레슨에서 미리보기·캡션·코드 카드를 표시한다", async ({ page }, testInfo) => {

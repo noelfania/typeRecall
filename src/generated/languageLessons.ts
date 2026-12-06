@@ -385,67 +385,121 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-css-p01-part-1",
             "title": "박스 크기 기준[box-sizing] 통일",
             "content": "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}",
-            "displayContent": "/* 박스 크기 기준[box-sizing] 통일 — 패딩·보더 포함 계산 */\n*,\n*::before, /* 가상 요소 앞부분까지 포함 */\n*::after { /* 가상 요소 뒷부분까지 포함 */\n  box-sizing: border-box; /* width에 padding·border가 포함 → 지정한 폭 그대로 보임 */\n}"
+            "displayContent": "/* 박스 크기 기준[box-sizing] 통일 — 패딩·보더 포함 계산 */\n*,\n*::before, /* 가상 요소 앞부분까지 포함 */\n*::after { /* 가상 요소 뒷부분까지 포함 */\n  box-sizing: border-box; /* width에 padding·border가 포함 → 지정한 폭 그대로 보임 */\n}",
+            "preview": {
+              "html": "<div class=\"ruler\">160px</div>\n<div class=\"box\">width: 160px</div>\n",
+              "baseCss": ".ruler { width: 160px; border-bottom: 2px solid #ef4444; color: #ef4444; font-size: 11px; margin-bottom: 6px; }\n.box { width: 160px; padding: 16px; border: 6px solid #93c5fd; background: #eff6ff; }\n",
+              "wrap": "",
+              "resizable": false
+            }
           },
           {
             "id": "language-css-p01-part-2",
             "title": "전역 변수[custom property] 정의",
             "content": ":root {\n  --bg-color: #f5f7fb;\n  --accent-color: #2563eb;\n  --gap-size: 16px;\n}",
-            "displayContent": "/* 전역 변수[custom property] 정의 */\n:root { /* :root 문서 전체에서 쓰는 변수 자리. --로 시작 */\n  --bg-color: #f5f7fb; /* 배경색 토큰 */\n  --accent-color: #2563eb; /* 강조색 토큰 — 바꾸면 쓰는 곳 전체가 바뀜 */\n  --gap-size: 16px; /* 간격 토큰 */\n}"
+            "displayContent": "/* 전역 변수[custom property] 정의 */\n:root { /* :root 문서 전체에서 쓰는 변수 자리. --로 시작 */\n  --bg-color: #f5f7fb; /* 배경색 토큰 */\n  --accent-color: #2563eb; /* 강조색 토큰 — 바꾸면 쓰는 곳 전체가 바뀜 */\n  --gap-size: 16px; /* 간격 토큰 */\n}",
+            "preview": {
+              "html": "<div class=\"page\">\n  <span class=\"chip\">강조</span>\n  <span class=\"chip\">강조</span>\n</div>\n",
+              "baseCss": ".page { display: flex; gap: var(--gap-size, 2px); padding: 12px; background: var(--bg-color, #ffffff); border: 1px solid #e5e7eb; }\n.chip { padding: 6px 10px; border-radius: 6px; color: #ffffff; background: var(--accent-color, #9ca3af); }\n",
+              "wrap": "",
+              "resizable": false
+            }
           },
           {
             "id": "language-css-p01-part-3",
             "title": "전역 변수 사용[var()]",
             "content": "body {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}",
-            "displayContent": "/* 전역 변수 사용[var()] — 두 번째 인자는 기본값 */\nbody {\n  background: var(--bg-color); /* 변수 값으로 배경 칠하기 */\n  color: var(--text-color, #1f2937); /* 변수가 없으면 #1f2937 사용 */\n}"
+            "displayContent": "/* 전역 변수 사용[var()] — 두 번째 인자는 기본값 */\nbody {\n  background: var(--bg-color); /* 변수 값으로 배경 칠하기 */\n  color: var(--text-color, #1f2937); /* 변수가 없으면 #1f2937 사용 */\n}",
+            "preview": {
+              "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
+              "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n",
+              "wrap": "",
+              "resizable": false
+            }
           },
           {
             "id": "language-css-p01-part-4",
             "title": "화면 중앙 배치[place-items]",
             "content": ".page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}",
-            "displayContent": "/* 화면 중앙 배치[place-items] — grid 한 줄 중앙 정렬 */\n.page-wrapper {\n  min-height: 100vh; /* 최소 화면 높이만큼 — 세로 가운데의 기준 공간 */\n  display: grid; /* grid 컨테이너로 */\n  place-items: center; /* 자식을 가로·세로 가운데로 */\n}"
+            "displayContent": "/* 화면 중앙 배치[place-items] — grid 한 줄 중앙 정렬 */\n.page-wrapper {\n  min-height: 100vh; /* 최소 화면 높이만큼 — 세로 가운데의 기준 공간 */\n  display: grid; /* grid 컨테이너로 */\n  place-items: center; /* 자식을 가로·세로 가운데로 */\n}",
+            "preview": {
+              "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
+              "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}",
+              "wrap": "",
+              "resizable": false
+            }
           },
           {
             "id": "language-css-p01-part-5",
             "title": "카드 그리드[card grid]",
             "content": ".card-grid {\n  width: min(900px, 100%);\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: var(--gap-size);\n}",
-            "displayContent": "/* 카드 그리드[card grid] — min()으로 최대폭 제한 */\n.card-grid {\n  width: min(900px, 100%); /* 둘 중 작은 값 → 넓은 화면에선 900px, 좁으면 꽉 참 */\n  display: grid; /* grid 컨테이너로 */\n  grid-template-columns: repeat(3, 1fr); /* 같은 폭 3열 */\n  gap: var(--gap-size); /* 칸 사이 간격을 토큰으로 */\n}"
+            "displayContent": "/* 카드 그리드[card grid] — min()으로 최대폭 제한 */\n.card-grid {\n  width: min(900px, 100%); /* 둘 중 작은 값 → 넓은 화면에선 900px, 좁으면 꽉 참 */\n  display: grid; /* grid 컨테이너로 */\n  grid-template-columns: repeat(3, 1fr); /* 같은 폭 3열 */\n  gap: var(--gap-size); /* 칸 사이 간격을 토큰으로 */\n}",
+            "preview": {
+              "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
+              "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}\n.page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}",
+              "wrap": "",
+              "resizable": false
+            }
           },
           {
             "id": "language-css-p01-part-6",
             "title": "카드 스타일[card surface]",
             "content": ".card-item {\n  background: #ffffff;\n  border: 1px solid #dbe3f0;\n  border-radius: 16px;\n  padding: 20px;\n  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);\n}",
-            "displayContent": "/* 카드 스타일[card surface] — 면·테두리·그림자 */\n.card-item {\n  background: #ffffff; /* 흰 카드 면 */\n  border: 1px solid #dbe3f0; /* 옅은 테두리 */\n  border-radius: 16px; /* 모서리 둥글게 */\n  padding: 20px; /* 안쪽 여백 */\n  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); /* x 0, 아래로 8px, 번짐 20px, 아주 옅은 그림자 */\n}"
+            "displayContent": "/* 카드 스타일[card surface] — 면·테두리·그림자 */\n.card-item {\n  background: #ffffff; /* 흰 카드 면 */\n  border: 1px solid #dbe3f0; /* 옅은 테두리 */\n  border-radius: 16px; /* 모서리 둥글게 */\n  padding: 20px; /* 안쪽 여백 */\n  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); /* x 0, 아래로 8px, 번짐 20px, 아주 옅은 그림자 */\n}",
+            "preview": {
+              "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
+              "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}\n.page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}\n.card-grid {\n  width: min(900px, 100%);\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: var(--gap-size);\n}",
+              "wrap": "",
+              "resizable": false
+            }
           },
           {
             "id": "language-css-p01-part-7",
             "title": "상태 변형[state modifier]",
             "content": ".card-item.is-active {\n  border-color: var(--accent-color);\n  transform: translateY(-4px);\n}",
-            "displayContent": "/* 상태 변형[state modifier] — is-active 클래스로 강조 */\n.card-item.is-active {\n  border-color: var(--accent-color); /* 테두리를 강조색으로 */\n  transform: translateY(-4px); /* 위로 4px 떠오름 (레이아웃은 안 밀림) */\n}"
+            "displayContent": "/* 상태 변형[state modifier] — is-active 클래스로 강조 */\n.card-item.is-active {\n  border-color: var(--accent-color); /* 테두리를 강조색으로 */\n  transform: translateY(-4px); /* 위로 4px 떠오름 (레이아웃은 안 밀림) */\n}",
+            "preview": {
+              "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
+              "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}\n.page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}\n.card-grid {\n  width: min(900px, 100%);\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: var(--gap-size);\n}\n.card-item {\n  background: #ffffff;\n  border: 1px solid #dbe3f0;\n  border-radius: 16px;\n  padding: 20px;\n  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);\n}",
+              "wrap": "",
+              "resizable": false
+            }
           },
           {
             "id": "language-css-p01-part-8",
             "title": "버튼 상태[hover / disabled]",
             "content": ".primary-button:hover {\n  opacity: 0.9;\n}\n\n.primary-button:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}",
-            "displayContent": "/* 버튼 상태[hover / disabled] */\n.primary-button:hover { /* 포인터를 올렸을 때 */\n  opacity: 0.9; /* 살짝 투명하게 → 눌러도 된다는 반응 */\n}\n\n.primary-button:disabled { /* disabled 속성이 있을 때 */\n  opacity: 0.5; /* 흐리게 → 비활성으로 보이게 */\n  cursor: not-allowed; /* 금지 커서 표시 */\n}"
+            "displayContent": "/* 버튼 상태[hover / disabled] */\n.primary-button:hover { /* 포인터를 올렸을 때 */\n  opacity: 0.9; /* 살짝 투명하게 → 눌러도 된다는 반응 */\n}\n\n.primary-button:disabled { /* disabled 속성이 있을 때 */\n  opacity: 0.5; /* 흐리게 → 비활성으로 보이게 */\n  cursor: not-allowed; /* 금지 커서 표시 */\n}",
+            "preview": {
+              "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
+              "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}\n.page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}\n.card-grid {\n  width: min(900px, 100%);\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: var(--gap-size);\n}\n.card-item {\n  background: #ffffff;\n  border: 1px solid #dbe3f0;\n  border-radius: 16px;\n  padding: 20px;\n  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);\n}\n.card-item.is-active {\n  border-color: var(--accent-color);\n  transform: translateY(-4px);\n}",
+              "wrap": "",
+              "resizable": false
+            }
           },
           {
             "id": "language-css-p01-part-9",
             "title": "의사 요소[pseudo element]",
             "content": ".badge-text::before {\n  content: \"#\";\n  margin-right: 4px;\n  color: var(--accent-color);\n}",
-            "displayContent": "/* 의사 요소[pseudo element] — 콘텐츠 앞에 장식 삽입 */\n.badge-text::before {\n  content: \"#\"; /* 삽입할 글자 — content가 없으면 안 보임 */\n  margin-right: 4px; /* 본문과 간격 */\n  color: var(--accent-color); /* 삽입한 글자만 강조색 */\n}"
+            "displayContent": "/* 의사 요소[pseudo element] — 콘텐츠 앞에 장식 삽입 */\n.badge-text::before {\n  content: \"#\"; /* 삽입할 글자 — content가 없으면 안 보임 */\n  margin-right: 4px; /* 본문과 간격 */\n  color: var(--accent-color); /* 삽입한 글자만 강조색 */\n}",
+            "preview": {
+              "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
+              "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}\n.page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}\n.card-grid {\n  width: min(900px, 100%);\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: var(--gap-size);\n}\n.card-item {\n  background: #ffffff;\n  border: 1px solid #dbe3f0;\n  border-radius: 16px;\n  padding: 20px;\n  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);\n}\n.card-item.is-active {\n  border-color: var(--accent-color);\n  transform: translateY(-4px);\n}\n.primary-button:hover {\n  opacity: 0.9;\n}\n\n.primary-button:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}",
+              "wrap": "",
+              "resizable": false
+            }
           },
           {
             "id": "language-css-p01-part-10",
             "title": "반응형[media query]",
             "content": "@media (max-width: 768px) {\n  .card-grid {\n    grid-template-columns: 1fr;\n  }\n}",
-            "displayContent": "/* 반응형[media query] — 모바일에서 1열로 */\n@media (max-width: 768px) {\n  .card-grid { /* 768px 이하일 때만 적용되는 규칙 */\n    grid-template-columns: 1fr; /* 3열 → 1열로 덮어씀 */\n  }\n}"
-          },
-          {
-            "id": "language-css-p01-part-11",
-            "title": "카드 마크업[card markup]",
-            "content": "<article class=\"card-item is-active\">\n  <h1 class=\"title-text\">카드 1</h1>\n  <p class=\"badge-text\">active</p>\n  <button class=\"primary-button\">확인</button>\n  <button class=\"primary-button\" disabled>대기</button>\n</article>",
-            "displayContent": "/* 카드 마크업[card markup] — 위 스타일이 걸리는 구조 */\n<article class=\"card-item is-active\">\n  <h1 class=\"title-text\">카드 1</h1> /* 카드 제목 */\n  <p class=\"badge-text\">active</p> /* ::before로 # 이 앞에 붙음 */\n  <button class=\"primary-button\">확인</button> /* :hover 대상 */\n  <button class=\"primary-button\" disabled>대기</button> /* disabled 속성 → :disabled 스타일 */\n</article>"
+            "displayContent": "/* 반응형[media query] — 모바일에서 1열로 (미리보기 창은 768px보다 좁아 바로 적용됨) */\n@media (max-width: 768px) {\n  .card-grid { /* 768px 이하일 때만 적용되는 규칙 */\n    grid-template-columns: 1fr; /* 3열 → 1열로 덮어씀 */\n  }\n}",
+            "preview": {
+              "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
+              "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}\n.page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}\n.card-grid {\n  width: min(900px, 100%);\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: var(--gap-size);\n}\n.card-item {\n  background: #ffffff;\n  border: 1px solid #dbe3f0;\n  border-radius: 16px;\n  padding: 20px;\n  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);\n}\n.card-item.is-active {\n  border-color: var(--accent-color);\n  transform: translateY(-4px);\n}\n.primary-button:hover {\n  opacity: 0.9;\n}\n\n.primary-button:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n.badge-text::before {\n  content: \"#\";\n  margin-right: 4px;\n  color: var(--accent-color);\n}",
+              "wrap": "",
+              "resizable": false
+            }
           }
         ]
       },

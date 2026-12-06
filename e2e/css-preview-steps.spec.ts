@@ -7,7 +7,6 @@ import { openAtPart, typingTarget } from "./helpers";
 // 선언을 하나 끝낼 때마다(`;`) 미리보기 화면이 실제로 바뀌는지 검사한다.
 // 바뀌지 않는 게 정상인 선언만 아래 허용 목록에 둔다 (상태 셀렉터·변수 선언·기본값과 같은 값).
 const NO_CHANGE_ALLOWED = new Set<string>([
-  // 이미 2행에 있어 행 지정만으로는 그대로 — 다음 줄 grid-column에서 이동한다
   // 방문·호버·클릭 상태가 되어야 보인다
   "css-selector-03-link-selectors|color: #7c3aed;",
   "css-selector-03-link-selectors|background: #fde68a;",
@@ -20,6 +19,9 @@ const NO_CHANGE_ALLOWED = new Set<string>([
   "css-selector-32-target|display: block;",
   // 안쪽을 스크롤해야 달라붙는 게 보인다
   "language-css-p03-part-2|top: 0;",
+  // :hover는 포인터 상태, cursor는 모양만 바뀌어 미리보기 화면에 드러나지 않는다
+  "language-css-p01-part-8|opacity: 0.9;",
+  "language-css-p01-part-8|cursor: not-allowed;",
 ]);
 
 type PreviewPart = { id: string; target: string; card: string };

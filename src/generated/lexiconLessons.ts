@@ -4151,6 +4151,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Headspace",
             "aliases": [],
             "example": "예: 인물이 오른쪽을 보면 오른쪽에 헤드스페이스[Headspace]를 남긴다.",
+            "sketch": "+----------------------+\n|                      |\n|   O  -->             |\n|  /|\\      . . . . .  |\n|  / \\      . . . . .  |\n|                      |\n+----------------------+\nO = 오른쪽을 보는 인물\n. = 시선 앞에 남긴 여백 (헤드스페이스)",
             "relatedDrills": []
           },
           {
@@ -4162,6 +4163,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Rule of Thirds",
             "aliases": [],
             "example": "예: 수평선은 룰 오브 써드[Rule of Thirds] 위쪽 선에 맞춘다.",
+            "sketch": "+-----------------------+\n|       |       |       |\n|-------+-------+-------|\n|       |       |       |\n|-------+-------O-------|\n|       |       |       |\n+-----------------------+\n3x3으로 나눈 선, O = 선이 만나는 점에 둔 피사체",
             "relatedDrills": []
           },
           {
@@ -4173,6 +4175,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Leading Lines",
             "aliases": [],
             "example": "예: 도로의 리딩 라인[Leading Lines]으로 시선을 건물로 이끈다.",
+            "sketch": "+----------------------+\n|         [##]         |\n|         /  \\         |\n|        /    \\        |\n|       /      \\       |\n|      /        \\      |\n|     /          \\     |\n+----------------------+\n[##] = 건물, 양쪽 길(/ \\)이 시선을 건물로 모은다",
             "relatedDrills": []
           },
           {
@@ -4184,6 +4187,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Symmetry",
             "aliases": [],
             "example": "예: 반사된 호수로 대칭 구도[Symmetry]를 잡았다.",
+            "sketch": "+---------------------+\n|          |          |\n|    /\\    |    /\\    |\n|   /  \\   |   /  \\   |\n|   |[]|   |   |[]|   |\n|   |  |   |   |  |   |\n+---------------------+\n가운데 선(|)을 기준으로 좌우가 거울처럼 같다",
             "relatedDrills": []
           },
           {
@@ -4195,6 +4199,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Framing",
             "aliases": [],
             "example": "예: 아치로 피사체를 프레이밍[Framing]했다.",
+            "sketch": "+----------------------+\n|######################|\n|###                ###|\n|###       O        ###|\n|###      /|\\       ###|\n|###      / \\       ###|\n|######################|\n+----------------------+\n# = 문틀·창틀 같은 앞 요소가 액자가 된다",
             "relatedDrills": []
           },
           {
@@ -4206,6 +4211,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Foreground",
             "aliases": [],
             "example": "예: 나뭇가지를 전경[Foreground]에 넣어 깊이감을 살렸다.",
+            "sketch": "+----------------------+\n|           /\\         |\n|      /\\  /  \\   /\\   |\n|  ___/  \\/    \\_/  \\__|\n|                      |\n| @@               @@@ |\n|@@@@             @@@@@|\n+----------------------+\n@ = 가까운 꽃·바위 (전경)\n/\\ = 먼 산 (배경) — 앞뒤가 겹쳐 깊이가 생긴다",
             "relatedDrills": []
           },
           {
@@ -4219,6 +4225,7 @@ export const lexiconTracks: LexiconTrack[] = [
               "Shallow Depth of Field"
             ],
             "example": "예: 인물 촬영은 얕은 심도[Shallow DOF]로 배경을 날린다.",
+            "sketch": "+----------------------+\n| ~ ~ ~ ~ ~ ~ ~ ~ ~ ~  |\n|  ~ ~ ~    O    ~ ~ ~ |\n| ~ ~ ~    /|\\    ~ ~  |\n|  ~ ~ ~   / \\   ~ ~ ~ |\n| ~ ~ ~ ~ ~ ~ ~ ~ ~ ~  |\n+----------------------+\nO = 선명한 피사체, ~ = 흐려진 배경\n조리개를 연다 (f/1.8 쪽)",
             "relatedDrills": []
           },
           {
@@ -4232,6 +4239,7 @@ export const lexiconTracks: LexiconTrack[] = [
               "Deep Depth of Field"
             ],
             "example": "예: 풍경은 깊은 심도[Deep DOF]로 전경·배경을 함께 살린다.",
+            "sketch": "+----------------------+\n|  /\\     [##]    /\\   |\n| /  \\    [##]   /  \\  |\n|                      |\n|   O               *  |\n|  /|\\             *** |\n|  / \\            *****|\n+----------------------+\n앞사람부터 뒤 건물·산까지 모두 선명\n조리개를 조인다 (f/11 쪽)",
             "relatedDrills": []
           },
           {
@@ -4243,6 +4251,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Negative Space",
             "aliases": [],
             "example": "예: 하늘 여백으로 네거티브 스페이스[Negative Space]를 크게 잡았다.",
+            "sketch": "+----------------------+\n|                      |\n|                      |\n|                      |\n|                  o   |\n|                 /|   |\n|                      |\n+----------------------+\n작은 피사체 하나, 나머지는 일부러 비운 공간",
             "relatedDrills": []
           },
           {
@@ -4254,6 +4263,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Close-up",
             "aliases": [],
             "example": "예: 손의 질감은 클로즈업[Close-up]으로 보여 준다.",
+            "sketch": "+----------------------+\n|   .--------------.   |\n|  /   __     __    \\  |\n| |   (o)    (o)     | |\n| |        <         | |\n|  \\    \\______/    /  |\n|   '--------------'   |\n+----------------------+\n얼굴이 화면을 꽉 채운다 — 표정·질감이 보인다",
             "relatedDrills": []
           },
           {
@@ -4265,6 +4275,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Long Shot",
             "aliases": [],
             "example": "예: 도시와 인물의 관계는 롱 샷[Long Shot]으로 잡는다.",
+            "sketch": "+-----------------------+\n|   /\\      /\\/\\    /\\  |\n|  /  \\    /    \\  /  \\ |\n| /    \\__/      \\/    \\|\n|            o          |\n|  _________/|\\________ |\n+-----------------------+\no = 작게 보이는 사람, 화면 대부분은 주변 환경",
             "relatedDrills": []
           },
           {
@@ -4276,6 +4287,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "High Angle",
             "aliases": [],
             "example": "예: 하이 앵글[High Angle]로 피사체를 작게 보이게 했다.",
+            "sketch": "  [C]        <- 카메라가 높은 곳\n     \\\n      \\\n       v\n        o\n       /|\\\n  ===========\n위에서 내려다본다 → 피사체가 작고 약해 보인다",
             "relatedDrills": []
           },
           {
@@ -4287,6 +4299,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Low Angle",
             "aliases": [],
             "example": "예: 로우 앵글[Low Angle]로 건물의 위엄을 살렸다.",
+            "sketch": "          O\n         /|\\\n          |\n     ^   / \\\n    /\n  [C]        <- 카메라가 바닥 가까이\n  ===========\n아래에서 올려다본다 → 피사체가 크고 강해 보인다",
             "relatedDrills": []
           },
           {
@@ -4298,6 +4311,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Golden Ratio",
             "aliases": [],
             "example": "예: 주 피사체를 골든 비율[Golden Ratio] 곡선 위에 놓았다.",
+            "sketch": "+-------------+--------+\n|             |        |\n|             |   O    |\n|             +---+----+\n|             |   |    |\n+-------------+---+----+\n|<--- 1.618 ->|<-- 1 ->|\n1 : 1.618로 나눈 칸 안에서 다시 나눈다\nO = 작아지는 칸 쪽(소용돌이 중심)에 둔 피사체",
             "relatedDrills": []
           },
           {
@@ -4309,6 +4323,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Pattern",
             "aliases": [],
             "example": "예: 창문의 반복 패턴[Pattern]으로 리듬을 만들었다.",
+            "sketch": "+----------------------+\n| [] [] [] [] [] [] [] |\n| [] [] [] [] [] [] [] |\n| [] [] [] () [] [] [] |\n| [] [] [] [] [] [] [] |\n+----------------------+\n같은 모양이 반복되면 리듬이 생긴다\n() = 하나만 다르면 그게 시선의 중심",
             "relatedDrills": []
           },
           {
@@ -4320,6 +4335,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Contrast",
             "aliases": [],
             "example": "예: 밝은 피사체와 어두운 배경의 대비[Contrast]를 살렸다.",
+            "sketch": "+----------------------+\n|######################|\n|#######        #######|\n|#######   O    #######|\n|#######  /|\\   #######|\n|#######  / \\   #######|\n|######################|\n+----------------------+\n어두운 배경(#) 속 밝은 피사체 — 대비가 시선을 잡는다",
             "relatedDrills": []
           },
           {
@@ -4331,6 +4347,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Silhouette",
             "aliases": [],
             "example": "예: 석양 앞 인물을 실루엣[Silhouette]으로 담았다.",
+            "sketch": "+----------------------+\n|        \\ | /         |\n|      -- (#) --       |\n|        /###\\         |\n|       # ### #        |\n|         # #          |\n|_________#_#__________|\n+----------------------+\n해(밝은 배경)를 등진 사람\n# = 속은 까맣고 윤곽만 남는다",
             "relatedDrills": []
           },
           {
@@ -4342,6 +4359,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Backlight",
             "aliases": [],
             "example": "예: 역광[Backlight]으로 머리카락에 윤곽광을 만들었다.",
+            "sketch": "+----------------------+\n|       \\  |  /        |\n|        * * *         |\n|       :  O  :        |\n|        :/|\\:         |\n|         / \\          |\n|                      |\n+----------------------+\n* = 피사체 뒤에서 오는 빛\n: = 머리·어깨 가장자리에 생기는 빛 테두리",
             "relatedDrills": []
           },
           {
@@ -4353,6 +4371,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Motion Blur",
             "aliases": [],
             "example": "예: 달리는 차를 모션 블러[Motion Blur]로 표현했다.",
+            "sketch": "+----------------------+\n|                      |\n|  -  --  ----  ==  O  |\n| -  --  ----  ==  /|\\_|\n|  -  --  ----  == _/ \\|\n|                      |\n+----------------------+\n느린 셔터 → 움직이는 쪽이 뒤로 길게 번진다 (- =)",
             "relatedDrills": []
           },
           {
@@ -4364,6 +4383,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Panorama",
             "aliases": [],
             "example": "예: 능선 전체를 파노라마[Panorama]로 이어 찍었다.",
+            "sketch": "+----------------------------------------+\n|   /\\       /\\/\\        /\\      /\\      |\n|  /  \\  /\\  /    \\  /\\   /  \\    /  \\   |\n|_/    \\/  \\/      \\/  \\_/    \\__/    \\_ |\n+----------------------------------------+\n세로는 그대로, 가로만 아주 긴 화면\n여러 장을 이어 붙여 만들기도 한다",
             "relatedDrills": []
           },
           {
@@ -4375,6 +4395,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Crane Up",
             "aliases": [],
             "example": "예: 엔딩은 크레인 업[Crane Up]으로 공간을 넓힌다.",
+            "sketch": "  [C]      <- 끝: 높은 곳, 넓게 보인다\n   ^\n   |\n   |\n  [C]      <- 시작: 눈높이\n            O\n           /|\\\n  ==============\n카메라 자체가 수직으로 올라간다",
             "relatedDrills": []
           },
           {
@@ -4386,6 +4407,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Crane Down",
             "aliases": [],
             "example": "예: 크레인 다운[Crane Down]으로 주인공에게 시선을 모은다.",
+            "sketch": "  [C]      <- 시작: 높은 곳, 전체\n   |\n   |\n   v\n  [C]      <- 끝: 눈높이, 피사체\n            O\n           /|\\\n  ==============\n카메라 자체가 수직으로 내려온다",
             "relatedDrills": []
           },
           {
@@ -4397,6 +4419,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Jib Up",
             "aliases": [],
             "example": "예: 지브 업[Jib Up]으로 세트 전체 스케일을 보여 준다.",
+            "sketch": "                [C]  <- 끝: 암 끝이 높이\n               /\n              /\n             +       <- 받침 축\n            /|\n         [w] |       <- 무게추를 누른다\n  ===========+=====\n긴 암이 시소처럼 축을 돌며 카메라를 띄운다",
             "relatedDrills": []
           },
           {
@@ -4408,6 +4431,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Jib Down",
             "aliases": [],
             "example": "예: 지브 다운[Jib Down]으로 압박감을 실었다.",
+            "sketch": "         [w]        <- 무게추를 든다\n            \\\n             +       <- 받침 축\n             |\\\n             | \\\n             |  [C]  <- 끝: 낮게 깔린 시점\n  ===========+=====\n암 끝을 내려 카메라를 낮춘다",
             "relatedDrills": []
           },
           {
@@ -4419,6 +4443,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Dolly In",
             "aliases": [],
             "example": "예: 대화 클라이맥스는 달리 인[Dolly In]으로 다가간다.",
+            "sketch": "   [C] ----->          O\n   o-o                /|\\\n  ====================/ \\==\n레일 위에서 카메라 자체가 피사체로 다가간다",
             "relatedDrills": []
           },
           {
@@ -4430,6 +4455,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Dolly Out",
             "aliases": [],
             "example": "예: 장면 마무리는 달리 아웃[Dolly Out]으로 거리를 둔다.",
+            "sketch": "   <----- [C]          O\n          o-o         /|\\\n  ====================/ \\==\n레일 위에서 카메라 자체가 뒤로 물러난다",
             "relatedDrills": []
           },
           {
@@ -4441,6 +4467,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Dolly Left",
             "aliases": [],
             "example": "예: 달리 레프트[Dolly Left]로 옆 인물에게 시선을 옮긴다.",
+            "sketch": "     A      B      C    <- 피사체 (위에서 본 모습)\n\n  <-------- [C]\n  =====================  <- 레일\n카메라가 옆으로(왼쪽) 미끄러진다 — 보이는 대상이 바뀐다",
             "relatedDrills": []
           },
           {
@@ -4452,6 +4479,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Dolly Right",
             "aliases": [],
             "example": "예: 달리 라이트[Dolly Right]로 관계의 전환을 보여 준다.",
+            "sketch": "     A      B      C    <- 피사체 (위에서 본 모습)\n\n         [C] -------->\n  =====================  <- 레일\n카메라가 옆으로(오른쪽) 미끄러진다 — 보이는 대상이 바뀐다",
             "relatedDrills": []
           },
           {
@@ -4463,6 +4491,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Zoom In",
             "aliases": [],
             "example": "예: 표정에 줌 인[Zoom In]해 감정을 강조한다.",
+            "sketch": "+----------------------+\n|  \\                /  |\n|   +--------------+   |\n|   |      O       |   |\n|   |     /|\\      |   |\n|   +--------------+   |\n|  /                \\  |\n+----------------------+\n바깥 틀 → 안쪽 틀로 화면이 좁혀진다\n카메라는 제자리, 렌즈만 당긴다",
             "relatedDrills": []
           },
           {
@@ -4474,6 +4503,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Zoom Out",
             "aliases": [],
             "example": "예: 줌 아웃[Zoom Out]으로 주변 상황을 드러낸다.",
+            "sketch": "+----------------------+\n|  ^                ^  |\n|   +--------------+   |\n|   |      O       |   |\n|   |     /|\\      |   |\n|   +--------------+   |\n|  v                v  |\n+----------------------+\n안쪽 틀 → 바깥 틀로 화면이 넓어진다\n카메라는 제자리, 렌즈만 민다",
             "relatedDrills": []
           },
           {
@@ -4485,6 +4515,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Crash Zoom In",
             "aliases": [],
             "example": "예: 반전 순간은 크래시 줌 인[Crash Zoom In]으로 충격을 준다.",
+            "sketch": "+----------------------+\n| >>>  +--------+  <<< |\n| >>>  |   O !  |  <<< |\n| >>>  |  /|\\   |  <<< |\n| >>>  +--------+  <<< |\n+----------------------+\n순식간에 확 당겨 꽂힌다 — 놀람·충격",
             "relatedDrills": []
           },
           {
@@ -4496,6 +4527,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Crash Zoom Out",
             "aliases": [],
             "example": "예: 크래시 줌 아웃[Crash Zoom Out]으로 장면이 급전환된다.",
+            "sketch": "+----------------------+\n| <<<  +--------+  >>> |\n| <<<  |   O ?  |  >>> |\n| <<<  |  /|\\   |  >>> |\n| <<<  +--------+  >>> |\n+----------------------+\n순식간에 확 빠져 주변이 드러난다 — 혼란·전환",
             "relatedDrills": []
           },
           {
@@ -4507,6 +4539,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Tilt Up",
             "aliases": [],
             "example": "예: 틸트 업[Tilt Up]으로 건물 높이를 보여 준다.",
+            "sketch": "              /    [##]\n             /     [##]\n            /      [##]\n     [C] ------>   [##]\n     /|\\           [##]\n  ======================\n----> 시작 시선 → / 끝 시선 (위로)\n카메라는 제자리, 고개만 위로 든다",
             "relatedDrills": []
           },
           {
@@ -4518,6 +4551,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Tilt Down",
             "aliases": [],
             "example": "예: 틸트 다운[Tilt Down]으로 바닥에 놓인 소품을 드러낸다.",
+            "sketch": "     [C] ------>\n     /|\\  \\\n           \\\n            \\     O\n             v   /|\\\n  ======================\n----> 시작 시선 → \\ 끝 시선 (아래로)\n카메라는 제자리, 고개만 아래로 숙인다",
             "relatedDrills": []
           },
           {
@@ -4529,6 +4563,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Overhead",
             "aliases": [],
             "example": "예: 오버헤드[Overhead]로 테이블 위 배치를 한눈에 보여 준다.",
+            "sketch": "             [C]\n              |\n              v\n      +-------------+\n      |  o       o  |\n      |     [  ]    |  <- 위에서 본 테이블과 사람들\n      |  o       o  |\n      +-------------+\n바로 위에서 수직으로 내려다본다 — 배치·관계가 한눈에",
             "relatedDrills": []
           },
           {
@@ -4543,6 +4578,7 @@ export const lexiconTracks: LexiconTrack[] = [
               "Static Lock-off"
             ],
             "example": "예: 대화 신은 스태틱[Static]으로 안정감을 유지한다.",
+            "sketch": "     [C] - - - - >    O\n     /|\\             /|\\\n    / | \\            / \\\n  ========================\n삼각대에 고정 — 카메라는 움직이지 않는다",
             "relatedDrills": []
           },
           {
@@ -4554,6 +4590,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Handheld",
             "aliases": [],
             "example": "예: 추격 신은 핸드헬드[Handheld]로 긴장감을 살린다.",
+            "sketch": "   ~ [C] ~ - - >       O\n  ~   o   ~            /|\\\n     /|\\               / \\\n     / \\\n  ========================\n~ = 손으로 든 흔들림이 화면에 그대로 남는다",
             "relatedDrills": []
           },
           {
@@ -4565,6 +4602,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Car Chasing",
             "aliases": [],
             "example": "예: 고속도로 추격은 카 체이싱[Car Chasing]으로 찍는다.",
+            "sketch": "      [C]\n   ____|___  >>         ____  >>\n  |  _   _ \\           |_  _\\\n  '-(o)-(o)-'          '(o)(o)'\n  ================================\n왼쪽: 카메라를 단 촬영 차량\n오른쪽: 쫓기는 차 — 같은 속도로 나란히 달린다",
             "relatedDrills": []
           },
           {
@@ -4576,6 +4614,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Lazy Susan",
             "aliases": [],
             "example": "예: 레이지 수잔[Lazy Susan]으로 인물 관계를 천천히 드러낸다.",
+            "sketch": "        .--->---.\n      /           \\\n     ^    O   O    v\n      \\    [C]    /\n        '---<---'\n회전판처럼 가운데를 축으로 빙 돈다\n배경이 흘러가며 인물 사이 관계가 바뀌어 보인다",
             "relatedDrills": []
           }
         ]

@@ -59,7 +59,11 @@ function validateParts(file, doc) {
     checkId(file, part.id);
     if (!part.title) fail(file, `part title 누락: ${part.id}`);
     if (!part.display || !part.typing) fail(file, `part display/typing 누락: ${part.id}`);
-    validatePreview(file, part.id, part.preview);
+    if (part.preview?.page) {
+      if (!doc.previewPage?.html?.trim()) fail(file, `preview.page인데 previewPage.html 없음: ${part.id}`);
+    } else {
+      validatePreview(file, part.id, part.preview);
+    }
   }
   stats.parts += doc.parts.length;
 }
@@ -74,6 +78,9 @@ function validateTerms(file, doc) {
     if (!term.title) fail(file, `term title 누락: ${term.id}`);
     if (!term.prompt) fail(file, `term prompt 누락: ${term.id}`);
     if (!term.answer) fail(file, `term answer 누락: ${term.id}`);
+    // 촬영 용어는 구도·무브라 그림 없이는 감이 오지 않는다
+    if (doc.topic === "camera" && !String(term.sketch ?? "").trim()) fail(file, `camera term sketch 누락: ${term.id}`);
+    if (/	/.test(String(term.sketch ?? ""))) fail(file, `sketch에 탭 금지 (정렬이 깨짐): ${term.id}`);
   }
   stats.terms += doc.terms.length;
 }
