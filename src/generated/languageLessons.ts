@@ -2183,91 +2183,6 @@ export const languageTracks: LanguageTrack[] = [
     ]
   },
   {
-    "id": "gradle",
-    "label": "Gradle",
-    "folderName": "gradle",
-    "lessons": [
-      {
-        "id": "language-gradle-p01",
-        "title": "빌드설정 Kotlin DSL",
-        "fileName": "P01.빌드설정-Kotlin-DSL.yaml",
-        "sourcePath": "assets/raw/syntax/gradle/P01.빌드설정-Kotlin-DSL.yaml",
-        "language": "java",
-        "parts": [
-          {
-            "id": "language-gradle-p01-part-1",
-            "title": "플러그인[plugins]",
-            "content": "plugins {\n    java\n    id(\"org.springframework.boot\") version \"3.5.0\"\n    id(\"io.spring.dependency-management\") version \"1.1.7\"\n}",
-            "displayContent": "// 플러그인[plugins]\nplugins { // 빌드에 기능(태스크)을 추가하는 블록\n    java // Java 컴파일·테스트 태스크 추가\n    id(\"org.springframework.boot\") version \"3.5.0\" // bootRun, bootJar 태스크 추가\n    id(\"io.spring.dependency-management\") version \"1.1.7\" // 스프링 라이브러리 버전을 맞춰 줌. 버전 번호는 예시\n}"
-          },
-          {
-            "id": "language-gradle-p01-part-2",
-            "title": "자바 버전[toolchain]",
-            "content": "java {\n    toolchain {\n        languageVersion = JavaLanguageVersion.of(21)\n    }\n}",
-            "displayContent": "// 자바 버전[toolchain]\njava { // Java 플러그인 설정\n    toolchain { // 설치된 JDK와 무관하게 빌드에 쓸 버전을 고정\n        languageVersion = JavaLanguageVersion.of(21) // Java 21로 컴파일·실행\n    }\n}"
-          },
-          {
-            "id": "language-gradle-p01-part-3",
-            "title": "저장소[repositories]",
-            "content": "group = \"com.example\"\nversion = \"0.0.1\"\n\nrepositories {\n    mavenCentral()\n}",
-            "displayContent": "// 저장소[repositories]\ngroup = \"com.example\" // 결과물의 조직 이름\nversion = \"0.0.1\" // 결과물 버전 → jar 이름에 붙음\n\nrepositories { // 의존성을 찾을 저장소 목록\n    mavenCentral() // 라이브러리를 내려받을 곳\n}"
-          },
-          {
-            "id": "language-gradle-p01-part-4",
-            "title": "의존성[dependencies]",
-            "content": "dependencies {\n    implementation(\"org.springframework.boot:spring-boot-starter-web\")\n    implementation(\"org.springframework.boot:spring-boot-starter-data-jpa\")\n    runtimeOnly(\"org.postgresql:postgresql\")\n    testImplementation(\"org.springframework.boot:spring-boot-starter-test\")\n}",
-            "displayContent": "// 의존성[dependencies]\ndependencies { // 필요한 라이브러리 목록\n    implementation(\"org.springframework.boot:spring-boot-starter-web\") // 컴파일과 실행에 필요. 사용하는 쪽에 노출되지 않음\n    implementation(\"org.springframework.boot:spring-boot-starter-data-jpa\") // JPA + Hibernate 묶음, 버전은 플러그인이 맞춤\n    runtimeOnly(\"org.postgresql:postgresql\") // 실행 때만 필요. JDBC 드라이버가 대표적\n    testImplementation(\"org.springframework.boot:spring-boot-starter-test\") // 테스트에서만 사용\n}"
-          },
-          {
-            "id": "language-gradle-p01-part-5",
-            "title": "테스트 설정[useJUnitPlatform]",
-            "content": "tasks.test {\n    useJUnitPlatform()\n}",
-            "displayContent": "// 테스트 설정[useJUnitPlatform]\ntasks.test { // test 태스크 설정\n    useJUnitPlatform() // JUnit 5 테스트를 실행하려면 필요\n}"
-          },
-          {
-            "id": "language-gradle-p01-part-6",
-            "title": "프로젝트 구성[settings.gradle.kts]",
-            "content": "rootProject.name = \"api\"\ninclude(\"user-service\", \"gateway\")",
-            "displayContent": "// 프로젝트 구성[settings.gradle.kts]\nrootProject.name = \"api\" // 최상위 프로젝트 이름\ninclude(\"user-service\", \"gateway\") // 멀티 모듈 프로젝트의 하위 모듈 등록"
-          }
-        ]
-      },
-      {
-        "id": "language-gradle-p02",
-        "title": "명령어",
-        "fileName": "P02.명령어.yaml",
-        "sourcePath": "assets/raw/syntax/gradle/P02.명령어.yaml",
-        "language": "shell",
-        "parts": [
-          {
-            "id": "language-gradle-p02-part-1",
-            "title": "빌드[build]",
-            "content": "./gradlew build\n./gradlew clean build\n./gradlew build -x test",
-            "displayContent": "# 빌드[build]\n./gradlew build # gradlew는 프로젝트에 고정된 버전의 Gradle로 실행. 모두 같은 버전으로 빌드\n./gradlew clean build # 이전 결과를 지우고 처음부터\n./gradlew build -x test # 테스트 제외. 임시로만 사용"
-          },
-          {
-            "id": "language-gradle-p02-part-2",
-            "title": "실행[bootRun]",
-            "content": "./gradlew bootRun\n./gradlew bootRun --args='--spring.profiles.active=local'\n./gradlew bootJar",
-            "displayContent": "# 실행[bootRun]\n./gradlew bootRun # Gradle 설치 없이 래퍼로 앱 실행\n./gradlew bootRun --args='--spring.profiles.active=local' # 앱에 인자 전달. 프로필 지정에 자주 사용\n./gradlew bootJar # 실행 가능한 jar 생성. build/libs 아래"
-          },
-          {
-            "id": "language-gradle-p02-part-3",
-            "title": "테스트[test]",
-            "content": "./gradlew test\n./gradlew test --tests \"*UserServiceTest\"",
-            "displayContent": "# 테스트[test]\n./gradlew test # 전체 테스트 실행\n./gradlew test --tests \"*UserServiceTest\" # 일부 테스트만 실행. 결과 보고서는 build/reports/tests"
-          },
-          {
-            "id": "language-gradle-p02-part-4",
-            "title": "의존성 확인[dependencies]",
-            "content": "./gradlew dependencies --configuration runtimeClasspath\n./gradlew tasks",
-            "displayContent": "# 의존성 확인[dependencies]\n./gradlew dependencies --configuration runtimeClasspath # 라이브러리 버전 충돌을 트리로 확인\n./gradlew tasks # 실행할 수 있는 태스크 목록"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "html",
     "label": "HTML",
     "folderName": "html",
@@ -2338,6 +2253,773 @@ export const languageTracks: LanguageTrack[] = [
             "title": "데이터·접근성 속성[data / aria]",
             "content": "<button data-id=\"42\" aria-label=\"닫기\" aria-expanded=\"false\">X</button>",
             "displayContent": "<!-- 데이터·접근성 속성[data / aria] -->\n<button data-id=\"42\" aria-label=\"닫기\" aria-expanded=\"false\">X</button> <!-- data-* 자유 데이터(JS의 dataset.id). aria-* 보조 기술용 정보 -->"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "http",
+    "label": "HTTP",
+    "folderName": "http",
+    "lessons": [
+      {
+        "id": "language-http-p01",
+        "title": "요청 응답 기본",
+        "fileName": "P01.요청-응답-기본.yaml",
+        "sourcePath": "assets/raw/syntax/http/P01.요청-응답-기본.yaml",
+        "language": "http",
+        "parts": [
+          {
+            "id": "language-http-p01-part-1",
+            "title": "Host[어느 사이트]",
+            "content": "GET /products HTTP/1.1\nHost: api.shop.test",
+            "displayContent": "# Host[어느 사이트] — 시작줄만으로는 어느 사이트인지 모른다\nGET /products HTTP/1.1               # 시작줄: 메서드 · 경로 · 버전\nHost: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다",
+            "exchange": {
+              "server": "api.shop.test 의 GET /products — 상품 목록\n한 서버(IP)에 여러 사이트가 같이 산다 → Host 헤더로 구분",
+              "responses": [
+                {
+                  "when": [
+                    "Host"
+                  ],
+                  "status": "200 OK",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "[{\"id\":1,\"name\":\"keyboard\"},{\"id\":2,\"name\":\"mouse\"}]"
+                },
+                {
+                  "when": [],
+                  "status": "400 Bad Request",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "text/plain"
+                    ]
+                  ],
+                  "body": "Host header required"
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-http-p01-part-2",
+            "title": "Accept[받고 싶은 형식]",
+            "content": "GET /products/1 HTTP/1.1\nHost: api.shop.test\nAccept: application/json",
+            "displayContent": "# Accept[받고 싶은 형식] — 같은 주소라도 묻는 형식에 따라 본문이 바뀐다\nGET /products/1 HTTP/1.1             # 상품 1번\nHost: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다\nAccept: application/json             # JSON으로 주세요 (없으면 화면용 HTML)",
+            "exchange": {
+              "server": "GET /products/1 — 상품 1번\nAccept: application/json → JSON, 그 밖에는 화면용 HTML",
+              "responses": [
+                {
+                  "when": [
+                    "Accept"
+                  ],
+                  "status": "200 OK",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "{\"id\":1,\"name\":\"keyboard\",\"price\":39000}"
+                },
+                {
+                  "when": [],
+                  "status": "200 OK",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "text/html; charset=utf-8"
+                    ]
+                  ],
+                  "body": "<h1>keyboard</h1><p>39,000원</p>"
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-http-p01-part-3",
+            "title": "Content-Type[보내는 형식]",
+            "content": "POST /orders HTTP/1.1\nHost: api.shop.test\nContent-Type: application/json\n\n{\"productId\":1,\"qty\":2}",
+            "displayContent": "# Content-Type[보내는 형식] — 본문을 보낼 때는 무슨 형식인지 알려야 서버가 읽는다\nPOST /orders HTTP/1.1                # 주문 만들기\nHost: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다\nContent-Type: application/json       # 본문은 JSON\n\n{\"productId\":1,\"qty\":2}              # 본문: 상품 1번 2개",
+            "exchange": {
+              "server": "POST /orders — 주문 생성\nJSON 본문만 받는다 · 만들면 201 + 새 주소(Location)",
+              "responses": [
+                {
+                  "when": [
+                    "Content-Type",
+                    "body"
+                  ],
+                  "status": "201 Created",
+                  "headers": [
+                    [
+                      "Location",
+                      "/orders/1024"
+                    ],
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "{\"id\":1024,\"status\":\"CREATED\"}"
+                },
+                {
+                  "when": [
+                    "Content-Type"
+                  ],
+                  "status": "400 Bad Request",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "{\"error\":\"empty body\"}"
+                },
+                {
+                  "when": [],
+                  "status": "415 Unsupported Media Type",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "{\"error\":\"Content-Type required\"}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-http-p01-part-4",
+            "title": "Authorization[누구인지 증명]",
+            "content": "GET /me/orders HTTP/1.1\nHost: api.shop.test\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9.user42",
+            "displayContent": "# Authorization[누구인지 증명] — 토큰이 없으면 401, 실으면 내 데이터\nGET /me/orders HTTP/1.1              # 내 주문 목록\nHost: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9.user42   # 로그인 토큰 (user42)",
+            "exchange": {
+              "server": "GET /me/orders — 로그인한 사용자만\n토큰은 Authorization: Bearer <토큰>",
+              "responses": [
+                {
+                  "when": [
+                    "Authorization"
+                  ],
+                  "status": "200 OK",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "[{\"id\":1024,\"status\":\"SHIPPED\"}]"
+                },
+                {
+                  "when": [],
+                  "status": "401 Unauthorized",
+                  "headers": [
+                    [
+                      "WWW-Authenticate",
+                      "Bearer"
+                    ],
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "{\"error\":\"login required\"}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-http-p01-part-5",
+            "title": "401과 403[인증 vs 권한]",
+            "content": "DELETE /products/1 HTTP/1.1\nHost: api.shop.test\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9.user42",
+            "displayContent": "# 401과 403[인증 vs 권한] — 누구인지는 알지만 그 일을 할 권한이 없다\nDELETE /products/1 HTTP/1.1          # 상품 삭제\nHost: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9.user42   # 로그인 토큰 (user42)",
+            "exchange": {
+              "server": "DELETE /products/{id} — 관리자(admin)만\nuser42는 일반 회원",
+              "responses": [
+                {
+                  "when": [
+                    "Authorization"
+                  ],
+                  "status": "403 Forbidden",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "{\"error\":\"admin only\"}"
+                },
+                {
+                  "when": [],
+                  "status": "401 Unauthorized",
+                  "headers": [
+                    [
+                      "WWW-Authenticate",
+                      "Bearer"
+                    ],
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "{\"error\":\"login required\"}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-http-p01-part-6",
+            "title": "Accept-Language[언어]",
+            "content": "GET /products/1 HTTP/1.1\nHost: api.shop.test\nAccept-Language: ko",
+            "displayContent": "# Accept-Language[언어] — 같은 자원을 사용자 언어로\nGET /products/1 HTTP/1.1             # 상품 1번\nHost: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다\nAccept-Language: ko                  # 한국어로 주세요",
+            "exchange": {
+              "server": "GET /products/1 — 상품 이름을 언어별로 가지고 있다 (en · ko)\n없으면 영어",
+              "responses": [
+                {
+                  "when": [
+                    "Accept-Language"
+                  ],
+                  "status": "200 OK",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ],
+                    [
+                      "Content-Language",
+                      "ko"
+                    ]
+                  ],
+                  "body": "{\"id\":1,\"name\":\"키보드\"}"
+                },
+                {
+                  "when": [],
+                  "status": "200 OK",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ],
+                    [
+                      "Content-Language",
+                      "en"
+                    ]
+                  ],
+                  "body": "{\"id\":1,\"name\":\"keyboard\"}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-http-p01-part-7",
+            "title": "429와 Retry-After[너무 잦은 요청]",
+            "content": "GET /search?q=keyboard HTTP/1.1\nHost: api.shop.test\nX-Api-Key: k_live_42",
+            "displayContent": "# 429와 Retry-After[너무 잦은 요청] — 키로 나를 알리면 남은 횟수와 기다릴 시간이 온다\nGET /search?q=keyboard HTTP/1.1      # 검색\nHost: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다\nX-Api-Key: k_live_42                 # 내 API 키 (호출 횟수를 이 키로 센다)",
+            "exchange": {
+              "server": "GET /search — API 키마다 1분에 60번\nk_live_42 는 이번 1분에 이미 60번 썼다",
+              "responses": [
+                {
+                  "when": [
+                    "X-Api-Key"
+                  ],
+                  "status": "429 Too Many Requests",
+                  "headers": [
+                    [
+                      "Retry-After",
+                      "30"
+                    ],
+                    [
+                      "X-RateLimit-Limit",
+                      "60"
+                    ],
+                    [
+                      "X-RateLimit-Remaining",
+                      "0"
+                    ]
+                  ],
+                  "body": "{\"error\":\"rate limit\"}"
+                },
+                {
+                  "when": [],
+                  "status": "401 Unauthorized",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "{\"error\":\"api key required\"}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-http-p01-part-8",
+            "title": "X-Request-Id[요청 추적]",
+            "content": "GET /me/orders HTTP/1.1\nHost: api.shop.test\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9.user42\nX-Request-Id: req-7f3a",
+            "displayContent": "# X-Request-Id[요청 추적] — 내가 붙인 id가 응답과 서버 로그에 그대로 남는다\nGET /me/orders HTTP/1.1              # 내 주문 목록\nHost: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9.user42   # 로그인 토큰 (user42)\nX-Request-Id: req-7f3a               # 이 요청의 추적 id",
+            "exchange": {
+              "server": "GET /me/orders — 로그인한 사용자만\n요청 id가 오면 그대로 쓰고, 없으면 서버가 만든다 (로그 검색용)",
+              "responses": [
+                {
+                  "when": [
+                    "Authorization",
+                    "X-Request-Id"
+                  ],
+                  "status": "200 OK",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ],
+                    [
+                      "X-Request-Id",
+                      "req-7f3a"
+                    ]
+                  ],
+                  "body": "[{\"id\":1024,\"status\":\"SHIPPED\"}]"
+                },
+                {
+                  "when": [
+                    "Authorization"
+                  ],
+                  "status": "200 OK",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ],
+                    [
+                      "X-Request-Id",
+                      "srv-91c2"
+                    ]
+                  ],
+                  "body": "[{\"id\":1024,\"status\":\"SHIPPED\"}]"
+                },
+                {
+                  "when": [],
+                  "status": "401 Unauthorized",
+                  "headers": [
+                    [
+                      "WWW-Authenticate",
+                      "Bearer"
+                    ],
+                    [
+                      "X-Request-Id",
+                      "srv-91c2"
+                    ]
+                  ],
+                  "body": "{\"error\":\"login required\"}"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "language-http-p02",
+        "title": "캐시 쿠키 CORS",
+        "fileName": "P02.캐시-쿠키-CORS.yaml",
+        "sourcePath": "assets/raw/syntax/http/P02.캐시-쿠키-CORS.yaml",
+        "language": "http",
+        "parts": [
+          {
+            "id": "language-http-p02-part-1",
+            "title": "If-None-Match[내 버전과 같나]",
+            "content": "GET /products HTTP/1.1\nHost: api.shop.test\nIf-None-Match: \"v7\"",
+            "displayContent": "# If-None-Match[내 버전과 같나] — 가진 버전과 같으면 본문 없이 304\nGET /products HTTP/1.1               # 상품 목록\nHost: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다\nIf-None-Match: \"v7\"                  # 내가 가진 사본의 버전 (지난 응답의 ETag)",
+            "exchange": {
+              "server": "GET /products — 지금 데이터 버전 ETag \"v7\"\n같은 버전을 가졌다면 다시 보낼 필요가 없다",
+              "responses": [
+                {
+                  "when": [
+                    "If-None-Match"
+                  ],
+                  "status": "304 Not Modified",
+                  "headers": [
+                    [
+                      "ETag",
+                      "\"v7\""
+                    ],
+                    [
+                      "Cache-Control",
+                      "no-cache"
+                    ]
+                  ]
+                },
+                {
+                  "when": [],
+                  "status": "200 OK",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ],
+                    [
+                      "ETag",
+                      "\"v7\""
+                    ],
+                    [
+                      "Cache-Control",
+                      "no-cache"
+                    ]
+                  ],
+                  "body": "[{\"id\":1,\"name\":\"keyboard\"},{\"id\":2,\"name\":\"mouse\"}]"
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-http-p02-part-2",
+            "title": "Cache-Control[캐시 건너뛰기]",
+            "content": "GET /products HTTP/1.1\nHost: api.shop.test\nCache-Control: no-cache",
+            "displayContent": "# Cache-Control[캐시 건너뛰기] — 중간 캐시(CDN)의 사본 대신 원본 서버까지\nGET /products HTTP/1.1               # 상품 목록\nHost: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다\nCache-Control: no-cache              # 사본을 쓰기 전에 원본에 확인",
+            "exchange": {
+              "server": "CDN → API 서버\nCDN이 2분 전 사본을 가지고 있다 (Age: 120)",
+              "responses": [
+                {
+                  "when": [
+                    "Cache-Control"
+                  ],
+                  "status": "200 OK",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ],
+                    [
+                      "X-Cache",
+                      "MISS"
+                    ],
+                    [
+                      "Age",
+                      "0"
+                    ]
+                  ],
+                  "body": "[{\"id\":1,\"name\":\"keyboard\"},{\"id\":2,\"name\":\"mouse\"}]"
+                },
+                {
+                  "when": [],
+                  "status": "200 OK",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ],
+                    [
+                      "X-Cache",
+                      "HIT"
+                    ],
+                    [
+                      "Age",
+                      "120"
+                    ]
+                  ],
+                  "body": "[{\"id\":1,\"name\":\"keyboard\"},{\"id\":2,\"name\":\"mouse\"}]"
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-http-p02-part-3",
+            "title": "Set-Cookie[서버가 맡기는 값]",
+            "content": "POST /login HTTP/1.1\nHost: api.shop.test\nContent-Type: application/json\n\n{\"id\":\"user42\",\"pw\":\"secret\"}",
+            "displayContent": "# Set-Cookie[서버가 맡기는 값] — 로그인하면 세션 id를 쿠키로 맡긴다\nPOST /login HTTP/1.1                 # 로그인\nHost: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다\nContent-Type: application/json       # 본문은 JSON\n\n{\"id\":\"user42\",\"pw\":\"secret\"}        # 본문: 아이디 · 비밀번호",
+            "exchange": {
+              "server": "POST /login — 맞으면 세션을 만들고 쿠키로 돌려준다\nHttpOnly: JS가 못 읽음 · Secure: HTTPS만 · SameSite: 다른 사이트 요청엔 안 실림",
+              "responses": [
+                {
+                  "when": [
+                    "Content-Type",
+                    "body"
+                  ],
+                  "status": "200 OK",
+                  "headers": [
+                    [
+                      "Set-Cookie",
+                      "sid=a91f; HttpOnly; Secure; SameSite=Lax; Path=/"
+                    ],
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "{\"id\":\"user42\"}"
+                },
+                {
+                  "when": [
+                    "Content-Type"
+                  ],
+                  "status": "400 Bad Request",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "{\"error\":\"empty body\"}"
+                },
+                {
+                  "when": [],
+                  "status": "415 Unsupported Media Type",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "{\"error\":\"Content-Type required\"}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-http-p02-part-4",
+            "title": "Cookie[맡긴 값 돌려주기]",
+            "content": "GET /me HTTP/1.1\nHost: api.shop.test\nCookie: sid=a91f",
+            "displayContent": "# Cookie[맡긴 값 돌려주기] — 브라우저가 다음 요청마다 쿠키를 실어 보낸다\nGET /me HTTP/1.1                     # 내 정보\nHost: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다\nCookie: sid=a91f                     # 로그인 때 받은 세션 id",
+            "exchange": {
+              "server": "GET /me — 세션 sid=a91f 는 user42\n쿠키가 없으면 누구인지 모른다",
+              "responses": [
+                {
+                  "when": [
+                    "Cookie"
+                  ],
+                  "status": "200 OK",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "{\"id\":\"user42\",\"grade\":\"member\"}"
+                },
+                {
+                  "when": [],
+                  "status": "401 Unauthorized",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "{\"error\":\"login required\"}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-http-p02-part-5",
+            "title": "Origin[어느 화면에서]",
+            "content": "GET /products HTTP/1.1\nHost: api.shop.test\nOrigin: https://shop.test",
+            "displayContent": "# Origin[어느 화면에서] — 다른 출처의 화면이 부르면 허용 여부를 응답에 적어 준다\nGET /products HTTP/1.1               # 상품 목록\nHost: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다\nOrigin: https://shop.test            # 이 요청을 보낸 화면의 출처",
+            "exchange": {
+              "server": "api.shop.test — 허용 출처: https://shop.test\n브라우저는 Access-Control-Allow-Origin 이 없으면 응답을 JS에 넘기지 않는다 (CORS)",
+              "responses": [
+                {
+                  "when": [
+                    "Origin"
+                  ],
+                  "status": "200 OK",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ],
+                    [
+                      "Access-Control-Allow-Origin",
+                      "https://shop.test"
+                    ],
+                    [
+                      "Vary",
+                      "Origin"
+                    ]
+                  ],
+                  "body": "[{\"id\":1,\"name\":\"keyboard\"},{\"id\":2,\"name\":\"mouse\"}]"
+                },
+                {
+                  "when": [],
+                  "status": "200 OK",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "[{\"id\":1,\"name\":\"keyboard\"},{\"id\":2,\"name\":\"mouse\"}]"
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-http-p02-part-6",
+            "title": "OPTIONS[사전 요청]",
+            "content": "OPTIONS /orders HTTP/1.1\nHost: api.shop.test\nOrigin: https://shop.test\nAccess-Control-Request-Method: POST\nAccess-Control-Request-Headers: content-type, authorization",
+            "displayContent": "# OPTIONS[사전 요청] — 본 요청 전에 이 메서드·헤더를 써도 되는지 묻는다 (preflight)\nOPTIONS /orders HTTP/1.1             # 묻기만 한다\nHost: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다\nOrigin: https://shop.test            # 보낸 화면의 출처\nAccess-Control-Request-Method: POST  # 이 메서드로 보내도 되나\nAccess-Control-Request-Headers: content-type, authorization   # 이 헤더를 실어도 되나",
+            "exchange": {
+              "server": "api.shop.test — 허용 출처 https://shop.test\n허용 메서드 GET, POST · 허용 헤더 content-type, authorization",
+              "responses": [
+                {
+                  "when": [
+                    "Origin",
+                    "Access-Control-Request-Method",
+                    "Access-Control-Request-Headers"
+                  ],
+                  "status": "204 No Content",
+                  "headers": [
+                    [
+                      "Access-Control-Allow-Origin",
+                      "https://shop.test"
+                    ],
+                    [
+                      "Access-Control-Allow-Methods",
+                      "GET, POST"
+                    ],
+                    [
+                      "Access-Control-Allow-Headers",
+                      "content-type, authorization"
+                    ],
+                    [
+                      "Access-Control-Max-Age",
+                      "600"
+                    ]
+                  ]
+                },
+                {
+                  "when": [
+                    "Origin",
+                    "Access-Control-Request-Method"
+                  ],
+                  "status": "204 No Content",
+                  "headers": [
+                    [
+                      "Access-Control-Allow-Origin",
+                      "https://shop.test"
+                    ],
+                    [
+                      "Access-Control-Allow-Methods",
+                      "GET, POST"
+                    ]
+                  ]
+                },
+                {
+                  "when": [],
+                  "status": "204 No Content",
+                  "headers": [
+                    [
+                      "Allow",
+                      "GET, POST, OPTIONS"
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-http-p02-part-7",
+            "title": "Range[일부만]",
+            "content": "GET /uploads/sample.mp3 HTTP/1.1\nHost: api.shop.test\nRange: bytes=0-1023",
+            "displayContent": "# Range[일부만] — 큰 파일은 필요한 부분만 받는다 (음악·영상 재생, 이어받기)\nGET /uploads/sample.mp3 HTTP/1.1     # 4.8MB 음악 파일\nHost: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다\nRange: bytes=0-1023                  # 앞 1KB만",
+            "exchange": {
+              "server": "GET /uploads/sample.mp3 — 4,812,800 바이트\n범위 요청을 받는다 (Accept-Ranges: bytes)",
+              "responses": [
+                {
+                  "when": [
+                    "Range"
+                  ],
+                  "status": "206 Partial Content",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "audio/mpeg"
+                    ],
+                    [
+                      "Content-Range",
+                      "bytes 0-1023/4812800"
+                    ],
+                    [
+                      "Content-Length",
+                      "1024"
+                    ],
+                    [
+                      "Accept-Ranges",
+                      "bytes"
+                    ]
+                  ]
+                },
+                {
+                  "when": [],
+                  "status": "200 OK",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "audio/mpeg"
+                    ],
+                    [
+                      "Content-Length",
+                      "4812800"
+                    ],
+                    [
+                      "Accept-Ranges",
+                      "bytes"
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-http-p02-part-8",
+            "title": "Accept-Encoding[압축]",
+            "content": "GET /products HTTP/1.1\nHost: api.shop.test\nAccept-Encoding: gzip",
+            "displayContent": "# Accept-Encoding[압축] — 풀 수 있는 압축을 알리면 작게 보내 준다\nGET /products HTTP/1.1               # 상품 목록\nHost: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다\nAccept-Encoding: gzip                # gzip 압축을 풀 수 있다",
+            "exchange": {
+              "server": "GET /products — 원본 5,320 바이트\ngzip으로 줄이면 812 바이트",
+              "responses": [
+                {
+                  "when": [
+                    "Accept-Encoding"
+                  ],
+                  "status": "200 OK",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ],
+                    [
+                      "Content-Encoding",
+                      "gzip"
+                    ],
+                    [
+                      "Content-Length",
+                      "812"
+                    ],
+                    [
+                      "Vary",
+                      "Accept-Encoding"
+                    ]
+                  ]
+                },
+                {
+                  "when": [],
+                  "status": "200 OK",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ],
+                    [
+                      "Content-Length",
+                      "5320"
+                    ]
+                  ]
+                }
+              ]
+            }
           }
         ]
       }
@@ -2564,6 +3246,378 @@ export const languageTracks: LanguageTrack[] = [
             "title": "날짜[LocalDate]",
             "content": "LocalDate today = LocalDate.now();\nLocalDate nextWeek = today.plusDays(7);\nLocalDate parsed = LocalDate.parse(\"2026-01-31\");",
             "displayContent": "// 날짜[LocalDate]\nLocalDate today = LocalDate.now(); // 오늘 날짜 (시간 없음)\nLocalDate nextWeek = today.plusDays(7); // 불변 객체라 새 날짜를 반환\nLocalDate parsed = LocalDate.parse(\"2026-01-31\"); // yyyy-MM-dd 문자열 → 날짜"
+          }
+        ]
+      },
+      {
+        "id": "language-spring-boot-p01",
+        "title": "요청 응답",
+        "fileName": "P01.요청-응답.yaml",
+        "sourcePath": "assets/raw/syntax/spring-boot/P01.요청-응답.yaml",
+        "language": "java",
+        "section": "Spring Boot",
+        "parts": [
+          {
+            "id": "language-spring-boot-p01-part-1",
+            "title": "앱 시작점[@SpringBootApplication]",
+            "content": "@SpringBootApplication\npublic class ApiApplication {\n    public static void main(String[] args) {\n        SpringApplication.run(ApiApplication.class, args);\n    }\n}",
+            "displayContent": "// 앱 시작점[@SpringBootApplication]\n@SpringBootApplication // 자동 설정과 컴포넌트 스캔을 켠다. 이 클래스의 패키지 아래를 스캔\npublic class ApiApplication { // 최상위 패키지에 두는 진입 클래스\n    public static void main(String[] args) { // 일반 Java처럼 main에서 시작\n        SpringApplication.run(ApiApplication.class, args); // 내장 서버를 띄우고 앱을 시작\n    }\n}"
+          },
+          {
+            "id": "language-spring-boot-p01-part-2",
+            "title": "컨트롤러[@RestController]",
+            "content": "@RestController\n@RequestMapping(\"/api/users\")\npublic class UserController {\n}",
+            "displayContent": "// 컨트롤러[@RestController]\n@RestController // 반환값을 뷰가 아니라 응답 본문(JSON)으로 보냄\n@RequestMapping(\"/api/users\") // 이 클래스 전체의 공통 경로\npublic class UserController { // /api/users 요청을 받는 클래스\n}"
+          },
+          {
+            "id": "language-spring-boot-p01-part-3",
+            "title": "경로 변수[@PathVariable]",
+            "content": "@GetMapping(\"/{id}\")\npublic UserResponse getUser(@PathVariable Long id) {\n    return userService.getUser(id);\n}",
+            "displayContent": "// 경로 변수[@PathVariable]\n@GetMapping(\"/{id}\") // GET /api/users/1 처리\npublic UserResponse getUser(@PathVariable Long id) { // URL의 {id} 값을 받음. 특정 자원 하나를 가리킬 때\n    return userService.getUser(id); // 실제 일은 서비스에 맡김\n}"
+          },
+          {
+            "id": "language-spring-boot-p01-part-4",
+            "title": "쿼리 파라미터[@RequestParam]",
+            "content": "@GetMapping\npublic List<UserResponse> search(\n        @RequestParam(defaultValue = \"\") String keyword) {\n    return userService.search(keyword);\n}",
+            "displayContent": "// 쿼리 파라미터[@RequestParam]\n@GetMapping // GET /api/users 처리\npublic List<UserResponse> search( // 목록을 JSON 배열로 반환\n        @RequestParam(defaultValue = \"\") String keyword) { // ?keyword=kim 값을 받음. 필터·정렬처럼 선택 조건에\n    return userService.search(keyword); // 검색어 전달\n}"
+          },
+          {
+            "id": "language-spring-boot-p01-part-5",
+            "title": "요청 본문[@RequestBody]",
+            "content": "@PostMapping\npublic UserResponse create(@RequestBody CreateUserRequest request) {\n    return userService.create(request);\n}",
+            "displayContent": "// 요청 본문[@RequestBody]\n@PostMapping // POST /api/users 처리\npublic UserResponse create(@RequestBody CreateUserRequest request) { // JSON 본문을 객체로 변환\n    return userService.create(request); // 생성 결과를 200으로 반환\n}"
+          },
+          {
+            "id": "language-spring-boot-p01-part-6",
+            "title": "응답 제어[ResponseEntity]",
+            "content": "@PostMapping\npublic ResponseEntity<UserResponse> create(@RequestBody CreateUserRequest request) {\n    UserResponse user = userService.create(request);\n    URI location = URI.create(\"/api/users/\" + user.id());\n    return ResponseEntity.created(location).body(user);\n}",
+            "displayContent": "// 응답 제어[ResponseEntity]\n@PostMapping // POST 생성\npublic ResponseEntity<UserResponse> create(@RequestBody CreateUserRequest request) { // 상태 코드와 헤더를 직접 정할 때\n    UserResponse user = userService.create(request); // 먼저 생성\n    URI location = URI.create(\"/api/users/\" + user.id()); // 새 자원 주소 → /api/users/1\n    return ResponseEntity.created(location).body(user); // 상태 코드 201 Created와 Location 헤더\n}"
+          },
+          {
+            "id": "language-spring-boot-p01-part-7",
+            "title": "삭제 응답[204 No Content]",
+            "content": "@DeleteMapping(\"/{id}\")\npublic ResponseEntity<Void> delete(@PathVariable Long id) {\n    userService.delete(id);\n    return ResponseEntity.noContent().build();\n}",
+            "displayContent": "// 삭제 응답[204 No Content]\n@DeleteMapping(\"/{id}\") // DELETE /api/users/1 처리\npublic ResponseEntity<Void> delete(@PathVariable Long id) { // Void = 본문 없음\n    userService.delete(id); // 삭제 실행\n    return ResponseEntity.noContent().build(); // 성공했지만 돌려줄 본문이 없을 때\n}"
+          },
+          {
+            "id": "language-spring-boot-p01-part-8",
+            "title": "DTO[record]",
+            "content": "public record CreateUserRequest(String name, String email) {}\n\npublic record UserResponse(Long id, String name) {\n    public static UserResponse from(User user) {\n        return new UserResponse(user.getId(), user.getName());\n    }\n}",
+            "displayContent": "// DTO[record]\npublic record CreateUserRequest(String name, String email) {} // 요청·응답 전용 불변 객체. Java 16 이상\n\npublic record UserResponse(Long id, String name) { // 응답에 내보낼 필드만\n    public static UserResponse from(User user) { // 엔티티를 그대로 내보내지 않고 필요한 필드만 옮김\n        return new UserResponse(user.getId(), user.getName()); // 엔티티 → DTO 복사\n    }\n}"
+          }
+        ]
+      },
+      {
+        "id": "language-spring-boot-p02",
+        "title": "계층 트랜잭션",
+        "fileName": "P02.계층-트랜잭션.yaml",
+        "sourcePath": "assets/raw/syntax/spring-boot/P02.계층-트랜잭션.yaml",
+        "language": "java",
+        "section": "Spring Boot",
+        "parts": [
+          {
+            "id": "language-spring-boot-p02-part-1",
+            "title": "생성자 주입[constructor injection]",
+            "content": "@Service\npublic class UserService {\n    private final UserRepository userRepository;\n\n    public UserService(UserRepository userRepository) {\n        this.userRepository = userRepository;\n    }\n}",
+            "displayContent": "// 생성자 주입[constructor injection]\n@Service // 업무 로직 계층. 스프링이 빈으로 등록\npublic class UserService { // 컨트롤러가 이 클래스를 주입받음\n    private final UserRepository userRepository; // final이면 주입 누락을 컴파일 때 잡음\n\n    public UserService(UserRepository userRepository) { // 생성자가 하나면 @Autowired 생략 가능\n        this.userRepository = userRepository; // 스프링이 만든 리포지토리를 보관\n    }\n}"
+          },
+          {
+            "id": "language-spring-boot-p02-part-2",
+            "title": "쓰기 트랜잭션[@Transactional]",
+            "content": "@Transactional\npublic UserResponse create(CreateUserRequest request) {\n    User user = userRepository.save(new User(request.name(), request.email()));\n    return UserResponse.from(user);\n}",
+            "displayContent": "// 쓰기 트랜잭션[@Transactional]\n@Transactional // 메서드 전체를 한 트랜잭션으로. RuntimeException이면 롤백\npublic UserResponse create(CreateUserRequest request) { // 요청 DTO를 받아 응답 DTO 반환\n    User user = userRepository.save(new User(request.name(), request.email())); // 엔티티 생성 → 저장 → id가 채워진 객체\n    return UserResponse.from(user); // 엔티티를 DTO로 변환\n}"
+          },
+          {
+            "id": "language-spring-boot-p02-part-3",
+            "title": "읽기 트랜잭션[readOnly]",
+            "content": "@Transactional(readOnly = true)\npublic UserResponse getUser(Long id) {\n    User user = userRepository.findById(id)\n            .orElseThrow(() -> new UserNotFoundException(id));\n    return UserResponse.from(user);\n}",
+            "displayContent": "// 읽기 트랜잭션[readOnly]\n@Transactional(readOnly = true) // 조회 전용 표시. 변경 감지를 줄여 부담을 낮춤\npublic UserResponse getUser(Long id) { // 한 명 조회\n    User user = userRepository.findById(id) // Optional<User> 반환\n            .orElseThrow(() -> new UserNotFoundException(id)); // 없으면 예외. null을 넘기지 않음\n    return UserResponse.from(user); // DTO로 변환\n}"
+          },
+          {
+            "id": "language-spring-boot-p02-part-4",
+            "title": "입력 검증[@Valid]",
+            "content": "public record CreateUserRequest(\n        @NotBlank String name,\n        @Email String email,\n        @Min(0) int age) {}\n\n@PostMapping\npublic UserResponse create(@Valid @RequestBody CreateUserRequest request) {\n    return userService.create(request);\n}",
+            "displayContent": "// 입력 검증[@Valid]\npublic record CreateUserRequest( // 필드마다 검증 어노테이션\n        @NotBlank String name, // 빈 문자열, 공백만 있는 값, null을 거부\n        @Email String email, // 이메일 형식만\n        @Min(0) int age) {} // 0 이상\n\n@PostMapping // POST 생성\npublic UserResponse create(@Valid @RequestBody CreateUserRequest request) { // 이게 있어야 검증이 실행됨. 실패하면 400 계열 응답. spring-boot-starter-validation 필요\n    return userService.create(request); // 검증을 통과한 값만 도달\n}"
+          },
+          {
+            "id": "language-spring-boot-p02-part-5",
+            "title": "전역 예외 처리[@RestControllerAdvice]",
+            "content": "@RestControllerAdvice\npublic class ApiExceptionHandler {\n    @ExceptionHandler(UserNotFoundException.class)\n    public ResponseEntity<ErrorResponse> handleNotFound(UserNotFoundException e) {\n        return ResponseEntity.status(HttpStatus.NOT_FOUND)\n                .body(new ErrorResponse(e.getMessage()));\n    }\n}",
+            "displayContent": "// 전역 예외 처리[@RestControllerAdvice]\n@RestControllerAdvice // 모든 컨트롤러의 예외를 한곳에서 응답으로 변환\npublic class ApiExceptionHandler { // 예외 → HTTP 응답 변환기\n    @ExceptionHandler(UserNotFoundException.class) // 처리할 예외 타입 지정\n    public ResponseEntity<ErrorResponse> handleNotFound(UserNotFoundException e) { // 던져진 예외를 인자로 받음\n        return ResponseEntity.status(HttpStatus.NOT_FOUND) // 상태 404 설정\n                .body(new ErrorResponse(e.getMessage())); // 본문 = 에러 메시지 JSON\n    }\n}"
+          },
+          {
+            "id": "language-spring-boot-p02-part-6",
+            "title": "업무 예외[custom exception]",
+            "content": "public class UserNotFoundException extends RuntimeException {\n    public UserNotFoundException(Long id) {\n        super(\"사용자를 찾을 수 없음: \" + id);\n    }\n}",
+            "displayContent": "// 업무 예외[custom exception]\npublic class UserNotFoundException extends RuntimeException { // @Transactional은 기본으로 RuntimeException에 롤백\n    public UserNotFoundException(Long id) { // 어떤 id인지 받음\n        super(\"사용자를 찾을 수 없음: \" + id); // 부모 생성자에 메시지 전달 → getMessage()\n    }\n}"
+          }
+        ]
+      },
+      {
+        "id": "language-spring-boot-p03",
+        "title": "JPA",
+        "fileName": "P03.JPA.yaml",
+        "sourcePath": "assets/raw/syntax/spring-boot/P03.JPA.yaml",
+        "language": "java",
+        "section": "Spring Boot",
+        "parts": [
+          {
+            "id": "language-spring-boot-p03-part-1",
+            "title": "엔티티[@Entity]",
+            "content": "@Entity\n@Table(name = \"users\")\npublic class User {\n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n\n    @Column(nullable = false, length = 50)\n    private String name;\n\n    protected User() {}\n}",
+            "displayContent": "// 엔티티[@Entity]\n@Entity // 테이블과 연결되는 객체\n@Table(name = \"users\") // 연결할 테이블 이름\npublic class User { // 행 하나 = 객체 하나\n    @Id // 기본 키 필드\n    @GeneratedValue(strategy = GenerationType.IDENTITY) // DB의 자동 증가 값을 id로 사용\n    private Long id; // PK 값\n\n    @Column(nullable = false, length = 50) // NOT NULL, VARCHAR(50)\n    private String name; // name 컬럼\n\n    protected User() {} // JPA가 객체를 만들 때 쓰는 기본 생성자. 필수\n}"
+          },
+          {
+            "id": "language-spring-boot-p03-part-2",
+            "title": "연관 관계[@ManyToOne]",
+            "content": "@Entity\npublic class Order {\n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n\n    @ManyToOne(fetch = FetchType.LAZY)\n    @JoinColumn(name = \"user_id\")\n    private User user;\n}",
+            "displayContent": "// 연관 관계[@ManyToOne]\n@Entity // orders 테이블과 연결\npublic class Order { // 주문 엔티티\n    @Id // 기본 키\n    @GeneratedValue(strategy = GenerationType.IDENTITY) // 자동 증가\n    private Long id; // PK 값\n\n    @ManyToOne(fetch = FetchType.LAZY) // 실제로 쓸 때 조회. @ManyToOne 기본은 EAGER라 명시\n    @JoinColumn(name = \"user_id\") // 외래 키 컬럼 지정\n    private User user; // id 대신 User 객체로 참조\n}"
+          },
+          {
+            "id": "language-spring-boot-p03-part-3",
+            "title": "리포지토리[JpaRepository]",
+            "content": "public interface UserRepository extends JpaRepository<User, Long> {\n}",
+            "displayContent": "// 리포지토리[JpaRepository]\npublic interface UserRepository extends JpaRepository<User, Long> { // <엔티티, id 타입>. save, findById, delete 등을 구현 없이 제공\n}"
+          },
+          {
+            "id": "language-spring-boot-p03-part-4",
+            "title": "쿼리 메서드[query method]",
+            "content": "Optional<User> findByEmail(String email);\nList<User> findByNameContaining(String keyword);\nboolean existsByEmail(String email);",
+            "displayContent": "// 쿼리 메서드[query method]\nOptional<User> findByEmail(String email); // 메서드 이름을 해석해 쿼리를 만듦. 없을 수 있으면 Optional\nList<User> findByNameContaining(String keyword); // name LIKE %keyword% 로 해석\nboolean existsByEmail(String email); // 존재 여부만 확인"
+          },
+          {
+            "id": "language-spring-boot-p03-part-5",
+            "title": "직접 쿼리[@Query]",
+            "content": "@Query(\"select o from Order o join fetch o.user where o.id = :id\")\nOptional<Order> findWithUser(@Param(\"id\") Long id);",
+            "displayContent": "// 직접 쿼리[@Query]\n@Query(\"select o from Order o join fetch o.user where o.id = :id\") // 연관 객체를 한 번에 조회. N+1 문제의 대표 해결책\nOptional<Order> findWithUser(@Param(\"id\") Long id); // :id와 메서드 인자를 연결"
+          },
+          {
+            "id": "language-spring-boot-p03-part-6",
+            "title": "페이징[Pageable]",
+            "content": "Page<User> findByNameContaining(String keyword, Pageable pageable);\n\nPageable pageable = PageRequest.of(0, 20, Sort.by(\"id\").descending());",
+            "displayContent": "// 페이징[Pageable]\nPage<User> findByNameContaining(String keyword, Pageable pageable); // 목록과 전체 개수를 함께 반환. 개수 쿼리가 추가로 나감\n\nPageable pageable = PageRequest.of(0, 20, Sort.by(\"id\").descending()); // 페이지 번호는 0부터"
+          },
+          {
+            "id": "language-spring-boot-p03-part-7",
+            "title": "저장과 조회[save / findById]",
+            "content": "User saved = userRepository.save(new User(\"kim\"));\nOptional<User> found = userRepository.findById(saved.getId());\nuserRepository.deleteById(saved.getId());",
+            "displayContent": "// 저장과 조회[save / findById]\nUser saved = userRepository.save(new User(\"kim\")); // INSERT 후 id가 채워진 객체\nOptional<User> found = userRepository.findById(saved.getId()); // 없을 수 있어 Optional로 반환\nuserRepository.deleteById(saved.getId()); // DELETE"
+          },
+          {
+            "id": "language-spring-boot-p03-part-8",
+            "title": "변경 감지[dirty checking]",
+            "content": "@Transactional\npublic void rename(Long id, String name) {\n    User user = userRepository.findById(id).orElseThrow();\n    user.rename(name);\n}",
+            "displayContent": "// 변경 감지[dirty checking]\n@Transactional // 끝날 때 변경 사항을 DB에 반영\npublic void rename(Long id, String name) { // 이름 변경\n    User user = userRepository.findById(id).orElseThrow(); // 조회 → 영속 상태, 없으면 예외\n    user.rename(name); // save를 호출하지 않아도 트랜잭션이 끝날 때 UPDATE. 영속 상태일 때만 동작\n}"
+          }
+        ]
+      },
+      {
+        "id": "language-spring-boot-p04",
+        "title": "설정파일",
+        "fileName": "P04.설정파일.yaml",
+        "sourcePath": "assets/raw/syntax/spring-boot/P04.설정파일.yaml",
+        "language": "shell",
+        "section": "Spring Boot",
+        "parts": [
+          {
+            "id": "language-spring-boot-p04-part-1",
+            "title": "설정 파일[application.yml]",
+            "content": "server:\n  port: 8080\nspring:\n  datasource:\n    url: jdbc:postgresql://localhost:5432/app\n    username: app\n    password: ${DB_PASSWORD}\n  jpa:\n    hibernate:\n      ddl-auto: validate",
+            "displayContent": "# 설정 파일[application.yml]\nserver: # 내장 서버 설정\n  port: 8080 # 접속 포트\nspring: # 스프링 설정\n  datasource: # DB 연결 정보\n    url: jdbc:postgresql://localhost:5432/app # DB 종류://호스트:포트/DB이름\n    username: app # DB 계정\n    password: ${DB_PASSWORD} # ${...} 환경 변수에서 읽음. 비밀값을 파일에 적지 않는다\n  jpa: # JPA 설정\n    hibernate: # 구현체 Hibernate 설정\n      ddl-auto: validate # 스키마를 고치지 않고 검사만. 운영에서 create·update는 피함"
+          },
+          {
+            "id": "language-spring-boot-p04-part-2",
+            "title": "프로필[profile]",
+            "content": "spring:\n  config:\n    activate:\n      on-profile: local\nlogging:\n  level:\n    org.hibernate.SQL: debug",
+            "displayContent": "# 프로필[profile]\nspring: # 스프링 설정\n  config: # 설정 파일 처리\n    activate: # 적용 조건\n      on-profile: local # local 프로필일 때만 적용. 실행 시 --spring.profiles.active=local\nlogging: # 로그 설정\n  level: # 패키지별 로그 레벨\n    org.hibernate.SQL: debug # 실행되는 SQL을 로그로 확인"
+          }
+        ]
+      },
+      {
+        "id": "language-spring-boot-p05",
+        "title": "설정 테스트",
+        "fileName": "P05.설정-테스트.yaml",
+        "sourcePath": "assets/raw/syntax/spring-boot/P05.설정-테스트.yaml",
+        "language": "java",
+        "section": "Spring Boot",
+        "parts": [
+          {
+            "id": "language-spring-boot-p05-part-1",
+            "title": "설정값 읽기[@Value]",
+            "content": "@Value(\"${app.base-url}\")\nprivate String baseUrl;",
+            "displayContent": "// 설정값 읽기[@Value]\n@Value(\"${app.base-url}\") // 값 하나를 읽을 때. 없으면 시작 시 실패\nprivate String baseUrl; // app.base-url 값이 주입됨"
+          },
+          {
+            "id": "language-spring-boot-p05-part-2",
+            "title": "설정 묶음[@ConfigurationProperties]",
+            "content": "@ConfigurationProperties(prefix = \"app\")\npublic record AppProperties(String baseUrl, int timeoutSeconds) {}",
+            "displayContent": "// 설정 묶음[@ConfigurationProperties]\n@ConfigurationProperties(prefix = \"app\") // 여러 값을 타입 있는 객체로. @ConfigurationPropertiesScan 등으로 등록 필요\npublic record AppProperties(String baseUrl, int timeoutSeconds) {} // app.base-url → baseUrl 자동 매핑"
+          },
+          {
+            "id": "language-spring-boot-p05-part-3",
+            "title": "빈 등록[@Bean]",
+            "content": "@Configuration\npublic class ClockConfig {\n    @Bean\n    public Clock clock() {\n        return Clock.systemUTC();\n    }\n}",
+            "displayContent": "// 빈 등록[@Bean]\n@Configuration // 빈 정의 모음 클래스\npublic class ClockConfig { // 시계 빈 설정\n    @Bean // 직접 만든 객체를 빈으로 등록. 외부 라이브러리 객체에 주로 사용\n    public Clock clock() { // 메서드 이름 = 빈 이름\n        return Clock.systemUTC(); // 테스트에선 고정 시계로 교체 가능\n    }\n}"
+          },
+          {
+            "id": "language-spring-boot-p05-part-4",
+            "title": "통합 테스트[@SpringBootTest]",
+            "content": "@SpringBootTest\nclass UserServiceTest {\n    @Autowired\n    private UserService userService;\n\n    @Test\n    void createsUser() {\n        UserResponse user = userService.create(new CreateUserRequest(\"kim\", \"kim@example.com\"));\n        assertThat(user.name()).isEqualTo(\"kim\");\n    }\n}",
+            "displayContent": "// 통합 테스트[@SpringBootTest]\n@SpringBootTest // 전체 설정을 올림. 확실하지만 느리다\nclass UserServiceTest { // 테스트 클래스\n    @Autowired // 컨테이너의 빈을 주입\n    private UserService userService; // 진짜 서비스\n\n    @Test // 테스트 메서드 표시\n    void createsUser() { // 테스트 이름 = 기대 동작\n        UserResponse user = userService.create(new CreateUserRequest(\"kim\", \"kim@example.com\")); // 실제로 생성 실행\n        assertThat(user.name()).isEqualTo(\"kim\"); // 결과 이름이 kim인지 확인\n    }\n}"
+          },
+          {
+            "id": "language-spring-boot-p05-part-5",
+            "title": "컨트롤러 테스트[@WebMvcTest]",
+            "content": "@WebMvcTest(UserController.class)\nclass UserControllerTest {\n    @Autowired\n    private MockMvc mockMvc;\n\n    @MockitoBean\n    private UserService userService;\n\n    @Test\n    void returnsNotFound() throws Exception {\n        when(userService.getUser(1L)).thenThrow(new UserNotFoundException(1L));\n        mockMvc.perform(get(\"/api/users/1\"))\n                .andExpect(status().isNotFound());\n    }\n}",
+            "displayContent": "// 컨트롤러 테스트[@WebMvcTest]\n@WebMvcTest(UserController.class) // 웹 계층만 올려 빠름\nclass UserControllerTest { // 컨트롤러만 테스트\n    @Autowired // 주입\n    private MockMvc mockMvc; // 가짜 HTTP 요청 도구\n\n    @MockitoBean // 서비스를 가짜로 교체. 이전 버전에서는 @MockBean\n    private UserService userService; // 가짜 서비스\n\n    @Test // 테스트\n    void returnsNotFound() throws Exception { // 없는 사용자 → 404 기대\n        when(userService.getUser(1L)).thenThrow(new UserNotFoundException(1L)); // getUser(1) 호출 시 예외를 던지게 설정\n        mockMvc.perform(get(\"/api/users/1\")) // 서버 없이 요청을 흉내 냄\n                .andExpect(status().isNotFound()); // 응답이 404인지 확인\n    }\n}"
+          }
+        ]
+      },
+      {
+        "id": "language-spring-boot-p06",
+        "title": "게이트웨이 설정",
+        "fileName": "P06.게이트웨이-설정.yaml",
+        "sourcePath": "assets/raw/syntax/spring-boot/P06.게이트웨이-설정.yaml",
+        "language": "shell",
+        "section": "Spring Boot",
+        "parts": [
+          {
+            "id": "language-spring-boot-p06-part-1",
+            "title": "라우트[route]",
+            "content": "spring:\n  cloud:\n    gateway:\n      server:\n        webflux:\n          routes:\n          - id: user-service\n            uri: http://localhost:8081\n            predicates:\n            - Path=/api/users/**\n            filters:\n            - StripPrefix=1",
+            "displayContent": "# 라우트[route]\nspring: # 스프링 설정\n  cloud: # Spring Cloud\n    gateway: # 게이트웨이\n      server: # 서버 측 설정\n        webflux: # 버전 5.0 기준 경로. 예전 버전은 spring.cloud.gateway.routes\n          routes: # 라우트 목록\n          - id: user-service # 라우트 이름\n            uri: http://localhost:8081 # 요청을 넘길 내부 서비스 주소\n            predicates: # 조건 목록\n            - Path=/api/users/** # Predicate: 이 라우트를 탈 조건\n            filters: # 전달 전 가공 목록\n            - StripPrefix=1 # Filter: 앞 경로 하나를 떼고 전달. /api/users → /users"
+          },
+          {
+            "id": "language-spring-boot-p06-part-2",
+            "title": "요청 제한[RequestRateLimiter]",
+            "content": "filters:\n- name: RequestRateLimiter\n  args:\n    redis-rate-limiter.replenishRate: 10\n    redis-rate-limiter.burstCapacity: 20\n    redis-rate-limiter.requestedTokens: 1\n    key-resolver: \"#{@userKeyResolver}\"",
+            "displayContent": "# 요청 제한[RequestRateLimiter]\nfilters: # 라우트 필터\n- name: RequestRateLimiter # 한도를 넘으면 429 응답. spring-boot-starter-data-redis-reactive 필요\n  args: # 필터 설정값\n    redis-rate-limiter.replenishRate: 10 # 초당 채워지는 토큰 수\n    redis-rate-limiter.burstCapacity: 20 # 순간적으로 허용하는 최대치\n    redis-rate-limiter.requestedTokens: 1 # 요청 1번에 쓰는 토큰 수\n    key-resolver: \"#{@userKeyResolver}\" # 누구 기준으로 셀지 정하는 빈 참조"
+          },
+          {
+            "id": "language-spring-boot-p06-part-3",
+            "title": "서킷 브레이커[CircuitBreaker]",
+            "content": "filters:\n- name: CircuitBreaker\n  args:\n    name: userService\n    fallbackUri: forward:/fallback/users",
+            "displayContent": "# 서킷 브레이커[CircuitBreaker]\nfilters: # 라우트 필터\n- name: CircuitBreaker # 장애 서비스 호출을 잠시 차단. spring-cloud-starter-circuitbreaker-reactor-resilience4j 필요\n  args: # 필터 설정값\n    name: userService # 서킷 브레이커 인스턴스 이름\n    fallbackUri: forward:/fallback/users # 차단됐을 때 대신 응답할 곳. forward: 만 지원"
+          },
+          {
+            "id": "language-spring-boot-p06-part-4",
+            "title": "CORS[globalcors]",
+            "content": "spring:\n  cloud:\n    gateway:\n      server:\n        webflux:\n          globalcors:\n            cors-configurations:\n              '[/**]':\n                allowedOrigins: \"https://app.example.com\"\n                allowedMethods:\n                - GET\n                - POST",
+            "displayContent": "# CORS[globalcors]\nspring: # 스프링 설정\n  cloud: # Spring Cloud\n    gateway: # 게이트웨이\n      server: # 서버 측\n        webflux: # 5.0 기준 경로\n          globalcors: # 게이트웨이에서 처리하면 서비스마다 설정하지 않아도 됨\n            cors-configurations: # 경로별 CORS 규칙\n              '[/**]': # 모든 경로에 적용. 대괄호와 따옴표가 필요\n                allowedOrigins: \"https://app.example.com\" # 이 출처의 브라우저 요청만 허용\n                allowedMethods: # 허용할 HTTP 메서드\n                - GET # 조회\n                - POST # 생성"
+          }
+        ]
+      },
+      {
+        "id": "language-spring-boot-p07",
+        "title": "게이트웨이 코드",
+        "fileName": "P07.게이트웨이-코드.yaml",
+        "sourcePath": "assets/raw/syntax/spring-boot/P07.게이트웨이-코드.yaml",
+        "language": "java",
+        "section": "Spring Boot",
+        "parts": [
+          {
+            "id": "language-spring-boot-p07-part-1",
+            "title": "코드로 라우트 정의[RouteLocator]",
+            "content": "@Bean\npublic RouteLocator routes(RouteLocatorBuilder builder) {\n    return builder.routes()\n            .route(\"user-service\", r -> r.path(\"/api/users/**\")\n                    .filters(f -> f.stripPrefix(1))\n                    .uri(\"http://localhost:8081\"))\n            .build();\n}",
+            "displayContent": "// 코드로 라우트 정의[RouteLocator]\n@Bean // 라우트 정의를 빈으로 등록\npublic RouteLocator routes(RouteLocatorBuilder builder) { // YAML과 같은 라우트를 코드로. 조건이 복잡할 때 사용\n    return builder.routes() // 라우트 목록 만들기 시작\n            .route(\"user-service\", r -> r.path(\"/api/users/**\") // id + 조건: 이 경로면\n                    .filters(f -> f.stripPrefix(1)) // 앞 경로 1개 제거\n                    .uri(\"http://localhost:8081\")) // 보낼 곳\n            .build(); // RouteLocator 완성\n}"
+          },
+          {
+            "id": "language-spring-boot-p07-part-2",
+            "title": "전역 필터[GlobalFilter]",
+            "content": "@Component\npublic class LoggingFilter implements GlobalFilter, Ordered {\n    @Override\n    public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {\n        log.info(\"request: {}\", exchange.getRequest().getPath());\n        return chain.filter(exchange);\n    }\n\n    @Override\n    public int getOrder() {\n        return -1;\n    }\n}",
+            "displayContent": "// 전역 필터[GlobalFilter]\n@Component // 빈으로 등록되면 자동 적용\npublic class LoggingFilter implements GlobalFilter, Ordered { // 모든 라우트에 적용되는 필터\n    @Override // 인터페이스 메서드 구현\n    public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) { // WebFlux의 비동기 결과. 값 없이 완료만 알림\n        log.info(\"request: {}\", exchange.getRequest().getPath()); // {} 자리에 요청 경로\n        return chain.filter(exchange); // 다음 필터로 넘김. 반환하지 않으면 요청이 끝나지 않음\n    }\n\n    @Override\n    public int getOrder() {\n        return -1; // 작을수록 먼저 실행\n    }\n}"
+          },
+          {
+            "id": "language-spring-boot-p07-part-3",
+            "title": "인증 헤더 검사[auth filter]",
+            "content": "@Override\npublic Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {\n    String token = exchange.getRequest().getHeaders().getFirst(HttpHeaders.AUTHORIZATION);\n    if (token == null) {\n        exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);\n        return exchange.getResponse().setComplete();\n    }\n    return chain.filter(exchange);\n}",
+            "displayContent": "// 인증 헤더 검사[auth filter]\n@Override // GlobalFilter 구현\npublic Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) { // exchange = 요청+응답 묶음\n    String token = exchange.getRequest().getHeaders().getFirst(HttpHeaders.AUTHORIZATION); // Authorization 헤더, 없으면 null\n    if (token == null) { // 인증 같은 공통 관심사는 여기서, 업무 규칙은 서비스에서\n        exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED); // 401 설정\n        return exchange.getResponse().setComplete(); // 내부 서비스로 넘기지 않고 응답을 끝냄\n    }\n    return chain.filter(exchange); // 통과 → 다음 필터로\n}"
+          },
+          {
+            "id": "language-spring-boot-p07-part-4",
+            "title": "제한 기준[KeyResolver]",
+            "content": "@Bean\npublic KeyResolver userKeyResolver() {\n    return exchange -> Mono.justOrEmpty(\n            exchange.getRequest().getHeaders().getFirst(\"X-User-Id\"));\n}",
+            "displayContent": "// 제한 기준[KeyResolver]\n@Bean // 이름 userKeyResolver로 등록\npublic KeyResolver userKeyResolver() { // 요청 제한을 사용자별로 세는 기준. BFF와 달리 응답을 조립하지 않고 통과·보호만 담당\n    return exchange -> Mono.justOrEmpty( // 람다로 KeyResolver 구현, null이면 빈 Mono\n            exchange.getRequest().getHeaders().getFirst(\"X-User-Id\")); // 사용자 id 헤더 = 세는 기준\n}"
+          }
+        ]
+      },
+      {
+        "id": "language-gradle-p01",
+        "title": "빌드설정 Kotlin DSL",
+        "fileName": "P01.빌드설정-Kotlin-DSL.yaml",
+        "sourcePath": "assets/raw/syntax/gradle/P01.빌드설정-Kotlin-DSL.yaml",
+        "language": "java",
+        "section": "Gradle",
+        "parts": [
+          {
+            "id": "language-gradle-p01-part-1",
+            "title": "플러그인[plugins]",
+            "content": "plugins {\n    java\n    id(\"org.springframework.boot\") version \"3.5.0\"\n    id(\"io.spring.dependency-management\") version \"1.1.7\"\n}",
+            "displayContent": "// 플러그인[plugins]\nplugins { // 빌드에 기능(태스크)을 추가하는 블록\n    java // Java 컴파일·테스트 태스크 추가\n    id(\"org.springframework.boot\") version \"3.5.0\" // bootRun, bootJar 태스크 추가\n    id(\"io.spring.dependency-management\") version \"1.1.7\" // 스프링 라이브러리 버전을 맞춰 줌. 버전 번호는 예시\n}"
+          },
+          {
+            "id": "language-gradle-p01-part-2",
+            "title": "자바 버전[toolchain]",
+            "content": "java {\n    toolchain {\n        languageVersion = JavaLanguageVersion.of(21)\n    }\n}",
+            "displayContent": "// 자바 버전[toolchain]\njava { // Java 플러그인 설정\n    toolchain { // 설치된 JDK와 무관하게 빌드에 쓸 버전을 고정\n        languageVersion = JavaLanguageVersion.of(21) // Java 21로 컴파일·실행\n    }\n}"
+          },
+          {
+            "id": "language-gradle-p01-part-3",
+            "title": "저장소[repositories]",
+            "content": "group = \"com.example\"\nversion = \"0.0.1\"\n\nrepositories {\n    mavenCentral()\n}",
+            "displayContent": "// 저장소[repositories]\ngroup = \"com.example\" // 결과물의 조직 이름\nversion = \"0.0.1\" // 결과물 버전 → jar 이름에 붙음\n\nrepositories { // 의존성을 찾을 저장소 목록\n    mavenCentral() // 라이브러리를 내려받을 곳\n}"
+          },
+          {
+            "id": "language-gradle-p01-part-4",
+            "title": "의존성[dependencies]",
+            "content": "dependencies {\n    implementation(\"org.springframework.boot:spring-boot-starter-web\")\n    implementation(\"org.springframework.boot:spring-boot-starter-data-jpa\")\n    runtimeOnly(\"org.postgresql:postgresql\")\n    testImplementation(\"org.springframework.boot:spring-boot-starter-test\")\n}",
+            "displayContent": "// 의존성[dependencies]\ndependencies { // 필요한 라이브러리 목록\n    implementation(\"org.springframework.boot:spring-boot-starter-web\") // 컴파일과 실행에 필요. 사용하는 쪽에 노출되지 않음\n    implementation(\"org.springframework.boot:spring-boot-starter-data-jpa\") // JPA + Hibernate 묶음, 버전은 플러그인이 맞춤\n    runtimeOnly(\"org.postgresql:postgresql\") // 실행 때만 필요. JDBC 드라이버가 대표적\n    testImplementation(\"org.springframework.boot:spring-boot-starter-test\") // 테스트에서만 사용\n}"
+          },
+          {
+            "id": "language-gradle-p01-part-5",
+            "title": "테스트 설정[useJUnitPlatform]",
+            "content": "tasks.test {\n    useJUnitPlatform()\n}",
+            "displayContent": "// 테스트 설정[useJUnitPlatform]\ntasks.test { // test 태스크 설정\n    useJUnitPlatform() // JUnit 5 테스트를 실행하려면 필요\n}"
+          },
+          {
+            "id": "language-gradle-p01-part-6",
+            "title": "프로젝트 구성[settings.gradle.kts]",
+            "content": "rootProject.name = \"api\"\ninclude(\"user-service\", \"gateway\")",
+            "displayContent": "// 프로젝트 구성[settings.gradle.kts]\nrootProject.name = \"api\" // 최상위 프로젝트 이름\ninclude(\"user-service\", \"gateway\") // 멀티 모듈 프로젝트의 하위 모듈 등록"
+          }
+        ]
+      },
+      {
+        "id": "language-gradle-p02",
+        "title": "명령어",
+        "fileName": "P02.명령어.yaml",
+        "sourcePath": "assets/raw/syntax/gradle/P02.명령어.yaml",
+        "language": "shell",
+        "section": "Gradle",
+        "parts": [
+          {
+            "id": "language-gradle-p02-part-1",
+            "title": "빌드[build]",
+            "content": "./gradlew build\n./gradlew clean build\n./gradlew build -x test",
+            "displayContent": "# 빌드[build]\n./gradlew build # gradlew는 프로젝트에 고정된 버전의 Gradle로 실행. 모두 같은 버전으로 빌드\n./gradlew clean build # 이전 결과를 지우고 처음부터\n./gradlew build -x test # 테스트 제외. 임시로만 사용"
+          },
+          {
+            "id": "language-gradle-p02-part-2",
+            "title": "실행[bootRun]",
+            "content": "./gradlew bootRun\n./gradlew bootRun --args='--spring.profiles.active=local'\n./gradlew bootJar",
+            "displayContent": "# 실행[bootRun]\n./gradlew bootRun # Gradle 설치 없이 래퍼로 앱 실행\n./gradlew bootRun --args='--spring.profiles.active=local' # 앱에 인자 전달. 프로필 지정에 자주 사용\n./gradlew bootJar # 실행 가능한 jar 생성. build/libs 아래"
+          },
+          {
+            "id": "language-gradle-p02-part-3",
+            "title": "테스트[test]",
+            "content": "./gradlew test\n./gradlew test --tests \"*UserServiceTest\"",
+            "displayContent": "# 테스트[test]\n./gradlew test # 전체 테스트 실행\n./gradlew test --tests \"*UserServiceTest\" # 일부 테스트만 실행. 결과 보고서는 build/reports/tests"
+          },
+          {
+            "id": "language-gradle-p02-part-4",
+            "title": "의존성 확인[dependencies]",
+            "content": "./gradlew dependencies --configuration runtimeClasspath\n./gradlew tasks",
+            "displayContent": "# 의존성 확인[dependencies]\n./gradlew dependencies --configuration runtimeClasspath # 라이브러리 버전 충돌을 트리로 확인\n./gradlew tasks # 실행할 수 있는 태스크 목록"
           }
         ]
       }
@@ -3506,20 +4560,458 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// let 콜백 캡처[closure] — 반복마다 새 바인딩[binding]\nconst callbacks = [];\nfor (let i = 0; i <= 2; i++) { // let이라 반복마다 i가 따로 생김\n  callbacks[i] = () => i * 2; // 그 회차의 i를 기억 (var면 모두 3)\n}\nconsole.log(callbacks[0](), callbacks[1](), callbacks[2]());\n// 결과: 0 2 4"
           }
         ]
-      }
-    ]
-  },
-  {
-    "id": "lodash",
-    "label": "Lodash",
-    "folderName": "lodash",
-    "lessons": [
+      },
+      {
+        "id": "language-typescript-p01",
+        "title": "기본 패턴",
+        "fileName": "P01.기본-패턴.yaml",
+        "sourcePath": "assets/raw/syntax/typescript/P01.기본-패턴.yaml",
+        "language": "typescript",
+        "section": "TypeScript",
+        "parts": [
+          {
+            "id": "language-typescript-p01-part-1",
+            "title": "기본 타입[string number boolean]",
+            "content": "let name: string = \"kim\";\nlet age: number | null = null;\nlet isLogin: boolean = false;\nconsole.log(name, age, isLogin);",
+            "displayContent": "// 기본 타입[string number boolean]\nlet name: string = \"kim\"; // 변수명: 타입 = 값 순서로 읽는다\nlet age: number | null = null; // | 둘 중 하나. null도 허용\nlet isLogin: boolean = false; // true/false만 허용\nconsole.log(name, age, isLogin); // 출력: kim null false"
+          },
+          {
+            "id": "language-typescript-p01-part-2",
+            "title": "타입 별칭[type User]",
+            "content": "type UserId = number;\ntype UserRole = \"admin\" | \"member\";\n\ntype User = {\n  id: UserId;\n  name: string;\n  role: UserRole;\n  email?: string;\n};",
+            "displayContent": "// 타입 별칭[type User]\ntype UserId = number; // 기존 타입에 의미 있는 이름 붙이기\ntype UserRole = \"admin\" | \"member\"; // 문자열 리터럴 유니온. 이 값만 허용\n\ntype User = { // 객체 모양(속성과 타입)을 정의\n  id: UserId; // 위에서 만든 별칭 재사용\n  name: string; // 필수 속성\n  role: UserRole; // \"admin\" 또는 \"member\"만 가능\n  email?: string; // ?는 없어도 되는 속성\n};"
+          },
+          {
+            "id": "language-typescript-p01-part-3",
+            "title": "객체 사용[object]",
+            "content": "type User = {\n  id: number;\n  name: string;\n  role: \"admin\" | \"member\";\n  email?: string;\n};\n\nconst u1: User = { id: 1, name: \"A\", role: \"admin\" };\nconst u2: User = { id: 2, name: \"B\", role: \"member\", email: \"b@x.com\" };\nconsole.log(u1.name, u2.email);",
+            "displayContent": "// 객체 사용[object]\ntype User = { // 객체 타입 정의\n  id: number; // 필수 숫자\n  name: string; // 필수 문자열\n  role: \"admin\" | \"member\"; // 두 값 중 하나만\n  email?: string; // 선택 속성\n};\n\nconst u1: User = { id: 1, name: \"A\", role: \"admin\" }; // email은 선택이라 생략 가능\nconst u2: User = { id: 2, name: \"B\", role: \"member\", email: \"b@x.com\" }; // 선택 속성까지 모두 채운 객체\nconsole.log(u1.name, u2.email); // u2.email의 타입은 string | undefined"
+          },
+          {
+            "id": "language-typescript-p01-part-4",
+            "title": "배열[User[]]",
+            "content": "type User = { id: number; name: string };\n\nconst users: User[] = [\n  { id: 1, name: \"kim\" },\n  { id: 2, name: \"lee\" },\n];\nconst ids: number[] = [1, 2, 3];\nconsole.log(users[0].name, ids);",
+            "displayContent": "// 배열[User[]]\ntype User = { id: number; name: string }; // 한 줄로 쓴 객체 타입\n\nconst users: User[] = [ // T[] 요소가 T인 배열\n  { id: 1, name: \"kim\" }, // 각 요소가 User 모양이어야 함\n  { id: 2, name: \"lee\" }, // 속성이 빠지면 컴파일 오류\n];\nconst ids: number[] = [1, 2, 3]; // 숫자 배열\nconsole.log(users[0].name, ids); // users[0]은 User 타입으로 추론 → kim [1, 2, 3]"
+          },
+          {
+            "id": "language-typescript-p01-part-5",
+            "title": "유니온[string | number]",
+            "content": "type IdOrName = number | string;\nconst ids: IdOrName[] = [1, \"2\", 3];\nconsole.log(ids);",
+            "displayContent": "// 유니온[string | number]\ntype IdOrName = number | string; // number 또는 string\nconst ids: IdOrName[] = [1, \"2\", 3]; // 숫자와 문자열이 섞인 배열. 사용 전에 타입을 좁혀야 함\nconsole.log(ids); // [1, \"2\", 3]"
+          },
+          {
+            "id": "language-typescript-p01-part-6",
+            "title": "함수 타입[function]",
+            "content": "function add(a: number, b: number): number {\n  return a + b;\n}\n\nfunction log(msg: string): void {\n  console.log(msg);\n}\n\nconsole.log(add(2, 3));\nlog(\"ok\");",
+            "displayContent": "// 함수 타입[function]\nfunction add(a: number, b: number): number { // 반환 타입은 매개변수 뒤 콜론\n  return a + b; // number 반환\n}\n\nfunction log(msg: string): void { // void 반환값 없음\n  console.log(msg); // 반환 없이 출력만\n}\n\nconsole.log(add(2, 3)); // 5\nlog(\"ok\"); // 숫자를 넘기면 컴파일 오류"
+          },
+          {
+            "id": "language-typescript-p01-part-7",
+            "title": "화살표 함수 타입[arrow]",
+            "content": "const add: (a: number, b: number) => number = (a, b) => a + b;\nconsole.log(add(2, 3));",
+            "displayContent": "// 화살표 함수 타입[arrow]\nconst add: (a: number, b: number) => number = (a, b) => a + b; // 앞은 함수 타입, 뒤는 구현. 인자 타입은 추론됨\nconsole.log(add(2, 3)); // 5"
+          },
+          {
+            "id": "language-typescript-p01-part-8",
+            "title": "옵셔널·기본값[optional default]",
+            "content": "type SendOptions = { retry?: number };\n\nconst send = (url: string, opts: SendOptions = {}) => {\n  const retry = opts.retry ?? 0;\n  console.log(`send -> ${url} (retry=${retry})`);\n};\n\nsend(\"/ping\");\nsend(\"/ping\", { retry: 3 });",
+            "displayContent": "// 옵셔널·기본값[optional default]\ntype SendOptions = { retry?: number }; // retry는 없어도 되는 옵션\n\nconst send = (url: string, opts: SendOptions = {}) => { // opts를 안 넘기면 빈 객체가 기본값\n  const retry = opts.retry ?? 0; // ??는 null/undefined일 때만 기본값. 0은 유지\n  console.log(`send -> ${url} (retry=${retry})`); // 템플릿 문자열로 값 끼워 넣기\n};\n\nsend(\"/ping\"); // retry=0\nsend(\"/ping\", { retry: 3 }); // retry=3"
+          },
+          {
+            "id": "language-typescript-p01-part-9",
+            "title": "readonly 필드[readonly]",
+            "content": "type User = {\n  readonly id: number;\n  name: string;\n};\n\nconst user: User = { id: 1, name: \"kim\" };\nconsole.log(user.id);",
+            "displayContent": "// readonly 필드[readonly]\ntype User = { // 읽기 전용 속성을 가진 타입\n  readonly id: number; // 다시 대입하면 컴파일 오류\n  name: string; // 이건 수정 가능\n};\n\nconst user: User = { id: 1, name: \"kim\" }; // 생성 시에는 id 지정 가능\nconsole.log(user.id); // 읽기는 OK, user.id = 2는 오류"
+          },
+          {
+            "id": "language-typescript-p01-part-10",
+            "title": "상태 리터럴[status union]",
+            "content": "type Status = \"loading\" | \"success\" | \"error\";\n\nfunction handle(status: Status) {\n  if (status === \"loading\") {\n    console.log(\"wait\");\n  }\n}\n\nhandle(\"loading\");",
+            "displayContent": "// 상태 리터럴[status union] — enum 대신 자주 씀\ntype Status = \"loading\" | \"success\" | \"error\";\n\nfunction handle(status: Status) { // 정해진 세 문자열만 받는 함수\n  if (status === \"loading\") { // 오타(\"loding\")는 컴파일 오류로 잡힘\n    console.log(\"wait\"); // 로딩 중 처리\n  }\n}\n\nhandle(\"loading\"); // 허용된 값"
+          }
+        ]
+      },
+      {
+        "id": "language-typescript-p02",
+        "title": "실무 패턴",
+        "fileName": "P02.실무-패턴.yaml",
+        "sourcePath": "assets/raw/syntax/typescript/P02.실무-패턴.yaml",
+        "language": "typescript",
+        "section": "TypeScript",
+        "parts": [
+          {
+            "id": "language-typescript-p02-part-1",
+            "title": "interface 확장[extends]",
+            "content": "interface BaseEntity {\n  id: number;\n  createdAt: string;\n}\n\ninterface Account extends BaseEntity {\n  email: string;\n}\n\nconst acc: Account = {\n  id: 10,\n  createdAt: \"2025-01-01\",\n  email: \"x@y.com\",\n};\nconsole.log(acc.email);",
+            "displayContent": "// interface 확장[extends]\ninterface BaseEntity { // 공통 속성 묶음\n  id: number; // 모든 엔티티 공통\n  createdAt: string; // 생성 시각\n}\n\ninterface Account extends BaseEntity { // 상위 속성을 물려받음\n  email: string; // Account에만 추가된 속성\n}\n\nconst acc: Account = { // 상속 속성 + 자기 속성 모두 필요\n  id: 10, // BaseEntity에서 온 속성\n  createdAt: \"2025-01-01\", // BaseEntity에서 온 속성\n  email: \"x@y.com\", // Account 자기 속성\n};\nconsole.log(acc.email); // x@y.com"
+          },
+          {
+            "id": "language-typescript-p02-part-2",
+            "title": "교차 타입[&]",
+            "content": "type BaseEntity = { id: number; createdAt: string };\ntype Profile = { displayName: string } & BaseEntity;\n\nconst prof: Profile = {\n  id: 11,\n  createdAt: \"2025-02-01\",\n  displayName: \"Kim\",\n};\nconsole.log(prof.displayName);",
+            "displayContent": "// 교차 타입[&]\ntype BaseEntity = { id: number; createdAt: string }; // 합칠 공통 타입\ntype Profile = { displayName: string } & BaseEntity; // & 두 타입의 속성을 모두 가짐\n\nconst prof: Profile = { // 양쪽 속성을 모두 채워야 함\n  id: 11, // BaseEntity 쪽\n  createdAt: \"2025-02-01\", // BaseEntity 쪽\n  displayName: \"Kim\", // Profile 쪽\n};\nconsole.log(prof.displayName); // Kim"
+          },
+          {
+            "id": "language-typescript-p02-part-3",
+            "title": "제네릭 함수[wrapArray]",
+            "content": "function wrapArray<T>(value: T): T[] {\n  return [value];\n}\n\nconst a1 = wrapArray(123);\nconst a2 = wrapArray({ x: 1 });\nconsole.log(a1, a2);",
+            "displayContent": "// 제네릭 함수[wrapArray]\nfunction wrapArray<T>(value: T): T[] { // T는 호출할 때 결정되는 타입\n  return [value]; // 받은 값을 배열에 담아 반환\n}\n\nconst a1 = wrapArray(123); // a1의 타입은 number[]로 추론\nconst a2 = wrapArray({ x: 1 }); // T = { x: number } → { x: number }[]\nconsole.log(a1, a2); // [123] [{ x: 1 }]"
+          },
+          {
+            "id": "language-typescript-p02-part-4",
+            "title": "제네릭 + keyof[getProp]",
+            "content": "function getProp<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key];\n}\n\nconst user = { id: 1, name: \"Lee\", role: \"member\" as const };\nconsole.log(getProp(user, \"name\"));",
+            "displayContent": "// 제네릭 + keyof[getProp]\nfunction getProp<T, K extends keyof T>(obj: T, key: K): T[K] { // K는 T의 키만 허용\n  return obj[key]; // 반환 타입 T[K] = 그 키의 값 타입\n}\n\nconst user = { id: 1, name: \"Lee\", role: \"member\" as const }; // string이 아니라 \"member\" 리터럴로 고정\nconsole.log(getProp(user, \"name\")); // Lee — 없는 키 \"age\"는 컴파일 오류"
+          },
+          {
+            "id": "language-typescript-p02-part-5",
+            "title": "타입 가드[is string]",
+            "content": "function isString(x: unknown): x is string {\n  return typeof x === \"string\";\n}\n\nfunction printLen(x: unknown) {\n  if (isString(x)) {\n    console.log(\"length:\", x.length);\n  } else if (typeof x === \"number\") {\n    console.log(\"double:\", x * 2);\n  }\n}\n\nprintLen(\"abc\");\nprintLen(10);",
+            "displayContent": "// 타입 가드[is string]\nfunction isString(x: unknown): x is string { // 타입 가드. true면 이 블록에서 string으로 좁혀짐\n  return typeof x === \"string\"; // 실제 검사는 typeof로\n}\n\nfunction printLen(x: unknown) { // unknown은 확인 전에는 사용할 수 없음\n  if (isString(x)) { // 여기서 x는 string\n    console.log(\"length:\", x.length); // string이라 .length 사용 가능\n  } else if (typeof x === \"number\") { // typeof로도 직접 좁힐 수 있음\n    console.log(\"double:\", x * 2); // 여기서 x는 number\n  }\n}\n\nprintLen(\"abc\"); // length: 3\nprintLen(10); // double: 20"
+          },
+          {
+            "id": "language-typescript-p02-part-6",
+            "title": "판별 유니온[ok]",
+            "content": "type ApiOk<T> = { ok: true; data: T };\ntype ApiErr = { ok: false; error: string };\ntype ApiResult<T> = ApiOk<T> | ApiErr;\n\nfunction handleResult<T>(res: ApiResult<T>) {\n  if (res.ok) {\n    console.log(\"data:\", res.data);\n  } else {\n    console.error(\"error:\", res.error);\n  }\n}\n\nhandleResult({ ok: true, data: { id: 1 } });",
+            "displayContent": "// 판별 유니온[ok]\ntype ApiOk<T> = { ok: true; data: T }; // 성공: ok가 true 리터럴\ntype ApiErr = { ok: false; error: string }; // 실패: ok가 false 리터럴\ntype ApiResult<T> = ApiOk<T> | ApiErr; // ok 같은 공통 필드로 구분하는 판별 유니온\n\nfunction handleResult<T>(res: ApiResult<T>) { // 성공·실패 둘 다 받는 함수\n  if (res.ok) { // true인 쪽에서만 data에 접근 가능\n    console.log(\"data:\", res.data); // 여기서 res는 ApiOk<T>\n  } else { // ok가 false인 쪽\n    console.error(\"error:\", res.error); // 여기서 res는 ApiErr라 error 접근 가능\n  }\n}\n\nhandleResult({ ok: true, data: { id: 1 } }); // data: { id: 1 } 출력"
+          },
+          {
+            "id": "language-typescript-p02-part-7",
+            "title": "as const 리터럴[as const]",
+            "content": "const ROLES = [\"admin\", \"member\", \"guest\"] as const;\ntype Role = (typeof ROLES)[number];\n\nfunction createUser(name: string, role: Role) {\n  return { id: Date.now(), name, role };\n}\n\nconsole.log(createUser(\"Park\", \"admin\"));",
+            "displayContent": "// as const 리터럴[as const]\nconst ROLES = [\"admin\", \"member\", \"guest\"] as const; // 값이 바뀌지 않는 튜플로 고정\ntype Role = (typeof ROLES)[number]; // 결과: \"admin\" | \"member\" | \"guest\"\n\nfunction createUser(name: string, role: Role) { // role은 세 값 중 하나만\n  return { id: Date.now(), name, role }; // name, role은 { name: name } 축약\n}\n\nconsole.log(createUser(\"Park\", \"admin\")); // \"owner\"를 넘기면 컴파일 오류"
+          },
+          {
+            "id": "language-typescript-p02-part-8",
+            "title": "Record / keyof[Record]",
+            "content": "type Locale = \"en\" | \"ko\" | \"ja\";\nconst messages: Record<Locale, string> = {\n  en: \"Hello\",\n  ko: \"안녕하세요\",\n  ja: \"こんにちは\",\n};\n\ntype MsgKeys = keyof typeof messages;\nfunction t(key: MsgKeys) {\n  return messages[key];\n}\n\nconsole.log(t(\"ko\"));",
+            "displayContent": "// Record / keyof[Record]\ntype Locale = \"en\" | \"ko\" | \"ja\"; // 지원 언어 목록\nconst messages: Record<Locale, string> = { // 모든 Locale 키가 있어야 함. 빠지면 오류\n  en: \"Hello\", // Locale 키마다 값 하나\n  ko: \"안녕하세요\", // ko 키\n  ja: \"こんにちは\", // ja 키\n};\n\ntype MsgKeys = keyof typeof messages; // 값의 타입을 뽑은 뒤 키 유니온으로\nfunction t(key: MsgKeys) { // 있는 키만 받는 번역 함수\n  return messages[key]; // 해당 언어 문자열\n}\n\nconsole.log(t(\"ko\")); // 안녕하세요"
+          },
+          {
+            "id": "language-typescript-p02-part-9",
+            "title": "typeof로 타입 뽑기[typeof]",
+            "content": "const CONFIG = {\n  apiBase: \"/api\",\n  timeoutMs: 3000,\n  features: { metrics: true, beta: false },\n} as const;\n\ntype Config = typeof CONFIG;\ntype FeatureFlags = keyof Config[\"features\"];\n\nfunction isFeatureOn(flag: FeatureFlags) {\n  return CONFIG.features[flag];\n}\n\nconsole.log(isFeatureOn(\"metrics\"));",
+            "displayContent": "// typeof로 타입 뽑기[typeof]\nconst CONFIG = { // 설정 값을 먼저 쓰고 타입은 뽑아 쓴다\n  apiBase: \"/api\", // as const → 타입이 \"/api\" 리터럴\n  timeoutMs: 3000, // 타입이 3000 리터럴\n  features: { metrics: true, beta: false }, // 중첩 객체도 읽기 전용\n} as const; // 전체를 읽기 전용 + 리터럴 타입으로 고정\n\ntype Config = typeof CONFIG; // typeof 값에서 타입을 뽑아 정의를 한 곳에 유지\ntype FeatureFlags = keyof Config[\"features\"]; // 결과: \"metrics\" | \"beta\"\n\nfunction isFeatureOn(flag: FeatureFlags) { // \"metrics\" 또는 \"beta\"만\n  return CONFIG.features[flag]; // 해당 플래그 값\n}\n\nconsole.log(isFeatureOn(\"metrics\")); // true"
+          },
+          {
+            "id": "language-typescript-p02-part-10",
+            "title": "상태 객체[State]",
+            "content": "type User = { id: number; name: string };\n\ntype State = {\n  loading: boolean;\n  data: User | null;\n};\n\nconst state: State = { loading: false, data: null };\nconsole.log(state.loading);",
+            "displayContent": "// 상태 객체[State]\ntype User = { id: number; name: string }; // 불러올 데이터 타입\n\ntype State = { // 화면 상태 묶음\n  loading: boolean; // 요청 중 여부\n  data: User | null; // 로딩 전에는 null. 사용 전에 확인 필요\n};\n\nconst state: State = { loading: false, data: null }; // 초기 상태\nconsole.log(state.loading); // false"
+          }
+        ]
+      },
+      {
+        "id": "language-typescript-p03",
+        "title": "유틸 API 패턴",
+        "fileName": "P03.유틸-API-패턴.yaml",
+        "sourcePath": "assets/raw/syntax/typescript/P03.유틸-API-패턴.yaml",
+        "language": "typescript",
+        "section": "TypeScript",
+        "parts": [
+          {
+            "id": "language-typescript-p03-part-1",
+            "title": "Partial - PATCH용[Partial]",
+            "content": "type User = {\n  id: number;\n  name: string;\n  email: string;\n};\n\nfunction updateUserPartially(id: number, data: Partial<User>) {\n  console.log(\"PATCH:\", id, data);\n}\n\nupdateUserPartially(1, { name: \"Kim\" });\nupdateUserPartially(1, { email: \"x@y.com\" });",
+            "displayContent": "// Partial - PATCH용[Partial]\n// 모든 필드를 optional로 바꿔 \"일부만 수정\"을 허용한다\ntype User = {\n  id: number; // 원본은 모두 필수\n  name: string; // 필수\n  email: string; // 필수\n};\n\nfunction updateUserPartially(id: number, data: Partial<User>) { // Partial<User> → 모든 속성이 ?로 바뀜\n  console.log(\"PATCH:\", id, data); // 받은 일부 필드만 전송\n}\n\nupdateUserPartially(1, { name: \"Kim\" }); // name만 보내도 OK\nupdateUserPartially(1, { email: \"x@y.com\" }); // email만 보내도 OK"
+          },
+          {
+            "id": "language-typescript-p03-part-2",
+            "title": "Partial 안 쓸 때[required POST]",
+            "content": "type User = {\n  id: number;\n  name: string;\n  email: string;\n};\n\nfunction createUser(u: User) {\n  console.log(\"POST:\", u);\n}\n\ncreateUser({ id: 1, name: \"Kim\", email: \"x@y.com\" });",
+            "displayContent": "// Partial 안 쓸 때[required POST]\n// 생성(POST)은 필수 필드를 모두 받는다\ntype User = {\n  id: number; // 필수\n  name: string; // 필수\n  email: string; // 필수\n};\n\nfunction createUser(u: User) { // Partial 없이 원본 타입 그대로\n  console.log(\"POST:\", u); // 전체 객체 전송\n}\n\ncreateUser({ id: 1, name: \"Kim\", email: \"x@y.com\" }); // 하나라도 빠지면 컴파일 오류"
+          },
+          {
+            "id": "language-typescript-p03-part-3",
+            "title": "Partial+Pick 조합[PatchUser]",
+            "content": "type User = {\n  id: number;\n  name: string;\n  email: string;\n  role: \"admin\" | \"member\";\n};\n\ntype PatchUser = Partial<Pick<User, \"name\" | \"email\" | \"role\">>;\n\nconst body: PatchUser = { email: \"new@x.com\" };\nconsole.log(body);",
+            "displayContent": "// Partial+Pick 조합[PatchUser]\n// 수정 가능한 필드만 고르고, 각각 optional로 만든다\ntype User = {\n  id: number; // id는 수정 대상이 아님\n  name: string; // 수정 가능\n  email: string; // 수정 가능\n  role: \"admin\" | \"member\"; // 수정 가능\n};\n\ntype PatchUser = Partial<Pick<User, \"name\" | \"email\" | \"role\">>; // 안쪽부터: Pick으로 세 필드 고르고 → Partial로 모두 선택\n\nconst body: PatchUser = { email: \"new@x.com\" }; // id를 넣으면 컴파일 오류\nconsole.log(body); // { email: \"new@x.com\" }"
+          },
+          {
+            "id": "language-typescript-p03-part-4",
+            "title": "Pick - 화면용 축소[Pick]",
+            "content": "type UserDTO = {\n  id: number;\n  name: string;\n  email: string;\n  role: \"admin\" | \"member\";\n};\n\ntype UserVM = Pick<UserDTO, \"id\" | \"name\" | \"role\">;\n\nfunction toUserVM(u: UserDTO): UserVM {\n  return { id: u.id, name: u.name, role: u.role };\n}\n\nconsole.log(toUserVM({ id: 1, name: \"Jane\", email: \"j@x.com\", role: \"member\" }));",
+            "displayContent": "// Pick - 화면용 축소[Pick]\ntype UserDTO = { // 서버 응답 타입\n  id: number; // 화면에 필요\n  name: string; // 화면에 필요\n  email: string; // 화면에선 안 씀\n  role: \"admin\" | \"member\"; // 화면에 필요\n};\n\ntype UserVM = Pick<UserDTO, \"id\" | \"name\" | \"role\">; // 필요한 필드만 골라 화면용 타입을 만듦\n\nfunction toUserVM(u: UserDTO): UserVM { // DTO → 화면용 모델 변환\n  return { id: u.id, name: u.name, role: u.role }; // 필요한 필드만 복사\n}\n\nconsole.log(toUserVM({ id: 1, name: \"Jane\", email: \"j@x.com\", role: \"member\" })); // email이 빠진 객체 출력"
+          },
+          {
+            "id": "language-typescript-p03-part-5",
+            "title": "Omit - 필드 제외[Omit]",
+            "content": "type FullUser = {\n  id: number;\n  name: string;\n  email: string;\n};\n\ntype PublicUser = Omit<FullUser, \"email\">;\n\nconst pub: PublicUser = { id: 1, name: \"Kim\" };\nconsole.log(pub);",
+            "displayContent": "// Omit - 필드 제외[Omit]\ntype FullUser = { // 원본 타입\n  id: number; // 남김\n  name: string; // 남김\n  email: string; // Omit으로 뺄 필드\n};\n\ntype PublicUser = Omit<FullUser, \"email\">; // 지정한 필드만 뺌. Pick의 반대\n\nconst pub: PublicUser = { id: 1, name: \"Kim\" }; // email을 넣으면 오류\nconsole.log(pub); // { id: 1, name: \"Kim\" }"
+          },
+          {
+            "id": "language-typescript-p03-part-6",
+            "title": "Readonly[Readonly]",
+            "content": "type UserCard = { id: number; name: string };\ntype FrozenUser = Readonly<UserCard>;\n\nconst fu: FrozenUser = { id: 1, name: \"Kim\" };\nconsole.log(fu.name);",
+            "displayContent": "// Readonly[Readonly]\ntype UserCard = { id: number; name: string }; // 원본 타입\ntype FrozenUser = Readonly<UserCard>; // 모든 속성을 읽기 전용으로. 얕게만 적용\n\nconst fu: FrozenUser = { id: 1, name: \"Kim\" }; // 생성은 OK\nconsole.log(fu.name); // 읽기 OK, fu.name = \"x\"는 오류"
+          },
+          {
+            "id": "language-typescript-p03-part-7",
+            "title": "API 응답 껍데기[ApiEnvelope]",
+            "content": "type ApiEnvelope<T> = {\n  status: number;\n  data: T;\n  meta?: { requestId: string };\n};\n\ntype UserDTO = { id: number; name: string };\n\nconst detail: ApiEnvelope<UserDTO> = {\n  status: 200,\n  data: { id: 1, name: \"AA\" },\n};\nconsole.log(detail.data.name);",
+            "displayContent": "// API 응답 껍데기[ApiEnvelope]\ntype ApiEnvelope<T> = { // 공통 응답 껍데기. data 타입만 바꿔 재사용\n  status: number; // HTTP 상태 코드\n  data: T; // T 자리에 실제 데이터 타입이 들어감\n  meta?: { requestId: string }; // 선택적 부가 정보\n};\n\ntype UserDTO = { id: number; name: string }; // data에 넣을 타입\n\nconst detail: ApiEnvelope<UserDTO> = { // T = UserDTO\n  status: 200, // 성공\n  data: { id: 1, name: \"AA\" }, // UserDTO 모양\n};\nconsole.log(detail.data.name); // AA"
+          },
+          {
+            "id": "language-typescript-p03-part-8",
+            "title": "목록 응답[ListResponse]",
+            "content": "type ApiEnvelope<T> = { status: number; data: T };\ntype ListResponse<T> = ApiEnvelope<{ items: T[]; total: number }>;\ntype UserDTO = { id: number; name: string };\n\nconst list: ListResponse<UserDTO> = {\n  status: 200,\n  data: { items: [{ id: 1, name: \"AA\" }], total: 1 },\n};\nconsole.log(list.data.total);",
+            "displayContent": "// 목록 응답[ListResponse]\ntype ApiEnvelope<T> = { status: number; data: T }; // 공통 껍데기\ntype ListResponse<T> = ApiEnvelope<{ items: T[]; total: number }>; // 제네릭 안에 제네릭을 넣어 목록 응답 표현\ntype UserDTO = { id: number; name: string }; // 목록 요소 타입\n\nconst list: ListResponse<UserDTO> = { // data = { items: UserDTO[]; total: number }\n  status: 200, // 성공\n  data: { items: [{ id: 1, name: \"AA\" }], total: 1 }, // items 배열 + 전체 개수\n};\nconsole.log(list.data.total); // 1"
+          },
+          {
+            "id": "language-typescript-p03-part-9",
+            "title": "얕은 머지[spread patch]",
+            "content": "type UserDTO = {\n  id: number;\n  name: string;\n  email: string;\n};\ntype PatchUser = Partial<Pick<UserDTO, \"name\" | \"email\">>;\n\nfunction mergeUser(u: UserDTO, patch: PatchUser): UserDTO {\n  return { ...u, ...patch };\n}\n\nconst merged = mergeUser(\n  { id: 1, name: \"Jane\", email: \"j@x.com\" },\n  { name: \"Jane Park\" },\n);\nconsole.log(merged.name);",
+            "displayContent": "// 얕은 머지[spread patch]\ntype UserDTO = { // 원본\n  id: number; // 머지해도 유지\n  name: string; // patch로 바뀔 수 있음\n  email: string; // patch로 바뀔 수 있음\n};\ntype PatchUser = Partial<Pick<UserDTO, \"name\" | \"email\">>; // 고칠 수 있는 필드만 골라 전부 선택 사항으로\n\nfunction mergeUser(u: UserDTO, patch: PatchUser): UserDTO { // 원본 + 일부 수정 → 새 객체\n  return { ...u, ...patch }; // 뒤쪽 값이 앞을 덮어씀\n}\n\nconst merged = mergeUser( // 원본은 바뀌지 않음\n  { id: 1, name: \"Jane\", email: \"j@x.com\" }, // 원본\n  { name: \"Jane Park\" }, // 덮어쓸 값\n);\nconsole.log(merged.name); // Jane Park"
+          },
+          {
+            "id": "language-typescript-p03-part-10",
+            "title": "React Props 명시[Props]",
+            "content": "type ButtonProps = {\n  label: string;\n  onClick: () => void;\n  disabled?: boolean;\n};\n\nfunction Button({ label, onClick, disabled = false }: ButtonProps) {\n  console.log(label, disabled);\n  onClick();\n}\n\nButton({ label: \"Save\", onClick: () => console.log(\"click\") });",
+            "displayContent": "// React Props 명시[Props]\n// FC<Props> 대신 props 타입을 직접 적는 패턴\ntype ButtonProps = {\n  label: string; // 버튼 글자\n  onClick: () => void; // 인자 없고 반환 없는 함수\n  disabled?: boolean; // 선택\n};\n\nfunction Button({ label, onClick, disabled = false }: ButtonProps) { // 매개변수에서 바로 구조분해 + 기본값\n  console.log(label, disabled); // Save false\n  onClick(); // 받은 함수 실행\n}\n\nButton({ label: \"Save\", onClick: () => console.log(\"click\") }); // disabled 생략 → false"
+          }
+        ]
+      },
+      {
+        "id": "language-typescript-p04",
+        "title": "타입 심화",
+        "fileName": "P04.타입-심화.yaml",
+        "sourcePath": "assets/raw/syntax/typescript/P04.타입-심화.yaml",
+        "language": "typescript",
+        "section": "TypeScript",
+        "parts": [
+          {
+            "id": "language-typescript-p04-part-1",
+            "title": "도달 불가 검사[never]",
+            "content": "function assertNever(value: never): never {\n  throw new Error(String(value));\n}",
+            "displayContent": "// 도달 불가 검사[never]\nfunction assertNever(value: never): never { // 모든 case를 처리했는지 컴파일 때 확인. 빠지면 오류\n  throw new Error(String(value)); // 실행 중 도달하면 에러 (원래는 오면 안 되는 곳)\n}"
+          },
+          {
+            "id": "language-typescript-p04-part-2",
+            "title": "타입 만족 검사[satisfies]",
+            "content": "const routes = {\n  home: \"/\",\n  login: \"/login\",\n} satisfies Record<string, string>;",
+            "displayContent": "// 타입 만족 검사[satisfies]\nconst routes = { // 경로 표\n  home: \"/\", // 타입이 \"/\" 리터럴로 유지\n  login: \"/login\", // 값이 문자열이 아니면 오류\n} satisfies Record<string, string>; // 형식은 검사하되 home의 구체적 타입은 유지"
+          },
+          {
+            "id": "language-typescript-p04-part-3",
+            "title": "반환 타입 추출[ReturnType]",
+            "content": "function createUser() {\n  return { id: 1, name: \"kim\" };\n}\n\ntype User = ReturnType<typeof createUser>;",
+            "displayContent": "// 반환 타입 추출[ReturnType]\nfunction createUser() { // 반환 타입을 적지 않은 함수\n  return { id: 1, name: \"kim\" }; // 추론: { id: number; name: string }\n}\n\ntype User = ReturnType<typeof createUser>; // 함수의 반환 타입을 뽑음. typeof로 값을 타입으로 바꿈"
+          },
+          {
+            "id": "language-typescript-p04-part-4",
+            "title": "비동기 함수 타입[Promise]",
+            "content": "async function fetchUser(id: number): Promise<User> {\n  const res = await fetch(`/api/users/${id}`);\n  return res.json();\n}",
+            "displayContent": "// 비동기 함수 타입[Promise]\nasync function fetchUser(id: number): Promise<User> { // async 함수는 항상 Promise를 반환\n  const res = await fetch(`/api/users/${id}`); // await → 응답이 올 때까지 기다림\n  return res.json(); // json()은 any 계열이라 실제 형태는 런타임 검증 필요\n}"
+          },
+          {
+            "id": "language-typescript-p04-part-5",
+            "title": "비동기 결과 추출[Awaited]",
+            "content": "type FetchedUser = Awaited<ReturnType<typeof fetchUser>>;",
+            "displayContent": "// 비동기 결과 추출[Awaited]\ntype FetchedUser = Awaited<ReturnType<typeof fetchUser>>; // Promise를 벗긴 안쪽 타입"
+          },
+          {
+            "id": "language-typescript-p04-part-6",
+            "title": "null 제거[NonNullable]",
+            "content": "type MaybeName = string | null | undefined;\ntype Name = NonNullable<MaybeName>;",
+            "displayContent": "// null 제거[NonNullable]\ntype MaybeName = string | null | undefined; // 없을 수도 있는 값\ntype Name = NonNullable<MaybeName>; // 결과: string"
+          },
+          {
+            "id": "language-typescript-p04-part-7",
+            "title": "인터페이스 구현[implements]",
+            "content": "interface Logger {\n  log(message: string): void;\n}\n\nclass ConsoleLogger implements Logger {\n  log(message: string) {\n    console.log(message);\n  }\n}",
+            "displayContent": "// 인터페이스 구현[implements]\ninterface Logger { // 로거가 가져야 할 메서드 약속\n  log(message: string): void; // 메서드 시그니처만\n}\n\nclass ConsoleLogger implements Logger { // interface를 빠짐없이 구현했는지 검사. 실행 코드는 물려받지 않음\n  log(message: string) { // 약속한 메서드 구현\n    console.log(message); // 콘솔로 출력하는 구현\n  }\n}"
+          },
+          {
+            "id": "language-typescript-p04-part-8",
+            "title": "타입만 가져오기[import type]",
+            "content": "import type { User } from \"./types\";\nimport { fetchUser, type UserId } from \"./api\";",
+            "displayContent": "// 타입만 가져오기[import type]\nimport type { User } from \"./types\"; // 컴파일 후 사라져 번들에 포함되지 않음\nimport { fetchUser, type UserId } from \"./api\"; // 일반 import 안에서 타입만 표시"
+          }
+        ]
+      },
+      {
+        "id": "language-react-p01",
+        "title": "immer 상태업데이트",
+        "fileName": "P01.immer-상태업데이트.yaml",
+        "sourcePath": "assets/raw/syntax/react/P01.immer-상태업데이트.yaml",
+        "language": "typescript",
+        "section": "React",
+        "parts": [
+          {
+            "id": "language-react-p01-part-1",
+            "title": "produce + find 토글[toggle]",
+            "content": "type Task = { id: number; title: string; done: boolean };\ntype Member = { id: number; name: string; tasks: Task[] };\ntype Org = { teams: { members: Member[] }[] };\n\nconst toggleTask = (taskId: number) => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      const task = _.find(\n        _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)),\n        { id: taskId },\n      );\n      if (task) task.done = !task.done;\n    }),\n  );\n};",
+            "displayContent": "// produce + find 토글[toggle] — 깊은 노드를 찾아 done 반전\ntype Task = { id: number; title: string; done: boolean };\ntype Member = { id: number; name: string; tasks: Task[] }; // 멤버는 할 일 배열을 가짐\ntype Org = { teams: { members: Member[] }[] }; // 조직 → 팀 배열 → 멤버 배열 (3단 중첩)\n\nconst toggleTask = (taskId: number) => { // 토글할 할 일 id를 받음\n  setOrg((prev) => // 이전 상태를 받아 다음 상태를 돌려줌\n    produce(prev, (draft) => { // draft = 마음껏 고쳐도 되는 복사본\n      const task = _.find( // 조건에 맞는 첫 요소 → 없으면 undefined\n        _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)), // 팀→멤버→할 일을 한 줄 배열로 펼침\n        { id: taskId }, // id가 같은 객체를 찾는 조건\n      );\n      if (task) task.done = !task.done; // 찾았으면 완료 여부 반전\n    }),\n  );\n};"
+          },
+          {
+            "id": "language-react-p01-part-2",
+            "title": "assign 부분 패치[Partial]",
+            "content": "type Task = { id: number; title: string; done: boolean };\n\nconst patchTask = (taskId: number, patch: Partial<Task>) => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      const task = _.find(\n        _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)),\n        { id: taskId },\n      );\n      if (task) _.assign(task, patch);\n    }),\n  );\n};",
+            "displayContent": "// assign 부분 패치[Partial] — 찾은 객체에 필드만 덮어씀\ntype Task = { id: number; title: string; done: boolean };\n\nconst patchTask = (taskId: number, patch: Partial<Task>) => { // Partial = 모든 필드가 선택 → 일부만 넘김\n  setOrg((prev) => // 이전 상태 기준으로 갱신\n    produce(prev, (draft) => { // draft를 고치면 새 상태가 나옴\n      const task = _.find( // 대상 할 일 찾기\n        _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)), // 모든 할 일을 평평하게\n        { id: taskId }, // id 일치 조건\n      );\n      if (task) _.assign(task, patch); // patch에 있는 필드만 덮어씀\n    }),\n  );\n};"
+          },
+          {
+            "id": "language-react-p01-part-3",
+            "title": "findIndex + splice 삭제[remove]",
+            "content": "type Task = { id: number; title: string; done: boolean };\ntype Member = { id: number; tasks: Task[] };\n\nconst removeTask = (memberId: number, taskId: number) => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      const member = _.find(\n        _.flatMap(draft.teams, (t) => t.members),\n        { id: memberId },\n      ) as Member | undefined;\n      if (!member) return;\n      const idx = _.findIndex(member.tasks, { id: taskId });\n      if (idx >= 0) member.tasks.splice(idx, 1);\n    }),\n  );\n};",
+            "displayContent": "// findIndex + splice 삭제[remove]\ntype Task = { id: number; title: string; done: boolean }; // 할 일 하나\ntype Member = { id: number; tasks: Task[] }; // 멤버가 할 일 배열을 가짐\n\nconst removeTask = (memberId: number, taskId: number) => { // 어느 멤버의 어느 할 일인지\n  setOrg((prev) => // 이전 상태 기준\n    produce(prev, (draft) => { // draft를 직접 고쳐도 원본은 그대로, 새 상태가 만들어짐\n      const member = _.find( // 멤버 먼저 찾기\n        _.flatMap(draft.teams, (t) => t.members), // 모든 팀의 멤버를 한 배열로\n        { id: memberId }, // id 일치 조건\n      ) as Member | undefined; // 못 찾을 수도 있음을 타입으로 표시\n      if (!member) return; // 없으면 아무것도 안 바꾸고 끝\n      const idx = _.findIndex(member.tasks, { id: taskId }); // 위치 번호, 없으면 -1\n      if (idx >= 0) member.tasks.splice(idx, 1); // 못 찾으면 -1. splice(-1, 1)이 마지막 요소를 지우지 않게 막음\n    }),\n  );\n};"
+          },
+          {
+            "id": "language-react-p01-part-4",
+            "title": "변경 없음[same reference]",
+            "content": "const noopUpdate = () => {\n  setOrg((prev) =>\n    produce(prev, (_draft) => {\n    }),\n  );\n};",
+            "displayContent": "// 변경 없음[same reference]\n// draft를 건드리지 않으면 Immer가 원본[original]을 그대로 반환 → React 리렌더[re-render] 없음\nconst noopUpdate = () => {\n  setOrg((prev) => // 같은 참조를 돌려받음\n    produce(prev, (_draft) => { // _ 접두사 = 일부러 안 쓰는 인자\n      // 의도적으로 수정하지 않음\n    }),\n  );\n};\n// 결과: prev === next (참조 동일)"
+          },
+          {
+            "id": "language-react-p01-part-5",
+            "title": "변경 있음[new reference]",
+            "content": "const bumpName = () => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      draft.name = draft.name + \"!\";\n    }),\n  );\n};",
+            "displayContent": "// 변경 있음[new reference]\n// draft를 수정하면 Immer가 새 객체[new object]를 반환 → 리렌더[re-render] 발생\nconst bumpName = () => {\n  setOrg((prev) => // 새 참조를 돌려받음\n    produce(prev, (draft) => { // draft 수정 시작\n      draft.name = draft.name + \"!\"; // 직접 수정처럼 보여도 원본은 불변\n    }),\n  );\n};\n// 결과: prev !== next (새 참조)"
+          },
+          {
+            "id": "language-react-p01-part-6",
+            "title": "업데이터 팩토리[makeTaskUpdater]",
+            "content": "type Task = { id: number; title: string; done: boolean };\n\nconst makeTaskUpdater = (fn: (task: Task) => void) => (taskId: number) => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      const task = _.find(\n        _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)),\n        { id: taskId },\n      );\n      if (task) fn(task);\n    }),\n  );\n};\n\nconst markDone = makeTaskUpdater((task) => {\n  task.done = true;\n});",
+            "displayContent": "// 업데이터 팩토리[makeTaskUpdater] — 같은 produce 뼈대를 재사용\ntype Task = { id: number; title: string; done: boolean };\n\nconst makeTaskUpdater = (fn: (task: Task) => void) => (taskId: number) => { // 화살표 2번 = 함수를 돌려주는 함수 (fn을 기억)\n  setOrg((prev) => // 이전 상태 기준\n    produce(prev, (draft) => { // draft 수정\n      const task = _.find( // 대상 찾기\n        _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)), // 모든 할 일을 평평하게\n        { id: taskId }, // id 일치\n      );\n      if (task) fn(task); // 바꾸는 방법만 바깥에서 주입\n    }),\n  );\n};\n\nconst markDone = makeTaskUpdater((task) => { // markDone(3) 처럼 id만 넘겨 호출\n  task.done = true; // 주입한 수정 내용\n});"
+          },
+          {
+            "id": "language-react-p01-part-7",
+            "title": "배치 패치[batch assign]",
+            "content": "type Task = { id: number; title: string; done: boolean };\n\nconst patchMany = (items: { id: number; patch: Partial<Task> }[]) => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      const all = _.flatMap(draft.teams, (t) =>\n        _.flatMap(t.members, (m) => m.tasks),\n      );\n      for (const item of items) {\n        const task = _.find(all, { id: item.id });\n        if (task) _.assign(task, item.patch);\n      }\n    }),\n  );\n};",
+            "displayContent": "// 배치 패치[batch assign] — 한 번의 produce 안에서 여러 건 갱신\ntype Task = { id: number; title: string; done: boolean };\n\nconst patchMany = (items: { id: number; patch: Partial<Task> }[]) => { // id + 바꿀 필드 묶음의 배열\n  setOrg((prev) => // 이전 상태 기준\n    produce(prev, (draft) => { // 여러 건을 한 번에 → 리렌더도 한 번\n      const all = _.flatMap(draft.teams, (t) => // 할 일 전체를 한 번만 펼쳐 둠\n        _.flatMap(t.members, (m) => m.tasks), // 멤버의 할 일들\n      );\n      for (const item of items) { // 패치를 하나씩\n        const task = _.find(all, { id: item.id }); // 펼친 배열에서 찾기\n        if (task) _.assign(task, item.patch); // 필드 덮어쓰기\n      }\n    }),\n  );\n};"
+          },
+          {
+            "id": "language-react-p01-part-8",
+            "title": "get + 키 재할당[path update]",
+            "content": "type Member = { id: number; name: string };\n\nconst renameMember = (memberId: number, name: string) => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      const members = _.get(draft, \"teams[0].members\") as Member[] | undefined;\n      if (!members) return;\n      const idx = _.findIndex(members, { id: memberId });\n      if (idx < 0) return;\n      members[idx] = { ...members[idx], name };\n    }),\n  );\n};",
+            "displayContent": "// get + 키 재할당[path update]\n// _.get으로 부모를 찾고, 부모[key]에 새 값을 넣으면 Immer가 경로를 추적한다\ntype Member = { id: number; name: string };\n\nconst renameMember = (memberId: number, name: string) => { // 멤버 이름 바꾸기\n  setOrg((prev) => // 이전 상태 기준\n    produce(prev, (draft) => { // draft 수정\n      const members = _.get(draft, \"teams[0].members\") as Member[] | undefined; // 문자열 경로로 안전 조회, 없으면 undefined\n      if (!members) return; // 경로가 없으면 종료\n      const idx = _.findIndex(members, { id: memberId }); // 위치 번호, 없으면 -1\n      if (idx < 0) return; // 못 찾으면 종료\n      members[idx] = { ...members[idx], name }; // 기존 필드 복사 + name만 교체\n    }),\n  );\n};"
+          }
+        ]
+      },
+      {
+        "id": "language-react-p02",
+        "title": "훅 컴포넌트",
+        "fileName": "P02.훅-컴포넌트.yaml",
+        "sourcePath": "assets/raw/syntax/react/P02.훅-컴포넌트.yaml",
+        "language": "typescript",
+        "section": "React",
+        "parts": [
+          {
+            "id": "language-react-p02-part-1",
+            "title": "컴포넌트 props[props]",
+            "content": "type GreetingProps = { name: string; age?: number };\n\nfunction Greeting({ name, age = 20 }: GreetingProps) {\n  return <p>{name} ({age})</p>;\n}",
+            "displayContent": "// 컴포넌트 props[props]\ntype GreetingProps = { name: string; age?: number }; // ?는 선택 props\n\nfunction Greeting({ name, age = 20 }: GreetingProps) { // 구조분해 기본값. undefined일 때 적용\n  return <p>{name} ({age})</p>; // {} 안은 JS 식 → kim (20)\n}"
+          },
+          {
+            "id": "language-react-p02-part-2",
+            "title": "children[children]",
+            "content": "function Card({ children }: { children: React.ReactNode }) {\n  return <div className=\"card\">{children}</div>;\n}",
+            "displayContent": "// children[children]\nfunction Card({ children }: { children: React.ReactNode }) { // 태그 사이에 넣은 내용이 children으로 전달됨\n  return <div className=\"card\">{children}</div>; // HTML class 대신 className\n}"
+          },
+          {
+            "id": "language-react-p02-part-3",
+            "title": "상태[useState]",
+            "content": "const [count, setCount] = useState(0);\n\n<button onClick={() => setCount((prev) => prev + 1)}>{count}</button>;",
+            "displayContent": "// 상태[useState]\nconst [count, setCount] = useState(0); // [현재 값, 변경 함수]. 값이 바뀌면 다시 렌더링\n\n<button onClick={() => setCount((prev) => prev + 1)}>{count}</button>; // 이전 값 기반 갱신은 함수형으로"
+          },
+          {
+            "id": "language-react-p02-part-4",
+            "title": "객체 상태 갱신[immutable update]",
+            "content": "const [user, setUser] = useState({ name: \"kim\", age: 30 });\n\nsetUser((prev) => ({ ...prev, age: 31 }));",
+            "displayContent": "// 객체 상태 갱신[immutable update]\nconst [user, setUser] = useState({ name: \"kim\", age: 30 }); // [현재 값, 바꾸는 함수] 구조분해\n\nsetUser((prev) => ({ ...prev, age: 31 })); // 객체를 직접 고치지 않고 새 객체로 교체해야 변경이 감지됨"
+          },
+          {
+            "id": "language-react-p02-part-5",
+            "title": "효과[useEffect]",
+            "content": "useEffect(() => {\n  document.title = title;\n}, [title]);",
+            "displayContent": "// 효과[useEffect]\nuseEffect(() => { // 렌더링 후 실행되는 부수 효과\n  document.title = title; // 브라우저 탭 제목 변경 (렌더링 밖의 일)\n}, [title]); // 의존성 배열. title이 바뀔 때만 다시 실행"
+          },
+          {
+            "id": "language-react-p02-part-6",
+            "title": "효과 정리[cleanup]",
+            "content": "useEffect(() => {\n  const timer = setInterval(tick, 1000);\n  return () => clearInterval(timer);\n}, []);",
+            "displayContent": "// 효과 정리[cleanup]\nuseEffect(() => { // 마운트 후 실행\n  const timer = setInterval(tick, 1000); // 1초마다 tick, id를 보관\n  return () => clearInterval(timer); // 정리 함수. 언마운트와 재실행 전에 호출\n}, []); // 빈 배열은 마운트 때 한 번만"
+          },
+          {
+            "id": "language-react-p02-part-7",
+            "title": "효과에서 조회[data fetching]",
+            "content": "useEffect(() => {\n  const controller = new AbortController();\n  fetch(url, { signal: controller.signal })\n    .then((res) => res.json())\n    .then(setData);\n  return () => controller.abort();\n}, [url]);",
+            "displayContent": "// 효과에서 조회[data fetching]\nuseEffect(() => { // url이 바뀔 때마다 조회\n  const controller = new AbortController(); // url이 바뀌면 이전 요청을 취소해 늦은 응답의 덮어쓰기를 막음\n  fetch(url, { signal: controller.signal }) // signal로 취소 가능하게 요청\n    .then((res) => res.json()) // 응답 본문을 JSON으로 → 객체\n    .then(setData); // 그 객체를 state에 저장 → 다시 렌더링\n  return () => controller.abort(); // 다음 실행·언마운트 전에 요청 취소\n}, [url]); // url이 의존성"
+          },
+          {
+            "id": "language-react-p02-part-8",
+            "title": "참조[useRef]",
+            "content": "const inputRef = useRef<HTMLInputElement>(null);\n\ninputRef.current?.focus();\n\n<input ref={inputRef} />;",
+            "displayContent": "// 참조[useRef]\nconst inputRef = useRef<HTMLInputElement>(null); // current가 바뀌어도 다시 렌더링되지 않음\n\ninputRef.current?.focus(); // 렌더링 전에는 null이라 ?.로 접근. 실제로는 효과나 이벤트 안에서\n\n<input ref={inputRef} />; // 렌더링 후 inputRef.current = 이 input 요소"
+          },
+          {
+            "id": "language-react-p02-part-9",
+            "title": "값 기억[useMemo]",
+            "content": "const visibleItems = useMemo(\n  () => items.filter((item) => item.active),\n  [items],\n);",
+            "displayContent": "// 값 기억[useMemo]\nconst visibleItems = useMemo( // 비용 큰 계산 결과를 기억\n  () => items.filter((item) => item.active), // active인 것만 → 결과를 기억\n  [items], // items가 바뀔 때만 다시 계산\n);"
+          },
+          {
+            "id": "language-react-p02-part-10",
+            "title": "함수 기억[useCallback]",
+            "content": "const handleSave = useCallback(() => {\n  onSave(form);\n}, [form, onSave]);",
+            "displayContent": "// 함수 기억[useCallback]\nconst handleSave = useCallback(() => { // 함수 참조를 유지. memo 자식에 넘길 때 효과가 있음\n  onSave(form); // form, onSave를 사용 → 의존성에 넣음\n}, [form, onSave]); // 안에서 쓰는 값은 빠짐없이 넣기"
+          },
+          {
+            "id": "language-react-p02-part-11",
+            "title": "컨텍스트[useContext]",
+            "content": "const ThemeContext = createContext(\"light\");\n\nconst theme = useContext(ThemeContext);\n\n<ThemeContext.Provider value=\"dark\">{children}</ThemeContext.Provider>;",
+            "displayContent": "// 컨텍스트[useContext]\nconst ThemeContext = createContext(\"light\"); // 인자는 Provider가 없을 때의 기본값\n\nconst theme = useContext(ThemeContext); // 가장 가까운 Provider 값 → \"dark\"\n\n<ThemeContext.Provider value=\"dark\">{children}</ThemeContext.Provider>; // 아래 모든 컴포넌트에 props 없이 값을 전달. 값이 바뀌면 구독자가 다시 렌더링"
+          },
+          {
+            "id": "language-react-p02-part-12",
+            "title": "리듀서[useReducer]",
+            "content": "function reducer(state: State, action: Action): State {\n  switch (action.type) {\n    case \"increment\":\n      return { count: state.count + 1 };\n    default:\n      return state;\n  }\n}\n\nconst [state, dispatch] = useReducer(reducer, { count: 0 });",
+            "displayContent": "// 리듀서[useReducer]\nfunction reducer(state: State, action: Action): State { // 상태와 액션을 받아 새 상태를 돌려주는 순수 함수\n  switch (action.type) { // 액션 종류로 분기\n    case \"increment\": // 증가 요청이면\n      return { count: state.count + 1 }; // 새 객체로 반환 (state 직접 수정 금지)\n    default: // 모르는 액션이면\n      return state; // 그대로 → 리렌더 없음\n  }\n}\n\nconst [state, dispatch] = useReducer(reducer, { count: 0 }); // dispatch({ type: \"increment\" })로 변경 요청"
+          },
+          {
+            "id": "language-react-p02-part-13",
+            "title": "목록과 key[list key]",
+            "content": "<ul>\n  {items.map((item) => (\n    <li key={item.id}>{item.name}</li>\n  ))}\n</ul>;",
+            "displayContent": "// 목록과 key[list key]\n<ul> // 목록 컨테이너\n  {items.map((item) => ( // 배열 → <li> 배열로 변환\n    <li key={item.id}>{item.name}</li> // key로 항목을 구분. 순서가 바뀌는 목록에 index는 피함\n  ))}\n</ul>; // 목록 끝"
+          },
+          {
+            "id": "language-react-p02-part-14",
+            "title": "조건부 렌더링[conditional rendering]",
+            "content": "{isLoading ? <Spinner /> : <List items={items} />}\n{error && <ErrorMessage error={error} />}",
+            "displayContent": "// 조건부 렌더링[conditional rendering]\n{isLoading ? <Spinner /> : <List items={items} />} // 둘 중 하나를 그릴 때 삼항\n{error && <ErrorMessage error={error} />} // 있을 때만 그릴 때. 왼쪽이 0이면 0이 그려지니 주의"
+          },
+          {
+            "id": "language-react-p02-part-15",
+            "title": "이벤트[event handler]",
+            "content": "const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {\n  event.preventDefault();\n  onSubmit();\n};",
+            "displayContent": "// 이벤트[event handler]\nconst handleClick = (event: React.MouseEvent<HTMLButtonElement>) => { // 이벤트와 요소 타입을 함께 지정\n  event.preventDefault(); // 폼 제출 같은 기본 동작 막기\n  onSubmit(); // 대신 직접 처리\n};"
+          },
+          {
+            "id": "language-react-p02-part-16",
+            "title": "제어 컴포넌트[controlled input]",
+            "content": "const [email, setEmail] = useState(\"\");\n\n<input value={email} onChange={(event) => setEmail(event.target.value)} />;",
+            "displayContent": "// 제어 컴포넌트[controlled input]\nconst [email, setEmail] = useState(\"\"); // 입력값을 담을 state, 처음엔 빈 문자열\n\n<input value={email} onChange={(event) => setEmail(event.target.value)} />; // 입력값의 기준이 state. onChange가 없으면 입력되지 않음"
+          },
+          {
+            "id": "language-react-p02-part-17",
+            "title": "커스텀 훅[custom hook]",
+            "content": "function useToggle(initial = false) {\n  const [on, setOn] = useState(initial);\n  const toggle = useCallback(() => setOn((prev) => !prev), []);\n  return [on, toggle] as const;\n}",
+            "displayContent": "// 커스텀 훅[custom hook]\nfunction useToggle(initial = false) { // use로 시작해야 훅 규칙 검사를 받음\n  const [on, setOn] = useState(initial); // 켜짐 여부\n  const toggle = useCallback(() => setOn((prev) => !prev), []); // 이전 값 반전, 함수 참조는 고정\n  return [on, toggle] as const; // boolean과 함수의 튜플로 추론되게 함\n}"
+          },
+          {
+            "id": "language-react-p02-part-18",
+            "title": "지연 로딩[lazy / Suspense]",
+            "content": "const Chart = lazy(() => import(\"./Chart\"));\n\n<Suspense fallback={<Spinner />}>\n  <Chart />\n</Suspense>;",
+            "displayContent": "// 지연 로딩[lazy / Suspense]\nconst Chart = lazy(() => import(\"./Chart\")); // 처음 그릴 때 코드를 내려받아 초기 번들을 줄임\n\n<Suspense fallback={<Spinner />}> // 로딩 동안 fallback 표시\n  <Chart /> // 코드가 도착하면 렌더링\n</Suspense>; // 로딩 경계 끝"
+          }
+        ]
+      },
       {
         "id": "language-lodash-p01",
         "title": "핵심 메서드",
         "fileName": "P01.핵심-메서드.yaml",
         "sourcePath": "assets/raw/syntax/lodash/P01.핵심-메서드.yaml",
         "language": "javascript",
+        "section": "Lodash",
         "parts": [
           {
             "id": "language-lodash-p01-part-1",
@@ -3619,6 +5111,7 @@ export const languageTracks: LanguageTrack[] = [
         "fileName": "P02.체인-변환.yaml",
         "sourcePath": "assets/raw/syntax/lodash/P02.체인-변환.yaml",
         "language": "javascript",
+        "section": "Lodash",
         "parts": [
           {
             "id": "language-lodash-p02-part-1",
@@ -3669,89 +5162,284 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// keyBy vs groupBy 비교\n// keyBy: 키 → 단일 객체 (조회표[lookup])\n// groupBy: 키 → 배열 (묶음[bucket])\nimport _ from \"lodash\";\n\nconst users = [\r // 같은 dept 2명\n  { id: 1, dept: \"dev\", name: \"kim\" },\r // id 1\n  { id: 2, dept: \"dev\", name: \"lee\" },\r // id 2\n];\nconst byId = _.keyBy(users, \"id\");\r // 키가 겹치면 마지막 것만 남음\nconst byDept = _.groupBy(users, \"dept\");\n// byId[1] → 객체 하나 / byDept.dev → 배열"
           }
         ]
-      }
-    ]
-  },
-  {
-    "id": "postgresql",
-    "label": "PostgreSQL",
-    "folderName": "postgresql",
-    "lessons": [
+      },
       {
-        "id": "language-postgresql-p01",
+        "id": "language-yup-p01",
         "title": "기본 패턴",
         "fileName": "P01.기본-패턴.yaml",
-        "sourcePath": "assets/raw/syntax/postgresql/P01.기본-패턴.yaml",
-        "language": "sql",
+        "sourcePath": "assets/raw/syntax/yup/P01.기본-패턴.yaml",
+        "language": "typescript",
+        "section": "Yup",
         "parts": [
           {
-            "id": "language-postgresql-p01-part-1",
-            "title": "테이블 생성[create table]",
-            "content": "CREATE TABLE users (\n    user_id      SERIAL PRIMARY KEY,\n    user_name    TEXT NOT NULL,\n    user_age     INTEGER,\n    is_active    BOOLEAN DEFAULT TRUE,\n    created_at   TIMESTAMPTZ DEFAULT NOW()\n);",
-            "displayContent": "-- 테이블 생성[create table]\n-- 자주 쓰는 타입만: SERIAL, TEXT, INTEGER, BOOLEAN, TIMESTAMPTZ\nCREATE TABLE users (\n    user_id      SERIAL PRIMARY KEY,\r -- 자동 증가 정수 + 기본 키\n    user_name    TEXT NOT NULL,\r -- 길이 제한 없는 문자열, 비워 둘 수 없음\n    user_age     INTEGER,\r -- NULL 허용 정수\n    is_active    BOOLEAN DEFAULT TRUE,\r -- 값을 안 주면 TRUE\n    created_at   TIMESTAMPTZ DEFAULT NOW()\r -- 시간대 포함 시각, 기본값은 현재 시각\n);"
+            "id": "language-yup-p01-part-1",
+            "title": "문자열 필수·최소[string required min]",
+            "content": "import * as yup from \"yup\";\n\nconst nameSchema = yup.string().required().min(2);",
+            "displayContent": "// 문자열 필수[required] · 최소 길이[min]\nimport * as yup from \"yup\";\n\nconst nameSchema = yup.string().required().min(2);\n// 결과: \"ki\" 이상이어야 통과"
           },
           {
-            "id": "language-postgresql-p01-part-2",
-            "title": "삽입과 반환[insert returning]",
-            "content": "INSERT INTO users (user_name, user_age)\nVALUES ('kim', 30)\nRETURNING user_id, user_name;",
-            "displayContent": "-- 삽입과 반환[insert returning]\nINSERT INTO users (user_name, user_age)\r -- 넣을 컬럼 지정 (user_id는 자동)\nVALUES ('kim', 30)\r -- 컬럼 순서대로 값\nRETURNING user_id, user_name; -- 삽입한 행을 다시 조회 없이 바로 받음. 자동 생성 id에 유용"
+            "id": "language-yup-p01-part-2",
+            "title": "객체 스키마[object]",
+            "content": "import * as yup from \"yup\";\n\nconst userSchema = yup.object({\n  name: yup.string().required(),\n  age: yup.number().required().positive().integer(),\n  email: yup.string().email().required(),\n});",
+            "displayContent": "// 객체 스키마[object] — name / age / email\nimport * as yup from \"yup\";\n\nconst userSchema = yup.object({\r // 객체 모양과 필드별 규칙 정의\n  name: yup.string().required(),\r // 문자열 → 필수\n  age: yup.number().required().positive().integer(),\r // 숫자 → 필수 → 0보다 큼 → 정수\n  email: yup.string().email().required(),\r // 문자열 → 이메일 형식 → 필수\n});"
           },
           {
-            "id": "language-postgresql-p01-part-3",
-            "title": "조회[select]",
-            "content": "SELECT user_id, user_name, user_age\nFROM users;",
-            "displayContent": "-- 조회[select]\nSELECT user_id, user_name, user_age\r -- 가져올 컬럼만 나열 (* 지양)\nFROM users;\r -- 대상 테이블"
+            "id": "language-yup-p01-part-3",
+            "title": "배열 of[array of]",
+            "content": "import * as yup from \"yup\";\n\nconst tagsSchema = yup.array().of(yup.string().required());",
+            "displayContent": "// 배열[array] · 요소 스키마[of]\nimport * as yup from \"yup\";\n\nconst tagsSchema = yup.array().of(yup.string().required());\r // 배열 → 각 요소는 필수 문자열"
           },
           {
-            "id": "language-postgresql-p01-part-4",
-            "title": "수정과 반환[update returning]",
-            "content": "UPDATE users\nSET user_age = 31\nWHERE user_id = 1\nRETURNING user_id, user_age;",
-            "displayContent": "-- 수정과 반환[update returning]\nUPDATE users\r -- 수정할 테이블\nSET user_age = 31\r -- 바꿀 컬럼 = 새 값\nWHERE user_id = 1\r -- 빠뜨리면 전체 행이 바뀜!\nRETURNING user_id, user_age; -- 수정 후 값을 반환"
+            "id": "language-yup-p01-part-4",
+            "title": "필수·널·선택[required nullable optional]",
+            "content": "import * as yup from \"yup\";\n\nconst requiredName = yup.string().required();\nconst nullableBio = yup.string().nullable();\nconst optionalNick = yup.string().optional();",
+            "displayContent": "// 필수[required] · 널 허용[nullable] · 선택[optional]\nimport * as yup from \"yup\";\n\nconst requiredName = yup.string().required();\r // undefined·null·빈 문자열 거부\nconst nullableBio = yup.string().nullable();\r // null 허용\nconst optionalNick = yup.string().optional();\r // undefined 허용 (값 생략 가능)"
           },
           {
-            "id": "language-postgresql-p01-part-5",
-            "title": "삭제와 반환[delete returning]",
-            "content": "DELETE FROM users\nWHERE user_id = 2\nRETURNING user_id;",
-            "displayContent": "-- 삭제와 반환[delete returning]\nDELETE FROM users\r -- 삭제할 테이블\nWHERE user_id = 2\r -- 빠뜨리면 전체 삭제!\nRETURNING user_id; -- 삭제된 행의 값을 반환"
+            "id": "language-yup-p01-part-5",
+            "title": "email · matches · oneOf",
+            "content": "import * as yup from \"yup\";\n\nconst emailSchema = yup.string().email().required();\nconst codeSchema = yup.string().matches(/^[A-Z]{3}$/).required();\nconst roleSchema = yup.string().oneOf([\"admin\", \"member\"]).required();",
+            "displayContent": "// 이메일[email] · 정규식[matches] · 허용값[oneOf]\nimport * as yup from \"yup\";\n\nconst emailSchema = yup.string().email().required();\r // a@b.c 형식만\nconst codeSchema = yup.string().matches(/^[A-Z]{3}$/).required();\r // 대문자 정확히 3개 → \"ABC\" 통과\nconst roleSchema = yup.string().oneOf([\"admin\", \"member\"]).required();\r // 목록 안의 값만 허용"
           },
           {
-            "id": "language-postgresql-p01-part-6",
-            "title": "조건·대소문자무시[where ilike]",
-            "content": "SELECT user_name\nFROM users\nWHERE user_name ILIKE 'k%'\n  AND user_age >= 20;",
-            "displayContent": "-- 조건·대소문자무시[where ilike]\n-- ILIKE는 대소문자를 무시하는 LIKE\nSELECT user_name\nFROM users\r -- 대상 테이블\nWHERE user_name ILIKE 'k%'\r -- k로 시작 (% = 아무 글자 0개 이상), K도 포함\n  AND user_age >= 20;\r -- 두 조건 모두 만족"
+            "id": "language-yup-p01-part-6",
+            "title": "숫자 min/max integer positive",
+            "content": "import * as yup from \"yup\";\n\nconst ageSchema = yup\n  .number()\n  .required()\n  .integer()\n  .positive()\n  .min(1)\n  .max(120);",
+            "displayContent": "// 숫자[number] — min / max / integer / positive\nimport * as yup from \"yup\";\n\nconst ageSchema = yup\r // 메서드마다 규칙을 하나씩 추가\n  .number()\r // 숫자 타입\n  .required()\r // 값 필수\n  .integer()\r // 소수 불가 → 1.5 실패\n  .positive()\r // 0보다 큼\n  .min(1)\r // 1 이상\n  .max(120);\r // 120 이하"
           },
           {
-            "id": "language-postgresql-p01-part-7",
-            "title": "정렬·개수제한[order by limit]",
-            "content": "SELECT user_name, user_age\nFROM users\nORDER BY user_age DESC\nLIMIT 10;",
-            "displayContent": "-- 정렬·개수제한[order by limit]\nSELECT user_name, user_age\r -- 가져올 컬럼\nFROM users\r -- 대상 테이블\nORDER BY user_age DESC\r -- 나이 많은 순 (DESC = 내림차순)\nLIMIT 10; -- ORDER BY 없이 쓰면 어떤 행이 나올지 보장되지 않음"
+            "id": "language-yup-p01-part-7",
+            "title": "배열 of + min",
+            "content": "import * as yup from \"yup\";\n\nconst idsSchema = yup\n  .array()\n  .of(yup.number().integer().positive())\n  .min(1)\n  .required();",
+            "displayContent": "// 배열[array] of + 최소 개수[min]\nimport * as yup from \"yup\";\n\nconst idsSchema = yup\r // id 배열 스키마\n  .array()\r // 배열 타입\n  .of(yup.number().integer().positive())\r // 각 요소 = 양의 정수\n  .min(1)\r // 배열에서는 최소 개수 → 1개 이상\n  .required();\r // 배열 자체도 필수"
+          },
+          {
+            "id": "language-yup-p01-part-8",
+            "title": "폼 스키마[agree boolean]",
+            "content": "import * as yup from \"yup\";\n\nconst formSchema = yup.object({\n  email: yup.string().email().required(),\n  agree: yup.boolean().oneOf([true]).required(),\n});",
+            "displayContent": "// 폼 스키마[form] — 동의[agree]는 true만 허용\nimport * as yup from \"yup\";\n\nconst formSchema = yup.object({\r // 폼 전체\n  email: yup.string().email().required(),\r // 이메일 필수\n  agree: yup.boolean().oneOf([true]).required(),\r // false면 실패 → 체크해야 통과\n});"
+          },
+          {
+            "id": "language-yup-p01-part-9",
+            "title": "validate · abortEarly",
+            "content": "import * as yup from \"yup\";\n\nconst schema = yup.object({\n  name: yup.string().required(),\n  age: yup.number().required().min(18),\n});\n\nawait schema.validate(\n  { name: \"\", age: 10 },\n  { abortEarly: false },\n);",
+            "displayContent": "// 검증[validate] — abortEarly: false 면 오류 전부 수집\nimport * as yup from \"yup\";\n\nconst schema = yup.object({\r // 검증 규칙\n  name: yup.string().required(),\r // \"\"이면 실패\n  age: yup.number().required().min(18),\r // 10이면 실패\n});\n\nawait schema.validate(\r // 실패하면 ValidationError를 throw\n  { name: \"\", age: 10 },\r // 둘 다 틀린 입력\n  { abortEarly: false },\r // 첫 오류에서 멈추지 않음 → errors 2개\n);"
+          },
+          {
+            "id": "language-yup-p01-part-10",
+            "title": "isValid",
+            "content": "import * as yup from \"yup\";\n\nconst schema = yup.object({ name: yup.string().required() });\nconst ok = await schema.isValid({ name: \"kim\" });",
+            "displayContent": "// 유효 여부[isValid] — boolean만 필요할 때\nimport * as yup from \"yup\";\n\nconst schema = yup.object({ name: yup.string().required() });\r // name 필수\nconst ok = await schema.isValid({ name: \"kim\" });\n// 결과: true"
+          },
+          {
+            "id": "language-yup-p01-part-11",
+            "title": "InferType",
+            "content": "import { InferType, object, string } from \"yup\";\n\nconst userSchema = object({\n  name: string().required(),\n});\ntype User = InferType<typeof userSchema>;",
+            "displayContent": "// 타입 추론[InferType] — 스키마에서 TS 타입 뽑기\nimport { InferType, object, string } from \"yup\";\n\nconst userSchema = object({\r // 개별 import라 yup. 없이 사용\n  name: string().required(),\r // required → 타입이 string (undefined 제외)\n});\ntype User = InferType<typeof userSchema>;\n// 결과: { name: string }"
           }
         ]
       },
       {
-        "id": "language-postgresql-p02",
-        "title": "실무 패턴",
-        "fileName": "P02.실무-패턴.yaml",
-        "sourcePath": "assets/raw/syntax/postgresql/P02.실무-패턴.yaml",
-        "language": "sql",
+        "id": "language-regex-for-javascript-p01",
+        "title": "핵심 패턴",
+        "fileName": "P01.핵심-패턴.yaml",
+        "sourcePath": "assets/raw/syntax/regex-for-javascript/P01.핵심-패턴.yaml",
+        "language": "javascript",
+        "section": "RegEx",
         "parts": [
           {
-            "id": "language-postgresql-p02-part-1",
-            "title": "그룹·집계[group by having]",
-            "content": "SELECT user_id, COUNT(*) AS order_count\nFROM orders\nGROUP BY user_id\nHAVING COUNT(*) >= 2;",
-            "displayContent": "-- 그룹·집계[group by having]\nSELECT user_id, COUNT(*) AS order_count -- 사용자별 주문 수에 별칭\nFROM orders -- 주문 테이블\nGROUP BY user_id -- user_id가 같은 행끼리 묶음\nHAVING COUNT(*) >= 2; -- WHERE는 그룹 전, HAVING은 그룹 후 조건"
+            "id": "language-regex-for-javascript-p01-part-1",
+            "title": "리터럴[literal] / 생성자[constructor]",
+            "content": "/hello/gi.test('Hello World');\nnew RegExp('hello', 'gi').test('HELLO');",
+            "displayContent": "// 리터럴[literal] / 생성자[constructor]\n/hello/gi.test('Hello World');                 // true\nnew RegExp('hello', 'gi').test('HELLO');       // true"
           },
           {
-            "id": "language-postgresql-p02-part-3",
-            "title": "업서트[upsert]",
-            "content": "INSERT INTO users (user_id, user_name, user_age)\nVALUES (1, 'kim', 31)\nON CONFLICT (user_id)\nDO UPDATE SET\n    user_name = EXCLUDED.user_name,\n    user_age = EXCLUDED.user_age;",
-            "displayContent": "-- 업서트[upsert]\n-- 충돌 시 UPDATE — INSERT ON CONFLICT DO UPDATE\nINSERT INTO users (user_id, user_name, user_age)\nVALUES (1, 'kim', 31) -- 넣을 값\nON CONFLICT (user_id) -- user_id가 이미 있으면 (유니크 제약 필요)\nDO UPDATE SET -- 에러 대신 기존 행을 수정\n    user_name = EXCLUDED.user_name, -- EXCLUDED = 넣으려다 막힌 새 값\n    user_age = EXCLUDED.user_age; -- 새 나이로 갱신"
+            "id": "language-regex-for-javascript-p01-part-2",
+            "title": "플래그[flag]",
+            "content": "'aAa'.match(/a/g);\n'aAa'.match(/a/gi);",
+            "displayContent": "// 플래그[flag]\n'aAa'.match(/a/g);   // ['a', 'a']\n'aAa'.match(/a/gi);  // ['a', 'A', 'a']"
           },
           {
-            "id": "language-postgresql-p02-part-4",
-            "title": "jsonb 접근[jsonb]",
-            "content": "SELECT meta -> 'city' AS city_json,\n       meta ->> 'city' AS city_text\nFROM users;",
-            "displayContent": "-- jsonb 접근[jsonb]\n-- -> 는 jsonb, ->> 는 text\nSELECT meta -> 'city' AS city_json,\n       meta ->> 'city' AS city_text -- 결과 \"Seoul\"이 아니라 Seoul (따옴표 없는 text)\nFROM users; -- meta는 jsonb 컬럼"
+            "id": "language-regex-for-javascript-p01-part-3",
+            "title": "앵커[anchor]",
+            "content": "'Hello World'.match(/^Hello/);\n'Hello World'.match(/World$/);",
+            "displayContent": "// 앵커[anchor]\n'Hello World'.match(/^Hello/);  // ['Hello']\n'Hello World'.match(/World$/);  // ['World']"
+          },
+          {
+            "id": "language-regex-for-javascript-p01-part-4",
+            "title": "문자 클래스[character class]",
+            "content": "'ab12'.match(/\\d/g);\n'ab12'.match(/\\w/g);\n'a b'.match(/\\s/g);",
+            "displayContent": "// 문자 클래스[character class]\n'ab12'.match(/\\d/g);  // ['1', '2']\n'ab12'.match(/\\w/g);  // ['a', 'b', '1', '2']\n'a b'.match(/\\s/g);   // [' ']"
+          },
+          {
+            "id": "language-regex-for-javascript-p01-part-5",
+            "title": "문자셋[character set]",
+            "content": "'grey gray'.match(/gr[ae]y/g);\n'hello123'.match(/[^a-z]+/g);",
+            "displayContent": "// 문자셋[character set]\n'grey gray'.match(/gr[ae]y/g);   // ['grey', 'gray']\n'hello123'.match(/[^a-z]+/g);    // ['123']"
+          },
+          {
+            "id": "language-regex-for-javascript-p01-part-6",
+            "title": "수량자[quantifier]",
+            "content": "'gry'.match(/gra*y/);\n'gray'.match(/gra?y/);\n'graaay'.match(/gra+y/);\n'graay'.match(/gra{2}y/);",
+            "displayContent": "// 수량자[quantifier]\n'gry'.match(/gra*y/);        // ['gry']\n'gray'.match(/gra?y/);       // ['gray']\n'graaay'.match(/gra+y/);     // ['graaay']\n'graay'.match(/gra{2}y/);    // ['graay']"
+          },
+          {
+            "id": "language-regex-for-javascript-p01-part-7",
+            "title": "그룹[group]",
+            "content": "'2026-03-18'.match(/(\\d{4})-(\\d{2})-(\\d{2})/);",
+            "displayContent": "// 그룹[group]\n'2026-03-18'.match(/(\\d{4})-(\\d{2})-(\\d{2})/);\n// ['2026-03-18', '2026', '03', '18']"
+          },
+          {
+            "id": "language-regex-for-javascript-p01-part-8",
+            "title": "네임드 그룹[named group]",
+            "content": "var dateMatch = '2026-03-18'.match(/(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})/);\ndateMatch.groups.year;\ndateMatch.groups.month;\ndateMatch.groups.day;",
+            "displayContent": "// 네임드 그룹[named group]\nvar dateMatch = '2026-03-18'.match(/(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})/); // (?<이름>패턴) → groups.year로 꺼냄\ndateMatch.groups.year;   // '2026'\ndateMatch.groups.month;  // '03'\ndateMatch.groups.day;    // '18'"
+          },
+          {
+            "id": "language-regex-for-javascript-p01-part-9",
+            "title": "전방탐색[lookahead]",
+            "content": "'100px 200em 50px'.match(/\\d+(?=px)/g);",
+            "displayContent": "// 전방탐색[lookahead]\n'100px 200em 50px'.match(/\\d+(?=px)/g);  // ['100', '50']"
+          },
+          {
+            "id": "language-regex-for-javascript-p01-part-10",
+            "title": "후방탐색[lookbehind]",
+            "content": "'$100 £200 $50'.match(/(?<=\\$)\\d+/g);\n\n'2026-03-18'.replace(/(\\d{4})-(\\d{2})-(\\d{2})/, '$3/$2/$1');",
+            "displayContent": "// 후방탐색[lookbehind]\n'$100 £200 $50'.match(/(?<=\\$)\\d+/g);    // ['100', '50']\n\n// replace\n'2026-03-18'.replace(/(\\d{4})-(\\d{2})-(\\d{2})/, '$3/$2/$1');\n// '18/03/2026'"
+          },
+          {
+            "id": "language-regex-for-javascript-p01-part-11",
+            "title": "실용 패턴[practical pattern] - 이메일[email]",
+            "content": "var emailRe = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9-]+\\.[a-zA-Z]{2,}$/;\nemailRe.test('user@example.com');\nemailRe.test('invalid@');",
+            "displayContent": "// 실용 패턴[practical pattern] - 이메일[email]\nvar emailRe = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9-]+\\.[a-zA-Z]{2,}$/; // 아이디 @ 도메인 . 2글자 이상 끝\nemailRe.test('user@example.com');  // true\nemailRe.test('invalid@');          // false"
+          },
+          {
+            "id": "language-regex-for-javascript-p01-part-12",
+            "title": "실용 패턴[practical pattern] - 전화번호[phone number]",
+            "content": "var phoneRe = /\\d{2,3}[-.\\s]\\d{3,4}[-.\\s]\\d{4}/;\nphoneRe.test('010-1234-5678');",
+            "displayContent": "// 실용 패턴[practical pattern] - 전화번호[phone number]\nvar phoneRe = /\\d{2,3}[-.\\s]\\d{3,4}[-.\\s]\\d{4}/; // 2~3자리 구분자 3~4자리 구분자 4자리\nphoneRe.test('010-1234-5678'); // true"
+          },
+          {
+            "id": "language-regex-for-javascript-p01-part-13",
+            "title": "실용 패턴[practical pattern] - VS Code 여러 줄 함수 찾기",
+            "content": "var multiLineSource = `functionAAAAA(asdf,\n  qwer,\n  zxcv)`;\nmultiLineSource.match(/functionAAAAA\\([\\s\\S]*?\\)/);",
+            "displayContent": "// 실용 패턴[practical pattern] - VS Code 여러 줄 함수 찾기\nvar multiLineSource = `functionAAAAA(asdf,\n  qwer,\n  zxcv)`;\nmultiLineSource.match(/functionAAAAA\\([\\s\\S]*?\\)/);\n// ['functionAAAAA(asdf,\\n  qwer,\\n  zxcv)']"
+          }
+        ]
+      },
+      {
+        "id": "language-regex-for-javascript-p02",
+        "title": "실무 추출",
+        "fileName": "P02.실무-추출.yaml",
+        "sourcePath": "assets/raw/syntax/regex-for-javascript/P02.실무-추출.yaml",
+        "language": "javascript",
+        "section": "RegEx",
+        "parts": [
+          {
+            "id": "language-regex-for-javascript-p02-part-1",
+            "title": "파일 확장자[extension] 앞까지",
+            "content": "'abc/def/video.mp4'.match(/.*?(?=mp4)/)[0];",
+            "displayContent": "// 파일 확장자[extension] 앞까지 — 게으른 수량자 + 전방 탐색\n'abc/def/video.mp4'.match(/.*?(?=mp4)/)[0];\n// 결과: abc/def/video."
+          },
+          {
+            "id": "language-regex-for-javascript-p02-part-2",
+            "title": "숫자와 확장자 사이 텍스트[capture group]",
+            "content": "'123테스트.mp4'.match(/\\d+(.*?)\\.mp4/)[1];",
+            "displayContent": "// 숫자와 확장자 사이 텍스트[capture group]\n'123테스트.mp4'.match(/\\d+(.*?)\\.mp4/)[1];\n// 결과: 테스트"
+          },
+          {
+            "id": "language-regex-for-javascript-p02-part-3",
+            "title": "여러 줄 함수 호출 찾기[multiline match]",
+            "content": "var fnSource = `functionAAAAA(a,\n  b,\n  c)`;\nfnSource.match(/functionAAAAA\\([\\s\\S]*?\\)/)[0];",
+            "displayContent": "// 여러 줄 함수 호출 찾기[multiline match] — [\\s\\S]는 줄바꿈 포함 아무 문자\nvar fnSource = `functionAAAAA(a,\n  b,\n  c)`;\nfnSource.match(/functionAAAAA\\([\\s\\S]*?\\)/)[0];\n// 결과: functionAAAAA(a, ... c) 전체"
+          },
+          {
+            "id": "language-regex-for-javascript-p02-part-4",
+            "title": "key=value 반복 추출[matchAll]",
+            "content": "var logText = 'A=111,B=222,C=333';\nArray.from(logText.matchAll(/(\\w+)=(\\d+)/g), item => ({\n  key: item[1],\n  value: item[2],\n}));",
+            "displayContent": "// key=value 반복 추출[matchAll]\nvar logText = 'A=111,B=222,C=333'; // 키=값 쌍 3개\nArray.from(logText.matchAll(/(\\w+)=(\\d+)/g), item => ({ // 매치마다 두 번째 인자 함수로 변환\n  key: item[1], // 1번 그룹 → 'A'\n  value: item[2], // 2번 그룹 → '111'\n}));\n// 결과: [{ key:'A', value:'111' }, { key:'B', value:'222' }, { key:'C', value:'333' }]"
+          },
+          {
+            "id": "language-regex-for-javascript-p02-part-5",
+            "title": "태그 안 내용 추출[lookbehind + lookahead]",
+            "content": "'<title>Hello</title>'.match(/(?<=<title>).*?(?=<\\/title>)/)[0];",
+            "displayContent": "// 태그 안 내용 추출[lookbehind + lookahead]\n'<title>Hello</title>'.match(/(?<=<title>).*?(?=<\\/title>)/)[0];\n// 결과: Hello"
+          },
+          {
+            "id": "language-regex-for-javascript-p02-part-6",
+            "title": "주석 줄 제외하고 호출만[negative lookahead]",
+            "content": "var codeText = '// AAA()\\nAAA()';\ncodeText.match(/^(?!\\s*\\/\\/).*AAA\\(\\)/m)[0];",
+            "displayContent": "// 주석 줄 제외하고 호출만[negative lookahead] — m 플래그로 줄 단위 검사\nvar codeText = '// AAA()\\nAAA()';\ncodeText.match(/^(?!\\s*\\/\\/).*AAA\\(\\)/m)[0];\n// 결과: AAA()  (주석 처리된 첫 줄은 제외)"
+          }
+        ]
+      },
+      {
+        "id": "language-regex-for-javascript-p03",
+        "title": "VSCode 실무검색",
+        "fileName": "P03.VSCode-실무검색.yaml",
+        "sourcePath": "assets/raw/syntax/regex-for-javascript/P03.VSCode-실무검색.yaml",
+        "language": "javascript",
+        "section": "RegEx",
+        "parts": [
+          {
+            "id": "language-regex-for-javascript-p03-part-1",
+            "title": "함수 호출만[\\\\bAAA\\\\s*\\\\(]",
+            "content": "var code = \"AAA(); const x = AAA(1);\";\ncode.match(/\\bAAA\\s*\\(/g);",
+            "displayContent": "// 함수 호출만[\\bAAA\\s*\\(]\n// VS Code: Ctrl+Shift+F → Regex ON\n// 정의·주석도 같이 잡힐 수 있음\nvar code = \"AAA(); const x = AAA(1);\";\ncode.match(/\\bAAA\\s*\\(/g);\n// 결과: ['AAA(', 'AAA(']"
+          },
+          {
+            "id": "language-regex-for-javascript-p03-part-2",
+            "title": "정의부 제외 호출[lookbehind]",
+            "content": "var src = \"function AAA() {}\\nAAA();\";\nsrc.match(/(?<!function\\s)\\bAAA\\s*\\(/g);",
+            "displayContent": "// 정의부 제외 호출[lookbehind]\n// function AAA( 는 빼고 호출만 (JS/TS용)\nvar src = \"function AAA() {}\\nAAA();\";\nsrc.match(/(?<!function\\s)\\bAAA\\s*\\(/g);\n// 결과: ['AAA(']"
+          },
+          {
+            "id": "language-regex-for-javascript-p03-part-3",
+            "title": "주석 줄 제외[negative lookahead]",
+            "content": "var code = \"// AAA()\\nAAA()\";\ncode.match(/^(?!\\s*\\/\\/).*?\\bAAA\\s*\\(/m);",
+            "displayContent": "// 주석 줄 제외[negative lookahead]\nvar code = \"// AAA()\\nAAA()\"; // 첫 줄은 주석, 둘째 줄이 실제 호출\ncode.match(/^(?!\\s*\\/\\/).*?\\bAAA\\s*\\(/m);\n// 결과: 두 번째 줄의 AAA("
+          },
+          {
+            "id": "language-regex-for-javascript-p03-part-4",
+            "title": "Day1 - 확장자 앞 글자[lookaround]",
+            "content": "\"123abc.mp4\".match(/(?<=\\d+)[A-Za-z]+(?=\\.)/)[0];",
+            "displayContent": "// Day1 - 확장자 앞 글자[lookaround]\n// 123abc.mp4 → abc\n\"123abc.mp4\".match(/(?<=\\d+)[A-Za-z]+(?=\\.)/)[0];\n// 결과: abc"
+          },
+          {
+            "id": "language-regex-for-javascript-p03-part-5",
+            "title": "Day2 - 여러 줄 함수[\\\\s\\\\S]",
+            "content": "var fn = `func(\n  a,\n  b,\n  c\n)`;\nfn.match(/func\\([\\s\\S]*?\\)/)[0];",
+            "displayContent": "// Day2 - 여러 줄 함수[\\s\\S]\nvar fn = `func(\n  a,\n  b,\n  c\n)`;\nfn.match(/func\\([\\s\\S]*?\\)/)[0];\r // *? = 가장 짧게 → 첫 ) 에서 멈춤"
+          },
+          {
+            "id": "language-regex-for-javascript-p03-part-6",
+            "title": "Day3 - error 줄만",
+            "content": "var log = \"error: xxx\\ninfo: yyy\\nerror: zzz\";\nlog.match(/^error:.*$/gm);",
+            "displayContent": "// Day3 - error 줄만\nvar log = \"error: xxx\\ninfo: yyy\\nerror: zzz\";\r // 줄바꿈으로 나뉜 3줄\nlog.match(/^error:.*$/gm);\n// 결과: ['error: xxx', 'error: zzz']"
+          },
+          {
+            "id": "language-regex-for-javascript-p03-part-7",
+            "title": "Day5 - 파일명 숫자만",
+            "content": "\"img_001.png\".match(/\\d+/)[0];\n\"img_002.png\".match(/\\d+/)[0];",
+            "displayContent": "// Day5 - 파일명 숫자만\n\"img_001.png\".match(/\\d+/)[0];\r // 첫 숫자 묶음 → '001'\n\"img_002.png\".match(/\\d+/)[0];\n// 결과: 001 / 002"
+          },
+          {
+            "id": "language-regex-for-javascript-p03-part-8",
+            "title": "Day6 - 실무용 이메일",
+            "content": "var emailRe = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\nemailRe.test(\"user@email.com\");",
+            "displayContent": "// Day6 - 실무용 이메일 (완벽 검증 X, 실무용 O)\nvar emailRe = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\nemailRe.test(\"user@email.com\");\n// 결과: true"
+          },
+          {
+            "id": "language-regex-for-javascript-p03-part-9",
+            "title": "Day7 - 문자열 안 호출 제외",
+            "content": "var src = 'const a = \"AAA()\";\\nAAA();';\nsrc.match(/(?<![\"'`])\\bAAA\\s*\\(/g);",
+            "displayContent": "// Day7 - 문자열 안 호출 제외 (단순 버전)\n// 따옴표 안 AAA()는 빼고, 코드의 AAA()만\nvar src = 'const a = \"AAA()\";\\nAAA();';\nsrc.match(/(?<![\"'`])\\bAAA\\s*\\(/g);\n// 결과: ['AAA(']  (문자열 쪽은 제외 시도)"
+          },
+          {
+            "id": "language-regex-for-javascript-p03-part-10",
+            "title": "치환 - 날짜 포맷[replace]",
+            "content": "\"2026-03-18\".replace(/(\\d{4})-(\\d{2})-(\\d{2})/, \"$3/$2/$1\");",
+            "displayContent": "// 치환 - 날짜 포맷[replace]\n\"2026-03-18\".replace(/(\\d{4})-(\\d{2})-(\\d{2})/, \"$3/$2/$1\");\n// 결과: 18/03/2026"
           }
         ]
       }
@@ -3972,395 +5660,6 @@ export const languageTracks: LanguageTrack[] = [
     ]
   },
   {
-    "id": "react",
-    "label": "React",
-    "folderName": "react",
-    "lessons": [
-      {
-        "id": "language-react-p01",
-        "title": "immer 상태업데이트",
-        "fileName": "P01.immer-상태업데이트.yaml",
-        "sourcePath": "assets/raw/syntax/react/P01.immer-상태업데이트.yaml",
-        "language": "typescript",
-        "parts": [
-          {
-            "id": "language-react-p01-part-1",
-            "title": "produce + find 토글[toggle]",
-            "content": "type Task = { id: number; title: string; done: boolean };\ntype Member = { id: number; name: string; tasks: Task[] };\ntype Org = { teams: { members: Member[] }[] };\n\nconst toggleTask = (taskId: number) => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      const task = _.find(\n        _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)),\n        { id: taskId },\n      );\n      if (task) task.done = !task.done;\n    }),\n  );\n};",
-            "displayContent": "// produce + find 토글[toggle] — 깊은 노드를 찾아 done 반전\ntype Task = { id: number; title: string; done: boolean };\ntype Member = { id: number; name: string; tasks: Task[] }; // 멤버는 할 일 배열을 가짐\ntype Org = { teams: { members: Member[] }[] }; // 조직 → 팀 배열 → 멤버 배열 (3단 중첩)\n\nconst toggleTask = (taskId: number) => { // 토글할 할 일 id를 받음\n  setOrg((prev) => // 이전 상태를 받아 다음 상태를 돌려줌\n    produce(prev, (draft) => { // draft = 마음껏 고쳐도 되는 복사본\n      const task = _.find( // 조건에 맞는 첫 요소 → 없으면 undefined\n        _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)), // 팀→멤버→할 일을 한 줄 배열로 펼침\n        { id: taskId }, // id가 같은 객체를 찾는 조건\n      );\n      if (task) task.done = !task.done; // 찾았으면 완료 여부 반전\n    }),\n  );\n};"
-          },
-          {
-            "id": "language-react-p01-part-2",
-            "title": "assign 부분 패치[Partial]",
-            "content": "type Task = { id: number; title: string; done: boolean };\n\nconst patchTask = (taskId: number, patch: Partial<Task>) => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      const task = _.find(\n        _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)),\n        { id: taskId },\n      );\n      if (task) _.assign(task, patch);\n    }),\n  );\n};",
-            "displayContent": "// assign 부분 패치[Partial] — 찾은 객체에 필드만 덮어씀\ntype Task = { id: number; title: string; done: boolean };\n\nconst patchTask = (taskId: number, patch: Partial<Task>) => { // Partial = 모든 필드가 선택 → 일부만 넘김\n  setOrg((prev) => // 이전 상태 기준으로 갱신\n    produce(prev, (draft) => { // draft를 고치면 새 상태가 나옴\n      const task = _.find( // 대상 할 일 찾기\n        _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)), // 모든 할 일을 평평하게\n        { id: taskId }, // id 일치 조건\n      );\n      if (task) _.assign(task, patch); // patch에 있는 필드만 덮어씀\n    }),\n  );\n};"
-          },
-          {
-            "id": "language-react-p01-part-3",
-            "title": "findIndex + splice 삭제[remove]",
-            "content": "type Task = { id: number; title: string; done: boolean };\ntype Member = { id: number; tasks: Task[] };\n\nconst removeTask = (memberId: number, taskId: number) => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      const member = _.find(\n        _.flatMap(draft.teams, (t) => t.members),\n        { id: memberId },\n      ) as Member | undefined;\n      if (!member) return;\n      const idx = _.findIndex(member.tasks, { id: taskId });\n      if (idx >= 0) member.tasks.splice(idx, 1);\n    }),\n  );\n};",
-            "displayContent": "// findIndex + splice 삭제[remove]\ntype Task = { id: number; title: string; done: boolean }; // 할 일 하나\ntype Member = { id: number; tasks: Task[] }; // 멤버가 할 일 배열을 가짐\n\nconst removeTask = (memberId: number, taskId: number) => { // 어느 멤버의 어느 할 일인지\n  setOrg((prev) => // 이전 상태 기준\n    produce(prev, (draft) => { // draft를 직접 고쳐도 원본은 그대로, 새 상태가 만들어짐\n      const member = _.find( // 멤버 먼저 찾기\n        _.flatMap(draft.teams, (t) => t.members), // 모든 팀의 멤버를 한 배열로\n        { id: memberId }, // id 일치 조건\n      ) as Member | undefined; // 못 찾을 수도 있음을 타입으로 표시\n      if (!member) return; // 없으면 아무것도 안 바꾸고 끝\n      const idx = _.findIndex(member.tasks, { id: taskId }); // 위치 번호, 없으면 -1\n      if (idx >= 0) member.tasks.splice(idx, 1); // 못 찾으면 -1. splice(-1, 1)이 마지막 요소를 지우지 않게 막음\n    }),\n  );\n};"
-          },
-          {
-            "id": "language-react-p01-part-4",
-            "title": "변경 없음[same reference]",
-            "content": "const noopUpdate = () => {\n  setOrg((prev) =>\n    produce(prev, (_draft) => {\n    }),\n  );\n};",
-            "displayContent": "// 변경 없음[same reference]\n// draft를 건드리지 않으면 Immer가 원본[original]을 그대로 반환 → React 리렌더[re-render] 없음\nconst noopUpdate = () => {\n  setOrg((prev) => // 같은 참조를 돌려받음\n    produce(prev, (_draft) => { // _ 접두사 = 일부러 안 쓰는 인자\n      // 의도적으로 수정하지 않음\n    }),\n  );\n};\n// 결과: prev === next (참조 동일)"
-          },
-          {
-            "id": "language-react-p01-part-5",
-            "title": "변경 있음[new reference]",
-            "content": "const bumpName = () => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      draft.name = draft.name + \"!\";\n    }),\n  );\n};",
-            "displayContent": "// 변경 있음[new reference]\n// draft를 수정하면 Immer가 새 객체[new object]를 반환 → 리렌더[re-render] 발생\nconst bumpName = () => {\n  setOrg((prev) => // 새 참조를 돌려받음\n    produce(prev, (draft) => { // draft 수정 시작\n      draft.name = draft.name + \"!\"; // 직접 수정처럼 보여도 원본은 불변\n    }),\n  );\n};\n// 결과: prev !== next (새 참조)"
-          },
-          {
-            "id": "language-react-p01-part-6",
-            "title": "업데이터 팩토리[makeTaskUpdater]",
-            "content": "type Task = { id: number; title: string; done: boolean };\n\nconst makeTaskUpdater = (fn: (task: Task) => void) => (taskId: number) => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      const task = _.find(\n        _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)),\n        { id: taskId },\n      );\n      if (task) fn(task);\n    }),\n  );\n};\n\nconst markDone = makeTaskUpdater((task) => {\n  task.done = true;\n});",
-            "displayContent": "// 업데이터 팩토리[makeTaskUpdater] — 같은 produce 뼈대를 재사용\ntype Task = { id: number; title: string; done: boolean };\n\nconst makeTaskUpdater = (fn: (task: Task) => void) => (taskId: number) => { // 화살표 2번 = 함수를 돌려주는 함수 (fn을 기억)\n  setOrg((prev) => // 이전 상태 기준\n    produce(prev, (draft) => { // draft 수정\n      const task = _.find( // 대상 찾기\n        _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)), // 모든 할 일을 평평하게\n        { id: taskId }, // id 일치\n      );\n      if (task) fn(task); // 바꾸는 방법만 바깥에서 주입\n    }),\n  );\n};\n\nconst markDone = makeTaskUpdater((task) => { // markDone(3) 처럼 id만 넘겨 호출\n  task.done = true; // 주입한 수정 내용\n});"
-          },
-          {
-            "id": "language-react-p01-part-7",
-            "title": "배치 패치[batch assign]",
-            "content": "type Task = { id: number; title: string; done: boolean };\n\nconst patchMany = (items: { id: number; patch: Partial<Task> }[]) => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      const all = _.flatMap(draft.teams, (t) =>\n        _.flatMap(t.members, (m) => m.tasks),\n      );\n      for (const item of items) {\n        const task = _.find(all, { id: item.id });\n        if (task) _.assign(task, item.patch);\n      }\n    }),\n  );\n};",
-            "displayContent": "// 배치 패치[batch assign] — 한 번의 produce 안에서 여러 건 갱신\ntype Task = { id: number; title: string; done: boolean };\n\nconst patchMany = (items: { id: number; patch: Partial<Task> }[]) => { // id + 바꿀 필드 묶음의 배열\n  setOrg((prev) => // 이전 상태 기준\n    produce(prev, (draft) => { // 여러 건을 한 번에 → 리렌더도 한 번\n      const all = _.flatMap(draft.teams, (t) => // 할 일 전체를 한 번만 펼쳐 둠\n        _.flatMap(t.members, (m) => m.tasks), // 멤버의 할 일들\n      );\n      for (const item of items) { // 패치를 하나씩\n        const task = _.find(all, { id: item.id }); // 펼친 배열에서 찾기\n        if (task) _.assign(task, item.patch); // 필드 덮어쓰기\n      }\n    }),\n  );\n};"
-          },
-          {
-            "id": "language-react-p01-part-8",
-            "title": "get + 키 재할당[path update]",
-            "content": "type Member = { id: number; name: string };\n\nconst renameMember = (memberId: number, name: string) => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      const members = _.get(draft, \"teams[0].members\") as Member[] | undefined;\n      if (!members) return;\n      const idx = _.findIndex(members, { id: memberId });\n      if (idx < 0) return;\n      members[idx] = { ...members[idx], name };\n    }),\n  );\n};",
-            "displayContent": "// get + 키 재할당[path update]\n// _.get으로 부모를 찾고, 부모[key]에 새 값을 넣으면 Immer가 경로를 추적한다\ntype Member = { id: number; name: string };\n\nconst renameMember = (memberId: number, name: string) => { // 멤버 이름 바꾸기\n  setOrg((prev) => // 이전 상태 기준\n    produce(prev, (draft) => { // draft 수정\n      const members = _.get(draft, \"teams[0].members\") as Member[] | undefined; // 문자열 경로로 안전 조회, 없으면 undefined\n      if (!members) return; // 경로가 없으면 종료\n      const idx = _.findIndex(members, { id: memberId }); // 위치 번호, 없으면 -1\n      if (idx < 0) return; // 못 찾으면 종료\n      members[idx] = { ...members[idx], name }; // 기존 필드 복사 + name만 교체\n    }),\n  );\n};"
-          }
-        ]
-      },
-      {
-        "id": "language-react-p02",
-        "title": "훅 컴포넌트",
-        "fileName": "P02.훅-컴포넌트.yaml",
-        "sourcePath": "assets/raw/syntax/react/P02.훅-컴포넌트.yaml",
-        "language": "typescript",
-        "parts": [
-          {
-            "id": "language-react-p02-part-1",
-            "title": "컴포넌트 props[props]",
-            "content": "type GreetingProps = { name: string; age?: number };\n\nfunction Greeting({ name, age = 20 }: GreetingProps) {\n  return <p>{name} ({age})</p>;\n}",
-            "displayContent": "// 컴포넌트 props[props]\ntype GreetingProps = { name: string; age?: number }; // ?는 선택 props\n\nfunction Greeting({ name, age = 20 }: GreetingProps) { // 구조분해 기본값. undefined일 때 적용\n  return <p>{name} ({age})</p>; // {} 안은 JS 식 → kim (20)\n}"
-          },
-          {
-            "id": "language-react-p02-part-2",
-            "title": "children[children]",
-            "content": "function Card({ children }: { children: React.ReactNode }) {\n  return <div className=\"card\">{children}</div>;\n}",
-            "displayContent": "// children[children]\nfunction Card({ children }: { children: React.ReactNode }) { // 태그 사이에 넣은 내용이 children으로 전달됨\n  return <div className=\"card\">{children}</div>; // HTML class 대신 className\n}"
-          },
-          {
-            "id": "language-react-p02-part-3",
-            "title": "상태[useState]",
-            "content": "const [count, setCount] = useState(0);\n\n<button onClick={() => setCount((prev) => prev + 1)}>{count}</button>;",
-            "displayContent": "// 상태[useState]\nconst [count, setCount] = useState(0); // [현재 값, 변경 함수]. 값이 바뀌면 다시 렌더링\n\n<button onClick={() => setCount((prev) => prev + 1)}>{count}</button>; // 이전 값 기반 갱신은 함수형으로"
-          },
-          {
-            "id": "language-react-p02-part-4",
-            "title": "객체 상태 갱신[immutable update]",
-            "content": "const [user, setUser] = useState({ name: \"kim\", age: 30 });\n\nsetUser((prev) => ({ ...prev, age: 31 }));",
-            "displayContent": "// 객체 상태 갱신[immutable update]\nconst [user, setUser] = useState({ name: \"kim\", age: 30 }); // [현재 값, 바꾸는 함수] 구조분해\n\nsetUser((prev) => ({ ...prev, age: 31 })); // 객체를 직접 고치지 않고 새 객체로 교체해야 변경이 감지됨"
-          },
-          {
-            "id": "language-react-p02-part-5",
-            "title": "효과[useEffect]",
-            "content": "useEffect(() => {\n  document.title = title;\n}, [title]);",
-            "displayContent": "// 효과[useEffect]\nuseEffect(() => { // 렌더링 후 실행되는 부수 효과\n  document.title = title; // 브라우저 탭 제목 변경 (렌더링 밖의 일)\n}, [title]); // 의존성 배열. title이 바뀔 때만 다시 실행"
-          },
-          {
-            "id": "language-react-p02-part-6",
-            "title": "효과 정리[cleanup]",
-            "content": "useEffect(() => {\n  const timer = setInterval(tick, 1000);\n  return () => clearInterval(timer);\n}, []);",
-            "displayContent": "// 효과 정리[cleanup]\nuseEffect(() => { // 마운트 후 실행\n  const timer = setInterval(tick, 1000); // 1초마다 tick, id를 보관\n  return () => clearInterval(timer); // 정리 함수. 언마운트와 재실행 전에 호출\n}, []); // 빈 배열은 마운트 때 한 번만"
-          },
-          {
-            "id": "language-react-p02-part-7",
-            "title": "효과에서 조회[data fetching]",
-            "content": "useEffect(() => {\n  const controller = new AbortController();\n  fetch(url, { signal: controller.signal })\n    .then((res) => res.json())\n    .then(setData);\n  return () => controller.abort();\n}, [url]);",
-            "displayContent": "// 효과에서 조회[data fetching]\nuseEffect(() => { // url이 바뀔 때마다 조회\n  const controller = new AbortController(); // url이 바뀌면 이전 요청을 취소해 늦은 응답의 덮어쓰기를 막음\n  fetch(url, { signal: controller.signal }) // signal로 취소 가능하게 요청\n    .then((res) => res.json()) // 응답 본문을 JSON으로 → 객체\n    .then(setData); // 그 객체를 state에 저장 → 다시 렌더링\n  return () => controller.abort(); // 다음 실행·언마운트 전에 요청 취소\n}, [url]); // url이 의존성"
-          },
-          {
-            "id": "language-react-p02-part-8",
-            "title": "참조[useRef]",
-            "content": "const inputRef = useRef<HTMLInputElement>(null);\n\ninputRef.current?.focus();\n\n<input ref={inputRef} />;",
-            "displayContent": "// 참조[useRef]\nconst inputRef = useRef<HTMLInputElement>(null); // current가 바뀌어도 다시 렌더링되지 않음\n\ninputRef.current?.focus(); // 렌더링 전에는 null이라 ?.로 접근. 실제로는 효과나 이벤트 안에서\n\n<input ref={inputRef} />; // 렌더링 후 inputRef.current = 이 input 요소"
-          },
-          {
-            "id": "language-react-p02-part-9",
-            "title": "값 기억[useMemo]",
-            "content": "const visibleItems = useMemo(\n  () => items.filter((item) => item.active),\n  [items],\n);",
-            "displayContent": "// 값 기억[useMemo]\nconst visibleItems = useMemo( // 비용 큰 계산 결과를 기억\n  () => items.filter((item) => item.active), // active인 것만 → 결과를 기억\n  [items], // items가 바뀔 때만 다시 계산\n);"
-          },
-          {
-            "id": "language-react-p02-part-10",
-            "title": "함수 기억[useCallback]",
-            "content": "const handleSave = useCallback(() => {\n  onSave(form);\n}, [form, onSave]);",
-            "displayContent": "// 함수 기억[useCallback]\nconst handleSave = useCallback(() => { // 함수 참조를 유지. memo 자식에 넘길 때 효과가 있음\n  onSave(form); // form, onSave를 사용 → 의존성에 넣음\n}, [form, onSave]); // 안에서 쓰는 값은 빠짐없이 넣기"
-          },
-          {
-            "id": "language-react-p02-part-11",
-            "title": "컨텍스트[useContext]",
-            "content": "const ThemeContext = createContext(\"light\");\n\nconst theme = useContext(ThemeContext);\n\n<ThemeContext.Provider value=\"dark\">{children}</ThemeContext.Provider>;",
-            "displayContent": "// 컨텍스트[useContext]\nconst ThemeContext = createContext(\"light\"); // 인자는 Provider가 없을 때의 기본값\n\nconst theme = useContext(ThemeContext); // 가장 가까운 Provider 값 → \"dark\"\n\n<ThemeContext.Provider value=\"dark\">{children}</ThemeContext.Provider>; // 아래 모든 컴포넌트에 props 없이 값을 전달. 값이 바뀌면 구독자가 다시 렌더링"
-          },
-          {
-            "id": "language-react-p02-part-12",
-            "title": "리듀서[useReducer]",
-            "content": "function reducer(state: State, action: Action): State {\n  switch (action.type) {\n    case \"increment\":\n      return { count: state.count + 1 };\n    default:\n      return state;\n  }\n}\n\nconst [state, dispatch] = useReducer(reducer, { count: 0 });",
-            "displayContent": "// 리듀서[useReducer]\nfunction reducer(state: State, action: Action): State { // 상태와 액션을 받아 새 상태를 돌려주는 순수 함수\n  switch (action.type) { // 액션 종류로 분기\n    case \"increment\": // 증가 요청이면\n      return { count: state.count + 1 }; // 새 객체로 반환 (state 직접 수정 금지)\n    default: // 모르는 액션이면\n      return state; // 그대로 → 리렌더 없음\n  }\n}\n\nconst [state, dispatch] = useReducer(reducer, { count: 0 }); // dispatch({ type: \"increment\" })로 변경 요청"
-          },
-          {
-            "id": "language-react-p02-part-13",
-            "title": "목록과 key[list key]",
-            "content": "<ul>\n  {items.map((item) => (\n    <li key={item.id}>{item.name}</li>\n  ))}\n</ul>;",
-            "displayContent": "// 목록과 key[list key]\n<ul> // 목록 컨테이너\n  {items.map((item) => ( // 배열 → <li> 배열로 변환\n    <li key={item.id}>{item.name}</li> // key로 항목을 구분. 순서가 바뀌는 목록에 index는 피함\n  ))}\n</ul>; // 목록 끝"
-          },
-          {
-            "id": "language-react-p02-part-14",
-            "title": "조건부 렌더링[conditional rendering]",
-            "content": "{isLoading ? <Spinner /> : <List items={items} />}\n{error && <ErrorMessage error={error} />}",
-            "displayContent": "// 조건부 렌더링[conditional rendering]\n{isLoading ? <Spinner /> : <List items={items} />} // 둘 중 하나를 그릴 때 삼항\n{error && <ErrorMessage error={error} />} // 있을 때만 그릴 때. 왼쪽이 0이면 0이 그려지니 주의"
-          },
-          {
-            "id": "language-react-p02-part-15",
-            "title": "이벤트[event handler]",
-            "content": "const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {\n  event.preventDefault();\n  onSubmit();\n};",
-            "displayContent": "// 이벤트[event handler]\nconst handleClick = (event: React.MouseEvent<HTMLButtonElement>) => { // 이벤트와 요소 타입을 함께 지정\n  event.preventDefault(); // 폼 제출 같은 기본 동작 막기\n  onSubmit(); // 대신 직접 처리\n};"
-          },
-          {
-            "id": "language-react-p02-part-16",
-            "title": "제어 컴포넌트[controlled input]",
-            "content": "const [email, setEmail] = useState(\"\");\n\n<input value={email} onChange={(event) => setEmail(event.target.value)} />;",
-            "displayContent": "// 제어 컴포넌트[controlled input]\nconst [email, setEmail] = useState(\"\"); // 입력값을 담을 state, 처음엔 빈 문자열\n\n<input value={email} onChange={(event) => setEmail(event.target.value)} />; // 입력값의 기준이 state. onChange가 없으면 입력되지 않음"
-          },
-          {
-            "id": "language-react-p02-part-17",
-            "title": "커스텀 훅[custom hook]",
-            "content": "function useToggle(initial = false) {\n  const [on, setOn] = useState(initial);\n  const toggle = useCallback(() => setOn((prev) => !prev), []);\n  return [on, toggle] as const;\n}",
-            "displayContent": "// 커스텀 훅[custom hook]\nfunction useToggle(initial = false) { // use로 시작해야 훅 규칙 검사를 받음\n  const [on, setOn] = useState(initial); // 켜짐 여부\n  const toggle = useCallback(() => setOn((prev) => !prev), []); // 이전 값 반전, 함수 참조는 고정\n  return [on, toggle] as const; // boolean과 함수의 튜플로 추론되게 함\n}"
-          },
-          {
-            "id": "language-react-p02-part-18",
-            "title": "지연 로딩[lazy / Suspense]",
-            "content": "const Chart = lazy(() => import(\"./Chart\"));\n\n<Suspense fallback={<Spinner />}>\n  <Chart />\n</Suspense>;",
-            "displayContent": "// 지연 로딩[lazy / Suspense]\nconst Chart = lazy(() => import(\"./Chart\")); // 처음 그릴 때 코드를 내려받아 초기 번들을 줄임\n\n<Suspense fallback={<Spinner />}> // 로딩 동안 fallback 표시\n  <Chart /> // 코드가 도착하면 렌더링\n</Suspense>; // 로딩 경계 끝"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "regex-for-javascript",
-    "label": "RegEx for JavaScript",
-    "folderName": "regex-for-javascript",
-    "lessons": [
-      {
-        "id": "language-regex-for-javascript-p01",
-        "title": "핵심 패턴",
-        "fileName": "P01.핵심-패턴.yaml",
-        "sourcePath": "assets/raw/syntax/regex-for-javascript/P01.핵심-패턴.yaml",
-        "language": "javascript",
-        "parts": [
-          {
-            "id": "language-regex-for-javascript-p01-part-1",
-            "title": "리터럴[literal] / 생성자[constructor]",
-            "content": "/hello/gi.test('Hello World');\nnew RegExp('hello', 'gi').test('HELLO');",
-            "displayContent": "// 리터럴[literal] / 생성자[constructor]\n/hello/gi.test('Hello World');                 // true\nnew RegExp('hello', 'gi').test('HELLO');       // true"
-          },
-          {
-            "id": "language-regex-for-javascript-p01-part-2",
-            "title": "플래그[flag]",
-            "content": "'aAa'.match(/a/g);\n'aAa'.match(/a/gi);",
-            "displayContent": "// 플래그[flag]\n'aAa'.match(/a/g);   // ['a', 'a']\n'aAa'.match(/a/gi);  // ['a', 'A', 'a']"
-          },
-          {
-            "id": "language-regex-for-javascript-p01-part-3",
-            "title": "앵커[anchor]",
-            "content": "'Hello World'.match(/^Hello/);\n'Hello World'.match(/World$/);",
-            "displayContent": "// 앵커[anchor]\n'Hello World'.match(/^Hello/);  // ['Hello']\n'Hello World'.match(/World$/);  // ['World']"
-          },
-          {
-            "id": "language-regex-for-javascript-p01-part-4",
-            "title": "문자 클래스[character class]",
-            "content": "'ab12'.match(/\\d/g);\n'ab12'.match(/\\w/g);\n'a b'.match(/\\s/g);",
-            "displayContent": "// 문자 클래스[character class]\n'ab12'.match(/\\d/g);  // ['1', '2']\n'ab12'.match(/\\w/g);  // ['a', 'b', '1', '2']\n'a b'.match(/\\s/g);   // [' ']"
-          },
-          {
-            "id": "language-regex-for-javascript-p01-part-5",
-            "title": "문자셋[character set]",
-            "content": "'grey gray'.match(/gr[ae]y/g);\n'hello123'.match(/[^a-z]+/g);",
-            "displayContent": "// 문자셋[character set]\n'grey gray'.match(/gr[ae]y/g);   // ['grey', 'gray']\n'hello123'.match(/[^a-z]+/g);    // ['123']"
-          },
-          {
-            "id": "language-regex-for-javascript-p01-part-6",
-            "title": "수량자[quantifier]",
-            "content": "'gry'.match(/gra*y/);\n'gray'.match(/gra?y/);\n'graaay'.match(/gra+y/);\n'graay'.match(/gra{2}y/);",
-            "displayContent": "// 수량자[quantifier]\n'gry'.match(/gra*y/);        // ['gry']\n'gray'.match(/gra?y/);       // ['gray']\n'graaay'.match(/gra+y/);     // ['graaay']\n'graay'.match(/gra{2}y/);    // ['graay']"
-          },
-          {
-            "id": "language-regex-for-javascript-p01-part-7",
-            "title": "그룹[group]",
-            "content": "'2026-03-18'.match(/(\\d{4})-(\\d{2})-(\\d{2})/);",
-            "displayContent": "// 그룹[group]\n'2026-03-18'.match(/(\\d{4})-(\\d{2})-(\\d{2})/);\n// ['2026-03-18', '2026', '03', '18']"
-          },
-          {
-            "id": "language-regex-for-javascript-p01-part-8",
-            "title": "네임드 그룹[named group]",
-            "content": "var dateMatch = '2026-03-18'.match(/(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})/);\ndateMatch.groups.year;\ndateMatch.groups.month;\ndateMatch.groups.day;",
-            "displayContent": "// 네임드 그룹[named group]\nvar dateMatch = '2026-03-18'.match(/(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})/); // (?<이름>패턴) → groups.year로 꺼냄\ndateMatch.groups.year;   // '2026'\ndateMatch.groups.month;  // '03'\ndateMatch.groups.day;    // '18'"
-          },
-          {
-            "id": "language-regex-for-javascript-p01-part-9",
-            "title": "전방탐색[lookahead]",
-            "content": "'100px 200em 50px'.match(/\\d+(?=px)/g);",
-            "displayContent": "// 전방탐색[lookahead]\n'100px 200em 50px'.match(/\\d+(?=px)/g);  // ['100', '50']"
-          },
-          {
-            "id": "language-regex-for-javascript-p01-part-10",
-            "title": "후방탐색[lookbehind]",
-            "content": "'$100 £200 $50'.match(/(?<=\\$)\\d+/g);\n\n'2026-03-18'.replace(/(\\d{4})-(\\d{2})-(\\d{2})/, '$3/$2/$1');",
-            "displayContent": "// 후방탐색[lookbehind]\n'$100 £200 $50'.match(/(?<=\\$)\\d+/g);    // ['100', '50']\n\n// replace\n'2026-03-18'.replace(/(\\d{4})-(\\d{2})-(\\d{2})/, '$3/$2/$1');\n// '18/03/2026'"
-          },
-          {
-            "id": "language-regex-for-javascript-p01-part-11",
-            "title": "실용 패턴[practical pattern] - 이메일[email]",
-            "content": "var emailRe = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9-]+\\.[a-zA-Z]{2,}$/;\nemailRe.test('user@example.com');\nemailRe.test('invalid@');",
-            "displayContent": "// 실용 패턴[practical pattern] - 이메일[email]\nvar emailRe = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9-]+\\.[a-zA-Z]{2,}$/; // 아이디 @ 도메인 . 2글자 이상 끝\nemailRe.test('user@example.com');  // true\nemailRe.test('invalid@');          // false"
-          },
-          {
-            "id": "language-regex-for-javascript-p01-part-12",
-            "title": "실용 패턴[practical pattern] - 전화번호[phone number]",
-            "content": "var phoneRe = /\\d{2,3}[-.\\s]\\d{3,4}[-.\\s]\\d{4}/;\nphoneRe.test('010-1234-5678');",
-            "displayContent": "// 실용 패턴[practical pattern] - 전화번호[phone number]\nvar phoneRe = /\\d{2,3}[-.\\s]\\d{3,4}[-.\\s]\\d{4}/; // 2~3자리 구분자 3~4자리 구분자 4자리\nphoneRe.test('010-1234-5678'); // true"
-          },
-          {
-            "id": "language-regex-for-javascript-p01-part-13",
-            "title": "실용 패턴[practical pattern] - VS Code 여러 줄 함수 찾기",
-            "content": "var multiLineSource = `functionAAAAA(asdf,\n  qwer,\n  zxcv)`;\nmultiLineSource.match(/functionAAAAA\\([\\s\\S]*?\\)/);",
-            "displayContent": "// 실용 패턴[practical pattern] - VS Code 여러 줄 함수 찾기\nvar multiLineSource = `functionAAAAA(asdf,\n  qwer,\n  zxcv)`;\nmultiLineSource.match(/functionAAAAA\\([\\s\\S]*?\\)/);\n// ['functionAAAAA(asdf,\\n  qwer,\\n  zxcv)']"
-          }
-        ]
-      },
-      {
-        "id": "language-regex-for-javascript-p02",
-        "title": "실무 추출",
-        "fileName": "P02.실무-추출.yaml",
-        "sourcePath": "assets/raw/syntax/regex-for-javascript/P02.실무-추출.yaml",
-        "language": "javascript",
-        "parts": [
-          {
-            "id": "language-regex-for-javascript-p02-part-1",
-            "title": "파일 확장자[extension] 앞까지",
-            "content": "'abc/def/video.mp4'.match(/.*?(?=mp4)/)[0];",
-            "displayContent": "// 파일 확장자[extension] 앞까지 — 게으른 수량자 + 전방 탐색\n'abc/def/video.mp4'.match(/.*?(?=mp4)/)[0];\n// 결과: abc/def/video."
-          },
-          {
-            "id": "language-regex-for-javascript-p02-part-2",
-            "title": "숫자와 확장자 사이 텍스트[capture group]",
-            "content": "'123테스트.mp4'.match(/\\d+(.*?)\\.mp4/)[1];",
-            "displayContent": "// 숫자와 확장자 사이 텍스트[capture group]\n'123테스트.mp4'.match(/\\d+(.*?)\\.mp4/)[1];\n// 결과: 테스트"
-          },
-          {
-            "id": "language-regex-for-javascript-p02-part-3",
-            "title": "여러 줄 함수 호출 찾기[multiline match]",
-            "content": "var fnSource = `functionAAAAA(a,\n  b,\n  c)`;\nfnSource.match(/functionAAAAA\\([\\s\\S]*?\\)/)[0];",
-            "displayContent": "// 여러 줄 함수 호출 찾기[multiline match] — [\\s\\S]는 줄바꿈 포함 아무 문자\nvar fnSource = `functionAAAAA(a,\n  b,\n  c)`;\nfnSource.match(/functionAAAAA\\([\\s\\S]*?\\)/)[0];\n// 결과: functionAAAAA(a, ... c) 전체"
-          },
-          {
-            "id": "language-regex-for-javascript-p02-part-4",
-            "title": "key=value 반복 추출[matchAll]",
-            "content": "var logText = 'A=111,B=222,C=333';\nArray.from(logText.matchAll(/(\\w+)=(\\d+)/g), item => ({\n  key: item[1],\n  value: item[2],\n}));",
-            "displayContent": "// key=value 반복 추출[matchAll]\nvar logText = 'A=111,B=222,C=333'; // 키=값 쌍 3개\nArray.from(logText.matchAll(/(\\w+)=(\\d+)/g), item => ({ // 매치마다 두 번째 인자 함수로 변환\n  key: item[1], // 1번 그룹 → 'A'\n  value: item[2], // 2번 그룹 → '111'\n}));\n// 결과: [{ key:'A', value:'111' }, { key:'B', value:'222' }, { key:'C', value:'333' }]"
-          },
-          {
-            "id": "language-regex-for-javascript-p02-part-5",
-            "title": "태그 안 내용 추출[lookbehind + lookahead]",
-            "content": "'<title>Hello</title>'.match(/(?<=<title>).*?(?=<\\/title>)/)[0];",
-            "displayContent": "// 태그 안 내용 추출[lookbehind + lookahead]\n'<title>Hello</title>'.match(/(?<=<title>).*?(?=<\\/title>)/)[0];\n// 결과: Hello"
-          },
-          {
-            "id": "language-regex-for-javascript-p02-part-6",
-            "title": "주석 줄 제외하고 호출만[negative lookahead]",
-            "content": "var codeText = '// AAA()\\nAAA()';\ncodeText.match(/^(?!\\s*\\/\\/).*AAA\\(\\)/m)[0];",
-            "displayContent": "// 주석 줄 제외하고 호출만[negative lookahead] — m 플래그로 줄 단위 검사\nvar codeText = '// AAA()\\nAAA()';\ncodeText.match(/^(?!\\s*\\/\\/).*AAA\\(\\)/m)[0];\n// 결과: AAA()  (주석 처리된 첫 줄은 제외)"
-          }
-        ]
-      },
-      {
-        "id": "language-regex-for-javascript-p03",
-        "title": "VSCode 실무검색",
-        "fileName": "P03.VSCode-실무검색.yaml",
-        "sourcePath": "assets/raw/syntax/regex-for-javascript/P03.VSCode-실무검색.yaml",
-        "language": "javascript",
-        "parts": [
-          {
-            "id": "language-regex-for-javascript-p03-part-1",
-            "title": "함수 호출만[\\\\bAAA\\\\s*\\\\(]",
-            "content": "var code = \"AAA(); const x = AAA(1);\";\ncode.match(/\\bAAA\\s*\\(/g);",
-            "displayContent": "// 함수 호출만[\\bAAA\\s*\\(]\n// VS Code: Ctrl+Shift+F → Regex ON\n// 정의·주석도 같이 잡힐 수 있음\nvar code = \"AAA(); const x = AAA(1);\";\ncode.match(/\\bAAA\\s*\\(/g);\n// 결과: ['AAA(', 'AAA(']"
-          },
-          {
-            "id": "language-regex-for-javascript-p03-part-2",
-            "title": "정의부 제외 호출[lookbehind]",
-            "content": "var src = \"function AAA() {}\\nAAA();\";\nsrc.match(/(?<!function\\s)\\bAAA\\s*\\(/g);",
-            "displayContent": "// 정의부 제외 호출[lookbehind]\n// function AAA( 는 빼고 호출만 (JS/TS용)\nvar src = \"function AAA() {}\\nAAA();\";\nsrc.match(/(?<!function\\s)\\bAAA\\s*\\(/g);\n// 결과: ['AAA(']"
-          },
-          {
-            "id": "language-regex-for-javascript-p03-part-3",
-            "title": "주석 줄 제외[negative lookahead]",
-            "content": "var code = \"// AAA()\\nAAA()\";\ncode.match(/^(?!\\s*\\/\\/).*?\\bAAA\\s*\\(/m);",
-            "displayContent": "// 주석 줄 제외[negative lookahead]\nvar code = \"// AAA()\\nAAA()\"; // 첫 줄은 주석, 둘째 줄이 실제 호출\ncode.match(/^(?!\\s*\\/\\/).*?\\bAAA\\s*\\(/m);\n// 결과: 두 번째 줄의 AAA("
-          },
-          {
-            "id": "language-regex-for-javascript-p03-part-4",
-            "title": "Day1 - 확장자 앞 글자[lookaround]",
-            "content": "\"123abc.mp4\".match(/(?<=\\d+)[A-Za-z]+(?=\\.)/)[0];",
-            "displayContent": "// Day1 - 확장자 앞 글자[lookaround]\n// 123abc.mp4 → abc\n\"123abc.mp4\".match(/(?<=\\d+)[A-Za-z]+(?=\\.)/)[0];\n// 결과: abc"
-          },
-          {
-            "id": "language-regex-for-javascript-p03-part-5",
-            "title": "Day2 - 여러 줄 함수[\\\\s\\\\S]",
-            "content": "var fn = `func(\n  a,\n  b,\n  c\n)`;\nfn.match(/func\\([\\s\\S]*?\\)/)[0];",
-            "displayContent": "// Day2 - 여러 줄 함수[\\s\\S]\nvar fn = `func(\n  a,\n  b,\n  c\n)`;\nfn.match(/func\\([\\s\\S]*?\\)/)[0];\r // *? = 가장 짧게 → 첫 ) 에서 멈춤"
-          },
-          {
-            "id": "language-regex-for-javascript-p03-part-6",
-            "title": "Day3 - error 줄만",
-            "content": "var log = \"error: xxx\\ninfo: yyy\\nerror: zzz\";\nlog.match(/^error:.*$/gm);",
-            "displayContent": "// Day3 - error 줄만\nvar log = \"error: xxx\\ninfo: yyy\\nerror: zzz\";\r // 줄바꿈으로 나뉜 3줄\nlog.match(/^error:.*$/gm);\n// 결과: ['error: xxx', 'error: zzz']"
-          },
-          {
-            "id": "language-regex-for-javascript-p03-part-7",
-            "title": "Day5 - 파일명 숫자만",
-            "content": "\"img_001.png\".match(/\\d+/)[0];\n\"img_002.png\".match(/\\d+/)[0];",
-            "displayContent": "// Day5 - 파일명 숫자만\n\"img_001.png\".match(/\\d+/)[0];\r // 첫 숫자 묶음 → '001'\n\"img_002.png\".match(/\\d+/)[0];\n// 결과: 001 / 002"
-          },
-          {
-            "id": "language-regex-for-javascript-p03-part-8",
-            "title": "Day6 - 실무용 이메일",
-            "content": "var emailRe = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\nemailRe.test(\"user@email.com\");",
-            "displayContent": "// Day6 - 실무용 이메일 (완벽 검증 X, 실무용 O)\nvar emailRe = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\nemailRe.test(\"user@email.com\");\n// 결과: true"
-          },
-          {
-            "id": "language-regex-for-javascript-p03-part-9",
-            "title": "Day7 - 문자열 안 호출 제외",
-            "content": "var src = 'const a = \"AAA()\";\\nAAA();';\nsrc.match(/(?<![\"'`])\\bAAA\\s*\\(/g);",
-            "displayContent": "// Day7 - 문자열 안 호출 제외 (단순 버전)\n// 따옴표 안 AAA()는 빼고, 코드의 AAA()만\nvar src = 'const a = \"AAA()\";\\nAAA();';\nsrc.match(/(?<![\"'`])\\bAAA\\s*\\(/g);\n// 결과: ['AAA(']  (문자열 쪽은 제외 시도)"
-          },
-          {
-            "id": "language-regex-for-javascript-p03-part-10",
-            "title": "치환 - 날짜 포맷[replace]",
-            "content": "\"2026-03-18\".replace(/(\\d{4})-(\\d{2})-(\\d{2})/, \"$3/$2/$1\");",
-            "displayContent": "// 치환 - 날짜 포맷[replace]\n\"2026-03-18\".replace(/(\\d{4})-(\\d{2})-(\\d{2})/, \"$3/$2/$1\");\n// 결과: 18/03/2026"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "rust",
     "label": "Rust",
     "folderName": "rust",
@@ -4539,300 +5838,8 @@ export const languageTracks: LanguageTrack[] = [
     ]
   },
   {
-    "id": "spring-boot",
-    "label": "Spring Boot",
-    "folderName": "spring-boot",
-    "lessons": [
-      {
-        "id": "language-spring-boot-p01",
-        "title": "요청 응답",
-        "fileName": "P01.요청-응답.yaml",
-        "sourcePath": "assets/raw/syntax/spring-boot/P01.요청-응답.yaml",
-        "language": "java",
-        "parts": [
-          {
-            "id": "language-spring-boot-p01-part-1",
-            "title": "앱 시작점[@SpringBootApplication]",
-            "content": "@SpringBootApplication\npublic class ApiApplication {\n    public static void main(String[] args) {\n        SpringApplication.run(ApiApplication.class, args);\n    }\n}",
-            "displayContent": "// 앱 시작점[@SpringBootApplication]\n@SpringBootApplication // 자동 설정과 컴포넌트 스캔을 켠다. 이 클래스의 패키지 아래를 스캔\npublic class ApiApplication { // 최상위 패키지에 두는 진입 클래스\n    public static void main(String[] args) { // 일반 Java처럼 main에서 시작\n        SpringApplication.run(ApiApplication.class, args); // 내장 서버를 띄우고 앱을 시작\n    }\n}"
-          },
-          {
-            "id": "language-spring-boot-p01-part-2",
-            "title": "컨트롤러[@RestController]",
-            "content": "@RestController\n@RequestMapping(\"/api/users\")\npublic class UserController {\n}",
-            "displayContent": "// 컨트롤러[@RestController]\n@RestController // 반환값을 뷰가 아니라 응답 본문(JSON)으로 보냄\n@RequestMapping(\"/api/users\") // 이 클래스 전체의 공통 경로\npublic class UserController { // /api/users 요청을 받는 클래스\n}"
-          },
-          {
-            "id": "language-spring-boot-p01-part-3",
-            "title": "경로 변수[@PathVariable]",
-            "content": "@GetMapping(\"/{id}\")\npublic UserResponse getUser(@PathVariable Long id) {\n    return userService.getUser(id);\n}",
-            "displayContent": "// 경로 변수[@PathVariable]\n@GetMapping(\"/{id}\") // GET /api/users/1 처리\npublic UserResponse getUser(@PathVariable Long id) { // URL의 {id} 값을 받음. 특정 자원 하나를 가리킬 때\n    return userService.getUser(id); // 실제 일은 서비스에 맡김\n}"
-          },
-          {
-            "id": "language-spring-boot-p01-part-4",
-            "title": "쿼리 파라미터[@RequestParam]",
-            "content": "@GetMapping\npublic List<UserResponse> search(\n        @RequestParam(defaultValue = \"\") String keyword) {\n    return userService.search(keyword);\n}",
-            "displayContent": "// 쿼리 파라미터[@RequestParam]\n@GetMapping // GET /api/users 처리\npublic List<UserResponse> search( // 목록을 JSON 배열로 반환\n        @RequestParam(defaultValue = \"\") String keyword) { // ?keyword=kim 값을 받음. 필터·정렬처럼 선택 조건에\n    return userService.search(keyword); // 검색어 전달\n}"
-          },
-          {
-            "id": "language-spring-boot-p01-part-5",
-            "title": "요청 본문[@RequestBody]",
-            "content": "@PostMapping\npublic UserResponse create(@RequestBody CreateUserRequest request) {\n    return userService.create(request);\n}",
-            "displayContent": "// 요청 본문[@RequestBody]\n@PostMapping // POST /api/users 처리\npublic UserResponse create(@RequestBody CreateUserRequest request) { // JSON 본문을 객체로 변환\n    return userService.create(request); // 생성 결과를 200으로 반환\n}"
-          },
-          {
-            "id": "language-spring-boot-p01-part-6",
-            "title": "응답 제어[ResponseEntity]",
-            "content": "@PostMapping\npublic ResponseEntity<UserResponse> create(@RequestBody CreateUserRequest request) {\n    UserResponse user = userService.create(request);\n    URI location = URI.create(\"/api/users/\" + user.id());\n    return ResponseEntity.created(location).body(user);\n}",
-            "displayContent": "// 응답 제어[ResponseEntity]\n@PostMapping // POST 생성\npublic ResponseEntity<UserResponse> create(@RequestBody CreateUserRequest request) { // 상태 코드와 헤더를 직접 정할 때\n    UserResponse user = userService.create(request); // 먼저 생성\n    URI location = URI.create(\"/api/users/\" + user.id()); // 새 자원 주소 → /api/users/1\n    return ResponseEntity.created(location).body(user); // 상태 코드 201 Created와 Location 헤더\n}"
-          },
-          {
-            "id": "language-spring-boot-p01-part-7",
-            "title": "삭제 응답[204 No Content]",
-            "content": "@DeleteMapping(\"/{id}\")\npublic ResponseEntity<Void> delete(@PathVariable Long id) {\n    userService.delete(id);\n    return ResponseEntity.noContent().build();\n}",
-            "displayContent": "// 삭제 응답[204 No Content]\n@DeleteMapping(\"/{id}\") // DELETE /api/users/1 처리\npublic ResponseEntity<Void> delete(@PathVariable Long id) { // Void = 본문 없음\n    userService.delete(id); // 삭제 실행\n    return ResponseEntity.noContent().build(); // 성공했지만 돌려줄 본문이 없을 때\n}"
-          },
-          {
-            "id": "language-spring-boot-p01-part-8",
-            "title": "DTO[record]",
-            "content": "public record CreateUserRequest(String name, String email) {}\n\npublic record UserResponse(Long id, String name) {\n    public static UserResponse from(User user) {\n        return new UserResponse(user.getId(), user.getName());\n    }\n}",
-            "displayContent": "// DTO[record]\npublic record CreateUserRequest(String name, String email) {} // 요청·응답 전용 불변 객체. Java 16 이상\n\npublic record UserResponse(Long id, String name) { // 응답에 내보낼 필드만\n    public static UserResponse from(User user) { // 엔티티를 그대로 내보내지 않고 필요한 필드만 옮김\n        return new UserResponse(user.getId(), user.getName()); // 엔티티 → DTO 복사\n    }\n}"
-          }
-        ]
-      },
-      {
-        "id": "language-spring-boot-p02",
-        "title": "계층 트랜잭션",
-        "fileName": "P02.계층-트랜잭션.yaml",
-        "sourcePath": "assets/raw/syntax/spring-boot/P02.계층-트랜잭션.yaml",
-        "language": "java",
-        "parts": [
-          {
-            "id": "language-spring-boot-p02-part-1",
-            "title": "생성자 주입[constructor injection]",
-            "content": "@Service\npublic class UserService {\n    private final UserRepository userRepository;\n\n    public UserService(UserRepository userRepository) {\n        this.userRepository = userRepository;\n    }\n}",
-            "displayContent": "// 생성자 주입[constructor injection]\n@Service // 업무 로직 계층. 스프링이 빈으로 등록\npublic class UserService { // 컨트롤러가 이 클래스를 주입받음\n    private final UserRepository userRepository; // final이면 주입 누락을 컴파일 때 잡음\n\n    public UserService(UserRepository userRepository) { // 생성자가 하나면 @Autowired 생략 가능\n        this.userRepository = userRepository; // 스프링이 만든 리포지토리를 보관\n    }\n}"
-          },
-          {
-            "id": "language-spring-boot-p02-part-2",
-            "title": "쓰기 트랜잭션[@Transactional]",
-            "content": "@Transactional\npublic UserResponse create(CreateUserRequest request) {\n    User user = userRepository.save(new User(request.name(), request.email()));\n    return UserResponse.from(user);\n}",
-            "displayContent": "// 쓰기 트랜잭션[@Transactional]\n@Transactional // 메서드 전체를 한 트랜잭션으로. RuntimeException이면 롤백\npublic UserResponse create(CreateUserRequest request) { // 요청 DTO를 받아 응답 DTO 반환\n    User user = userRepository.save(new User(request.name(), request.email())); // 엔티티 생성 → 저장 → id가 채워진 객체\n    return UserResponse.from(user); // 엔티티를 DTO로 변환\n}"
-          },
-          {
-            "id": "language-spring-boot-p02-part-3",
-            "title": "읽기 트랜잭션[readOnly]",
-            "content": "@Transactional(readOnly = true)\npublic UserResponse getUser(Long id) {\n    User user = userRepository.findById(id)\n            .orElseThrow(() -> new UserNotFoundException(id));\n    return UserResponse.from(user);\n}",
-            "displayContent": "// 읽기 트랜잭션[readOnly]\n@Transactional(readOnly = true) // 조회 전용 표시. 변경 감지를 줄여 부담을 낮춤\npublic UserResponse getUser(Long id) { // 한 명 조회\n    User user = userRepository.findById(id) // Optional<User> 반환\n            .orElseThrow(() -> new UserNotFoundException(id)); // 없으면 예외. null을 넘기지 않음\n    return UserResponse.from(user); // DTO로 변환\n}"
-          },
-          {
-            "id": "language-spring-boot-p02-part-4",
-            "title": "입력 검증[@Valid]",
-            "content": "public record CreateUserRequest(\n        @NotBlank String name,\n        @Email String email,\n        @Min(0) int age) {}\n\n@PostMapping\npublic UserResponse create(@Valid @RequestBody CreateUserRequest request) {\n    return userService.create(request);\n}",
-            "displayContent": "// 입력 검증[@Valid]\npublic record CreateUserRequest( // 필드마다 검증 어노테이션\n        @NotBlank String name, // 빈 문자열, 공백만 있는 값, null을 거부\n        @Email String email, // 이메일 형식만\n        @Min(0) int age) {} // 0 이상\n\n@PostMapping // POST 생성\npublic UserResponse create(@Valid @RequestBody CreateUserRequest request) { // 이게 있어야 검증이 실행됨. 실패하면 400 계열 응답. spring-boot-starter-validation 필요\n    return userService.create(request); // 검증을 통과한 값만 도달\n}"
-          },
-          {
-            "id": "language-spring-boot-p02-part-5",
-            "title": "전역 예외 처리[@RestControllerAdvice]",
-            "content": "@RestControllerAdvice\npublic class ApiExceptionHandler {\n    @ExceptionHandler(UserNotFoundException.class)\n    public ResponseEntity<ErrorResponse> handleNotFound(UserNotFoundException e) {\n        return ResponseEntity.status(HttpStatus.NOT_FOUND)\n                .body(new ErrorResponse(e.getMessage()));\n    }\n}",
-            "displayContent": "// 전역 예외 처리[@RestControllerAdvice]\n@RestControllerAdvice // 모든 컨트롤러의 예외를 한곳에서 응답으로 변환\npublic class ApiExceptionHandler { // 예외 → HTTP 응답 변환기\n    @ExceptionHandler(UserNotFoundException.class) // 처리할 예외 타입 지정\n    public ResponseEntity<ErrorResponse> handleNotFound(UserNotFoundException e) { // 던져진 예외를 인자로 받음\n        return ResponseEntity.status(HttpStatus.NOT_FOUND) // 상태 404 설정\n                .body(new ErrorResponse(e.getMessage())); // 본문 = 에러 메시지 JSON\n    }\n}"
-          },
-          {
-            "id": "language-spring-boot-p02-part-6",
-            "title": "업무 예외[custom exception]",
-            "content": "public class UserNotFoundException extends RuntimeException {\n    public UserNotFoundException(Long id) {\n        super(\"사용자를 찾을 수 없음: \" + id);\n    }\n}",
-            "displayContent": "// 업무 예외[custom exception]\npublic class UserNotFoundException extends RuntimeException { // @Transactional은 기본으로 RuntimeException에 롤백\n    public UserNotFoundException(Long id) { // 어떤 id인지 받음\n        super(\"사용자를 찾을 수 없음: \" + id); // 부모 생성자에 메시지 전달 → getMessage()\n    }\n}"
-          }
-        ]
-      },
-      {
-        "id": "language-spring-boot-p03",
-        "title": "JPA",
-        "fileName": "P03.JPA.yaml",
-        "sourcePath": "assets/raw/syntax/spring-boot/P03.JPA.yaml",
-        "language": "java",
-        "parts": [
-          {
-            "id": "language-spring-boot-p03-part-1",
-            "title": "엔티티[@Entity]",
-            "content": "@Entity\n@Table(name = \"users\")\npublic class User {\n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n\n    @Column(nullable = false, length = 50)\n    private String name;\n\n    protected User() {}\n}",
-            "displayContent": "// 엔티티[@Entity]\n@Entity // 테이블과 연결되는 객체\n@Table(name = \"users\") // 연결할 테이블 이름\npublic class User { // 행 하나 = 객체 하나\n    @Id // 기본 키 필드\n    @GeneratedValue(strategy = GenerationType.IDENTITY) // DB의 자동 증가 값을 id로 사용\n    private Long id; // PK 값\n\n    @Column(nullable = false, length = 50) // NOT NULL, VARCHAR(50)\n    private String name; // name 컬럼\n\n    protected User() {} // JPA가 객체를 만들 때 쓰는 기본 생성자. 필수\n}"
-          },
-          {
-            "id": "language-spring-boot-p03-part-2",
-            "title": "연관 관계[@ManyToOne]",
-            "content": "@Entity\npublic class Order {\n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n\n    @ManyToOne(fetch = FetchType.LAZY)\n    @JoinColumn(name = \"user_id\")\n    private User user;\n}",
-            "displayContent": "// 연관 관계[@ManyToOne]\n@Entity // orders 테이블과 연결\npublic class Order { // 주문 엔티티\n    @Id // 기본 키\n    @GeneratedValue(strategy = GenerationType.IDENTITY) // 자동 증가\n    private Long id; // PK 값\n\n    @ManyToOne(fetch = FetchType.LAZY) // 실제로 쓸 때 조회. @ManyToOne 기본은 EAGER라 명시\n    @JoinColumn(name = \"user_id\") // 외래 키 컬럼 지정\n    private User user; // id 대신 User 객체로 참조\n}"
-          },
-          {
-            "id": "language-spring-boot-p03-part-3",
-            "title": "리포지토리[JpaRepository]",
-            "content": "public interface UserRepository extends JpaRepository<User, Long> {\n}",
-            "displayContent": "// 리포지토리[JpaRepository]\npublic interface UserRepository extends JpaRepository<User, Long> { // <엔티티, id 타입>. save, findById, delete 등을 구현 없이 제공\n}"
-          },
-          {
-            "id": "language-spring-boot-p03-part-4",
-            "title": "쿼리 메서드[query method]",
-            "content": "Optional<User> findByEmail(String email);\nList<User> findByNameContaining(String keyword);\nboolean existsByEmail(String email);",
-            "displayContent": "// 쿼리 메서드[query method]\nOptional<User> findByEmail(String email); // 메서드 이름을 해석해 쿼리를 만듦. 없을 수 있으면 Optional\nList<User> findByNameContaining(String keyword); // name LIKE %keyword% 로 해석\nboolean existsByEmail(String email); // 존재 여부만 확인"
-          },
-          {
-            "id": "language-spring-boot-p03-part-5",
-            "title": "직접 쿼리[@Query]",
-            "content": "@Query(\"select o from Order o join fetch o.user where o.id = :id\")\nOptional<Order> findWithUser(@Param(\"id\") Long id);",
-            "displayContent": "// 직접 쿼리[@Query]\n@Query(\"select o from Order o join fetch o.user where o.id = :id\") // 연관 객체를 한 번에 조회. N+1 문제의 대표 해결책\nOptional<Order> findWithUser(@Param(\"id\") Long id); // :id와 메서드 인자를 연결"
-          },
-          {
-            "id": "language-spring-boot-p03-part-6",
-            "title": "페이징[Pageable]",
-            "content": "Page<User> findByNameContaining(String keyword, Pageable pageable);\n\nPageable pageable = PageRequest.of(0, 20, Sort.by(\"id\").descending());",
-            "displayContent": "// 페이징[Pageable]\nPage<User> findByNameContaining(String keyword, Pageable pageable); // 목록과 전체 개수를 함께 반환. 개수 쿼리가 추가로 나감\n\nPageable pageable = PageRequest.of(0, 20, Sort.by(\"id\").descending()); // 페이지 번호는 0부터"
-          },
-          {
-            "id": "language-spring-boot-p03-part-7",
-            "title": "저장과 조회[save / findById]",
-            "content": "User saved = userRepository.save(new User(\"kim\"));\nOptional<User> found = userRepository.findById(saved.getId());\nuserRepository.deleteById(saved.getId());",
-            "displayContent": "// 저장과 조회[save / findById]\nUser saved = userRepository.save(new User(\"kim\")); // INSERT 후 id가 채워진 객체\nOptional<User> found = userRepository.findById(saved.getId()); // 없을 수 있어 Optional로 반환\nuserRepository.deleteById(saved.getId()); // DELETE"
-          },
-          {
-            "id": "language-spring-boot-p03-part-8",
-            "title": "변경 감지[dirty checking]",
-            "content": "@Transactional\npublic void rename(Long id, String name) {\n    User user = userRepository.findById(id).orElseThrow();\n    user.rename(name);\n}",
-            "displayContent": "// 변경 감지[dirty checking]\n@Transactional // 끝날 때 변경 사항을 DB에 반영\npublic void rename(Long id, String name) { // 이름 변경\n    User user = userRepository.findById(id).orElseThrow(); // 조회 → 영속 상태, 없으면 예외\n    user.rename(name); // save를 호출하지 않아도 트랜잭션이 끝날 때 UPDATE. 영속 상태일 때만 동작\n}"
-          }
-        ]
-      },
-      {
-        "id": "language-spring-boot-p04",
-        "title": "설정파일",
-        "fileName": "P04.설정파일.yaml",
-        "sourcePath": "assets/raw/syntax/spring-boot/P04.설정파일.yaml",
-        "language": "shell",
-        "parts": [
-          {
-            "id": "language-spring-boot-p04-part-1",
-            "title": "설정 파일[application.yml]",
-            "content": "server:\n  port: 8080\nspring:\n  datasource:\n    url: jdbc:postgresql://localhost:5432/app\n    username: app\n    password: ${DB_PASSWORD}\n  jpa:\n    hibernate:\n      ddl-auto: validate",
-            "displayContent": "# 설정 파일[application.yml]\nserver: # 내장 서버 설정\n  port: 8080 # 접속 포트\nspring: # 스프링 설정\n  datasource: # DB 연결 정보\n    url: jdbc:postgresql://localhost:5432/app # DB 종류://호스트:포트/DB이름\n    username: app # DB 계정\n    password: ${DB_PASSWORD} # ${...} 환경 변수에서 읽음. 비밀값을 파일에 적지 않는다\n  jpa: # JPA 설정\n    hibernate: # 구현체 Hibernate 설정\n      ddl-auto: validate # 스키마를 고치지 않고 검사만. 운영에서 create·update는 피함"
-          },
-          {
-            "id": "language-spring-boot-p04-part-2",
-            "title": "프로필[profile]",
-            "content": "spring:\n  config:\n    activate:\n      on-profile: local\nlogging:\n  level:\n    org.hibernate.SQL: debug",
-            "displayContent": "# 프로필[profile]\nspring: # 스프링 설정\n  config: # 설정 파일 처리\n    activate: # 적용 조건\n      on-profile: local # local 프로필일 때만 적용. 실행 시 --spring.profiles.active=local\nlogging: # 로그 설정\n  level: # 패키지별 로그 레벨\n    org.hibernate.SQL: debug # 실행되는 SQL을 로그로 확인"
-          }
-        ]
-      },
-      {
-        "id": "language-spring-boot-p05",
-        "title": "설정 테스트",
-        "fileName": "P05.설정-테스트.yaml",
-        "sourcePath": "assets/raw/syntax/spring-boot/P05.설정-테스트.yaml",
-        "language": "java",
-        "parts": [
-          {
-            "id": "language-spring-boot-p05-part-1",
-            "title": "설정값 읽기[@Value]",
-            "content": "@Value(\"${app.base-url}\")\nprivate String baseUrl;",
-            "displayContent": "// 설정값 읽기[@Value]\n@Value(\"${app.base-url}\") // 값 하나를 읽을 때. 없으면 시작 시 실패\nprivate String baseUrl; // app.base-url 값이 주입됨"
-          },
-          {
-            "id": "language-spring-boot-p05-part-2",
-            "title": "설정 묶음[@ConfigurationProperties]",
-            "content": "@ConfigurationProperties(prefix = \"app\")\npublic record AppProperties(String baseUrl, int timeoutSeconds) {}",
-            "displayContent": "// 설정 묶음[@ConfigurationProperties]\n@ConfigurationProperties(prefix = \"app\") // 여러 값을 타입 있는 객체로. @ConfigurationPropertiesScan 등으로 등록 필요\npublic record AppProperties(String baseUrl, int timeoutSeconds) {} // app.base-url → baseUrl 자동 매핑"
-          },
-          {
-            "id": "language-spring-boot-p05-part-3",
-            "title": "빈 등록[@Bean]",
-            "content": "@Configuration\npublic class ClockConfig {\n    @Bean\n    public Clock clock() {\n        return Clock.systemUTC();\n    }\n}",
-            "displayContent": "// 빈 등록[@Bean]\n@Configuration // 빈 정의 모음 클래스\npublic class ClockConfig { // 시계 빈 설정\n    @Bean // 직접 만든 객체를 빈으로 등록. 외부 라이브러리 객체에 주로 사용\n    public Clock clock() { // 메서드 이름 = 빈 이름\n        return Clock.systemUTC(); // 테스트에선 고정 시계로 교체 가능\n    }\n}"
-          },
-          {
-            "id": "language-spring-boot-p05-part-4",
-            "title": "통합 테스트[@SpringBootTest]",
-            "content": "@SpringBootTest\nclass UserServiceTest {\n    @Autowired\n    private UserService userService;\n\n    @Test\n    void createsUser() {\n        UserResponse user = userService.create(new CreateUserRequest(\"kim\", \"kim@example.com\"));\n        assertThat(user.name()).isEqualTo(\"kim\");\n    }\n}",
-            "displayContent": "// 통합 테스트[@SpringBootTest]\n@SpringBootTest // 전체 설정을 올림. 확실하지만 느리다\nclass UserServiceTest { // 테스트 클래스\n    @Autowired // 컨테이너의 빈을 주입\n    private UserService userService; // 진짜 서비스\n\n    @Test // 테스트 메서드 표시\n    void createsUser() { // 테스트 이름 = 기대 동작\n        UserResponse user = userService.create(new CreateUserRequest(\"kim\", \"kim@example.com\")); // 실제로 생성 실행\n        assertThat(user.name()).isEqualTo(\"kim\"); // 결과 이름이 kim인지 확인\n    }\n}"
-          },
-          {
-            "id": "language-spring-boot-p05-part-5",
-            "title": "컨트롤러 테스트[@WebMvcTest]",
-            "content": "@WebMvcTest(UserController.class)\nclass UserControllerTest {\n    @Autowired\n    private MockMvc mockMvc;\n\n    @MockitoBean\n    private UserService userService;\n\n    @Test\n    void returnsNotFound() throws Exception {\n        when(userService.getUser(1L)).thenThrow(new UserNotFoundException(1L));\n        mockMvc.perform(get(\"/api/users/1\"))\n                .andExpect(status().isNotFound());\n    }\n}",
-            "displayContent": "// 컨트롤러 테스트[@WebMvcTest]\n@WebMvcTest(UserController.class) // 웹 계층만 올려 빠름\nclass UserControllerTest { // 컨트롤러만 테스트\n    @Autowired // 주입\n    private MockMvc mockMvc; // 가짜 HTTP 요청 도구\n\n    @MockitoBean // 서비스를 가짜로 교체. 이전 버전에서는 @MockBean\n    private UserService userService; // 가짜 서비스\n\n    @Test // 테스트\n    void returnsNotFound() throws Exception { // 없는 사용자 → 404 기대\n        when(userService.getUser(1L)).thenThrow(new UserNotFoundException(1L)); // getUser(1) 호출 시 예외를 던지게 설정\n        mockMvc.perform(get(\"/api/users/1\")) // 서버 없이 요청을 흉내 냄\n                .andExpect(status().isNotFound()); // 응답이 404인지 확인\n    }\n}"
-          }
-        ]
-      },
-      {
-        "id": "language-spring-boot-p06",
-        "title": "게이트웨이 설정",
-        "fileName": "P06.게이트웨이-설정.yaml",
-        "sourcePath": "assets/raw/syntax/spring-boot/P06.게이트웨이-설정.yaml",
-        "language": "shell",
-        "parts": [
-          {
-            "id": "language-spring-boot-p06-part-1",
-            "title": "라우트[route]",
-            "content": "spring:\n  cloud:\n    gateway:\n      server:\n        webflux:\n          routes:\n          - id: user-service\n            uri: http://localhost:8081\n            predicates:\n            - Path=/api/users/**\n            filters:\n            - StripPrefix=1",
-            "displayContent": "# 라우트[route]\nspring: # 스프링 설정\n  cloud: # Spring Cloud\n    gateway: # 게이트웨이\n      server: # 서버 측 설정\n        webflux: # 버전 5.0 기준 경로. 예전 버전은 spring.cloud.gateway.routes\n          routes: # 라우트 목록\n          - id: user-service # 라우트 이름\n            uri: http://localhost:8081 # 요청을 넘길 내부 서비스 주소\n            predicates: # 조건 목록\n            - Path=/api/users/** # Predicate: 이 라우트를 탈 조건\n            filters: # 전달 전 가공 목록\n            - StripPrefix=1 # Filter: 앞 경로 하나를 떼고 전달. /api/users → /users"
-          },
-          {
-            "id": "language-spring-boot-p06-part-2",
-            "title": "요청 제한[RequestRateLimiter]",
-            "content": "filters:\n- name: RequestRateLimiter\n  args:\n    redis-rate-limiter.replenishRate: 10\n    redis-rate-limiter.burstCapacity: 20\n    redis-rate-limiter.requestedTokens: 1\n    key-resolver: \"#{@userKeyResolver}\"",
-            "displayContent": "# 요청 제한[RequestRateLimiter]\nfilters: # 라우트 필터\n- name: RequestRateLimiter # 한도를 넘으면 429 응답. spring-boot-starter-data-redis-reactive 필요\n  args: # 필터 설정값\n    redis-rate-limiter.replenishRate: 10 # 초당 채워지는 토큰 수\n    redis-rate-limiter.burstCapacity: 20 # 순간적으로 허용하는 최대치\n    redis-rate-limiter.requestedTokens: 1 # 요청 1번에 쓰는 토큰 수\n    key-resolver: \"#{@userKeyResolver}\" # 누구 기준으로 셀지 정하는 빈 참조"
-          },
-          {
-            "id": "language-spring-boot-p06-part-3",
-            "title": "서킷 브레이커[CircuitBreaker]",
-            "content": "filters:\n- name: CircuitBreaker\n  args:\n    name: userService\n    fallbackUri: forward:/fallback/users",
-            "displayContent": "# 서킷 브레이커[CircuitBreaker]\nfilters: # 라우트 필터\n- name: CircuitBreaker # 장애 서비스 호출을 잠시 차단. spring-cloud-starter-circuitbreaker-reactor-resilience4j 필요\n  args: # 필터 설정값\n    name: userService # 서킷 브레이커 인스턴스 이름\n    fallbackUri: forward:/fallback/users # 차단됐을 때 대신 응답할 곳. forward: 만 지원"
-          },
-          {
-            "id": "language-spring-boot-p06-part-4",
-            "title": "CORS[globalcors]",
-            "content": "spring:\n  cloud:\n    gateway:\n      server:\n        webflux:\n          globalcors:\n            cors-configurations:\n              '[/**]':\n                allowedOrigins: \"https://app.example.com\"\n                allowedMethods:\n                - GET\n                - POST",
-            "displayContent": "# CORS[globalcors]\nspring: # 스프링 설정\n  cloud: # Spring Cloud\n    gateway: # 게이트웨이\n      server: # 서버 측\n        webflux: # 5.0 기준 경로\n          globalcors: # 게이트웨이에서 처리하면 서비스마다 설정하지 않아도 됨\n            cors-configurations: # 경로별 CORS 규칙\n              '[/**]': # 모든 경로에 적용. 대괄호와 따옴표가 필요\n                allowedOrigins: \"https://app.example.com\" # 이 출처의 브라우저 요청만 허용\n                allowedMethods: # 허용할 HTTP 메서드\n                - GET # 조회\n                - POST # 생성"
-          }
-        ]
-      },
-      {
-        "id": "language-spring-boot-p07",
-        "title": "게이트웨이 코드",
-        "fileName": "P07.게이트웨이-코드.yaml",
-        "sourcePath": "assets/raw/syntax/spring-boot/P07.게이트웨이-코드.yaml",
-        "language": "java",
-        "parts": [
-          {
-            "id": "language-spring-boot-p07-part-1",
-            "title": "코드로 라우트 정의[RouteLocator]",
-            "content": "@Bean\npublic RouteLocator routes(RouteLocatorBuilder builder) {\n    return builder.routes()\n            .route(\"user-service\", r -> r.path(\"/api/users/**\")\n                    .filters(f -> f.stripPrefix(1))\n                    .uri(\"http://localhost:8081\"))\n            .build();\n}",
-            "displayContent": "// 코드로 라우트 정의[RouteLocator]\n@Bean // 라우트 정의를 빈으로 등록\npublic RouteLocator routes(RouteLocatorBuilder builder) { // YAML과 같은 라우트를 코드로. 조건이 복잡할 때 사용\n    return builder.routes() // 라우트 목록 만들기 시작\n            .route(\"user-service\", r -> r.path(\"/api/users/**\") // id + 조건: 이 경로면\n                    .filters(f -> f.stripPrefix(1)) // 앞 경로 1개 제거\n                    .uri(\"http://localhost:8081\")) // 보낼 곳\n            .build(); // RouteLocator 완성\n}"
-          },
-          {
-            "id": "language-spring-boot-p07-part-2",
-            "title": "전역 필터[GlobalFilter]",
-            "content": "@Component\npublic class LoggingFilter implements GlobalFilter, Ordered {\n    @Override\n    public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {\n        log.info(\"request: {}\", exchange.getRequest().getPath());\n        return chain.filter(exchange);\n    }\n\n    @Override\n    public int getOrder() {\n        return -1;\n    }\n}",
-            "displayContent": "// 전역 필터[GlobalFilter]\n@Component // 빈으로 등록되면 자동 적용\npublic class LoggingFilter implements GlobalFilter, Ordered { // 모든 라우트에 적용되는 필터\n    @Override // 인터페이스 메서드 구현\n    public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) { // WebFlux의 비동기 결과. 값 없이 완료만 알림\n        log.info(\"request: {}\", exchange.getRequest().getPath()); // {} 자리에 요청 경로\n        return chain.filter(exchange); // 다음 필터로 넘김. 반환하지 않으면 요청이 끝나지 않음\n    }\n\n    @Override\n    public int getOrder() {\n        return -1; // 작을수록 먼저 실행\n    }\n}"
-          },
-          {
-            "id": "language-spring-boot-p07-part-3",
-            "title": "인증 헤더 검사[auth filter]",
-            "content": "@Override\npublic Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {\n    String token = exchange.getRequest().getHeaders().getFirst(HttpHeaders.AUTHORIZATION);\n    if (token == null) {\n        exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);\n        return exchange.getResponse().setComplete();\n    }\n    return chain.filter(exchange);\n}",
-            "displayContent": "// 인증 헤더 검사[auth filter]\n@Override // GlobalFilter 구현\npublic Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) { // exchange = 요청+응답 묶음\n    String token = exchange.getRequest().getHeaders().getFirst(HttpHeaders.AUTHORIZATION); // Authorization 헤더, 없으면 null\n    if (token == null) { // 인증 같은 공통 관심사는 여기서, 업무 규칙은 서비스에서\n        exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED); // 401 설정\n        return exchange.getResponse().setComplete(); // 내부 서비스로 넘기지 않고 응답을 끝냄\n    }\n    return chain.filter(exchange); // 통과 → 다음 필터로\n}"
-          },
-          {
-            "id": "language-spring-boot-p07-part-4",
-            "title": "제한 기준[KeyResolver]",
-            "content": "@Bean\npublic KeyResolver userKeyResolver() {\n    return exchange -> Mono.justOrEmpty(\n            exchange.getRequest().getHeaders().getFirst(\"X-User-Id\"));\n}",
-            "displayContent": "// 제한 기준[KeyResolver]\n@Bean // 이름 userKeyResolver로 등록\npublic KeyResolver userKeyResolver() { // 요청 제한을 사용자별로 세는 기준. BFF와 달리 응답을 조립하지 않고 통과·보호만 담당\n    return exchange -> Mono.justOrEmpty( // 람다로 KeyResolver 구현, null이면 빈 Mono\n            exchange.getRequest().getHeaders().getFirst(\"X-User-Id\")); // 사용자 id 헤더 = 세는 기준\n}"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "sql",
-    "label": "SQL",
+    "label": "SQL (PostgreSQL)",
     "folderName": "sql",
     "lessons": [
       {
@@ -4845,14 +5852,214 @@ export const languageTracks: LanguageTrack[] = [
           {
             "id": "language-sql-p01-part-1",
             "title": "테이블 생성[create table]",
-            "content": "CREATE TABLE users (\n    user_id      INTEGER PRIMARY KEY,\n    user_name    VARCHAR(50),\n    user_age     INTEGER,\n    created_at   DATE\n);",
-            "displayContent": "-- 테이블 생성[create table]\nCREATE TABLE users ( -- 테이블 이름과 컬럼 정의 시작\n    user_id      INTEGER PRIMARY KEY, -- 행을 구분하는 유일한 값. NULL 불가\n    user_name    VARCHAR(50), -- 최대 50자 문자열\n    user_age     INTEGER, -- 정수\n    created_at   DATE -- 날짜 (시간 없음)\n);"
+            "content": "CREATE TABLE users (\n    user_id      SERIAL PRIMARY KEY,\n    user_name    TEXT NOT NULL,\n    user_age     INTEGER,\n    is_active    BOOLEAN DEFAULT TRUE,\n    created_at   TIMESTAMPTZ DEFAULT NOW()\n);",
+            "displayContent": "-- 테이블 생성[create table]\nCREATE TABLE users ( -- 테이블 이름과 컬럼 정의 시작\n    user_id      SERIAL PRIMARY KEY, -- 자동 증가 번호 + 기본 키 (새 문법: GENERATED ALWAYS AS IDENTITY)\n    user_name    TEXT NOT NULL, -- 길이 제한 없는 문자열, 비워 둘 수 없음\n    user_age     INTEGER, -- 정수, NULL 허용\n    is_active    BOOLEAN DEFAULT TRUE, -- 참·거짓. 값을 안 주면 TRUE\n    created_at   TIMESTAMPTZ DEFAULT NOW() -- 시간대 포함 시각, 기본값은 지금\n);"
           },
           {
             "id": "language-sql-p01-part-2",
             "title": "데이터 추가[insert]",
-            "content": "INSERT INTO users (user_id, user_name, user_age, created_at)\nVALUES (1, 'kim', 30, DATE '2026-03-18');\n\nINSERT INTO users (user_id, user_name, user_age, created_at)\nVALUES (2, 'lee', 25, DATE '2026-03-18');",
-            "displayContent": "-- 데이터 추가[insert]\nINSERT INTO users (user_id, user_name, user_age, created_at) -- 넣을 컬럼 순서\nVALUES (1, 'kim', 30, DATE '2026-03-18'); -- 위 순서대로 값, 문자열은 작은따옴표\n\nINSERT INTO users (user_id, user_name, user_age, created_at)\nVALUES (2, 'lee', 25, DATE '2026-03-18'); -- 두 번째 행"
+            "content": "INSERT INTO users (user_name, user_age, created_at)\nVALUES ('choi', 28, '2026-03-20'),\n       ('jung', 35, '2026-03-20');",
+            "displayContent": "-- 데이터 추가[insert]\nINSERT INTO users (user_name, user_age, created_at) -- 넣을 컬럼 순서. user_id는 빼면 자동 번호\nVALUES ('choi', 28, '2026-03-20'), -- 위 순서대로 값, 문자열은 작은따옴표\n       ('jung', 35, '2026-03-20'); -- 쉼표로 여러 행을 한 번에",
+            "sqlView": {
+              "kind": "mutation",
+              "inputs": [
+                {
+                  "title": "users (전)",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "users (후)",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ],
+                    [
+                      5,
+                      "choi",
+                      28,
+                      "2026-03-20"
+                    ],
+                    [
+                      6,
+                      "jung",
+                      35,
+                      "2026-03-20"
+                    ]
+                  ],
+                  "marked": [
+                    4,
+                    5
+                  ],
+                  "tone": "changed"
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-sql-p01-part-14",
+            "title": "넣고 바로 돌려받기[returning]",
+            "content": "INSERT INTO users (user_name, user_age)\nVALUES ('choi', 28)\nRETURNING user_id, user_name;",
+            "displayContent": "-- 넣고 바로 돌려받기[returning]\nINSERT INTO users (user_name, user_age) -- user_id는 자동 번호\nVALUES ('choi', 28) -- 새 사용자\nRETURNING user_id, user_name; -- 새로 매겨진 id를 다시 조회하지 않고 바로 받음\n-- UPDATE·DELETE 뒤에도 RETURNING을 붙여 바뀐·지운 행을 받는다",
+            "sqlView": {
+              "kind": "mutation",
+              "inputs": [
+                {
+                  "title": "users (전)",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "users (후)",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ],
+                    [
+                      5,
+                      "choi",
+                      28,
+                      null
+                    ]
+                  ],
+                  "marked": [
+                    4
+                  ],
+                  "tone": "changed"
+                },
+                {
+                  "title": "RETURNING 결과",
+                  "columns": [
+                    "user_id",
+                    "user_name"
+                  ],
+                  "rows": [
+                    [
+                      5,
+                      "choi"
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p01-part-3",
@@ -4941,7 +6148,7 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-sql-p01-part-4",
             "title": "조건 조회[where]",
             "content": "SELECT user_name, user_age\nFROM users\nWHERE user_age >= 30;",
-            "displayContent": "-- 조건 조회[where]\nSELECT user_name, user_age -- 가져올 컬럼\nFROM users -- 대상 테이블\nWHERE user_age >= 30;\n-- 결과:\n-- kim, 30",
+            "displayContent": "-- 조건 조회[where]\nSELECT user_name, user_age -- 가져올 컬럼\nFROM users -- 대상 테이블\nWHERE user_age >= 30;\n-- 결과:\n-- kim, 30\n-- kang, 41",
             "sqlView": {
               "kind": "query",
               "inputs": [
@@ -5008,10 +6215,77 @@ export const languageTracks: LanguageTrack[] = [
             }
           },
           {
+            "id": "language-sql-p01-part-15",
+            "title": "대소문자 무시 검색[ilike]",
+            "content": "SELECT user_name\nFROM users\nWHERE user_name ILIKE 'K%';",
+            "displayContent": "-- 대소문자 무시 검색[ilike]\nSELECT user_name -- 가져올 컬럼\nFROM users -- 대상 테이블\nWHERE user_name ILIKE 'K%'; -- K로 시작, 소문자 k도 포함 (LIKE 'K%'면 0행). % = 아무 글자 0개 이상\n-- 결과: kim, kang",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ],
+                  "marked": [
+                    0,
+                    3
+                  ],
+                  "tone": "picked"
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_name"
+                  ],
+                  "rows": [
+                    [
+                      "kim"
+                    ],
+                    [
+                      "kang"
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
             "id": "language-sql-p01-part-5",
             "title": "정렬[order by]",
             "content": "SELECT user_name, user_age\nFROM users\nORDER BY user_age DESC;",
-            "displayContent": "-- 정렬[order by]\nSELECT user_name, user_age -- 가져올 컬럼\nFROM users -- 대상 테이블\nORDER BY user_age DESC;\n-- 결과: 나이 내림차순",
+            "displayContent": "-- 정렬[order by]\nSELECT user_name, user_age -- 가져올 컬럼\nFROM users -- 대상 테이블\nORDER BY user_age DESC;\n-- 결과: 나이 내림차순. NULL(park)은 맨 앞 — PostgreSQL은 DESC에서 NULL이 먼저, 뒤로 보내려면 NULLS LAST",
             "sqlView": {
               "kind": "query",
               "inputs": [
@@ -5060,6 +6334,10 @@ export const languageTracks: LanguageTrack[] = [
                   ],
                   "rows": [
                     [
+                      "park",
+                      null
+                    ],
+                    [
                       "kang",
                       41
                     ],
@@ -5070,10 +6348,6 @@ export const languageTracks: LanguageTrack[] = [
                     [
                       "lee",
                       25
-                    ],
-                    [
-                      "park",
-                      null
                     ]
                   ]
                 }
@@ -5083,8 +6357,8 @@ export const languageTracks: LanguageTrack[] = [
           {
             "id": "language-sql-p01-part-6",
             "title": "개수 제한[limit]",
-            "content": "SELECT *\nFROM users\nORDER BY user_id\nFETCH FIRST 1 ROWS ONLY;",
-            "displayContent": "-- 개수 제한[limit]\nSELECT * -- 모든 컬럼\nFROM users -- 대상 테이블\nORDER BY user_id -- 정렬한 뒤 잘라야 결과가 일정\nFETCH FIRST 1 ROWS ONLY;\n-- 결과: 첫 행 1개",
+            "content": "SELECT *\nFROM users\nORDER BY user_id\nLIMIT 1;",
+            "displayContent": "-- 개수 제한[limit]\nSELECT * -- 모든 컬럼\nFROM users -- 대상 테이블\nORDER BY user_id -- 정렬한 뒤 잘라야 결과가 일정\nLIMIT 1; -- PostgreSQL·MySQL·SQLite. 표준·Oracle은 FETCH FIRST 1 ROWS ONLY\n-- 결과: 첫 행 1개",
             "sqlView": {
               "kind": "query",
               "inputs": [
@@ -5316,8 +6590,8 @@ export const languageTracks: LanguageTrack[] = [
           {
             "id": "language-sql-p01-part-9",
             "title": "집계[aggregate]",
-            "content": "SELECT COUNT(*) AS user_count,\n       AVG(user_age) AS avg_age\nFROM users;",
-            "displayContent": "-- 집계[aggregate]\nSELECT COUNT(*) AS user_count, -- 행 개수, AS = 결과 컬럼 이름\n       AVG(user_age) AS avg_age -- 나이 평균\nFROM users;\n-- 결과: 1, 31",
+            "content": "SELECT COUNT(*) AS user_count,\n       ROUND(AVG(user_age), 1) AS avg_age\nFROM users;",
+            "displayContent": "-- 집계[aggregate]\nSELECT COUNT(*) AS user_count, -- 행 개수, AS = 결과 컬럼 이름\n       ROUND(AVG(user_age), 1) AS avg_age -- 나이 평균, 소수 첫째 자리까지 (AVG만 쓰면 32.0000000000000000)\nFROM users;\n-- 결과: 4, 32.0 — 나이가 NULL인 park은 평균 계산에서 빠진다",
             "sqlView": {
               "kind": "query",
               "inputs": [
@@ -5367,7 +6641,7 @@ export const languageTracks: LanguageTrack[] = [
                   "rows": [
                     [
                       4,
-                      32
+                      "32.0"
                     ]
                   ]
                 }
@@ -5427,11 +6701,11 @@ export const languageTracks: LanguageTrack[] = [
                   ],
                   "rows": [
                     [
-                      "2026-03-18",
+                      "2026-03-19",
                       2
                     ],
                     [
-                      "2026-03-19",
+                      "2026-03-18",
                       2
                     ]
                   ]
@@ -6111,12 +7385,12 @@ export const languageTracks: LanguageTrack[] = [
                       5000
                     ],
                     [
-                      "park",
-                      null
-                    ],
-                    [
                       "kang",
                       1200
+                    ],
+                    [
+                      "park",
+                      null
                     ]
                   ]
                 }
@@ -6171,16 +7445,16 @@ export const languageTracks: LanguageTrack[] = [
                   ],
                   "rows": [
                     [
-                      1,
-                      2
+                      4,
+                      1
                     ],
                     [
                       2,
                       1
                     ],
                     [
-                      4,
-                      1
+                      1,
+                      2
                     ]
                   ]
                 }
@@ -6256,6 +7530,152 @@ export const languageTracks: LanguageTrack[] = [
                       "senior"
                     ]
                   ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-sql-p02-part-10",
+            "title": "JSON 값 꺼내기[jsonb]",
+            "content": "SELECT user_id,\n       meta -> 'city' AS city_json,\n       meta ->> 'city' AS city_text\nFROM profiles;",
+            "displayContent": "-- JSON 값 꺼내기[jsonb]\nSELECT user_id, -- 사용자\n       meta -> 'city' AS city_json, -- -> 는 jsonb 그대로 (\"Seoul\", 따옴표 포함)\n       meta ->> 'city' AS city_text -- ->> 는 글자 (Seoul). WHERE·비교에는 이쪽\nFROM profiles; -- meta 컬럼이 jsonb\n-- 결과: 키가 없으면(4번) NULL",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "profiles",
+                  "columns": [
+                    "user_id",
+                    "meta"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "{\"vip\":true,\"city\":\"Seoul\"}"
+                    ],
+                    [
+                      2,
+                      "{\"city\":\"Busan\"}"
+                    ],
+                    [
+                      4,
+                      "{\"vip\":false}"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_id",
+                    "city_json",
+                    "city_text"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "\"Seoul\"",
+                      "Seoul"
+                    ],
+                    [
+                      2,
+                      "\"Busan\"",
+                      "Busan"
+                    ],
+                    [
+                      4,
+                      null,
+                      null
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-sql-p02-part-11",
+            "title": "있으면 수정 없으면 추가[upsert]",
+            "content": "INSERT INTO users (user_id, user_name, user_age)\nVALUES (1, 'kim', 31)\nON CONFLICT (user_id)\nDO UPDATE SET user_age = EXCLUDED.user_age;",
+            "displayContent": "-- 있으면 수정 없으면 추가[upsert]\nINSERT INTO users (user_id, user_name, user_age) -- 1번은 이미 있다\nVALUES (1, 'kim', 31) -- 넣으려는 값\nON CONFLICT (user_id) -- 기본 키가 겹치면 오류 대신\nDO UPDATE SET user_age = EXCLUDED.user_age; -- EXCLUDED = 넣으려던 새 값으로 수정\n-- 겹치지 않으면 그냥 추가된다",
+            "sqlView": {
+              "kind": "mutation",
+              "inputs": [
+                {
+                  "title": "users (전)",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "users (후)",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      31,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ],
+                  "marked": [
+                    0
+                  ],
+                  "tone": "changed"
                 }
               ]
             }
@@ -6746,12 +8166,12 @@ export const languageTracks: LanguageTrack[] = [
                       "pen"
                     ],
                     [
-                      2,
-                      "ink"
-                    ],
-                    [
                       1,
                       "cup"
+                    ],
+                    [
+                      2,
+                      "ink"
                     ]
                   ]
                 }
@@ -6953,7 +8373,7 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-sql-p04-part-1",
             "title": "중복 제거[DISTINCT]",
             "content": "SELECT DISTINCT user_id\nFROM orders;",
-            "displayContent": "-- 중복 제거[DISTINCT]\nSELECT DISTINCT user_id -- 선택한 컬럼 조합의 중복 행 제거\nFROM orders; -- 주문한 사용자 id 목록",
+            "displayContent": "-- 중복 제거[DISTINCT]\nSELECT DISTINCT user_id -- 선택한 컬럼 조합의 중복 행 제거\nFROM orders; -- 주문한 사용자 id 목록\n-- 순서는 보장되지 않는다 — 필요하면 ORDER BY user_id",
             "sqlView": {
               "kind": "query",
               "inputs": [
@@ -6996,10 +8416,10 @@ export const languageTracks: LanguageTrack[] = [
                   ],
                   "rows": [
                     [
-                      1
+                      2
                     ],
                     [
-                      2
+                      1
                     ]
                   ]
                 }
@@ -7010,7 +8430,7 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-sql-p04-part-2",
             "title": "결과 합치기[UNION]",
             "content": "SELECT email FROM users\nUNION\nSELECT email FROM admins;",
-            "displayContent": "-- 결과 합치기[UNION]\nSELECT email FROM users -- 첫 결과\nUNION -- 중복을 제거해 합침. 그대로 합치려면 UNION ALL이 빠름\nSELECT email FROM admins; -- 컬럼 수·타입이 같아야 합칠 수 있음",
+            "displayContent": "-- 결과 합치기[UNION]\nSELECT email FROM users -- 첫 결과\nUNION -- 중복을 제거해 합침. 그대로 합치려면 UNION ALL이 빠름\nSELECT email FROM admins; -- 컬럼 수·타입이 같아야 합칠 수 있음\n-- 중복을 지우느라 순서가 섞인다 — 순서가 필요하면 맨 끝에 ORDER BY email",
             "sqlView": {
               "kind": "query",
               "inputs": [
@@ -7062,16 +8482,16 @@ export const languageTracks: LanguageTrack[] = [
                   ],
                   "rows": [
                     [
-                      "kim@a.com"
+                      "lee@a.com"
                     ],
                     [
-                      "lee@a.com"
+                      "root@a.com"
                     ],
                     [
                       "park@a.com"
                     ],
                     [
-                      "root@a.com"
+                      "kim@a.com"
                     ]
                   ]
                 }
@@ -7314,353 +8734,6 @@ export const languageTracks: LanguageTrack[] = [
     ]
   },
   {
-    "id": "typescript",
-    "label": "TypeScript",
-    "folderName": "typescript",
-    "lessons": [
-      {
-        "id": "language-typescript-p01",
-        "title": "기본 패턴",
-        "fileName": "P01.기본-패턴.yaml",
-        "sourcePath": "assets/raw/syntax/typescript/P01.기본-패턴.yaml",
-        "language": "typescript",
-        "parts": [
-          {
-            "id": "language-typescript-p01-part-1",
-            "title": "기본 타입[string number boolean]",
-            "content": "let name: string = \"kim\";\nlet age: number | null = null;\nlet isLogin: boolean = false;\nconsole.log(name, age, isLogin);",
-            "displayContent": "// 기본 타입[string number boolean]\nlet name: string = \"kim\"; // 변수명: 타입 = 값 순서로 읽는다\nlet age: number | null = null; // | 둘 중 하나. null도 허용\nlet isLogin: boolean = false; // true/false만 허용\nconsole.log(name, age, isLogin); // 출력: kim null false"
-          },
-          {
-            "id": "language-typescript-p01-part-2",
-            "title": "타입 별칭[type User]",
-            "content": "type UserId = number;\ntype UserRole = \"admin\" | \"member\";\n\ntype User = {\n  id: UserId;\n  name: string;\n  role: UserRole;\n  email?: string;\n};",
-            "displayContent": "// 타입 별칭[type User]\ntype UserId = number; // 기존 타입에 의미 있는 이름 붙이기\ntype UserRole = \"admin\" | \"member\"; // 문자열 리터럴 유니온. 이 값만 허용\n\ntype User = { // 객체 모양(속성과 타입)을 정의\n  id: UserId; // 위에서 만든 별칭 재사용\n  name: string; // 필수 속성\n  role: UserRole; // \"admin\" 또는 \"member\"만 가능\n  email?: string; // ?는 없어도 되는 속성\n};"
-          },
-          {
-            "id": "language-typescript-p01-part-3",
-            "title": "객체 사용[object]",
-            "content": "type User = {\n  id: number;\n  name: string;\n  role: \"admin\" | \"member\";\n  email?: string;\n};\n\nconst u1: User = { id: 1, name: \"A\", role: \"admin\" };\nconst u2: User = { id: 2, name: \"B\", role: \"member\", email: \"b@x.com\" };\nconsole.log(u1.name, u2.email);",
-            "displayContent": "// 객체 사용[object]\ntype User = { // 객체 타입 정의\n  id: number; // 필수 숫자\n  name: string; // 필수 문자열\n  role: \"admin\" | \"member\"; // 두 값 중 하나만\n  email?: string; // 선택 속성\n};\n\nconst u1: User = { id: 1, name: \"A\", role: \"admin\" }; // email은 선택이라 생략 가능\nconst u2: User = { id: 2, name: \"B\", role: \"member\", email: \"b@x.com\" }; // 선택 속성까지 모두 채운 객체\nconsole.log(u1.name, u2.email); // u2.email의 타입은 string | undefined"
-          },
-          {
-            "id": "language-typescript-p01-part-4",
-            "title": "배열[User[]]",
-            "content": "type User = { id: number; name: string };\n\nconst users: User[] = [\n  { id: 1, name: \"kim\" },\n  { id: 2, name: \"lee\" },\n];\nconst ids: number[] = [1, 2, 3];\nconsole.log(users[0].name, ids);",
-            "displayContent": "// 배열[User[]]\ntype User = { id: number; name: string }; // 한 줄로 쓴 객체 타입\n\nconst users: User[] = [ // T[] 요소가 T인 배열\n  { id: 1, name: \"kim\" }, // 각 요소가 User 모양이어야 함\n  { id: 2, name: \"lee\" }, // 속성이 빠지면 컴파일 오류\n];\nconst ids: number[] = [1, 2, 3]; // 숫자 배열\nconsole.log(users[0].name, ids); // users[0]은 User 타입으로 추론 → kim [1, 2, 3]"
-          },
-          {
-            "id": "language-typescript-p01-part-5",
-            "title": "유니온[string | number]",
-            "content": "type IdOrName = number | string;\nconst ids: IdOrName[] = [1, \"2\", 3];\nconsole.log(ids);",
-            "displayContent": "// 유니온[string | number]\ntype IdOrName = number | string; // number 또는 string\nconst ids: IdOrName[] = [1, \"2\", 3]; // 숫자와 문자열이 섞인 배열. 사용 전에 타입을 좁혀야 함\nconsole.log(ids); // [1, \"2\", 3]"
-          },
-          {
-            "id": "language-typescript-p01-part-6",
-            "title": "함수 타입[function]",
-            "content": "function add(a: number, b: number): number {\n  return a + b;\n}\n\nfunction log(msg: string): void {\n  console.log(msg);\n}\n\nconsole.log(add(2, 3));\nlog(\"ok\");",
-            "displayContent": "// 함수 타입[function]\nfunction add(a: number, b: number): number { // 반환 타입은 매개변수 뒤 콜론\n  return a + b; // number 반환\n}\n\nfunction log(msg: string): void { // void 반환값 없음\n  console.log(msg); // 반환 없이 출력만\n}\n\nconsole.log(add(2, 3)); // 5\nlog(\"ok\"); // 숫자를 넘기면 컴파일 오류"
-          },
-          {
-            "id": "language-typescript-p01-part-7",
-            "title": "화살표 함수 타입[arrow]",
-            "content": "const add: (a: number, b: number) => number = (a, b) => a + b;\nconsole.log(add(2, 3));",
-            "displayContent": "// 화살표 함수 타입[arrow]\nconst add: (a: number, b: number) => number = (a, b) => a + b; // 앞은 함수 타입, 뒤는 구현. 인자 타입은 추론됨\nconsole.log(add(2, 3)); // 5"
-          },
-          {
-            "id": "language-typescript-p01-part-8",
-            "title": "옵셔널·기본값[optional default]",
-            "content": "type SendOptions = { retry?: number };\n\nconst send = (url: string, opts: SendOptions = {}) => {\n  const retry = opts.retry ?? 0;\n  console.log(`send -> ${url} (retry=${retry})`);\n};\n\nsend(\"/ping\");\nsend(\"/ping\", { retry: 3 });",
-            "displayContent": "// 옵셔널·기본값[optional default]\ntype SendOptions = { retry?: number }; // retry는 없어도 되는 옵션\n\nconst send = (url: string, opts: SendOptions = {}) => { // opts를 안 넘기면 빈 객체가 기본값\n  const retry = opts.retry ?? 0; // ??는 null/undefined일 때만 기본값. 0은 유지\n  console.log(`send -> ${url} (retry=${retry})`); // 템플릿 문자열로 값 끼워 넣기\n};\n\nsend(\"/ping\"); // retry=0\nsend(\"/ping\", { retry: 3 }); // retry=3"
-          },
-          {
-            "id": "language-typescript-p01-part-9",
-            "title": "readonly 필드[readonly]",
-            "content": "type User = {\n  readonly id: number;\n  name: string;\n};\n\nconst user: User = { id: 1, name: \"kim\" };\nconsole.log(user.id);",
-            "displayContent": "// readonly 필드[readonly]\ntype User = { // 읽기 전용 속성을 가진 타입\n  readonly id: number; // 다시 대입하면 컴파일 오류\n  name: string; // 이건 수정 가능\n};\n\nconst user: User = { id: 1, name: \"kim\" }; // 생성 시에는 id 지정 가능\nconsole.log(user.id); // 읽기는 OK, user.id = 2는 오류"
-          },
-          {
-            "id": "language-typescript-p01-part-10",
-            "title": "상태 리터럴[status union]",
-            "content": "type Status = \"loading\" | \"success\" | \"error\";\n\nfunction handle(status: Status) {\n  if (status === \"loading\") {\n    console.log(\"wait\");\n  }\n}\n\nhandle(\"loading\");",
-            "displayContent": "// 상태 리터럴[status union] — enum 대신 자주 씀\ntype Status = \"loading\" | \"success\" | \"error\";\n\nfunction handle(status: Status) { // 정해진 세 문자열만 받는 함수\n  if (status === \"loading\") { // 오타(\"loding\")는 컴파일 오류로 잡힘\n    console.log(\"wait\"); // 로딩 중 처리\n  }\n}\n\nhandle(\"loading\"); // 허용된 값"
-          }
-        ]
-      },
-      {
-        "id": "language-typescript-p02",
-        "title": "실무 패턴",
-        "fileName": "P02.실무-패턴.yaml",
-        "sourcePath": "assets/raw/syntax/typescript/P02.실무-패턴.yaml",
-        "language": "typescript",
-        "parts": [
-          {
-            "id": "language-typescript-p02-part-1",
-            "title": "interface 확장[extends]",
-            "content": "interface BaseEntity {\n  id: number;\n  createdAt: string;\n}\n\ninterface Account extends BaseEntity {\n  email: string;\n}\n\nconst acc: Account = {\n  id: 10,\n  createdAt: \"2025-01-01\",\n  email: \"x@y.com\",\n};\nconsole.log(acc.email);",
-            "displayContent": "// interface 확장[extends]\ninterface BaseEntity { // 공통 속성 묶음\n  id: number; // 모든 엔티티 공통\n  createdAt: string; // 생성 시각\n}\n\ninterface Account extends BaseEntity { // 상위 속성을 물려받음\n  email: string; // Account에만 추가된 속성\n}\n\nconst acc: Account = { // 상속 속성 + 자기 속성 모두 필요\n  id: 10, // BaseEntity에서 온 속성\n  createdAt: \"2025-01-01\", // BaseEntity에서 온 속성\n  email: \"x@y.com\", // Account 자기 속성\n};\nconsole.log(acc.email); // x@y.com"
-          },
-          {
-            "id": "language-typescript-p02-part-2",
-            "title": "교차 타입[&]",
-            "content": "type BaseEntity = { id: number; createdAt: string };\ntype Profile = { displayName: string } & BaseEntity;\n\nconst prof: Profile = {\n  id: 11,\n  createdAt: \"2025-02-01\",\n  displayName: \"Kim\",\n};\nconsole.log(prof.displayName);",
-            "displayContent": "// 교차 타입[&]\ntype BaseEntity = { id: number; createdAt: string }; // 합칠 공통 타입\ntype Profile = { displayName: string } & BaseEntity; // & 두 타입의 속성을 모두 가짐\n\nconst prof: Profile = { // 양쪽 속성을 모두 채워야 함\n  id: 11, // BaseEntity 쪽\n  createdAt: \"2025-02-01\", // BaseEntity 쪽\n  displayName: \"Kim\", // Profile 쪽\n};\nconsole.log(prof.displayName); // Kim"
-          },
-          {
-            "id": "language-typescript-p02-part-3",
-            "title": "제네릭 함수[wrapArray]",
-            "content": "function wrapArray<T>(value: T): T[] {\n  return [value];\n}\n\nconst a1 = wrapArray(123);\nconst a2 = wrapArray({ x: 1 });\nconsole.log(a1, a2);",
-            "displayContent": "// 제네릭 함수[wrapArray]\nfunction wrapArray<T>(value: T): T[] { // T는 호출할 때 결정되는 타입\n  return [value]; // 받은 값을 배열에 담아 반환\n}\n\nconst a1 = wrapArray(123); // a1의 타입은 number[]로 추론\nconst a2 = wrapArray({ x: 1 }); // T = { x: number } → { x: number }[]\nconsole.log(a1, a2); // [123] [{ x: 1 }]"
-          },
-          {
-            "id": "language-typescript-p02-part-4",
-            "title": "제네릭 + keyof[getProp]",
-            "content": "function getProp<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key];\n}\n\nconst user = { id: 1, name: \"Lee\", role: \"member\" as const };\nconsole.log(getProp(user, \"name\"));",
-            "displayContent": "// 제네릭 + keyof[getProp]\nfunction getProp<T, K extends keyof T>(obj: T, key: K): T[K] { // K는 T의 키만 허용\n  return obj[key]; // 반환 타입 T[K] = 그 키의 값 타입\n}\n\nconst user = { id: 1, name: \"Lee\", role: \"member\" as const }; // string이 아니라 \"member\" 리터럴로 고정\nconsole.log(getProp(user, \"name\")); // Lee — 없는 키 \"age\"는 컴파일 오류"
-          },
-          {
-            "id": "language-typescript-p02-part-5",
-            "title": "타입 가드[is string]",
-            "content": "function isString(x: unknown): x is string {\n  return typeof x === \"string\";\n}\n\nfunction printLen(x: unknown) {\n  if (isString(x)) {\n    console.log(\"length:\", x.length);\n  } else if (typeof x === \"number\") {\n    console.log(\"double:\", x * 2);\n  }\n}\n\nprintLen(\"abc\");\nprintLen(10);",
-            "displayContent": "// 타입 가드[is string]\nfunction isString(x: unknown): x is string { // 타입 가드. true면 이 블록에서 string으로 좁혀짐\n  return typeof x === \"string\"; // 실제 검사는 typeof로\n}\n\nfunction printLen(x: unknown) { // unknown은 확인 전에는 사용할 수 없음\n  if (isString(x)) { // 여기서 x는 string\n    console.log(\"length:\", x.length); // string이라 .length 사용 가능\n  } else if (typeof x === \"number\") { // typeof로도 직접 좁힐 수 있음\n    console.log(\"double:\", x * 2); // 여기서 x는 number\n  }\n}\n\nprintLen(\"abc\"); // length: 3\nprintLen(10); // double: 20"
-          },
-          {
-            "id": "language-typescript-p02-part-6",
-            "title": "판별 유니온[ok]",
-            "content": "type ApiOk<T> = { ok: true; data: T };\ntype ApiErr = { ok: false; error: string };\ntype ApiResult<T> = ApiOk<T> | ApiErr;\n\nfunction handleResult<T>(res: ApiResult<T>) {\n  if (res.ok) {\n    console.log(\"data:\", res.data);\n  } else {\n    console.error(\"error:\", res.error);\n  }\n}\n\nhandleResult({ ok: true, data: { id: 1 } });",
-            "displayContent": "// 판별 유니온[ok]\ntype ApiOk<T> = { ok: true; data: T }; // 성공: ok가 true 리터럴\ntype ApiErr = { ok: false; error: string }; // 실패: ok가 false 리터럴\ntype ApiResult<T> = ApiOk<T> | ApiErr; // ok 같은 공통 필드로 구분하는 판별 유니온\n\nfunction handleResult<T>(res: ApiResult<T>) { // 성공·실패 둘 다 받는 함수\n  if (res.ok) { // true인 쪽에서만 data에 접근 가능\n    console.log(\"data:\", res.data); // 여기서 res는 ApiOk<T>\n  } else { // ok가 false인 쪽\n    console.error(\"error:\", res.error); // 여기서 res는 ApiErr라 error 접근 가능\n  }\n}\n\nhandleResult({ ok: true, data: { id: 1 } }); // data: { id: 1 } 출력"
-          },
-          {
-            "id": "language-typescript-p02-part-7",
-            "title": "as const 리터럴[as const]",
-            "content": "const ROLES = [\"admin\", \"member\", \"guest\"] as const;\ntype Role = (typeof ROLES)[number];\n\nfunction createUser(name: string, role: Role) {\n  return { id: Date.now(), name, role };\n}\n\nconsole.log(createUser(\"Park\", \"admin\"));",
-            "displayContent": "// as const 리터럴[as const]\nconst ROLES = [\"admin\", \"member\", \"guest\"] as const; // 값이 바뀌지 않는 튜플로 고정\ntype Role = (typeof ROLES)[number]; // 결과: \"admin\" | \"member\" | \"guest\"\n\nfunction createUser(name: string, role: Role) { // role은 세 값 중 하나만\n  return { id: Date.now(), name, role }; // name, role은 { name: name } 축약\n}\n\nconsole.log(createUser(\"Park\", \"admin\")); // \"owner\"를 넘기면 컴파일 오류"
-          },
-          {
-            "id": "language-typescript-p02-part-8",
-            "title": "Record / keyof[Record]",
-            "content": "type Locale = \"en\" | \"ko\" | \"ja\";\nconst messages: Record<Locale, string> = {\n  en: \"Hello\",\n  ko: \"안녕하세요\",\n  ja: \"こんにちは\",\n};\n\ntype MsgKeys = keyof typeof messages;\nfunction t(key: MsgKeys) {\n  return messages[key];\n}\n\nconsole.log(t(\"ko\"));",
-            "displayContent": "// Record / keyof[Record]\ntype Locale = \"en\" | \"ko\" | \"ja\"; // 지원 언어 목록\nconst messages: Record<Locale, string> = { // 모든 Locale 키가 있어야 함. 빠지면 오류\n  en: \"Hello\", // Locale 키마다 값 하나\n  ko: \"안녕하세요\", // ko 키\n  ja: \"こんにちは\", // ja 키\n};\n\ntype MsgKeys = keyof typeof messages; // 값의 타입을 뽑은 뒤 키 유니온으로\nfunction t(key: MsgKeys) { // 있는 키만 받는 번역 함수\n  return messages[key]; // 해당 언어 문자열\n}\n\nconsole.log(t(\"ko\")); // 안녕하세요"
-          },
-          {
-            "id": "language-typescript-p02-part-9",
-            "title": "typeof로 타입 뽑기[typeof]",
-            "content": "const CONFIG = {\n  apiBase: \"/api\",\n  timeoutMs: 3000,\n  features: { metrics: true, beta: false },\n} as const;\n\ntype Config = typeof CONFIG;\ntype FeatureFlags = keyof Config[\"features\"];\n\nfunction isFeatureOn(flag: FeatureFlags) {\n  return CONFIG.features[flag];\n}\n\nconsole.log(isFeatureOn(\"metrics\"));",
-            "displayContent": "// typeof로 타입 뽑기[typeof]\nconst CONFIG = { // 설정 값을 먼저 쓰고 타입은 뽑아 쓴다\n  apiBase: \"/api\", // as const → 타입이 \"/api\" 리터럴\n  timeoutMs: 3000, // 타입이 3000 리터럴\n  features: { metrics: true, beta: false }, // 중첩 객체도 읽기 전용\n} as const; // 전체를 읽기 전용 + 리터럴 타입으로 고정\n\ntype Config = typeof CONFIG; // typeof 값에서 타입을 뽑아 정의를 한 곳에 유지\ntype FeatureFlags = keyof Config[\"features\"]; // 결과: \"metrics\" | \"beta\"\n\nfunction isFeatureOn(flag: FeatureFlags) { // \"metrics\" 또는 \"beta\"만\n  return CONFIG.features[flag]; // 해당 플래그 값\n}\n\nconsole.log(isFeatureOn(\"metrics\")); // true"
-          },
-          {
-            "id": "language-typescript-p02-part-10",
-            "title": "상태 객체[State]",
-            "content": "type User = { id: number; name: string };\n\ntype State = {\n  loading: boolean;\n  data: User | null;\n};\n\nconst state: State = { loading: false, data: null };\nconsole.log(state.loading);",
-            "displayContent": "// 상태 객체[State]\ntype User = { id: number; name: string }; // 불러올 데이터 타입\n\ntype State = { // 화면 상태 묶음\n  loading: boolean; // 요청 중 여부\n  data: User | null; // 로딩 전에는 null. 사용 전에 확인 필요\n};\n\nconst state: State = { loading: false, data: null }; // 초기 상태\nconsole.log(state.loading); // false"
-          }
-        ]
-      },
-      {
-        "id": "language-typescript-p03",
-        "title": "유틸 API 패턴",
-        "fileName": "P03.유틸-API-패턴.yaml",
-        "sourcePath": "assets/raw/syntax/typescript/P03.유틸-API-패턴.yaml",
-        "language": "typescript",
-        "parts": [
-          {
-            "id": "language-typescript-p03-part-1",
-            "title": "Partial - PATCH용[Partial]",
-            "content": "type User = {\n  id: number;\n  name: string;\n  email: string;\n};\n\nfunction updateUserPartially(id: number, data: Partial<User>) {\n  console.log(\"PATCH:\", id, data);\n}\n\nupdateUserPartially(1, { name: \"Kim\" });\nupdateUserPartially(1, { email: \"x@y.com\" });",
-            "displayContent": "// Partial - PATCH용[Partial]\n// 모든 필드를 optional로 바꿔 \"일부만 수정\"을 허용한다\ntype User = {\n  id: number; // 원본은 모두 필수\n  name: string; // 필수\n  email: string; // 필수\n};\n\nfunction updateUserPartially(id: number, data: Partial<User>) { // Partial<User> → 모든 속성이 ?로 바뀜\n  console.log(\"PATCH:\", id, data); // 받은 일부 필드만 전송\n}\n\nupdateUserPartially(1, { name: \"Kim\" }); // name만 보내도 OK\nupdateUserPartially(1, { email: \"x@y.com\" }); // email만 보내도 OK"
-          },
-          {
-            "id": "language-typescript-p03-part-2",
-            "title": "Partial 안 쓸 때[required POST]",
-            "content": "type User = {\n  id: number;\n  name: string;\n  email: string;\n};\n\nfunction createUser(u: User) {\n  console.log(\"POST:\", u);\n}\n\ncreateUser({ id: 1, name: \"Kim\", email: \"x@y.com\" });",
-            "displayContent": "// Partial 안 쓸 때[required POST]\n// 생성(POST)은 필수 필드를 모두 받는다\ntype User = {\n  id: number; // 필수\n  name: string; // 필수\n  email: string; // 필수\n};\n\nfunction createUser(u: User) { // Partial 없이 원본 타입 그대로\n  console.log(\"POST:\", u); // 전체 객체 전송\n}\n\ncreateUser({ id: 1, name: \"Kim\", email: \"x@y.com\" }); // 하나라도 빠지면 컴파일 오류"
-          },
-          {
-            "id": "language-typescript-p03-part-3",
-            "title": "Partial+Pick 조합[PatchUser]",
-            "content": "type User = {\n  id: number;\n  name: string;\n  email: string;\n  role: \"admin\" | \"member\";\n};\n\ntype PatchUser = Partial<Pick<User, \"name\" | \"email\" | \"role\">>;\n\nconst body: PatchUser = { email: \"new@x.com\" };\nconsole.log(body);",
-            "displayContent": "// Partial+Pick 조합[PatchUser]\n// 수정 가능한 필드만 고르고, 각각 optional로 만든다\ntype User = {\n  id: number; // id는 수정 대상이 아님\n  name: string; // 수정 가능\n  email: string; // 수정 가능\n  role: \"admin\" | \"member\"; // 수정 가능\n};\n\ntype PatchUser = Partial<Pick<User, \"name\" | \"email\" | \"role\">>; // 안쪽부터: Pick으로 세 필드 고르고 → Partial로 모두 선택\n\nconst body: PatchUser = { email: \"new@x.com\" }; // id를 넣으면 컴파일 오류\nconsole.log(body); // { email: \"new@x.com\" }"
-          },
-          {
-            "id": "language-typescript-p03-part-4",
-            "title": "Pick - 화면용 축소[Pick]",
-            "content": "type UserDTO = {\n  id: number;\n  name: string;\n  email: string;\n  role: \"admin\" | \"member\";\n};\n\ntype UserVM = Pick<UserDTO, \"id\" | \"name\" | \"role\">;\n\nfunction toUserVM(u: UserDTO): UserVM {\n  return { id: u.id, name: u.name, role: u.role };\n}\n\nconsole.log(toUserVM({ id: 1, name: \"Jane\", email: \"j@x.com\", role: \"member\" }));",
-            "displayContent": "// Pick - 화면용 축소[Pick]\ntype UserDTO = { // 서버 응답 타입\n  id: number; // 화면에 필요\n  name: string; // 화면에 필요\n  email: string; // 화면에선 안 씀\n  role: \"admin\" | \"member\"; // 화면에 필요\n};\n\ntype UserVM = Pick<UserDTO, \"id\" | \"name\" | \"role\">; // 필요한 필드만 골라 화면용 타입을 만듦\n\nfunction toUserVM(u: UserDTO): UserVM { // DTO → 화면용 모델 변환\n  return { id: u.id, name: u.name, role: u.role }; // 필요한 필드만 복사\n}\n\nconsole.log(toUserVM({ id: 1, name: \"Jane\", email: \"j@x.com\", role: \"member\" })); // email이 빠진 객체 출력"
-          },
-          {
-            "id": "language-typescript-p03-part-5",
-            "title": "Omit - 필드 제외[Omit]",
-            "content": "type FullUser = {\n  id: number;\n  name: string;\n  email: string;\n};\n\ntype PublicUser = Omit<FullUser, \"email\">;\n\nconst pub: PublicUser = { id: 1, name: \"Kim\" };\nconsole.log(pub);",
-            "displayContent": "// Omit - 필드 제외[Omit]\ntype FullUser = { // 원본 타입\n  id: number; // 남김\n  name: string; // 남김\n  email: string; // Omit으로 뺄 필드\n};\n\ntype PublicUser = Omit<FullUser, \"email\">; // 지정한 필드만 뺌. Pick의 반대\n\nconst pub: PublicUser = { id: 1, name: \"Kim\" }; // email을 넣으면 오류\nconsole.log(pub); // { id: 1, name: \"Kim\" }"
-          },
-          {
-            "id": "language-typescript-p03-part-6",
-            "title": "Readonly[Readonly]",
-            "content": "type UserCard = { id: number; name: string };\ntype FrozenUser = Readonly<UserCard>;\n\nconst fu: FrozenUser = { id: 1, name: \"Kim\" };\nconsole.log(fu.name);",
-            "displayContent": "// Readonly[Readonly]\ntype UserCard = { id: number; name: string }; // 원본 타입\ntype FrozenUser = Readonly<UserCard>; // 모든 속성을 읽기 전용으로. 얕게만 적용\n\nconst fu: FrozenUser = { id: 1, name: \"Kim\" }; // 생성은 OK\nconsole.log(fu.name); // 읽기 OK, fu.name = \"x\"는 오류"
-          },
-          {
-            "id": "language-typescript-p03-part-7",
-            "title": "API 응답 껍데기[ApiEnvelope]",
-            "content": "type ApiEnvelope<T> = {\n  status: number;\n  data: T;\n  meta?: { requestId: string };\n};\n\ntype UserDTO = { id: number; name: string };\n\nconst detail: ApiEnvelope<UserDTO> = {\n  status: 200,\n  data: { id: 1, name: \"AA\" },\n};\nconsole.log(detail.data.name);",
-            "displayContent": "// API 응답 껍데기[ApiEnvelope]\ntype ApiEnvelope<T> = { // 공통 응답 껍데기. data 타입만 바꿔 재사용\n  status: number; // HTTP 상태 코드\n  data: T; // T 자리에 실제 데이터 타입이 들어감\n  meta?: { requestId: string }; // 선택적 부가 정보\n};\n\ntype UserDTO = { id: number; name: string }; // data에 넣을 타입\n\nconst detail: ApiEnvelope<UserDTO> = { // T = UserDTO\n  status: 200, // 성공\n  data: { id: 1, name: \"AA\" }, // UserDTO 모양\n};\nconsole.log(detail.data.name); // AA"
-          },
-          {
-            "id": "language-typescript-p03-part-8",
-            "title": "목록 응답[ListResponse]",
-            "content": "type ApiEnvelope<T> = { status: number; data: T };\ntype ListResponse<T> = ApiEnvelope<{ items: T[]; total: number }>;\ntype UserDTO = { id: number; name: string };\n\nconst list: ListResponse<UserDTO> = {\n  status: 200,\n  data: { items: [{ id: 1, name: \"AA\" }], total: 1 },\n};\nconsole.log(list.data.total);",
-            "displayContent": "// 목록 응답[ListResponse]\ntype ApiEnvelope<T> = { status: number; data: T }; // 공통 껍데기\ntype ListResponse<T> = ApiEnvelope<{ items: T[]; total: number }>; // 제네릭 안에 제네릭을 넣어 목록 응답 표현\ntype UserDTO = { id: number; name: string }; // 목록 요소 타입\n\nconst list: ListResponse<UserDTO> = { // data = { items: UserDTO[]; total: number }\n  status: 200, // 성공\n  data: { items: [{ id: 1, name: \"AA\" }], total: 1 }, // items 배열 + 전체 개수\n};\nconsole.log(list.data.total); // 1"
-          },
-          {
-            "id": "language-typescript-p03-part-9",
-            "title": "얕은 머지[spread patch]",
-            "content": "type UserDTO = {\n  id: number;\n  name: string;\n  email: string;\n};\ntype PatchUser = Partial<Pick<UserDTO, \"name\" | \"email\">>;\n\nfunction mergeUser(u: UserDTO, patch: PatchUser): UserDTO {\n  return { ...u, ...patch };\n}\n\nconst merged = mergeUser(\n  { id: 1, name: \"Jane\", email: \"j@x.com\" },\n  { name: \"Jane Park\" },\n);\nconsole.log(merged.name);",
-            "displayContent": "// 얕은 머지[spread patch]\ntype UserDTO = { // 원본\n  id: number; // 머지해도 유지\n  name: string; // patch로 바뀔 수 있음\n  email: string; // patch로 바뀔 수 있음\n};\ntype PatchUser = Partial<Pick<UserDTO, \"name\" | \"email\">>; // 고칠 수 있는 필드만 골라 전부 선택 사항으로\n\nfunction mergeUser(u: UserDTO, patch: PatchUser): UserDTO { // 원본 + 일부 수정 → 새 객체\n  return { ...u, ...patch }; // 뒤쪽 값이 앞을 덮어씀\n}\n\nconst merged = mergeUser( // 원본은 바뀌지 않음\n  { id: 1, name: \"Jane\", email: \"j@x.com\" }, // 원본\n  { name: \"Jane Park\" }, // 덮어쓸 값\n);\nconsole.log(merged.name); // Jane Park"
-          },
-          {
-            "id": "language-typescript-p03-part-10",
-            "title": "React Props 명시[Props]",
-            "content": "type ButtonProps = {\n  label: string;\n  onClick: () => void;\n  disabled?: boolean;\n};\n\nfunction Button({ label, onClick, disabled = false }: ButtonProps) {\n  console.log(label, disabled);\n  onClick();\n}\n\nButton({ label: \"Save\", onClick: () => console.log(\"click\") });",
-            "displayContent": "// React Props 명시[Props]\n// FC<Props> 대신 props 타입을 직접 적는 패턴\ntype ButtonProps = {\n  label: string; // 버튼 글자\n  onClick: () => void; // 인자 없고 반환 없는 함수\n  disabled?: boolean; // 선택\n};\n\nfunction Button({ label, onClick, disabled = false }: ButtonProps) { // 매개변수에서 바로 구조분해 + 기본값\n  console.log(label, disabled); // Save false\n  onClick(); // 받은 함수 실행\n}\n\nButton({ label: \"Save\", onClick: () => console.log(\"click\") }); // disabled 생략 → false"
-          }
-        ]
-      },
-      {
-        "id": "language-typescript-p04",
-        "title": "타입 심화",
-        "fileName": "P04.타입-심화.yaml",
-        "sourcePath": "assets/raw/syntax/typescript/P04.타입-심화.yaml",
-        "language": "typescript",
-        "parts": [
-          {
-            "id": "language-typescript-p04-part-1",
-            "title": "도달 불가 검사[never]",
-            "content": "function assertNever(value: never): never {\n  throw new Error(String(value));\n}",
-            "displayContent": "// 도달 불가 검사[never]\nfunction assertNever(value: never): never { // 모든 case를 처리했는지 컴파일 때 확인. 빠지면 오류\n  throw new Error(String(value)); // 실행 중 도달하면 에러 (원래는 오면 안 되는 곳)\n}"
-          },
-          {
-            "id": "language-typescript-p04-part-2",
-            "title": "타입 만족 검사[satisfies]",
-            "content": "const routes = {\n  home: \"/\",\n  login: \"/login\",\n} satisfies Record<string, string>;",
-            "displayContent": "// 타입 만족 검사[satisfies]\nconst routes = { // 경로 표\n  home: \"/\", // 타입이 \"/\" 리터럴로 유지\n  login: \"/login\", // 값이 문자열이 아니면 오류\n} satisfies Record<string, string>; // 형식은 검사하되 home의 구체적 타입은 유지"
-          },
-          {
-            "id": "language-typescript-p04-part-3",
-            "title": "반환 타입 추출[ReturnType]",
-            "content": "function createUser() {\n  return { id: 1, name: \"kim\" };\n}\n\ntype User = ReturnType<typeof createUser>;",
-            "displayContent": "// 반환 타입 추출[ReturnType]\nfunction createUser() { // 반환 타입을 적지 않은 함수\n  return { id: 1, name: \"kim\" }; // 추론: { id: number; name: string }\n}\n\ntype User = ReturnType<typeof createUser>; // 함수의 반환 타입을 뽑음. typeof로 값을 타입으로 바꿈"
-          },
-          {
-            "id": "language-typescript-p04-part-4",
-            "title": "비동기 함수 타입[Promise]",
-            "content": "async function fetchUser(id: number): Promise<User> {\n  const res = await fetch(`/api/users/${id}`);\n  return res.json();\n}",
-            "displayContent": "// 비동기 함수 타입[Promise]\nasync function fetchUser(id: number): Promise<User> { // async 함수는 항상 Promise를 반환\n  const res = await fetch(`/api/users/${id}`); // await → 응답이 올 때까지 기다림\n  return res.json(); // json()은 any 계열이라 실제 형태는 런타임 검증 필요\n}"
-          },
-          {
-            "id": "language-typescript-p04-part-5",
-            "title": "비동기 결과 추출[Awaited]",
-            "content": "type FetchedUser = Awaited<ReturnType<typeof fetchUser>>;",
-            "displayContent": "// 비동기 결과 추출[Awaited]\ntype FetchedUser = Awaited<ReturnType<typeof fetchUser>>; // Promise를 벗긴 안쪽 타입"
-          },
-          {
-            "id": "language-typescript-p04-part-6",
-            "title": "null 제거[NonNullable]",
-            "content": "type MaybeName = string | null | undefined;\ntype Name = NonNullable<MaybeName>;",
-            "displayContent": "// null 제거[NonNullable]\ntype MaybeName = string | null | undefined; // 없을 수도 있는 값\ntype Name = NonNullable<MaybeName>; // 결과: string"
-          },
-          {
-            "id": "language-typescript-p04-part-7",
-            "title": "인터페이스 구현[implements]",
-            "content": "interface Logger {\n  log(message: string): void;\n}\n\nclass ConsoleLogger implements Logger {\n  log(message: string) {\n    console.log(message);\n  }\n}",
-            "displayContent": "// 인터페이스 구현[implements]\ninterface Logger { // 로거가 가져야 할 메서드 약속\n  log(message: string): void; // 메서드 시그니처만\n}\n\nclass ConsoleLogger implements Logger { // interface를 빠짐없이 구현했는지 검사. 실행 코드는 물려받지 않음\n  log(message: string) { // 약속한 메서드 구현\n    console.log(message); // 콘솔로 출력하는 구현\n  }\n}"
-          },
-          {
-            "id": "language-typescript-p04-part-8",
-            "title": "타입만 가져오기[import type]",
-            "content": "import type { User } from \"./types\";\nimport { fetchUser, type UserId } from \"./api\";",
-            "displayContent": "// 타입만 가져오기[import type]\nimport type { User } from \"./types\"; // 컴파일 후 사라져 번들에 포함되지 않음\nimport { fetchUser, type UserId } from \"./api\"; // 일반 import 안에서 타입만 표시"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "vscode",
-    "label": "VS Code",
-    "folderName": "vscode",
-    "lessons": [
-      {
-        "id": "language-vscode-p01",
-        "title": "참조 검색",
-        "fileName": "P01.참조-검색.yaml",
-        "sourcePath": "assets/raw/syntax/vscode/P01.참조-검색.yaml",
-        "language": "shell",
-        "parts": [
-          {
-            "id": "language-vscode-p01-part-1",
-            "title": "Find All References[Shift+F12]",
-            "content": "Shift+F12",
-            "displayContent": "# Find All References[Shift+F12]\n# 정의부에 커서 → 호출 위치 전부 (언어 서버 있을 때 최우선)\nShift+F12"
-          },
-          {
-            "id": "language-vscode-p01-part-2",
-            "title": "Peek References[Alt+Shift+F12]",
-            "content": "Alt+Shift+F12",
-            "displayContent": "# Peek References[Alt+Shift+F12]\n# 사이드 패널 대신 인라인으로 참조 미리보기\nAlt+Shift+F12"
-          },
-          {
-            "id": "language-vscode-p01-part-3",
-            "title": "Go to Definition[F12]",
-            "content": "F12\nAlt+F12",
-            "displayContent": "# Go to Definition[F12]\nF12\nAlt+F12 # 이동하지 않고 그 자리에서 미리 보기"
-          },
-          {
-            "id": "language-vscode-p01-part-4",
-            "title": "워크스페이스 검색[Ctrl+Shift+F]",
-            "content": "Ctrl+Shift+F",
-            "displayContent": "# 워크스페이스 검색[Ctrl+Shift+F]\n# 언어 서버 없을 때 → Regex ON 후 \\bAAA\\s*\\(\nCtrl+Shift+F"
-          },
-          {
-            "id": "language-vscode-p01-part-5",
-            "title": "호출만 regex[\\\\bAAA\\\\s*\\\\(]",
-            "content": "\\bAAA\\s*\\(",
-            "displayContent": "# 호출만 regex[\\bAAA\\s*\\(]\n# Ctrl+Shift+F → .* (Regex) ON\n\\bAAA\\s*\\("
-          },
-          {
-            "id": "language-vscode-p01-part-6",
-            "title": "정의 제외 regex[lookbehind]",
-            "content": "(?<!function\\s)\\bAAA\\s*\\(",
-            "displayContent": "# 정의 제외 regex[lookbehind]\n# JS/TS에서 function AAA 정의는 빼고 호출만\n(?<!function\\s)\\bAAA\\s*\\("
-          },
-          {
-            "id": "language-vscode-p01-part-7",
-            "title": "Call Hierarchy[호출 계층]",
-            "content": "Ctrl+Shift+H",
-            "displayContent": "# Call Hierarchy[호출 계층]\n# 정의부 우클릭 → Peek → Call Hierarchy → Incoming Calls\n# 실제 호출 흐름 추적\nCtrl+Shift+H"
-          },
-          {
-            "id": "language-vscode-p01-part-8",
-            "title": "심볼로 이동[Ctrl+T]",
-            "content": "Ctrl+T",
-            "displayContent": "# 심볼로 이동[Ctrl+T]\n# 워크스페이스 심볼(함수·클래스) 빠른 검색\nCtrl+T"
-          },
-          {
-            "id": "language-vscode-p01-part-9",
-            "title": "파일 내 심볼[Ctrl+Shift+O]",
-            "content": "Ctrl+Shift+O",
-            "displayContent": "# 파일 내 심볼[Ctrl+Shift+O]\nCtrl+Shift+O # 입력창에서 :를 넣으면 종류별로 묶어 보여 줌"
-          },
-          {
-            "id": "language-vscode-p01-part-10",
-            "title": "추천 순서[우선순위]",
-            "content": "Shift+F12\nCtrl+Shift+F",
-            "displayContent": "# 추천 순서[우선순위]\n# 1) Shift+F12 Find All References\n# 2) Call Hierarchy Incoming Calls\n# 3) Ctrl+Shift+F + \\bAAA\\s*\\(\nShift+F12\nCtrl+Shift+F"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "yaml",
     "label": "YAML",
     "folderName": "yaml",
@@ -7734,88 +8807,6 @@ export const languageTracks: LanguageTrack[] = [
             "title": "문서 구분[document separator]",
             "content": "spring:\n  config:\n    activate:\n      on-profile: local\n---\nspring:\n  config:\n    activate:\n      on-profile: prod",
             "displayContent": "# 문서 구분[document separator]\nspring: # 첫 번째 문서\n  config: # 설정 파일 처리\n    activate: # 적용 조건\n      on-profile: local # local일 때 이 문서 적용\n--- # 한 파일에 여러 문서. 프로필별 설정이나 쿠버네티스 매니페스트에서 사용\nspring: # 두 번째 문서 (같은 키를 다시 써도 됨)\n  config: # 같은 구조\n    activate: # 적용 조건\n      on-profile: prod # prod일 때 이 문서 적용"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "yup",
-    "label": "Yup",
-    "folderName": "yup",
-    "lessons": [
-      {
-        "id": "language-yup-p01",
-        "title": "기본 패턴",
-        "fileName": "P01.기본-패턴.yaml",
-        "sourcePath": "assets/raw/syntax/yup/P01.기본-패턴.yaml",
-        "language": "typescript",
-        "parts": [
-          {
-            "id": "language-yup-p01-part-1",
-            "title": "문자열 필수·최소[string required min]",
-            "content": "import * as yup from \"yup\";\n\nconst nameSchema = yup.string().required().min(2);",
-            "displayContent": "// 문자열 필수[required] · 최소 길이[min]\nimport * as yup from \"yup\";\n\nconst nameSchema = yup.string().required().min(2);\n// 결과: \"ki\" 이상이어야 통과"
-          },
-          {
-            "id": "language-yup-p01-part-2",
-            "title": "객체 스키마[object]",
-            "content": "import * as yup from \"yup\";\n\nconst userSchema = yup.object({\n  name: yup.string().required(),\n  age: yup.number().required().positive().integer(),\n  email: yup.string().email().required(),\n});",
-            "displayContent": "// 객체 스키마[object] — name / age / email\nimport * as yup from \"yup\";\n\nconst userSchema = yup.object({\r // 객체 모양과 필드별 규칙 정의\n  name: yup.string().required(),\r // 문자열 → 필수\n  age: yup.number().required().positive().integer(),\r // 숫자 → 필수 → 0보다 큼 → 정수\n  email: yup.string().email().required(),\r // 문자열 → 이메일 형식 → 필수\n});"
-          },
-          {
-            "id": "language-yup-p01-part-3",
-            "title": "배열 of[array of]",
-            "content": "import * as yup from \"yup\";\n\nconst tagsSchema = yup.array().of(yup.string().required());",
-            "displayContent": "// 배열[array] · 요소 스키마[of]\nimport * as yup from \"yup\";\n\nconst tagsSchema = yup.array().of(yup.string().required());\r // 배열 → 각 요소는 필수 문자열"
-          },
-          {
-            "id": "language-yup-p01-part-4",
-            "title": "필수·널·선택[required nullable optional]",
-            "content": "import * as yup from \"yup\";\n\nconst requiredName = yup.string().required();\nconst nullableBio = yup.string().nullable();\nconst optionalNick = yup.string().optional();",
-            "displayContent": "// 필수[required] · 널 허용[nullable] · 선택[optional]\nimport * as yup from \"yup\";\n\nconst requiredName = yup.string().required();\r // undefined·null·빈 문자열 거부\nconst nullableBio = yup.string().nullable();\r // null 허용\nconst optionalNick = yup.string().optional();\r // undefined 허용 (값 생략 가능)"
-          },
-          {
-            "id": "language-yup-p01-part-5",
-            "title": "email · matches · oneOf",
-            "content": "import * as yup from \"yup\";\n\nconst emailSchema = yup.string().email().required();\nconst codeSchema = yup.string().matches(/^[A-Z]{3}$/).required();\nconst roleSchema = yup.string().oneOf([\"admin\", \"member\"]).required();",
-            "displayContent": "// 이메일[email] · 정규식[matches] · 허용값[oneOf]\nimport * as yup from \"yup\";\n\nconst emailSchema = yup.string().email().required();\r // a@b.c 형식만\nconst codeSchema = yup.string().matches(/^[A-Z]{3}$/).required();\r // 대문자 정확히 3개 → \"ABC\" 통과\nconst roleSchema = yup.string().oneOf([\"admin\", \"member\"]).required();\r // 목록 안의 값만 허용"
-          },
-          {
-            "id": "language-yup-p01-part-6",
-            "title": "숫자 min/max integer positive",
-            "content": "import * as yup from \"yup\";\n\nconst ageSchema = yup\n  .number()\n  .required()\n  .integer()\n  .positive()\n  .min(1)\n  .max(120);",
-            "displayContent": "// 숫자[number] — min / max / integer / positive\nimport * as yup from \"yup\";\n\nconst ageSchema = yup\r // 메서드마다 규칙을 하나씩 추가\n  .number()\r // 숫자 타입\n  .required()\r // 값 필수\n  .integer()\r // 소수 불가 → 1.5 실패\n  .positive()\r // 0보다 큼\n  .min(1)\r // 1 이상\n  .max(120);\r // 120 이하"
-          },
-          {
-            "id": "language-yup-p01-part-7",
-            "title": "배열 of + min",
-            "content": "import * as yup from \"yup\";\n\nconst idsSchema = yup\n  .array()\n  .of(yup.number().integer().positive())\n  .min(1)\n  .required();",
-            "displayContent": "// 배열[array] of + 최소 개수[min]\nimport * as yup from \"yup\";\n\nconst idsSchema = yup\r // id 배열 스키마\n  .array()\r // 배열 타입\n  .of(yup.number().integer().positive())\r // 각 요소 = 양의 정수\n  .min(1)\r // 배열에서는 최소 개수 → 1개 이상\n  .required();\r // 배열 자체도 필수"
-          },
-          {
-            "id": "language-yup-p01-part-8",
-            "title": "폼 스키마[agree boolean]",
-            "content": "import * as yup from \"yup\";\n\nconst formSchema = yup.object({\n  email: yup.string().email().required(),\n  agree: yup.boolean().oneOf([true]).required(),\n});",
-            "displayContent": "// 폼 스키마[form] — 동의[agree]는 true만 허용\nimport * as yup from \"yup\";\n\nconst formSchema = yup.object({\r // 폼 전체\n  email: yup.string().email().required(),\r // 이메일 필수\n  agree: yup.boolean().oneOf([true]).required(),\r // false면 실패 → 체크해야 통과\n});"
-          },
-          {
-            "id": "language-yup-p01-part-9",
-            "title": "validate · abortEarly",
-            "content": "import * as yup from \"yup\";\n\nconst schema = yup.object({\n  name: yup.string().required(),\n  age: yup.number().required().min(18),\n});\n\nawait schema.validate(\n  { name: \"\", age: 10 },\n  { abortEarly: false },\n);",
-            "displayContent": "// 검증[validate] — abortEarly: false 면 오류 전부 수집\nimport * as yup from \"yup\";\n\nconst schema = yup.object({\r // 검증 규칙\n  name: yup.string().required(),\r // \"\"이면 실패\n  age: yup.number().required().min(18),\r // 10이면 실패\n});\n\nawait schema.validate(\r // 실패하면 ValidationError를 throw\n  { name: \"\", age: 10 },\r // 둘 다 틀린 입력\n  { abortEarly: false },\r // 첫 오류에서 멈추지 않음 → errors 2개\n);"
-          },
-          {
-            "id": "language-yup-p01-part-10",
-            "title": "isValid",
-            "content": "import * as yup from \"yup\";\n\nconst schema = yup.object({ name: yup.string().required() });\nconst ok = await schema.isValid({ name: \"kim\" });",
-            "displayContent": "// 유효 여부[isValid] — boolean만 필요할 때\nimport * as yup from \"yup\";\n\nconst schema = yup.object({ name: yup.string().required() });\r // name 필수\nconst ok = await schema.isValid({ name: \"kim\" });\n// 결과: true"
-          },
-          {
-            "id": "language-yup-p01-part-11",
-            "title": "InferType",
-            "content": "import { InferType, object, string } from \"yup\";\n\nconst userSchema = object({\n  name: string().required(),\n});\ntype User = InferType<typeof userSchema>;",
-            "displayContent": "// 타입 추론[InferType] — 스키마에서 TS 타입 뽑기\nimport { InferType, object, string } from \"yup\";\n\nconst userSchema = object({\r // 개별 import라 yup. 없이 사용\n  name: string().required(),\r // required → 타입이 string (undefined 제외)\n});\ntype User = InferType<typeof userSchema>;\n// 결과: { name: string }"
           }
         ]
       }

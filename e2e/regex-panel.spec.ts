@@ -44,13 +44,14 @@ test("정규식 레슨의 모든 파트에서 대상 문자열과 패턴을 뽑�
   expect(broken, broken.join("\n")).toEqual([]);
 });
 
-test.describe("정규식 대상 문자열 칸", () => {
-  test("패턴을 치는 동안 지금까지 친 패턴으로 일치 부분이 칠해진다", async ({ page }) => {
+test.describe("정규식 2×2 칸", () => {
+  test("지금 내 패턴: 치는 동안 지금까지 친 패턴으로 일치 부분이 칠해진다", async ({ page }) => {
     const partId = "language-regex-for-javascript-p01-part-5";
     await openAtPart(page, partId);
-    const panel = page.locator('.typingCard.isActive [data-testid="regex-panel"]');
-    const first = panel.locator(".regexCase").first();
-    await expect(panel.locator(".regexCase")).toHaveCount(2);
+    const card = page.locator(".typingCard.isActive");
+    const live = card.locator('[data-testid="regex-live"]');
+    const first = live.locator(".regexCase").first();
+    await expect(live.locator(".regexCase")).toHaveCount(2);
     await expect(first).toHaveAttribute("data-state", "pending");
 
     // 'grey gray'.match(/gr 까지 — 아직 [ae]y 전이라 "gr" 두 군데만 칠해진다
@@ -69,29 +70,39 @@ test.describe("정규식 대상 문자열 칸", () => {
     await expect(first.locator('[data-testid="regex-result"]')).toHaveText("일치 2개");
   });
 
-  test("캡처 그룹은 다른 색으로 칠해지고 비활성 카드는 완성 결과를 보여 준다", async ({ page }) => {
-    await openAtPart(page, "language-regex-for-javascript-p01-part-6");
-    // 바로 다음 카드(part-7)는 비활성 — 완성된 결과가 이미 칠해져 있다
-    const next = page.locator('[data-part-id="language-regex-for-javascript-p01-part-7"] [data-testid="regex-panel"]');
-    await expect(next.locator(".regexCase")).toHaveAttribute("data-state", "done");
-    // 그룹마다 색이 다르다: 1 = 연, 2 = 월, 3 = 일. 사이의 "-"는 전체 일치(0) 색
-    await expect(next.locator(".regexGroup-1")).toHaveText("2026");
-    await expect(next.locator(".regexGroup-2")).toHaveText("03");
-    await expect(next.locator(".regexGroup-3")).toHaveText("18");
-    await expect(next.locator(".regexGroup-0")).toHaveText(["-", "-"]);
-    await expect(next.locator('[data-testid="regex-result"]')).toHaveText('→ "2026-03-18"');
+  test("대상은 문자열만, 목표는 치기 전부터 완성 결과", async ({ page }) => {
+    await openAtPart(page, "language-regex-for-javascript-p01-part-5");
+    const card = page.locator(".typingCard.isActive");
+    const source = card.locator('[data-testid="regex-source"]');
+    await expect(source.locator(".regexHit")).toHaveCount(0);
+    await expect(source.locator(".regexCaseHead")).toHaveCount(0);
+    await expect(source.locator(".regexSubject").first()).toHaveText("grey gray");
+    const goal = card.locator('[data-testid="regex-target"]').locator(".regexCase").first();
+    await expect(goal).toHaveAttribute("data-state", "done");
+    await expect(goal.locator(".regexHit")).toHaveText(["grey", "gray"]);
   });
 
-  test("접었다 펴도 타이핑이 이어진다", async ({ page }) => {
+  test("캡처 그룹은 다른 색으로 칠해지고 비활성 카드는 지금 내 패턴이 치기 전 상태", async ({ page }) => {
+    await openAtPart(page, "language-regex-for-javascript-p01-part-6");
+    // 바로 다음 카드(part-7)는 비활성 — 목표에 완성 결과
+    const next = page.locator('article[data-part-id="language-regex-for-javascript-p01-part-7"]');
+    // 비활성 카드도 지금 내 패턴을 드러낸다 — 치기 전 상태
+    await expect(next.locator('[data-testid="regex-live"] .regexCase')).toHaveAttribute("data-state", "pending");
+    const goal = next.locator('[data-testid="regex-target"]');
+    await expect(goal.locator(".regexCase")).toHaveAttribute("data-state", "done");
+    // 그룹마다 색이 다르다: 1 = 연, 2 = 월, 3 = 일. 사이의 "-"는 전체 일치(0) 색
+    await expect(goal.locator(".regexGroup-1")).toHaveText("2026");
+    await expect(goal.locator(".regexGroup-2")).toHaveText("03");
+    await expect(goal.locator(".regexGroup-3")).toHaveText("18");
+    await expect(goal.locator(".regexGroup-0")).toHaveText(["-", "-"]);
+    await expect(goal.locator('[data-testid="regex-result"]')).toHaveText('→ "2026-03-18"');
+  });
+
+  test("다 치면 라벨이 목표와 같음으로 바뀐다", async ({ page }) => {
     const partId = "language-regex-for-javascript-p01-part-2";
     await openAtPart(page, partId);
-    const panel = page.locator('.typingCard.isActive [data-testid="regex-panel"]');
-    await panel.locator("summary").click();
-    await expect(panel).not.toHaveAttribute("open", "");
-    await panel.locator("summary").click();
-    await expect(panel).toHaveAttribute("open", "");
-    const target = partText(partId);
-    await page.keyboard.type(target.slice(0, target.indexOf(";") + 1));
-    await expect(panel.locator(".regexCase").first()).toHaveAttribute("data-state", "done");
+    const card = page.locator(".typingCard.isActive");
+    await page.keyboard.type(partText(partId));
+    await expect(card.locator(".quadLive .quadLabel")).toContainText("목표와 같음");
   });
 });

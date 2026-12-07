@@ -1,8 +1,15 @@
 import { For, Show } from "solid-js";
+import type { JSX } from "solid-js";
 import type { SqlTable, SqlView } from "../data/sqlViewTypes";
+import { QuadLayout } from "./QuadLayout";
 
-function TableBox(props: { table: SqlTable; isResult?: boolean }) {
-  const isMarked = (index: number) => props.table.marked?.includes(index) ?? false;
+function TableBox(props: {
+  table: SqlTable;
+  isResult?: boolean;
+  plain?: boolean;
+}) {
+  const isMarked = (index: number) =>
+    !props.plain && (props.table.marked?.includes(index) ?? false);
   return (
     <figure class={props.isResult ? "sqlTableBox isResult" : "sqlTableBox"}>
       <figcaption class="sqlTableTitle">{props.table.title}</figcaption>
@@ -10,20 +17,29 @@ function TableBox(props: { table: SqlTable; isResult?: boolean }) {
         <table class="sqlTable">
           <thead>
             <tr>
-              <For each={props.table.columns}>{(column) => <th>{column}</th>}</For>
+              <For each={props.table.columns}>
+                {(column) => <th>{column}</th>}
+              </For>
             </tr>
           </thead>
           <tbody>
             <For each={props.table.rows}>
               {(row, index) => (
                 <tr
-                  class={isMarked(index()) ? `isMarked tone-${props.table.tone ?? "picked"}` : undefined}
+                  class={
+                    isMarked(index())
+                      ? `isMarked tone-${props.table.tone ?? "picked"}`
+                      : undefined
+                  }
                   data-marked={isMarked(index()) ? "true" : undefined}
                 >
                   <For each={row}>
                     {(cell) => (
                       <td>
-                        <Show when={cell !== null} fallback={<span class="sqlNull">NULL</span>}>
+                        <Show
+                          when={cell !== null}
+                          fallback={<span class="sqlNull">NULL</span>}
+                        >
                           {String(cell)}
                         </Show>
                       </td>
@@ -39,36 +55,69 @@ function TableBox(props: { table: SqlTable; isResult?: boolean }) {
   );
 }
 
-/** 샘플 데이터로 쿼리를 실제로 돌린 표: 원본 → 결과, 또는 전 → 후 */
-export function SqlTablePanel(props: { view: SqlView }) {
-  let rootRef: HTMLDetailsElement | undefined;
+/** 실행 결과: 칠할 행이 있는 원본(WHERE에 걸린 행·지워질 행) + 결과 표 */
+function ResultView(props: { view: SqlView; testId: string }) {
+  const markedInputs = () =>
+    props.view.inputs.filter((table) => table.marked?.length);
   return (
-    <details
-      ref={rootRef}
+    <div class="sqlTables" data-testid={props.testId}>
+      <For each={markedInputs()}>{(table) => <TableBox table={table} />}</For>
+      <For each={props.view.outputs}>
+        {(table) => <TableBox table={table} isResult />}
+      </For>
+    </div>
+  );
+}
+
+type Props = {
+  view: SqlView;
+  /** 활성 카드에서 표시문 몇 글자째까지 쳤는지. null = 비활성 카드 */
+  typedLength: number | null;
+  /** 이 위치까지 치면 쿼리를 다 친 것 */
+  doneAt: number;
+  /** 치는 코드 — 원본 아래, 지금 내 쿼리 옆 칸에 놓인다 */
+  children?: JSX.Element;
+};
+
+/**
+ * CSS 카드와 같은 2×2: 원본 테이블 | 목표(실행 결과) / 치는 코드 | 지금 내 쿼리.
+ * 결과는 생성 시점에 샘플 DB로 실제로 돌린 것 — 쿼리를 끝까지 치면 지금 내 쿼리 칸에 나타난다.
+ */
+export function SqlTablePanel(props: Props) {
+  // 비활성 카드도 지금 내 쿼리 칸을 드러낸다 — 실행 전 상태
+  const isDone = () =>
+    props.typedLength !== null && props.typedLength >= props.doneAt;
+  const isQuery = () => props.view.kind === "query";
+
+  return (
+    <QuadLayout
       class="sqlPanel"
-      open
-      data-testid="sql-panel"
-      onClick={(event) => {
-        // 접기/펼치기가 타이핑 포커스를 가져가지 않게
-        const summary = event.target instanceof Element ? event.target.closest("summary") : null;
-        if (summary instanceof HTMLElement) {
-          queueMicrotask(() => {
-            summary.blur();
-            rootRef?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-          });
-        }
-      }}
-    >
-      <summary>{props.view.kind === "query" ? "데이터 → 결과" : "실행 전 → 후"}</summary>
-      <div class="sqlPanelBody">
-        <div class="sqlTables">
-          <For each={props.view.inputs}>{(table) => <TableBox table={table} />}</For>
+      testId="sql-panel"
+      sourceLabel={isQuery() ? "원본 테이블" : "실행 전"}
+      source={
+        <div class="sqlTables" data-testid="sql-source">
+          <For each={props.view.inputs}>
+            {(table) => <TableBox table={table} plain />}
+          </For>
         </div>
-        <p class="sqlArrow">↓ {props.view.kind === "query" ? "실행 결과" : "실행 후"}</p>
-        <div class="sqlTables">
-          <For each={props.view.outputs}>{(table) => <TableBox table={table} isResult />}</For>
-        </div>
-      </div>
-    </details>
+      }
+      targetLabel={isQuery() ? "목표 · 실행 결과" : "목표 · 실행 후"}
+      target={<ResultView view={props.view} testId="sql-target" />}
+      code={props.children}
+      liveDone={isDone()}
+      liveLabel={isDone() ? "지금 내 쿼리 · 목표와 같음" : "지금 내 쿼리"}
+      live={
+        <Show
+          when={isDone()}
+          fallback={
+            <p class="sqlPending" data-testid="sql-live-pending">
+              아직 실행 전 — 끝까지 치면 실행 결과가 나옵니다
+            </p>
+          }
+        >
+          <ResultView view={props.view} testId="sql-live" />
+        </Show>
+      }
+    />
   );
 }

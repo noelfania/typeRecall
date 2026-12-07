@@ -4,7 +4,7 @@ kind: code-snippet
 language: sql
 track:
   id: sql
-  label: SQL
+  label: SQL (PostgreSQL)
 title: P02.실무-조회
 source:
   origin: assets/typingSource/Language-SQL/P02.실무-조회.sql
@@ -21,6 +21,11 @@ sampleData: |
   INSERT INTO orders VALUES (102, 1, 7000);
   INSERT INTO orders VALUES (103, 2, 5000);
   INSERT INTO orders VALUES (104, 4, 1200);
+  -- 프로필은 JSON 그대로 담는다 (jsonb) — park은 아직 없다
+  CREATE TABLE profiles (user_id INTEGER PRIMARY KEY, meta JSONB);
+  INSERT INTO profiles VALUES (1, '{"city": "Seoul", "vip": true}');
+  INSERT INTO profiles VALUES (2, '{"city": "Busan"}');
+  INSERT INTO profiles VALUES (4, '{"vip": false}');
 parts:
   - id: language-sql-p02-part-1
     title: 조건 묶기[condition grouping]
@@ -116,6 +121,34 @@ parts:
                  ELSE 'junior'
              END AS age_group
       FROM users;
+  - id: language-sql-p02-part-10
+    title: JSON 값 꺼내기[jsonb]
+    display: |-
+      -- JSON 값 꺼내기[jsonb]
+      SELECT user_id, -- 사용자
+             meta -> 'city' AS city_json, -- -> 는 jsonb 그대로 ("Seoul", 따옴표 포함)
+             meta ->> 'city' AS city_text -- ->> 는 글자 (Seoul). WHERE·비교에는 이쪽
+      FROM profiles; -- meta 컬럼이 jsonb
+      -- 결과: 키가 없으면(4번) NULL
+    typing: |-
+      SELECT user_id,
+             meta -> 'city' AS city_json,
+             meta ->> 'city' AS city_text
+      FROM profiles;
+  - id: language-sql-p02-part-11
+    title: 있으면 수정 없으면 추가[upsert]
+    display: |-
+      -- 있으면 수정 없으면 추가[upsert]
+      INSERT INTO users (user_id, user_name, user_age) -- 1번은 이미 있다
+      VALUES (1, 'kim', 31) -- 넣으려는 값
+      ON CONFLICT (user_id) -- 기본 키가 겹치면 오류 대신
+      DO UPDATE SET user_age = EXCLUDED.user_age; -- EXCLUDED = 넣으려던 새 값으로 수정
+      -- 겹치지 않으면 그냥 추가된다
+    typing: |-
+      INSERT INTO users (user_id, user_name, user_age)
+      VALUES (1, 'kim', 31)
+      ON CONFLICT (user_id)
+      DO UPDATE SET user_age = EXCLUDED.user_age;
   - id: language-sql-p02-part-8
     title: 커밋[commit]
     display: |-

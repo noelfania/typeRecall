@@ -4,18 +4,17 @@ kind: code-snippet
 language: sql
 track:
   id: sql
-  label: SQL
+  label: SQL (PostgreSQL)
 title: P01.기본-패턴
 source:
   origin: assets/typingSource/Language-SQL/P01.기본-패턴.sql
 # 표 보기용 샘플 DB — 생성기가 각 파트의 쿼리를 이 데이터로 실제로 돌린다
 sampleData: |
   -- park은 나이가 비어 있고(NULL) 주문이 없다 — COALESCE·LEFT JOIN에서 차이가 보인다
-  CREATE TABLE users (user_id INTEGER PRIMARY KEY, user_name TEXT, user_age INTEGER, created_at TEXT);
-  INSERT INTO users VALUES (1, 'kim', 30, '2026-03-18');
-  INSERT INTO users VALUES (2, 'lee', 25, '2026-03-18');
-  INSERT INTO users VALUES (3, 'park', NULL, '2026-03-19');
-  INSERT INTO users VALUES (4, 'kang', 41, '2026-03-19');
+  -- user_id는 자동 번호(SERIAL) — 추가할 때 빼면 5, 6…이 매겨진다
+  CREATE TABLE users (user_id SERIAL PRIMARY KEY, user_name TEXT NOT NULL, user_age INTEGER, created_at DATE);
+  INSERT INTO users (user_name, user_age, created_at) VALUES
+    ('kim', 30, '2026-03-18'), ('lee', 25, '2026-03-18'), ('park', NULL, '2026-03-19'), ('kang', 41, '2026-03-19');
   CREATE TABLE orders (order_id INTEGER PRIMARY KEY, user_id INTEGER, total_price INTEGER);
   INSERT INTO orders VALUES (101, 1, 3000);
   INSERT INTO orders VALUES (102, 1, 7000);
@@ -27,33 +26,43 @@ parts:
     display: |-
       -- 테이블 생성[create table]
       CREATE TABLE users ( -- 테이블 이름과 컬럼 정의 시작
-          user_id      INTEGER PRIMARY KEY, -- 행을 구분하는 유일한 값. NULL 불가
-          user_name    VARCHAR(50), -- 최대 50자 문자열
-          user_age     INTEGER, -- 정수
-          created_at   DATE -- 날짜 (시간 없음)
+          user_id      SERIAL PRIMARY KEY, -- 자동 증가 번호 + 기본 키 (새 문법: GENERATED ALWAYS AS IDENTITY)
+          user_name    TEXT NOT NULL, -- 길이 제한 없는 문자열, 비워 둘 수 없음
+          user_age     INTEGER, -- 정수, NULL 허용
+          is_active    BOOLEAN DEFAULT TRUE, -- 참·거짓. 값을 안 주면 TRUE
+          created_at   TIMESTAMPTZ DEFAULT NOW() -- 시간대 포함 시각, 기본값은 지금
       );
     typing: |-
       CREATE TABLE users (
-          user_id      INTEGER PRIMARY KEY,
-          user_name    VARCHAR(50),
+          user_id      SERIAL PRIMARY KEY,
+          user_name    TEXT NOT NULL,
           user_age     INTEGER,
-          created_at   DATE
+          is_active    BOOLEAN DEFAULT TRUE,
+          created_at   TIMESTAMPTZ DEFAULT NOW()
       );
   - id: language-sql-p01-part-2
     title: 데이터 추가[insert]
     display: |-
       -- 데이터 추가[insert]
-      INSERT INTO users (user_id, user_name, user_age, created_at) -- 넣을 컬럼 순서
-      VALUES (1, 'kim', 30, DATE '2026-03-18'); -- 위 순서대로 값, 문자열은 작은따옴표
-
-      INSERT INTO users (user_id, user_name, user_age, created_at)
-      VALUES (2, 'lee', 25, DATE '2026-03-18'); -- 두 번째 행
+      INSERT INTO users (user_name, user_age, created_at) -- 넣을 컬럼 순서. user_id는 빼면 자동 번호
+      VALUES ('choi', 28, '2026-03-20'), -- 위 순서대로 값, 문자열은 작은따옴표
+             ('jung', 35, '2026-03-20'); -- 쉼표로 여러 행을 한 번에
     typing: |-
-      INSERT INTO users (user_id, user_name, user_age, created_at)
-      VALUES (1, 'kim', 30, DATE '2026-03-18');
-
-      INSERT INTO users (user_id, user_name, user_age, created_at)
-      VALUES (2, 'lee', 25, DATE '2026-03-18');
+      INSERT INTO users (user_name, user_age, created_at)
+      VALUES ('choi', 28, '2026-03-20'),
+             ('jung', 35, '2026-03-20');
+  - id: language-sql-p01-part-14
+    title: 넣고 바로 돌려받기[returning]
+    display: |-
+      -- 넣고 바로 돌려받기[returning]
+      INSERT INTO users (user_name, user_age) -- user_id는 자동 번호
+      VALUES ('choi', 28) -- 새 사용자
+      RETURNING user_id, user_name; -- 새로 매겨진 id를 다시 조회하지 않고 바로 받음
+      -- UPDATE·DELETE 뒤에도 RETURNING을 붙여 바뀐·지운 행을 받는다
+    typing: |-
+      INSERT INTO users (user_name, user_age)
+      VALUES ('choi', 28)
+      RETURNING user_id, user_name;
   - id: language-sql-p01-part-3
     title: 조회[select]
     display: |-
@@ -75,10 +84,23 @@ parts:
       WHERE user_age >= 30;
       -- 결과:
       -- kim, 30
+      -- kang, 41
     typing: |-
       SELECT user_name, user_age
       FROM users
       WHERE user_age >= 30;
+  - id: language-sql-p01-part-15
+    title: 대소문자 무시 검색[ilike]
+    display: |-
+      -- 대소문자 무시 검색[ilike]
+      SELECT user_name -- 가져올 컬럼
+      FROM users -- 대상 테이블
+      WHERE user_name ILIKE 'K%'; -- K로 시작, 소문자 k도 포함 (LIKE 'K%'면 0행). % = 아무 글자 0개 이상
+      -- 결과: kim, kang
+    typing: |-
+      SELECT user_name
+      FROM users
+      WHERE user_name ILIKE 'K%';
   - id: language-sql-p01-part-5
     title: 정렬[order by]
     display: |-
@@ -86,27 +108,25 @@ parts:
       SELECT user_name, user_age -- 가져올 컬럼
       FROM users -- 대상 테이블
       ORDER BY user_age DESC;
-      -- 결과: 나이 내림차순
+      -- 결과: 나이 내림차순. NULL(park)은 맨 앞 — PostgreSQL은 DESC에서 NULL이 먼저, 뒤로 보내려면 NULLS LAST
     typing: |-
       SELECT user_name, user_age
       FROM users
       ORDER BY user_age DESC;
   - id: language-sql-p01-part-6
     title: 개수 제한[limit]
-    # FETCH FIRST는 SQLite에 없다 — 표 보기는 같은 뜻의 LIMIT로 계산
-    tableQuery: SELECT * FROM users ORDER BY user_id LIMIT 1;
     display: |-
       -- 개수 제한[limit]
       SELECT * -- 모든 컬럼
       FROM users -- 대상 테이블
       ORDER BY user_id -- 정렬한 뒤 잘라야 결과가 일정
-      FETCH FIRST 1 ROWS ONLY;
+      LIMIT 1; -- PostgreSQL·MySQL·SQLite. 표준·Oracle은 FETCH FIRST 1 ROWS ONLY
       -- 결과: 첫 행 1개
     typing: |-
       SELECT *
       FROM users
       ORDER BY user_id
-      FETCH FIRST 1 ROWS ONLY;
+      LIMIT 1;
   - id: language-sql-p01-part-7
     title: 수정[update]
     display: |-
@@ -132,12 +152,12 @@ parts:
     display: |-
       -- 집계[aggregate]
       SELECT COUNT(*) AS user_count, -- 행 개수, AS = 결과 컬럼 이름
-             AVG(user_age) AS avg_age -- 나이 평균
+             ROUND(AVG(user_age), 1) AS avg_age -- 나이 평균, 소수 첫째 자리까지 (AVG만 쓰면 32.0000000000000000)
       FROM users;
-      -- 결과: 1, 31
+      -- 결과: 4, 32.0 — 나이가 NULL인 park은 평균 계산에서 빠진다
     typing: |-
       SELECT COUNT(*) AS user_count,
-             AVG(user_age) AS avg_age
+             ROUND(AVG(user_age), 1) AS avg_age
       FROM users;
   - id: language-sql-p01-part-10
     title: 그룹화[group by]

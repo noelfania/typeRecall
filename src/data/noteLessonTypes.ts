@@ -84,3 +84,9 @@ export type NoteTrack = {
   folderName: string;
   lessons: NoteLesson[];
 };
+
+/** 언어 탭 트랙 안 소제목(section)에 놓이는 읽기 레슨 (특정 언어 전용 노트) */
+export type PlacedNoteLesson = NoteLesson & {
+  trackId: string;
+  section: string;
+};

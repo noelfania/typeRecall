@@ -183,18 +183,44 @@ test.describe("개발 예문 타이핑 연습", () => {
     expect(sketchBox!.y).toBeLessThan(codeBox!.y);
   });
 
-  test("셸 파이프 파트는 입력과 명령마다의 출력을 보여 주고, grep이 고를 줄을 칠한다", async ({ page }) => {
+  test("셸 파이프 파트는 2×2: 입력 | 목표(명령마다 출력) / 코드 | 지금 내 출력", async ({ page }) => {
     await openAtPart(page, "language-bash-shell-p01-part-10");
-    const io = page.locator('.typingCard.isActive [data-testid="shell-io"]');
-    await expect(io).toHaveAttribute("open", "");
-    const boxes = io.locator(".shellIoBox");
-    await expect(boxes).toHaveCount(2);
-    await expect(boxes.nth(0).locator(".shellIoLabel")).toHaveText("$ ls -al");
-    // 입력 칸: grep ".sh"가 고를 2줄과 걸린 글자
-    await expect(boxes.nth(0).locator(".shellIoLine.isPicked")).toHaveCount(2);
-    await expect(boxes.nth(0).locator(".shellIoHit")).toHaveText([".sh", ".sh"]);
-    await expect(boxes.nth(1)).toHaveClass(/isResult/);
-    await expect(boxes.nth(1).locator(".shellIoText")).toContainText("deploy.sh");
+    const card = page.locator(".typingCard.isActive");
+    // 입력 칸: 원본만 (칠 없음)
+    const source = card.locator('[data-testid="shell-source"]');
+    await expect(source.locator(".shellIoBox")).toHaveCount(1);
+    await expect(source.locator(".shellIoLabel")).toHaveText("$ ls -al");
+    await expect(source.locator(".shellIoLine.isPicked")).toHaveCount(0);
+    // 목표: grep ".sh"가 고를 2줄과 걸린 글자 → 결과
+    const goal = card.locator('[data-testid="shell-target"]').locator(".shellIoBox");
+    await expect(goal).toHaveCount(2);
+    await expect(goal.nth(0).locator(".shellIoLine.isPicked")).toHaveCount(2);
+    await expect(goal.nth(0).locator(".shellIoHit")).toHaveText([".sh", ".sh"]);
+    await expect(goal.nth(1)).toHaveClass(/isResult/);
+    await expect(goal.nth(1).locator(".shellIoText")).toContainText("deploy.sh");
+    // 지금 내 출력: 명령을 다 치기 전엔 실행 전, 다 치면 목표와 같다
+    await expect(card.locator('[data-testid="shell-live-pending"]')).toBeVisible();
+    await page.keyboard.type('ls -al | grep ".sh');
+    await expect(card.locator('[data-testid="shell-live-pending"]')).toBeVisible();
+    await page.keyboard.type('"');
+    const live = card.locator('[data-testid="shell-live"]').locator(".shellIoBox");
+    await expect(live).toHaveCount(2);
+    await expect(live.nth(0).locator(".shellIoLine.isPicked")).toHaveCount(2);
+  });
+
+  test("파이프 여러 단계는 친 단계까지만 출력이 이어진다", async ({ page }) => {
+    await openAtPart(page, "language-bash-shell-p04-part-4");
+    const card = page.locator(".typingCard.isActive");
+    const live = () => card.locator('[data-testid="shell-live"]').locator(".shellIoBox");
+    // "sort" 만 쳐서는 아직 — 인자(access.log)까지 쳐야 첫 단계가 끝난다
+    await page.keyboard.type("sort access");
+    await expect(card.locator('[data-testid="shell-live-pending"]')).toBeVisible();
+    await page.keyboard.type(".log | uniq -c");
+    // sort + uniq -c (첫 명령이 고르는 명령이 아니라 입력은 입력 칸에만)
+    await expect(live()).toHaveCount(2);
+    await page.keyboard.type(" | sort -rn | head -n 10");
+    await expect(live()).toHaveCount(4);
+    await expect(card.locator(".quadLive .quadLabel")).toContainText("목표와 같음");
   });
 
   test("CSS Grid 시각 레슨에서 미리보기·캡션·코드 카드를 표시한다", async ({ page }, testInfo) => {
@@ -216,10 +242,10 @@ test.describe("개발 예문 타이핑 연습", () => {
     await expect(activeCard.getByTestId("preview-live")).toBeVisible();
     await expect(page.locator(".visualImage")).toHaveCount(0);
 
-    // 비활성 카드는 목표 결과만 보여 준다
+    // 비활성 카드도 지금 내 CSS 칸을 드러낸다 — 치기 전(기본 CSS만) 상태
     await expect(
       page.locator(".visualCard.isInactive").first().getByTestId("preview-live"),
-    ).toHaveCount(0);
+    ).toHaveCount(1);
 
     await expect(page.locator(".visualCard.isActive .visualCaption")).toBeVisible();
     await expect(page.locator(".visualCard.isActive .visualCode")).toBeVisible();

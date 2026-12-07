@@ -3,6 +3,9 @@ category: knowledge
 kind: note
 topic: architecture
 title: 스프링 부트 계층 (Controller · Service · Repository · Entity)
+placement:
+  track: java
+  section: Spring Boot
 source:
   origin: 사용자 메모(Spring Boot 계층 개념) 2026-12-05 — 원본 삭제, 이 노트로 대체
   note: |

@@ -7,7 +7,7 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
-import { buildSqlViews } from './sql-views.mjs';
+import { buildSqlViews, closeSqlEngine } from './sql-views.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -33,6 +33,20 @@ function relPath(filePath) {
 
 // ---- syntax → languageLessons ----
 
+// 어떤 언어의 라이브러리·프레임워크·방언·도구는 그 언어 트랙 아래 소제목(section)으로 묶는다
+const TRACK_PARENT = {
+  typescript: 'javascript',
+  react: 'javascript',
+  lodash: 'javascript',
+  yup: 'javascript',
+  'regex-for-javascript': 'javascript',
+  'spring-boot': 'java',
+  gradle: 'java',
+};
+const SECTION_LABEL = { 'regex-for-javascript': 'RegEx' };
+// SQL은 PostgreSQL 하나로 배운다 — RETURNING·ILIKE·upsert·jsonb도 본 레슨 안에 (표 보기도 실제 PostgreSQL로 계산)
+const PARENT_LABEL = { javascript: 'JavaScript', sql: 'SQL (PostgreSQL)', java: 'Java' };
+
 async function buildLanguageTracks() {
   const files = await collectYamlFiles(path.join(rawDir, 'syntax'));
   /** @type {Map<string, { id: string, label: string, lessons: object[] }>} */
@@ -40,23 +54,27 @@ async function buildLanguageTracks() {
 
   for (const file of files) {
     const doc = await readYaml(file);
-    const trackId = doc.track?.id ?? 'etc';
+    const ownTrackId = doc.track?.id ?? 'etc';
+    const parentId = TRACK_PARENT[ownTrackId];
+    const trackId = parentId ?? ownTrackId;
+    const section = parentId ? (SECTION_LABEL[ownTrackId] ?? doc.track?.label ?? ownTrackId) : undefined;
     if (!trackMap.has(trackId)) {
       trackMap.set(trackId, {
         id: trackId,
-        label: doc.track?.label ?? trackId,
+        label: parentId ? PARENT_LABEL[parentId] : (doc.track?.label ?? trackId),
         folderName: trackId,
         lessons: [],
       });
     }
     // SQL 레슨: 샘플 DB로 각 파트의 쿼리를 돌려 표를 만든다
-    const sqlViews = buildSqlViews(doc);
+    const sqlViews = await buildSqlViews(doc);
     trackMap.get(trackId).lessons.push({
       id: doc.id,
       title: displayLessonTitle(doc.title),
       fileName: path.basename(file),
       sourcePath: relPath(file),
       language: doc.language ?? 'text',
+      ...(section ? { section, sectionOrder: Object.keys(TRACK_PARENT).indexOf(ownTrackId) } : {}),
       parts: withPagePreviews(doc).map(({ part, preview }) => ({
         id: part.id,
         title: part.title,
@@ -65,12 +83,23 @@ async function buildLanguageTracks() {
         ...(preview ? { preview } : {}),
         ...(part.sketch ? { sketch: String(part.sketch).replace(/\s+$/, "") } : {}),
         ...(part.io ? { io: toShellIo(part.io) } : {}),
+        ...(part.exchange ? { exchange: toHttpExchange(part.exchange) } : {}),
         ...(sqlViews.has(part.id) ? { sqlView: sqlViews.get(part.id) } : {}),
         ...(part.sheet ? { sheet: toSheetSpec(part.sheet) } : {}),
       })),
     });
   }
 
+  for (const track of trackMap.values()) {
+    // 부모 레슨 먼저, 그다음 TRACK_PARENT 순서로 소제목별 (각 묶음 안은 파일 순서)
+    track.lessons = track.lessons
+      .map((lesson, index) => ({ lesson, index }))
+      .sort((a, b) => (a.lesson.sectionOrder ?? -1) - (b.lesson.sectionOrder ?? -1) || a.index - b.index)
+      .map(({ lesson }) => {
+        delete lesson.sectionOrder;
+        return lesson;
+      });
+  }
   return [...trackMap.values()].sort((left, right) =>
     left.label.localeCompare(right.label, 'en'),
   );
@@ -191,6 +220,19 @@ function toSheetSpec(sheet) {
 }
 
 /** io.input은 파일(name) 또는 앞 명령(cmd)의 출력 */
+function toHttpExchange(exchange) {
+  const trim = (text) => String(text ?? '').replace(/\s+$/, '');
+  return {
+    server: trim(exchange.server),
+    responses: exchange.responses.map((response) => ({
+      when: (response.when ?? []).map(String),
+      status: String(response.status),
+      headers: Object.entries(response.headers ?? {}).map(([name, value]) => [name, String(value)]),
+      ...(response.body !== undefined ? { body: trim(response.body) } : {}),
+    })),
+  };
+}
+
 function toShellIo(io) {
   const trim = (text) => String(text ?? '').replace(/\s+$/, '');
   return {
@@ -279,23 +321,12 @@ async function buildVisualTracks() {
 const NOTE_TOPIC_LABEL_MAP = {
   architecture: '아키텍처',
   frontend: '프론트엔드',
-  web: '웹 UI',
-  regex: '정규식',
-  rest: 'REST',
-  http: 'HTTP',
-  typescript: 'TypeScript',
-  windows: 'Windows',
+  rest: 'HTTP·REST 통신',
+  tools: '도구·검색',
 };
-const NOTE_TOPIC_ORDER = [
-  'architecture',
-  'frontend',
-  'web',
-  'rest',
-  'http',
-  'regex',
-  'typescript',
-  'windows',
-];
+const NOTE_TOPIC_ORDER = ['architecture', 'frontend', 'rest', 'tools'];
+// 같은 주제 안 순서 (기초 → 패턴). 없는 노트는 파일 순서 뒤
+const NOTE_LESSON_ORDER = ['knowledge-notes-http-response', 'knowledge-notes-rest-patterns'];
 
 function trimText(value) {
   return String(value ?? '')
@@ -817,6 +848,8 @@ async function buildNoteTracks() {
       fileName: path.basename(file),
       sourcePath: relPath(file),
       parts: convertNoteDoc(doc),
+      // 특정 언어 전용 노트는 언어 탭 그 트랙 안 읽기 레슨으로 간다
+      ...(doc.placement ? { placement: { trackId: doc.placement.track, section: doc.placement.section } } : {}),
     };
     trackMap.get(topic).lessons.push(lesson);
     docsByLessonId.set(doc.id, doc);
@@ -827,6 +860,17 @@ async function buildNoteTracks() {
     const ri = NOTE_TOPIC_ORDER.indexOf(right.folderName);
     return (li === -1 ? 99 : li) - (ri === -1 ? 99 : ri);
   });
+
+  for (const track of tracks) {
+    const rank = (lesson) => {
+      const index = NOTE_LESSON_ORDER.indexOf(lesson.id);
+      return index === -1 ? 99 : index;
+    };
+    track.lessons = track.lessons
+      .map((lesson, index) => ({ lesson, index }))
+      .sort((a, b) => rank(a.lesson) - rank(b.lesson) || a.index - b.index)
+      .map(({ lesson }) => lesson);
+  }
 
   wireNoteCrossLinks(tracks, docsByLessonId);
   return tracks;
@@ -1009,18 +1053,38 @@ async function main() {
   await writeGenerated('languageLessons.ts', 'LanguageTrack', 'languageLessonTypes', 'languageTracks', language);
   await writeGenerated('lexiconLessons.ts', 'LexiconTrack', 'lexiconLessonTypes', 'lexiconTracks', lexicon);
   await writeGenerated('visualLessons.ts', 'VisualTrack', 'visualLessonTypes', 'visualTracks', visual);
-  await writeGenerated('noteLessons.ts', 'NoteTrack', 'noteLessonTypes', 'noteTracks', notes);
+  // 언어 탭에 놓인 노트는 노트 탭에서 빼고 따로 낸다
+  const placedNotes = [];
+  for (const track of notes) {
+    for (const lesson of track.lessons) {
+      if (!lesson.placement) continue;
+      const { placement, ...rest } = lesson;
+      placedNotes.push({ ...rest, trackId: placement.trackId, section: placement.section });
+    }
+    track.lessons = track.lessons.filter((lesson) => !lesson.placement);
+  }
+  const visibleNotes = notes.filter((track) => track.lessons.length > 0);
+  await writeGenerated('noteLessons.ts', 'NoteTrack', 'noteLessonTypes', 'noteTracks', visibleNotes);
+  await writeGenerated(
+    'languageNoteLessons.ts',
+    'PlacedNoteLesson',
+    'noteLessonTypes',
+    'languageNoteLessons',
+    placedNotes,
+  );
 
   const partCount = language.reduce((acc, t) => acc + t.lessons.reduce((a, l) => a + l.parts.length, 0), 0);
   const termCount = lexicon.reduce((acc, t) => acc + t.lessons.reduce((a, l) => a + l.parts.length, 0), 0);
-  const noteCount = notes.reduce((acc, t) => acc + t.lessons.length, 0);
+  const noteCount = visibleNotes.reduce((acc, t) => acc + t.lessons.length, 0);
   const drillLinks = [...drillsByTerm.values()].reduce((acc, list) => acc + list.length, 0);
   console.log(
-    `syntax ${language.length}트랙 ${partCount}파트 / terms ${lexicon.length}트랙 ${termCount}카드 / visual ${visual[0].lessons.length}레슨 / notes ${notes.length}토픽 ${noteCount}노트 / term→drill ${drillLinks}`,
+    `syntax ${language.length}트랙 ${partCount}파트 / terms ${lexicon.length}트랙 ${termCount}카드 / visual ${visual[0].lessons.length}레슨 / notes ${visibleNotes.length}토픽 ${noteCount}노트 (+언어 탭 ${placedNotes.length}) / term→drill ${drillLinks}`,
   );
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+main()
+  .catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  })
+  .finally(() => closeSqlEngine());

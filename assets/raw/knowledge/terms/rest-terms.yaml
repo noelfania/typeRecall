@@ -256,6 +256,67 @@ terms:
     prompt: 클라이언트가 받고 싶은 응답 형식을 서버에 알리는 헤더.
     answer: Accept
     example: Accept에 application/json을 넣으면 JSON 응답을 기대한다는 뜻이다.
+  - id: rest-header-cache-control
+    section: 주요 헤더
+    title: 캐시 지시
+    prompt: 사본을 저장해도 되는지, 얼마 동안 써도 되는지 알려 주는 헤더. no-store · no-cache · max-age 값을 쓴다.
+    answer: Cache-Control
+    example: 빌드된 JS 파일은 Cache-Control에 max-age를 길게 둔다.
+  - id: rest-header-etag
+    section: 주요 헤더
+    title: 응답 버전 표
+    prompt: 응답 내용의 버전을 나타내는 응답 헤더. 다음 요청에서 이 값으로 바뀌었는지 묻는다.
+    answer: ETag
+    example: 응답의 ETag가 "v7"이면 다음엔 그 값으로 변경 여부를 묻는다.
+  - id: rest-header-if-none-match
+    section: 주요 헤더
+    title: 버전 확인 요청
+    prompt: 내가 가진 사본의 버전을 보내 같으면 본문 없이 304를 받게 하는 요청 헤더.
+    answer: If-None-Match
+    example: If-None-Match에 지난 ETag를 실으면 바뀌지 않았을 때 304가 온다.
+  - id: rest-header-set-cookie
+    section: 주요 헤더
+    title: 쿠키 맡기기
+    prompt: 서버가 브라우저에 값을 저장하라고 보내는 응답 헤더. HttpOnly·Secure·SameSite 속성을 붙인다.
+    answer: Set-Cookie
+    example: 로그인 응답의 Set-Cookie로 세션 id를 맡긴다.
+  - id: rest-header-location
+    section: 주요 헤더
+    title: 새 주소
+    prompt: 201 Created의 새 자원 주소나, 301·302 리다이렉트의 이동할 주소를 알려 주는 응답 헤더.
+    answer: Location
+    example: 주문을 만들면 201과 함께 Location에 /orders/1024가 온다.
+  - id: rest-header-retry-after
+    section: 주요 헤더
+    title: 재시도 대기
+    prompt: 429나 503 응답에서 몇 초 뒤에 다시 요청하라고 알려 주는 헤더.
+    answer: Retry-After
+    example: 429가 오면 Retry-After 초만큼 기다렸다가 다시 보낸다.
+  - id: rest-header-origin
+    section: 주요 헤더
+    title: 요청 출처
+    prompt: 이 요청을 보낸 화면의 출처(스킴·도메인·포트)를 브라우저가 실어 보내는 요청 헤더. CORS 판단의 기준이다.
+    answer: Origin
+    example: shop.test 화면이 API를 부르면 Origin에 https://shop.test가 실린다.
+  - id: rest-header-range
+    section: 주요 헤더
+    title: 범위 요청
+    prompt: 큰 파일의 일부 바이트만 달라고 하는 요청 헤더. 영상 재생·이어받기에 쓴다.
+    answer: Range
+    example: 음악 앞부분만 받으려면 Range에 bytes=0-1023을 싣는다.
+  - id: rest-header-content-encoding
+    section: 주요 헤더
+    title: 압축 방식
+    prompt: 응답 본문을 어떤 방식으로 압축했는지 알려 주는 응답 헤더. 요청의 Accept-Encoding에 대한 답이다.
+    answer: Content-Encoding
+    example: Content-Encoding이 gzip이면 브라우저가 풀어서 쓴다.
+  - id: rest-status-206
+    section: 자주 보는 상태 코드
+    title: 부분 응답
+    prompt: Range 요청에 대해 파일의 일부만 보냈다는 상태 코드. Content-Range에 범위가 적힌다.
+    answer: 206 Partial Content
+    answerDisplay: 부분 응답[206 Partial Content]
+    example: 영상 플레이어는 부분 응답[206 Partial Content]으로 조금씩 받는다.
   - id: rest-application-json
     section: 바디 전송 방식
     title: JSON 바디

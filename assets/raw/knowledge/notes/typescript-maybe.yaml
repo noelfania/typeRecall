@@ -3,6 +3,9 @@ category: knowledge
 kind: note
 topic: typescript
 title: 중첩 Maybe 타입 다루기
+placement:
+  track: javascript
+  section: TypeScript
 source:
   origin: chat-raw 2026-07-04
 body: |

@@ -2,7 +2,7 @@
 # 검증: npm run validate:raw
 
 version: 2
-updated: 2026-12-05
+updated: 2026-12-07
 
 categories:
   syntax:
@@ -13,9 +13,11 @@ categories:
     kinds: [term, visual, note]
 
 syntax:
+  # parent: 그 언어의 라이브러리·프레임워크·방언·도구 — 언어 탭에서 부모 트랙 아래 소제목으로 묶인다 (2026-12-07)
   tracks:
     - { id: bash-shell, label: Bash / Shell, kind: command, lessons: 4 }   # P01파일탐색·P02권한/네트워크·P03스크립트·P04원격/텍스트
     - { id: docker, label: Docker, kind: command, lessons: 3 }             # P01컨테이너/이미지·P02접속/볼륨/네트워크/compose·P03Dockerfile/Compose
+    - { id: http, label: HTTP, kind: code-snippet, lessons: 2 }             # P01요청·응답 기본·P02캐시·쿠키·CORS (요청을 치면 응답이 바뀌는 2×2, 2026-12-07)
     - { id: html, label: HTML, kind: code-snippet, lessons: 1 }             # P01문서·시맨틱·폼
     - { id: css, label: CSS, kind: code-snippet, lessons: 3 }              # P01·P02·P03 (P02·P03은 실시간 미리보기, 시각 자료는 knowledge/visual)
     - { id: excel, label: Excel, kind: code-snippet, lessons: 2 }           # P01.조회-조건-함수 · P02.조인-조회 (XLOOKUP/VLOOKUP)
@@ -23,26 +25,24 @@ syntax:
     - { id: go, label: Go, kind: code-snippet, lessons: 3 }             # P01기본·P02실무·P03동시성/에러/JSON (필수·고빈도만)
     - { id: java, label: Java, kind: code-snippet, lessons: 3 }         # P01기본·P02실무·P03모던 (필수 문법만)
     - { id: javascript, label: JavaScript, kind: code-snippet, lessons: 11 } # P11=모듈·브라우저 API (ES6 트랙 통합)
-    - { id: lodash, label: Lodash, kind: code-snippet, lessons: 2 }         # P01핵심메서드·P02체인변환 (필수·고빈도만)
+    - { id: lodash, label: Lodash, kind: code-snippet, lessons: 2, parent: javascript }         # P01핵심메서드·P02체인변환 (필수·고빈도만)
     - { id: python, label: Python, kind: code-snippet, lessons: 3 }         # P01기본·P02실무·P03문자열/파일/비동기 (실무형 패턴만)
-    - { id: react, label: React, kind: code-snippet, lessons: 2 }           # P01.immer-상태업데이트·P02.훅-컴포넌트
-    - { id: regex-for-javascript, label: RegEx for JavaScript, kind: code-snippet, lessons: 3 } # P01핵심·P02추출·P03VSCode검색
+    - { id: react, label: React, kind: code-snippet, lessons: 2, parent: javascript }           # P01.immer-상태업데이트·P02.훅-컴포넌트
+    - { id: regex-for-javascript, label: RegEx for JavaScript, kind: code-snippet, lessons: 3, parent: javascript } # P01핵심·P02추출·P03VSCode검색
     - { id: rust, label: Rust, kind: code-snippet, lessons: 3 }         # P01기본문법·P02소유권/구조체·P03컬렉션/모듈
-    - { id: postgresql, label: PostgreSQL, kind: code-snippet, lessons: 2 } # P01기본·P02실무 (RETURNING/UPSERT/jsonb)
-    - { id: sql, label: SQL, kind: code-snippet, lessons: 4 }               # P01기본·P02실무조회·P03조인패턴·P04구조/트랜잭션/분석
+    - { id: sql, label: SQL (PostgreSQL), kind: code-snippet, lessons: 4 }   # P01기본·P02실무조회·P03조인패턴·P04구조/트랜잭션/분석. PostgreSQL 하나로 배운다 (RETURNING·ILIKE·upsert·jsonb 포함, 옛 syntax/postgresql 트랙은 2026-12-07 흡수), 표 보기는 PGlite로 계산 (2026-12-07)
 
-    - { id: typescript, label: TypeScript, kind: code-snippet, lessons: 4 } # P01기본·P02실무·P03유틸/API·P04타입심화
-    - { id: vscode, label: VS Code, kind: command, lessons: 1 }             # P01.참조-검색 (Shift+F12 등)
-    - { id: yup, label: Yup, kind: code-snippet, lessons: 1 }               # P01기본 (스키마 검증 필수·고빈도)
-    - { id: spring-boot, label: Spring Boot, kind: code-snippet, lessons: 7 } # P01요청·P02계층·P03JPA·P04설정파일·P05설정/테스트·P06/P07 Spring Cloud Gateway
-    - { id: gradle, label: Gradle, kind: code-snippet, lessons: 2 }         # P01 Kotlin DSL·P02 명령어
+    - { id: typescript, label: TypeScript, kind: code-snippet, lessons: 4, parent: javascript } # P01기본·P02실무·P03유틸/API·P04타입심화
+    - { id: yup, label: Yup, kind: code-snippet, lessons: 1, parent: javascript }               # P01기본 (스키마 검증 필수·고빈도)
+    - { id: spring-boot, label: Spring Boot, kind: code-snippet, lessons: 7, parent: java } # P01요청·P02계층·P03JPA·P04설정파일·P05설정/테스트·P06/P07 Spring Cloud Gateway
+    - { id: gradle, label: Gradle, kind: code-snippet, lessons: 2, parent: java }         # P01 Kotlin DSL·P02 명령어
     - { id: yaml, label: YAML, kind: command, lessons: 2 }                  # P01기본문법·P02실무패턴
     - { id: csharp-unity, label: C# for Unity, kind: code-snippet, lessons: 2 } # P01기본·P02실무 (2026-12-05 _inbox에서 편입)
 
 knowledge:
   terms:
     - { file: terms/dev-terms.yaml, topic: dev, title: 개발 실무 어휘 }
-    - { file: terms/web-terms.yaml, topic: web, title: 웹 UX·UI 어휘 }
+    - { file: terms/web-terms.yaml, topic: web, title: 웹 UX·UI 어휘 }   # 2026-12-07 notes/ui-taxonomy 트리 이름 전부와 _inbox 카탈로그 카드 흡수 (132장)
     - { file: terms/frontend-terms.yaml, topic: frontend, title: 프론트엔드 개발 어휘 }
     - { file: terms/rest-terms.yaml, topic: rest, title: REST 실무 용어 }
     - { file: terms/sql-terms.yaml, topic: sql, title: SQL·DB 실무 용어 }
@@ -53,19 +53,20 @@ knowledge:
     - { folder: visual/css-grid, title: CSS Grid 실무편, sections: 6 }        # 이미지 없이 preview(실시간 미리보기)
     - { folder: visual/css-selector, title: CSS 셀렉터 치트시트, sections: 32 }
   notes:
-    - { file: notes/regex-reference.yaml, topic: regex, title: 정규식 참고표 (JavaScript) }
-    - { file: notes/ui-taxonomy.yaml, topic: web, title: UI 부품 분류 트리 }
-    - { file: notes/typescript-maybe.yaml, topic: typescript, title: 중첩 Maybe 타입 다루기 }
-    - { file: notes/http-response.yaml, topic: http, title: HTTP 응답 헤더 읽기 }
+    - { file: notes/regex-reference.yaml, topic: regex, title: 정규식 참고표 (JavaScript), placement: javascript/RegEx }   # 언어 탭에 놓임
+    - { file: notes/typescript-maybe.yaml, topic: typescript, title: 중첩 Maybe 타입 다루기, placement: javascript/TypeScript }   # 언어 탭에 놓임
+    - { file: notes/http-response.yaml, topic: rest, title: HTTP 통신 한 장 (요청 · 응답 · 헤더) }   # HTTP·REST 통신 큰 그림
     - { file: notes/rest-patterns.yaml, topic: rest, title: REST 통신 필수 패턴 }
     - { file: notes/frontend-design-process.yaml, topic: frontend, title: 프론트엔드 화면 상세설계 방식 }
-    - { file: notes/windows-search.yaml, topic: windows, title: Windows 탐색기 검색 치트시트 }
+    - { file: notes/windows-search.yaml, topic: tools, title: Windows 탐색기 검색 치트시트 }
+    - { file: notes/sql-dialects.yaml, topic: sql, title: 다른 DB에서는 (Oracle · MySQL · SQL Server), placement: sql/다른 DB에서는 }   # 언어 탭 SQL 끝에 놓임
+    - { file: notes/vscode-search.yaml, topic: tools, title: VS Code 참조·검색 치트시트 }   # 2026-12-07 syntax/vscode 트랙에서 옮김
+    - { file: notes/spring-boot-layers.yaml, topic: architecture, title: 스프링 부트 계층, placement: java/Spring Boot }   # 언어 탭에 놓임
     - { file: notes/project-structure.yaml, topic: architecture, title: 백엔드·프론트엔드 프로젝트 폴더 구조 }
     - { file: notes/architecture-boundary-map.yaml, topic: architecture, title: 연동 경계 한눈에 }
     - { file: notes/architecture-scenarios.yaml, topic: architecture, title: 아키텍처 판단 시나리오 }
 
 inbox:
-  - { file: _inbox/web-catalog-terms.yaml, note: "Tailwind UI·MUI 카탈로그 이름 카드 29장 — 회의 빈도 낮아 정본에서 보류" }
   - { file: "_inbox/대표적인 사진촬영기법 용어집.png", note: "knowledge/terms/camera-terms.yaml 원본 이미지" }
   - { file: "_inbox/대표적인 영상촬영기법 용어집.png", note: "knowledge/terms/camera-terms.yaml 원본 이미지" }
 

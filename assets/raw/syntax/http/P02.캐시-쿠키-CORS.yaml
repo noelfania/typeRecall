@@ -1,0 +1,267 @@
+id: language-http-p02
+category: syntax
+kind: code-snippet
+language: http
+track:
+  id: http
+  label: HTTP
+title: P02.캐시-쿠키-CORS
+source:
+  origin: HTTP 통신 감 잡기 2026-12-07
+  note: 캐시(304·CDN) · 쿠키(Set-Cookie→Cookie) · CORS(Origin·preflight) · 큰 파일(Range) · 압축.
+parts:
+  - id: language-http-p02-part-1
+    title: If-None-Match[내 버전과 같나]
+    display: |-
+      # If-None-Match[내 버전과 같나] — 가진 버전과 같으면 본문 없이 304
+      GET /products HTTP/1.1               # 상품 목록
+      Host: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다
+      If-None-Match: "v7"                  # 내가 가진 사본의 버전 (지난 응답의 ETag)
+    typing: |-
+      GET /products HTTP/1.1
+      Host: api.shop.test
+      If-None-Match: "v7"
+    exchange:
+      server: |-
+        GET /products — 지금 데이터 버전 ETag "v7"
+        같은 버전을 가졌다면 다시 보낼 필요가 없다
+      responses:
+        - when:
+            - If-None-Match
+          status: 304 Not Modified
+          headers:
+            ETag: '"v7"'
+            Cache-Control: no-cache
+        - when: []
+          status: 200 OK
+          headers:
+            Content-Type: application/json
+            ETag: '"v7"'
+            Cache-Control: no-cache
+          body: '[{"id":1,"name":"keyboard"},{"id":2,"name":"mouse"}]'
+  - id: language-http-p02-part-2
+    title: Cache-Control[캐시 건너뛰기]
+    display: |-
+      # Cache-Control[캐시 건너뛰기] — 중간 캐시(CDN)의 사본 대신 원본 서버까지
+      GET /products HTTP/1.1               # 상품 목록
+      Host: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다
+      Cache-Control: no-cache              # 사본을 쓰기 전에 원본에 확인
+    typing: |-
+      GET /products HTTP/1.1
+      Host: api.shop.test
+      Cache-Control: no-cache
+    exchange:
+      server: |-
+        CDN → API 서버
+        CDN이 2분 전 사본을 가지고 있다 (Age: 120)
+      responses:
+        - when:
+            - Cache-Control
+          status: 200 OK
+          headers:
+            Content-Type: application/json
+            X-Cache: MISS
+            Age: "0"
+          body: '[{"id":1,"name":"keyboard"},{"id":2,"name":"mouse"}]'
+        - when: []
+          status: 200 OK
+          headers:
+            Content-Type: application/json
+            X-Cache: HIT
+            Age: "120"
+          body: '[{"id":1,"name":"keyboard"},{"id":2,"name":"mouse"}]'
+  - id: language-http-p02-part-3
+    title: Set-Cookie[서버가 맡기는 값]
+    display: |-
+      # Set-Cookie[서버가 맡기는 값] — 로그인하면 세션 id를 쿠키로 맡긴다
+      POST /login HTTP/1.1                 # 로그인
+      Host: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다
+      Content-Type: application/json       # 본문은 JSON
+
+      {"id":"user42","pw":"secret"}        # 본문: 아이디 · 비밀번호
+    typing: |-
+      POST /login HTTP/1.1
+      Host: api.shop.test
+      Content-Type: application/json
+
+      {"id":"user42","pw":"secret"}
+    exchange:
+      server: |-
+        POST /login — 맞으면 세션을 만들고 쿠키로 돌려준다
+        HttpOnly: JS가 못 읽음 · Secure: HTTPS만 · SameSite: 다른 사이트 요청엔 안 실림
+      responses:
+        - when:
+            - Content-Type
+            - body
+          status: 200 OK
+          headers:
+            Set-Cookie: sid=a91f; HttpOnly; Secure; SameSite=Lax; Path=/
+            Content-Type: application/json
+          body: '{"id":"user42"}'
+        - when:
+            - Content-Type
+          status: 400 Bad Request
+          headers:
+            Content-Type: application/json
+          body: '{"error":"empty body"}'
+        - when: []
+          status: 415 Unsupported Media Type
+          headers:
+            Content-Type: application/json
+          body: '{"error":"Content-Type required"}'
+  - id: language-http-p02-part-4
+    title: Cookie[맡긴 값 돌려주기]
+    display: |-
+      # Cookie[맡긴 값 돌려주기] — 브라우저가 다음 요청마다 쿠키를 실어 보낸다
+      GET /me HTTP/1.1                     # 내 정보
+      Host: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다
+      Cookie: sid=a91f                     # 로그인 때 받은 세션 id
+    typing: |-
+      GET /me HTTP/1.1
+      Host: api.shop.test
+      Cookie: sid=a91f
+    exchange:
+      server: |-
+        GET /me — 세션 sid=a91f 는 user42
+        쿠키가 없으면 누구인지 모른다
+      responses:
+        - when:
+            - Cookie
+          status: 200 OK
+          headers:
+            Content-Type: application/json
+          body: '{"id":"user42","grade":"member"}'
+        - when: []
+          status: 401 Unauthorized
+          headers:
+            Content-Type: application/json
+          body: '{"error":"login required"}'
+  - id: language-http-p02-part-5
+    title: Origin[어느 화면에서]
+    display: |-
+      # Origin[어느 화면에서] — 다른 출처의 화면이 부르면 허용 여부를 응답에 적어 준다
+      GET /products HTTP/1.1               # 상품 목록
+      Host: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다
+      Origin: https://shop.test            # 이 요청을 보낸 화면의 출처
+    typing: |-
+      GET /products HTTP/1.1
+      Host: api.shop.test
+      Origin: https://shop.test
+    exchange:
+      server: |-
+        api.shop.test — 허용 출처: https://shop.test
+        브라우저는 Access-Control-Allow-Origin 이 없으면 응답을 JS에 넘기지 않는다 (CORS)
+      responses:
+        - when:
+            - Origin
+          status: 200 OK
+          headers:
+            Content-Type: application/json
+            Access-Control-Allow-Origin: https://shop.test
+            Vary: Origin
+          body: '[{"id":1,"name":"keyboard"},{"id":2,"name":"mouse"}]'
+        - when: []
+          status: 200 OK
+          headers:
+            Content-Type: application/json
+          body: '[{"id":1,"name":"keyboard"},{"id":2,"name":"mouse"}]'
+  - id: language-http-p02-part-6
+    title: OPTIONS[사전 요청]
+    display: |-
+      # OPTIONS[사전 요청] — 본 요청 전에 이 메서드·헤더를 써도 되는지 묻는다 (preflight)
+      OPTIONS /orders HTTP/1.1             # 묻기만 한다
+      Host: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다
+      Origin: https://shop.test            # 보낸 화면의 출처
+      Access-Control-Request-Method: POST  # 이 메서드로 보내도 되나
+      Access-Control-Request-Headers: content-type, authorization   # 이 헤더를 실어도 되나
+    typing: |-
+      OPTIONS /orders HTTP/1.1
+      Host: api.shop.test
+      Origin: https://shop.test
+      Access-Control-Request-Method: POST
+      Access-Control-Request-Headers: content-type, authorization
+    exchange:
+      server: |-
+        api.shop.test — 허용 출처 https://shop.test
+        허용 메서드 GET, POST · 허용 헤더 content-type, authorization
+      responses:
+        - when:
+            - Origin
+            - Access-Control-Request-Method
+            - Access-Control-Request-Headers
+          status: 204 No Content
+          headers:
+            Access-Control-Allow-Origin: https://shop.test
+            Access-Control-Allow-Methods: GET, POST
+            Access-Control-Allow-Headers: content-type, authorization
+            Access-Control-Max-Age: "600"
+        - when:
+            - Origin
+            - Access-Control-Request-Method
+          status: 204 No Content
+          headers:
+            Access-Control-Allow-Origin: https://shop.test
+            Access-Control-Allow-Methods: GET, POST
+        - when: []
+          status: 204 No Content
+          headers:
+            Allow: GET, POST, OPTIONS
+  - id: language-http-p02-part-7
+    title: Range[일부만]
+    display: |-
+      # Range[일부만] — 큰 파일은 필요한 부분만 받는다 (음악·영상 재생, 이어받기)
+      GET /uploads/sample.mp3 HTTP/1.1     # 4.8MB 음악 파일
+      Host: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다
+      Range: bytes=0-1023                  # 앞 1KB만
+    typing: |-
+      GET /uploads/sample.mp3 HTTP/1.1
+      Host: api.shop.test
+      Range: bytes=0-1023
+    exchange:
+      server: |-
+        GET /uploads/sample.mp3 — 4,812,800 바이트
+        범위 요청을 받는다 (Accept-Ranges: bytes)
+      responses:
+        - when:
+            - Range
+          status: 206 Partial Content
+          headers:
+            Content-Type: audio/mpeg
+            Content-Range: bytes 0-1023/4812800
+            Content-Length: "1024"
+            Accept-Ranges: bytes
+        - when: []
+          status: 200 OK
+          headers:
+            Content-Type: audio/mpeg
+            Content-Length: "4812800"
+            Accept-Ranges: bytes
+  - id: language-http-p02-part-8
+    title: Accept-Encoding[압축]
+    display: |-
+      # Accept-Encoding[압축] — 풀 수 있는 압축을 알리면 작게 보내 준다
+      GET /products HTTP/1.1               # 상품 목록
+      Host: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다
+      Accept-Encoding: gzip                # gzip 압축을 풀 수 있다
+    typing: |-
+      GET /products HTTP/1.1
+      Host: api.shop.test
+      Accept-Encoding: gzip
+    exchange:
+      server: |-
+        GET /products — 원본 5,320 바이트
+        gzip으로 줄이면 812 바이트
+      responses:
+        - when:
+            - Accept-Encoding
+          status: 200 OK
+          headers:
+            Content-Type: application/json
+            Content-Encoding: gzip
+            Content-Length: "812"
+            Vary: Accept-Encoding
+        - when: []
+          status: 200 OK
+          headers:
+            Content-Type: application/json
+            Content-Length: "5320"

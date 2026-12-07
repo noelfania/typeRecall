@@ -3,6 +3,7 @@ import type { JSX } from "solid-js";
 import type { CssPreview } from "../data/cssPreviewTypes";
 import { matchedSourceLines, tokenizeHtmlLines } from "../lib/htmlSource";
 import { closeCompleted } from "../lib/liveCss";
+import { QuadLayout } from "./QuadLayout";
 import {
   bodyElements,
   diffSnapshots,
@@ -49,13 +50,14 @@ function PreviewFrame(props: FrameProps) {
   const [height, setHeight] = createSignal(120);
   let hasApplied = false;
 
-  const doc = () => (loaded() ? frame?.contentDocument ?? null : null);
+  const doc = () => (loaded() ? (frame?.contentDocument ?? null) : null);
 
   const fitHeight = () => {
     const current = frame?.contentDocument;
     if (!current?.body) return;
     // documentElement.scrollHeight는 iframe 높이 아래로 줄지 않으므로 body 실제 크기로 잰다 (+ body 아래 여백 12px)
-    const contentHeight = Math.ceil(current.body.getBoundingClientRect().bottom) + 12;
+    const contentHeight =
+      Math.ceil(current.body.getBoundingClientRect().bottom) + 12;
     setHeight(Math.min(360, Math.max(80, contentHeight)));
   };
 
@@ -69,7 +71,9 @@ function PreviewFrame(props: FrameProps) {
       const found = drawMatches(current, props.selector);
       if (found !== null) {
         props.onMatchCount?.(found.length);
-        props.onMatchLines?.(matchedSourceLines(props.preview.html, bodyElements(current), found));
+        props.onMatchLines?.(
+          matchedSourceLines(props.preview.html, bodyElements(current), found),
+        );
       }
     }
   };
@@ -96,7 +100,13 @@ function PreviewFrame(props: FrameProps) {
 
   createEffect(
     on(
-      () => [props.widthPercent, props.showGuides, props.selector, loaded()] as const,
+      () =>
+        [
+          props.widthPercent,
+          props.showGuides,
+          props.selector,
+          loaded(),
+        ] as const,
       () => queueMicrotask(redraw),
     ),
   );
@@ -137,7 +147,7 @@ export type LiveNote = {
 type CssLivePreviewProps = {
   preview: CssPreview;
   targetCss: string;
-  // null이면 비활성 카드 — 목표 결과만 보여준다
+  // null이면 비활성 카드 — 지금 내 CSS는 치기 전(기본 CSS만) 모습
   liveCss: string | null;
   selector?: string;
   lastNote?: LiveNote | null;
@@ -154,7 +164,9 @@ export function CssLivePreview(props: CssLivePreviewProps) {
   const htmlLines = tokenizeHtmlLines(props.preview.html);
   // 치는 중인 셀렉터가 있을 때만 원문 줄을 칠한다
   const isMatchLine = (index: number) =>
-    props.liveCss !== null && !!props.selector && (matchLines()?.has(index) ?? false);
+    props.liveCss !== null &&
+    !!props.selector &&
+    (matchLines()?.has(index) ?? false);
 
   let rootRef: HTMLDivElement | undefined;
   // 슬라이더·체크박스가 포커스를 가져가면 타이핑이 끊긴다 — 조작이 끝나면 앱 입력으로 돌려준다
@@ -166,12 +178,14 @@ export function CssLivePreview(props: CssLivePreviewProps) {
   const isLive = () => props.liveCss !== null;
   const isDone = () =>
     props.liveCss !== null &&
-    props.liveCss.replace(/\s+/g, "") === closeCompleted(props.targetCss).replace(/\s+/g, "");
+    props.liveCss.replace(/\s+/g, "") ===
+      closeCompleted(props.targetCss).replace(/\s+/g, "");
 
   return (
-    <div
-      ref={rootRef}
-      class={isLive() ? "livePreview" : "livePreview isTargetOnly"}
+    <QuadLayout
+      ref={(el) => (rootRef = el)}
+      class="livePreview"
+      testId="css-preview"
       onClick={(event) => {
         // label을 눌러도 클릭은 input으로 다시 전달된다 — 그 뒤에 포커스를 돌려준다
         const target = event.target;
@@ -179,110 +193,118 @@ export function CssLivePreview(props: CssLivePreviewProps) {
           returnFocus(target);
         }
       }}
-    >
-      {/* 2×2: 대상 HTML | 목표 / 치는 코드 | 지금 내 CSS — 두 열은 따로 흐른다 */}
-      <div class="livePreviewCol isLeft">
-      <div class="livePreviewCell livePreviewHtml">
-        {/* CSS가 고르는 대상 — 목표와 같은 줄에 늘 보인다 */}
-        <figure class="livePreviewPane" data-testid="preview-html">
-          <figcaption class="livePreviewLabel">대상 HTML</figcaption>
+      sourceLabel="대상 HTML"
+      // CSS가 고르는 대상 — 치는 셀렉터가 고른 줄은 초록
+      source={
+        <div data-testid="preview-html">
           <pre class="previewHtml previewHtmlCode">
             <For each={htmlLines}>
               {(line, index) => (
                 <span
-                  class={isMatchLine(index()) ? "previewHtmlLine isMatch" : "previewHtmlLine"}
+                  class={
+                    isMatchLine(index())
+                      ? "previewHtmlLine isMatch"
+                      : "previewHtmlLine"
+                  }
                   data-match={isMatchLine(index()) ? "true" : undefined}
                 >
-                  <For each={line}>{(token) => <span class={`htmlTok-${token.kind}`}>{token.text}</span>}</For>
+                  <For each={line}>
+                    {(token) => (
+                      <span class={`htmlTok-${token.kind}`}>{token.text}</span>
+                    )}
+                  </For>
                 </span>
               )}
             </For>
           </pre>
-        </figure>
-      </div>
-      <div class="livePreviewCell livePreviewCode">{props.children}</div>
-      </div>
-      <div class="livePreviewCol isRight">
-      <div class="livePreviewCell livePreviewTarget">
-          <figure class="livePreviewPane">
-            <figcaption class="livePreviewLabel">목표</figcaption>
-            <PreviewFrame
-              preview={props.preview}
-              css={props.targetCss}
-              widthPercent={widthPercent()}
-              showGuides={showGuides()}
-              testId="preview-target"
-              title="목표 결과"
-            />
-          </figure>
-        <div class="livePreviewControls">
-          <label class="livePreviewToggle">
-            <input
-              type="checkbox"
-              checked={showGuides()}
-              onChange={(event) => setShowGuides(event.currentTarget.checked)}
-            />
-            <span>레이아웃 선</span>
-          </label>
-          <Show when={props.preview.resizable}>
-            <label class="livePreviewWidth">
-              <span>폭 {widthPercent()}%</span>
+        </div>
+      }
+      targetLabel="목표"
+      target={
+        <>
+          <PreviewFrame
+            preview={props.preview}
+            css={props.targetCss}
+            widthPercent={widthPercent()}
+            showGuides={showGuides()}
+            testId="preview-target"
+            title="목표 결과"
+          />
+          <div class="livePreviewControls">
+            <label class="livePreviewToggle">
               <input
-                type="range"
-                min="30"
-                max="100"
-                step="5"
-                value={widthPercent()}
-                onInput={(event) => setWidthPercent(Number(event.currentTarget.value))}
+                type="checkbox"
+                checked={showGuides()}
+                onChange={(event) => setShowGuides(event.currentTarget.checked)}
               />
+              <span>레이아웃 선</span>
             </label>
+            <Show when={props.preview.resizable}>
+              <label class="livePreviewWidth">
+                <span>폭 {widthPercent()}%</span>
+                <input
+                  type="range"
+                  min="30"
+                  max="100"
+                  step="5"
+                  value={widthPercent()}
+                  onInput={(event) =>
+                    setWidthPercent(Number(event.currentTarget.value))
+                  }
+                />
+              </label>
+            </Show>
+          </div>
+        </>
+      }
+      code={props.children}
+      liveDone={isDone()}
+      liveLabel={
+        <>
+          {isDone() ? "지금 내 CSS · 목표와 같음" : "지금 내 CSS"}
+          <Show when={isLive() && props.selector}>
+            <span class="livePreviewSelector" data-testid="preview-selector">
+              <code>{props.selector}</code> → 요소 {matchCount()}개 선택
+            </span>
           </Show>
-        </div>
-      </div>
-      <Show when={isLive()}>
-        <div class="livePreviewCell livePreviewLive">
-          <figure class="livePreviewPane isLive">
-            <figcaption class="livePreviewLabel">
-              {isDone() ? "지금 내 CSS · 목표와 같음" : "지금 내 CSS"}
-              <Show when={props.selector}>
-                <span class="livePreviewSelector" data-testid="preview-selector">
-                  <code>{props.selector}</code> → 요소 {matchCount()}개 선택
-                </span>
-              </Show>
-            </figcaption>
-            <PreviewFrame
-              preview={props.preview}
-              css={props.liveCss ?? ""}
-              widthPercent={widthPercent()}
-              showGuides={showGuides()}
-              testId="preview-live"
-              title="지금 내 CSS 결과"
-              selector={props.selector ?? ""}
-              trackChanges
-              onMatchCount={setMatchCount}
-              onMatchLines={setMatchLines}
-              onChanged={setChangedCount}
-            />
-          </figure>
-        <Show when={isLive() && props.lastNote}>
-          {(lastNote) => (
-            <p class="livePreviewNote" data-testid="preview-note">
-              <span class="livePreviewNoteTag">방금</span>
-              <code>{lastNote().code}</code>
-              <Show when={lastNote().note}>
-                <span> — {lastNote().note}</span>
-              </Show>
-              <Show when={changedCount() !== null}>
-                <span class="livePreviewNoteCount">
-                  {changedCount() === 0 ? " · 화면 변화 없음" : ` · 요소 ${changedCount()}개 변경`}
-                </span>
-              </Show>
-            </p>
-          )}
-        </Show>
-        </div>
-      </Show>
-      </div>
-    </div>
+        </>
+      }
+      // 비활성 카드도 드러낸다 — 내 CSS 없이(기본 CSS만) 치기 전 모습
+      live={
+        <>
+          <PreviewFrame
+            preview={props.preview}
+            css={props.liveCss ?? ""}
+            widthPercent={widthPercent()}
+            showGuides={showGuides()}
+            testId="preview-live"
+            title="지금 내 CSS 결과"
+            selector={isLive() ? (props.selector ?? "") : ""}
+            trackChanges
+            onMatchCount={setMatchCount}
+            onMatchLines={setMatchLines}
+            onChanged={setChangedCount}
+          />
+          <Show when={isLive() && props.lastNote}>
+            {(lastNote) => (
+              <p class="livePreviewNote" data-testid="preview-note">
+                <span class="livePreviewNoteTag">방금</span>
+                <code>{lastNote().code}</code>
+                <Show when={lastNote().note}>
+                  <span> — {lastNote().note}</span>
+                </Show>
+                <Show when={changedCount() !== null}>
+                  <span class="livePreviewNoteCount">
+                    {changedCount() === 0
+                      ? " · 화면 변화 없음"
+                      : ` · 요소 ${changedCount()}개 변경`}
+                  </span>
+                </Show>
+              </p>
+            )}
+          </Show>
+        </>
+      }
+    />
   );
 }

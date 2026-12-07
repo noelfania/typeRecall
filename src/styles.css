@@ -247,6 +247,42 @@ button {
   position: relative;
 }
 
+/* 부모 트랙 아래 소제목 (JavaScript › TypeScript 등) — 칩 + 그 아래 레슨 묶음 */
+.navSection {
+  margin: 0.75rem 0 0.35rem 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+}
+
+.navSectionChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.55rem 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.navSectionChip::before {
+  content: "›";
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.navItem.inSection {
+  margin-left: 0.75rem;
+  border-left: 2px solid var(--accent-soft);
+}
+
+.navItem.inSection .navMarker {
+  left: -2px;
+  width: 2px;
+}
+
 .navLink {
   display: flex;
   width: 100%;
@@ -834,66 +870,74 @@ html.dark .themeToggle .moonIcon {
 
 /* —— CSS 실시간 미리보기 —— */
 
-/* 2×2 — 대상 HTML | 목표 / 치는 코드 | 지금 내 CSS
-   줄을 맞춘 4분할: 아랫줄(코드·지금 내 CSS)은 양쪽이 같은 높이에서 시작한다 */
-.livePreview {
+/* —— UI 대전제: 2×2 (QuadLayout) ——
+   대상(무엇에) | 목표(완성 결과) / 치는 코드 | 지금 내 것(친 만큼).
+   줄을 맞춘 4분할 — 아랫줄(코드·지금 내 것)은 양쪽이 같은 높이에서 시작한다. CLAUDE.md 참고 */
+.quad {
   container-type: inline-size;
   display: grid;
   /* 반반 — 미리보기 폭이 줄면 반응형 레슨(auto-fill 등)의 "넓을 때" 모습이 안 나온다 */
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas:
-    "html target"
+    "source target"
     "code live";
   align-items: start;
   gap: 1rem 0.75rem;
-  /* 아래 여백이 없으면 지금 내 CSS가 카드 둥근 모서리(overflow: hidden)에 잘린다 */
+  /* 아래 여백이 없으면 지금 내 것이 카드 둥근 모서리(overflow: hidden)에 잘린다 */
   padding: 1rem 1.25rem 1.25rem;
 }
 
-/* 열 묶음은 마크업용 — 칸은 격자에 직접 놓인다 */
-.livePreviewCol {
-  display: contents;
+/* 대상이 없는 트랙 — 목표가 윗줄 전체 */
+.quad.noSource {
+  grid-template-areas:
+    "target target"
+    "code live";
 }
 
-.livePreviewHtml { grid-area: html; }
-.livePreviewTarget { grid-area: target; }
-.livePreviewCode { grid-area: code; }
-.livePreviewLive { grid-area: live; }
+.quadSource { grid-area: source; }
+.quadTarget { grid-area: target; }
+.quadCode { grid-area: code; }
+.quadLive { grid-area: live; }
 
-.livePreviewCell {
+.quadCell {
   display: grid;
-  /* 긴 HTML 줄이 칸을 밀어 넓히지 않게 — 칸 안에서 가로 스크롤 */
+  /* 긴 줄이 칸을 밀어 넓히지 않게 — 칸 안에서 가로 스크롤 */
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 0.5rem;
   min-width: 0;
 }
 
-/* 치는 코드는 격자 칸 안 — 카드 가장자리용 큰 여백을 줄여 옆 칸과 맞춘다 */
-.livePreviewCode .practiceText {
-  padding: 0.25rem 0 1rem;
-  font-size: 1rem;
-}
-
-.livePreviewCode .visualCode {
-  margin-top: 0;
-}
-
-.livePreviewPane {
+.quadFigure {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 0.375rem;
   min-width: 0;
   margin: 0;
 }
 
-.livePreviewLabel {
+/* 치는 코드는 격자 칸 안 — 카드 가장자리용 큰 여백을 줄여 옆 칸과 맞춘다 */
+.quadCode .practiceText {
+  padding: 0.25rem 0 1rem;
+  font-size: 1rem;
+}
+
+.quadCode .visualCode {
+  margin-top: 0;
+}
+
+.quadLabel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--muted);
 }
 
-.livePreviewPane.isLive .livePreviewLabel {
+.quadLive .quadLabel {
   color: var(--accent);
 }
 
@@ -909,13 +953,6 @@ html.dark .themeToggle .moonIcon {
   max-width: 100%;
   border: 0;
   background: #fff;
-}
-
-.livePreviewLabel {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 0.5rem;
 }
 
 .livePreviewSelector {
@@ -982,27 +1019,11 @@ html.dark .themeToggle .moonIcon {
 .typingCard.isActive .htmlTok-id { color: #f87171; }
 .typingCard.isActive .htmlTok-class { color: #fbbf24; }
 /* 정규식 대상 문자열 — 치는 패턴이 고른 부분을 칠한다 (초록 = 일치, 파랑·보라·주황 = 캡처 그룹) */
-.regexPanel {
-  margin: 1rem 1.25rem 0;
-  border-radius: 0.375rem;
-  box-shadow: inset 0 0 0 1px var(--border);
-}
-
-.typingCard.isActive .regexPanel {
-  box-shadow: inset 0 0 0 1px var(--code-border);
-}
-
-.regexPanel > summary {
-  padding: 0.375rem 0.625rem;
-  font-size: 0.75rem;
-  color: var(--muted);
-  cursor: pointer;
-}
-
+/* 정규식 카드도 CSS 카드와 같은 2×2 격자(QuadLayout) — 칸 하나 = 예문 목록 */
 .regexCases {
   display: grid;
   gap: 0.5rem;
-  padding: 0 0.625rem 0.625rem;
+  min-width: 0;
 }
 
 .regexCase {
@@ -1047,7 +1068,9 @@ html.dark .themeToggle .moonIcon {
   font-family: ui-monospace, "Cascadia Code", "Consolas", "Noto Sans KR", monospace;
   font-size: 0.85rem;
   line-height: 1.6;
-  white-space: pre;
+  /* 반 폭 칸 — 공백은 그대로 두고 긴 줄만 꺾는다 */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   color: var(--muted-strong);
   background: rgba(0, 0, 0, 0.04);
 }
@@ -1087,27 +1110,11 @@ html.dark .themeToggle .moonIcon {
 .typingCard.isActive .regexGroup-2 { color: #c4b5fd; }
 .typingCard.isActive .regexGroup-3 { color: #fdba74; }
 /* 셸 입력 → 출력 예시 — 다음 명령이 고를 줄·글자를 앞 칸에서 칠한다 */
-.shellIo {
-  margin: 1rem 1.25rem 0;
-  border-radius: 0.375rem;
-  box-shadow: inset 0 0 0 1px var(--border);
-}
-
-.typingCard.isActive .shellIo {
-  box-shadow: inset 0 0 0 1px var(--code-border);
-}
-
-.shellIo > summary {
-  padding: 0.375rem 0.625rem;
-  font-size: 0.75rem;
-  color: var(--muted);
-  cursor: pointer;
-}
-
+/* 셸 입출력도 CSS 카드와 같은 2×2 격자(QuadLayout) — 칸 하나 = 입력→출력 단계 */
 .shellIoBoxes {
   display: grid;
   gap: 0.375rem;
-  padding: 0 0.625rem 0.625rem;
+  min-width: 0;
 }
 
 .shellIoBox {
@@ -1179,6 +1186,64 @@ html.dark .themeToggle .moonIcon {
   font-size: 0.75rem;
   color: var(--muted);
 }
+/* HTTP: 서버 규칙 · 응답 원문 (상태줄 / 헤더 / 빈 줄 / 본문) */
+.httpServer,
+.httpResponse {
+  margin: 0;
+  padding: 0.5rem 0.625rem;
+  overflow-x: auto;
+  border-radius: 0.25rem;
+  font-family: ui-monospace, "Cascadia Code", "Consolas", "Noto Sans KR", monospace;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--muted-strong);
+  background: rgba(0, 0, 0, 0.04);
+  font-variant-ligatures: none;
+}
+
+.typingCard.isActive .httpServer,
+.typingCard.isActive .httpResponse {
+  color: #e4e4e7;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.httpStatus {
+  font-weight: 700;
+}
+.httpStatus.is2xx { color: #059669; }
+.httpStatus.is3xx { color: #2563eb; }
+.httpStatus.is4xx { color: #d97706; }
+.httpStatus.is5xx { color: #dc2626; }
+.typingCard.isActive .httpStatus.is2xx { color: #34d399; }
+.typingCard.isActive .httpStatus.is3xx { color: #60a5fa; }
+.typingCard.isActive .httpStatus.is4xx { color: #fbbf24; }
+.typingCard.isActive .httpStatus.is5xx { color: #f87171; }
+
+.httpHeaderName {
+  font-weight: 600;
+}
+
+/* 응답 한 줄 = 한 블록. 본문 앞은 빈 줄만큼 띄운다 */
+.httpResponse > span {
+  display: block;
+  margin: 0 -0.375rem;
+  padding: 0 0.375rem;
+  border-left: 3px solid transparent;
+  border-radius: 0.15rem;
+}
+
+.httpResponse > .httpBody {
+  margin-top: 1.55em;
+}
+
+/* 요청에 실은 것이 바꾼 줄 — 아무것도 안 실었을 때의 응답과 다른 부분 */
+.httpResponse > .isChanged {
+  border-left-color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+}
+
 /* 원문·데이터를 그대로 보여 주는 칸은 글자 합침(// → 한 글자 등)을 끈다 */
 .shellIoText,
 .regexSubject,
@@ -1187,27 +1252,14 @@ html.dark .themeToggle .moonIcon {
   font-feature-settings: "liga" 0, "calt" 0;
 }
 /* SQL 표 — 샘플 데이터 → 결과. 초록 = WHERE에 걸린 행, 빨강 = 지워질 행, 주황 = 바뀐 행 */
-.sqlPanel {
-  margin: 1rem 1.25rem 0;
+/* SQL 카드도 CSS 카드와 같은 2×2 격자(QuadLayout) — 칸 하나 = 표 묶음 */
+.sqlPending {
+  margin: 0;
+  padding: 0.75rem;
   border-radius: 0.375rem;
-  box-shadow: inset 0 0 0 1px var(--border);
-}
-
-.typingCard.isActive .sqlPanel {
-  box-shadow: inset 0 0 0 1px var(--code-border);
-}
-
-.sqlPanel > summary {
-  padding: 0.375rem 0.625rem;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--muted);
-  cursor: pointer;
-}
-
-.sqlPanelBody {
-  display: grid;
-  gap: 0.375rem;
-  padding: 0 0.625rem 0.625rem;
+  border: 1px dashed var(--border);
 }
 
 .sqlTables {
@@ -1302,34 +1354,13 @@ html.dark .themeToggle .moonIcon {
   opacity: 0.8;
 }
 
-.sqlArrow {
-  margin: 0;
-  font-size: 0.75rem;
-  color: #10b981;
-  font-weight: 600;
-}
 /* 엑셀 시트 — 수식 속 참조와 같은 색으로 범위를 칠한다 (엑셀의 참조 색 테두리처럼) */
-.excelPanel {
-  margin: 1rem 1.25rem 0;
-  border-radius: 0.375rem;
-  box-shadow: inset 0 0 0 1px var(--border);
-}
 
-.typingCard.isActive .excelPanel {
-  box-shadow: inset 0 0 0 1px var(--code-border);
-}
-
-.excelPanel > summary {
-  padding: 0.375rem 0.625rem;
-  font-size: 0.75rem;
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.excelBody {
+/* 엑셀 카드도 CSS 카드와 같은 2×2 격자(QuadLayout)를 쓴다 — 칸 하나 = 수식 표시줄 + 시트 */
+.excelView {
   display: grid;
   gap: 0.5rem;
-  padding: 0 0.625rem 0.625rem;
+  min-width: 0;
 }
 
 .excelFormulaBar {
@@ -1355,7 +1386,9 @@ html.dark .themeToggle .moonIcon {
 
 .excelFormula {
   font-family: ui-monospace, "Cascadia Code", "Consolas", "Noto Sans KR", monospace;
-  white-space: pre;
+  /* 반 폭 칸에서는 긴 수식을 꺾는다 */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   color: var(--muted-strong);
 }
 
@@ -1395,17 +1428,18 @@ html.dark .themeToggle .moonIcon {
   background: #ffffff;
 }
 
+/* 반 폭 칸에 7열 출석표까지 들어가게 — 칸은 내용만큼, 최소 폭은 작게 */
 .excelGrid th,
 .excelGrid td {
-  min-width: 3.5rem;
+  min-width: 2.25rem;
   height: 1.6rem;
-  padding: 0 0.4rem;
+  padding: 0 0.3rem;
   border: 1px solid #d1d5db;
   white-space: nowrap;
 }
 
 .excelGrid th {
-  min-width: 1.75rem;
+  min-width: 1.5rem;
   font-weight: 500;
   text-align: center;
   color: #6b7280;
@@ -1484,7 +1518,7 @@ html.dark .themeToggle .moonIcon {
 }
 
 @media (max-width: 639px) {
-  .livePreview {
+  .quad {
     padding: 0.75rem 0.75rem 1rem;
   }
 }
@@ -1492,14 +1526,14 @@ html.dark .themeToggle .moonIcon {
 /* 카드가 좁으면 한 줄로 — 읽는 순서 그대로, 치는 코드 바로 밑에 결과 */
 /* (컨테이너 자신은 못 바꾸니 칸을 직접 놓는다) */
 @container (max-width: 560px) {
-  .livePreviewCell {
+  .quadCell {
     grid-column: 1 / -1;
   }
 
-  .livePreviewHtml { grid-row: 1; }
-  .livePreviewTarget { grid-row: 2; }
-  .livePreviewCode { grid-row: 3; }
-  .livePreviewLive { grid-row: 4; }
+  .quadSource { grid-row: 1; }
+  .quadTarget { grid-row: 2; }
+  .quadCode { grid-row: 3; }
+  .quadLive { grid-row: 4; }
 }
 
 .visualCaption {
@@ -2351,13 +2385,13 @@ html.dark .btnPrimary {
 }
 
 .typingCard.isActive .livePreviewNoteCount,
-.typingCard.isActive .livePreviewLabel,
+.typingCard.isActive .quadLabel,
 .typingCard.isActive .livePreviewToggle,
 .typingCard.isActive .livePreviewWidth {
   color: #a1a1aa;
 }
 
-.typingCard.isActive .livePreviewPane.isLive .livePreviewLabel {
+.typingCard.isActive .quadLive .quadLabel {
   color: #34d399;
 }
 

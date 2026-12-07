@@ -3,6 +3,9 @@ category: knowledge
 kind: note
 topic: regex
 title: 정규식 참고표 (JavaScript)
+placement:
+  track: javascript
+  section: RegEx
 source:
   origin: chat-raw 2026-07-04 (https://it-tools.tech/regex-memo)
   note: 타이핑 연습용 예문은 syntax/regex-for-javascript 트랙에 있고, 이 파일은 조회용 참고표다.

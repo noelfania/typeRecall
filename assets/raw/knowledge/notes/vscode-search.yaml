@@ -1,0 +1,42 @@
+id: knowledge-notes-vscode-search
+category: knowledge
+kind: note
+topic: tools
+title: VS Code 참조·검색 치트시트
+source:
+  origin: chat-raw VS Code Find All References 2026-07-18
+  note: |
+    원래 언어 탭 VS Code 트랙(P01.참조-검색)이었다. 단축키 이름을 치는 건 타이핑 연습이 안 돼
+    조회용 노트로 옮김 (2026-12-07). 검색 정규식 타이핑은 syntax/regex-for-javascript P03.
+body: |
+  함수가 어디서 불리는지 찾을 때 정확도는 **References > Call Hierarchy > 문자열·regex 검색** 순이다.
+
+  ## 추천 순서
+
+  1. `Shift+F12` Find All References: 언어 서버가 있으면 가장 정확하다.
+  2. Call Hierarchy → Incoming Calls: 호출 흐름을 따라간다.
+  3. `Ctrl+Shift+F` + regex `\bAAA\s*\(`: 언어 서버가 없을 때 쓴다.
+
+  ## 참조·정의
+
+  | 단축키 | 이름 | 하는 일 |
+  |--------|------|---------|
+  | `Shift+F12` | Find All References | 정의부에 커서를 두면 호출 위치가 전부 나온다 |
+  | `Alt+Shift+F12` | Peek References | 사이드 패널 대신 그 자리에서 참조를 미리 본다 |
+  | `F12` | Go to Definition | 정의로 이동한다 |
+  | `Alt+F12` | Peek Definition | 이동하지 않고 그 자리에서 정의를 본다 |
+  | `Ctrl+Shift+H` | Call Hierarchy | 정의부 우클릭 → Peek → Call Hierarchy → Incoming Calls로 실제 호출 흐름을 추적한다 |
+
+  ## 심볼 이동
+
+  | 단축키 | 이름 | 하는 일 |
+  |--------|------|---------|
+  | `Ctrl+T` | Go to Symbol in Workspace | 워크스페이스의 함수·클래스를 빠르게 찾는다 |
+  | `Ctrl+Shift+O` | Go to Symbol in Editor | 파일 안 심볼로 간다. 입력창에 `:`를 넣으면 종류별로 묶어 보여 준다 |
+
+  ## 워크스페이스 검색 (`Ctrl+Shift+F` → `.*` Regex ON)
+
+  ```text
+  \bAAA\s*\(                    AAA( 호출만 (AAA라는 단어 뒤에 여는 괄호)
+  (?<!function\s)\bAAA\s*\(     JS/TS에서 function AAA 정의는 빼고 호출만 (lookbehind)
+  ```

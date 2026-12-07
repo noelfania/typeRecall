@@ -4,7 +4,7 @@ kind: code-snippet
 language: sql
 track:
   id: sql
-  label: SQL
+  label: SQL (PostgreSQL)
 title: P04.구조-트랜잭션-분석
 source:
   origin: 자료 부족·과잉 점검 2026-10-31
@@ -34,6 +34,7 @@ parts:
       -- 중복 제거[DISTINCT]
       SELECT DISTINCT user_id -- 선택한 컬럼 조합의 중복 행 제거
       FROM orders; -- 주문한 사용자 id 목록
+      -- 순서는 보장되지 않는다 — 필요하면 ORDER BY user_id
     typing: |-
       SELECT DISTINCT user_id
       FROM orders;
@@ -44,6 +45,7 @@ parts:
       SELECT email FROM users -- 첫 결과
       UNION -- 중복을 제거해 합침. 그대로 합치려면 UNION ALL이 빠름
       SELECT email FROM admins; -- 컬럼 수·타입이 같아야 합칠 수 있음
+      -- 중복을 지우느라 순서가 섞인다 — 순서가 필요하면 맨 끝에 ORDER BY email
     typing: |-
       SELECT email FROM users
       UNION

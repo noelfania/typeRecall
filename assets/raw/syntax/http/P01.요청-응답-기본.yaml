@@ -1,0 +1,256 @@
+id: language-http-p01
+category: syntax
+kind: code-snippet
+language: http
+track:
+  id: http
+  label: HTTP
+title: P01.요청-응답-기본
+source:
+  origin: HTTP 통신 감 잡기 2026-12-07
+  note: 요청 원문을 치면 옆 칸의 서버 응답이 바뀐다. 파트마다 '무엇을 실으면 응답이 어떻게 바뀌나' 하나만.
+parts:
+  - id: language-http-p01-part-1
+    title: Host[어느 사이트]
+    display: |-
+      # Host[어느 사이트] — 시작줄만으로는 어느 사이트인지 모른다
+      GET /products HTTP/1.1               # 시작줄: 메서드 · 경로 · 버전
+      Host: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다
+    typing: |-
+      GET /products HTTP/1.1
+      Host: api.shop.test
+    exchange:
+      server: |-
+        api.shop.test 의 GET /products — 상품 목록
+        한 서버(IP)에 여러 사이트가 같이 산다 → Host 헤더로 구분
+      responses:
+        - when:
+            - Host
+          status: 200 OK
+          headers:
+            Content-Type: application/json
+          body: '[{"id":1,"name":"keyboard"},{"id":2,"name":"mouse"}]'
+        - when: []
+          status: 400 Bad Request
+          headers:
+            Content-Type: text/plain
+          body: Host header required
+  - id: language-http-p01-part-2
+    title: Accept[받고 싶은 형식]
+    display: |-
+      # Accept[받고 싶은 형식] — 같은 주소라도 묻는 형식에 따라 본문이 바뀐다
+      GET /products/1 HTTP/1.1             # 상품 1번
+      Host: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다
+      Accept: application/json             # JSON으로 주세요 (없으면 화면용 HTML)
+    typing: |-
+      GET /products/1 HTTP/1.1
+      Host: api.shop.test
+      Accept: application/json
+    exchange:
+      server: |-
+        GET /products/1 — 상품 1번
+        Accept: application/json → JSON, 그 밖에는 화면용 HTML
+      responses:
+        - when:
+            - Accept
+          status: 200 OK
+          headers:
+            Content-Type: application/json
+          body: '{"id":1,"name":"keyboard","price":39000}'
+        - when: []
+          status: 200 OK
+          headers:
+            Content-Type: text/html; charset=utf-8
+          body: <h1>keyboard</h1><p>39,000원</p>
+  - id: language-http-p01-part-3
+    title: Content-Type[보내는 형식]
+    display: |-
+      # Content-Type[보내는 형식] — 본문을 보낼 때는 무슨 형식인지 알려야 서버가 읽는다
+      POST /orders HTTP/1.1                # 주문 만들기
+      Host: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다
+      Content-Type: application/json       # 본문은 JSON
+
+      {"productId":1,"qty":2}              # 본문: 상품 1번 2개
+    typing: |-
+      POST /orders HTTP/1.1
+      Host: api.shop.test
+      Content-Type: application/json
+
+      {"productId":1,"qty":2}
+    exchange:
+      server: |-
+        POST /orders — 주문 생성
+        JSON 본문만 받는다 · 만들면 201 + 새 주소(Location)
+      responses:
+        - when:
+            - Content-Type
+            - body
+          status: 201 Created
+          headers:
+            Location: /orders/1024
+            Content-Type: application/json
+          body: '{"id":1024,"status":"CREATED"}'
+        - when:
+            - Content-Type
+          status: 400 Bad Request
+          headers:
+            Content-Type: application/json
+          body: '{"error":"empty body"}'
+        - when: []
+          status: 415 Unsupported Media Type
+          headers:
+            Content-Type: application/json
+          body: '{"error":"Content-Type required"}'
+  - id: language-http-p01-part-4
+    title: Authorization[누구인지 증명]
+    display: |-
+      # Authorization[누구인지 증명] — 토큰이 없으면 401, 실으면 내 데이터
+      GET /me/orders HTTP/1.1              # 내 주문 목록
+      Host: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다
+      Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.user42   # 로그인 토큰 (user42)
+    typing: |-
+      GET /me/orders HTTP/1.1
+      Host: api.shop.test
+      Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.user42
+    exchange:
+      server: |-
+        GET /me/orders — 로그인한 사용자만
+        토큰은 Authorization: Bearer <토큰>
+      responses:
+        - when:
+            - Authorization
+          status: 200 OK
+          headers:
+            Content-Type: application/json
+          body: '[{"id":1024,"status":"SHIPPED"}]'
+        - when: []
+          status: 401 Unauthorized
+          headers:
+            WWW-Authenticate: Bearer
+            Content-Type: application/json
+          body: '{"error":"login required"}'
+  - id: language-http-p01-part-5
+    title: 401과 403[인증 vs 권한]
+    display: |-
+      # 401과 403[인증 vs 권한] — 누구인지는 알지만 그 일을 할 권한이 없다
+      DELETE /products/1 HTTP/1.1          # 상품 삭제
+      Host: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다
+      Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.user42   # 로그인 토큰 (user42)
+    typing: |-
+      DELETE /products/1 HTTP/1.1
+      Host: api.shop.test
+      Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.user42
+    exchange:
+      server: |-
+        DELETE /products/{id} — 관리자(admin)만
+        user42는 일반 회원
+      responses:
+        - when:
+            - Authorization
+          status: 403 Forbidden
+          headers:
+            Content-Type: application/json
+          body: '{"error":"admin only"}'
+        - when: []
+          status: 401 Unauthorized
+          headers:
+            WWW-Authenticate: Bearer
+            Content-Type: application/json
+          body: '{"error":"login required"}'
+  - id: language-http-p01-part-6
+    title: Accept-Language[언어]
+    display: |-
+      # Accept-Language[언어] — 같은 자원을 사용자 언어로
+      GET /products/1 HTTP/1.1             # 상품 1번
+      Host: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다
+      Accept-Language: ko                  # 한국어로 주세요
+    typing: |-
+      GET /products/1 HTTP/1.1
+      Host: api.shop.test
+      Accept-Language: ko
+    exchange:
+      server: |-
+        GET /products/1 — 상품 이름을 언어별로 가지고 있다 (en · ko)
+        없으면 영어
+      responses:
+        - when:
+            - Accept-Language
+          status: 200 OK
+          headers:
+            Content-Type: application/json
+            Content-Language: ko
+          body: '{"id":1,"name":"키보드"}'
+        - when: []
+          status: 200 OK
+          headers:
+            Content-Type: application/json
+            Content-Language: en
+          body: '{"id":1,"name":"keyboard"}'
+  - id: language-http-p01-part-7
+    title: 429와 Retry-After[너무 잦은 요청]
+    display: |-
+      # 429와 Retry-After[너무 잦은 요청] — 키로 나를 알리면 남은 횟수와 기다릴 시간이 온다
+      GET /search?q=keyboard HTTP/1.1      # 검색
+      Host: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다
+      X-Api-Key: k_live_42                 # 내 API 키 (호출 횟수를 이 키로 센다)
+    typing: |-
+      GET /search?q=keyboard HTTP/1.1
+      Host: api.shop.test
+      X-Api-Key: k_live_42
+    exchange:
+      server: |-
+        GET /search — API 키마다 1분에 60번
+        k_live_42 는 이번 1분에 이미 60번 썼다
+      responses:
+        - when:
+            - X-Api-Key
+          status: 429 Too Many Requests
+          headers:
+            Retry-After: "30"
+            X-RateLimit-Limit: "60"
+            X-RateLimit-Remaining: "0"
+          body: '{"error":"rate limit"}'
+        - when: []
+          status: 401 Unauthorized
+          headers:
+            Content-Type: application/json
+          body: '{"error":"api key required"}'
+  - id: language-http-p01-part-8
+    title: X-Request-Id[요청 추적]
+    display: |-
+      # X-Request-Id[요청 추적] — 내가 붙인 id가 응답과 서버 로그에 그대로 남는다
+      GET /me/orders HTTP/1.1              # 내 주문 목록
+      Host: api.shop.test                  # 어느 사이트로 — 한 서버에 여러 사이트가 있다
+      Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.user42   # 로그인 토큰 (user42)
+      X-Request-Id: req-7f3a               # 이 요청의 추적 id
+    typing: |-
+      GET /me/orders HTTP/1.1
+      Host: api.shop.test
+      Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.user42
+      X-Request-Id: req-7f3a
+    exchange:
+      server: |-
+        GET /me/orders — 로그인한 사용자만
+        요청 id가 오면 그대로 쓰고, 없으면 서버가 만든다 (로그 검색용)
+      responses:
+        - when:
+            - Authorization
+            - X-Request-Id
+          status: 200 OK
+          headers:
+            Content-Type: application/json
+            X-Request-Id: req-7f3a
+          body: '[{"id":1024,"status":"SHIPPED"}]'
+        - when:
+            - Authorization
+          status: 200 OK
+          headers:
+            Content-Type: application/json
+            X-Request-Id: srv-91c2
+          body: '[{"id":1024,"status":"SHIPPED"}]'
+        - when: []
+          status: 401 Unauthorized
+          headers:
+            WWW-Authenticate: Bearer
+            X-Request-Id: srv-91c2
+          body: '{"error":"login required"}'

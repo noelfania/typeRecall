@@ -1,0 +1,47 @@
+id: knowledge-notes-sql-dialects
+category: knowledge
+kind: note
+topic: sql
+title: 다른 DB에서는 (Oracle · MySQL · SQL Server)
+placement:
+  track: sql
+  section: 다른 DB에서는
+source:
+  origin: SQL 하나만 배우기 결정 2026-12-07
+  note: |
+    SQL 트랙은 PostgreSQL 하나로 배운다.
+    다른 DB는 타이핑하지 않고 이 표로 찾아본다 — 다른 곳은 몇 군데뿐이다.
+body: |
+  SQL 트랙에서 배운 것의 대부분은 **어느 DB에서나 그대로 돈다**.
+
+  - 그대로 쓰는 것: `SELECT`·`WHERE`·`ORDER BY`, `JOIN`, `GROUP BY`·`HAVING`, 서브쿼리, `EXISTS`, `UNION`, `CASE WHEN`, `COALESCE`, `WITH`(CTE), 윈도 함수(`ROW_NUMBER() OVER`), 기본 `INSERT`·`UPDATE`·`DELETE`.
+  - 다른 곳: 아래 표의 몇 군데뿐이다. 다른 DB를 쓰는 회사로 가면 이 표만 확인한다.
+
+  ## 자주 부딪히는 차이
+
+  | 하는 일 | PostgreSQL (배운 것) | Oracle | MySQL | SQL Server |
+  |--------|---------------------|--------|-------|------------|
+  | 개수 제한 | `LIMIT 10` | `FETCH FIRST 10 ROWS ONLY` (12c+), 옛: `ROWNUM <= 10` | `LIMIT 10` | `TOP 10` 또는 `OFFSET 0 ROWS FETCH NEXT 10 ROWS ONLY` |
+  | 건너뛰고 가져오기 | `LIMIT 10 OFFSET 20` | `OFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY` | `LIMIT 20, 10` 또는 `LIMIT 10 OFFSET 20` | `OFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY` |
+  | NULL → 기본값 | `COALESCE(a, 0)` | `NVL(a, 0)` (`COALESCE`도 됨) | `IFNULL(a, 0)` (`COALESCE`도 됨) | `ISNULL(a, 0)` (`COALESCE`도 됨) |
+  | 자동 증가 키 | `GENERATED ALWAYS AS IDENTITY`, `SERIAL` | `GENERATED AS IDENTITY` (12c+), 옛: `SEQUENCE` | `AUTO_INCREMENT` | `IDENTITY(1,1)` |
+  | 문자열 타입 | `TEXT`, `VARCHAR(n)` | `VARCHAR2(n)`, `CLOB` | `VARCHAR(n)`, `TEXT` | `NVARCHAR(n)` (한글) |
+  | 숫자 타입 | `INTEGER`, `NUMERIC(p,s)` | `NUMBER(p,s)` | `INT`, `DECIMAL(p,s)` | `INT`, `DECIMAL(p,s)` |
+  | 참·거짓 | `BOOLEAN` | 23c 전엔 없음 (`NUMBER(1)`, `'Y'/'N'`) | `TINYINT(1)` | `BIT` |
+  | 지금 시각 | `NOW()` | `SYSDATE`, `SYSTIMESTAMP` | `NOW()` | `GETDATE()`, `SYSDATETIME()` |
+  | 테이블 없이 SELECT | `SELECT 1` | `SELECT 1 FROM DUAL` | `SELECT 1` | `SELECT 1` |
+  | 문자열 잇기 | `a \|\| b` | `a \|\| b` | `CONCAT(a, b)` | `a + b`, `CONCAT(a, b)` |
+  | 대소문자 무시 검색 | `ILIKE` | `UPPER(col) LIKE UPPER(...)` | `LIKE` (기본 정렬 규칙이 대소문자 무시) | `LIKE` (기본 정렬 규칙에 따름) |
+  | 있으면 수정, 없으면 삽입 | `INSERT … ON CONFLICT DO UPDATE` | `MERGE INTO …` | `INSERT … ON DUPLICATE KEY UPDATE` | `MERGE INTO …` |
+  | 바꾼 행 돌려받기 | `RETURNING *` | `RETURNING … INTO 변수` (PL/SQL 안에서) | 없음 (다시 SELECT) | `OUTPUT inserted.*` |
+  | JSON 값 꺼내기 | `meta ->> 'city'` | `JSON_VALUE(meta, '$.city')` | `meta ->> '$.city'` | `JSON_VALUE(meta, '$.city')` |
+  | 트랜잭션 시작 | `BEGIN;` | 자동 시작 (`COMMIT`·`ROLLBACK`만) | `START TRANSACTION;` | `BEGIN TRANSACTION;` |
+  | 실행 계획 | `EXPLAIN` | `EXPLAIN PLAN FOR …` | `EXPLAIN` | 실행 계획 표시 (SSMS) |
+
+  ## 꼭 알아 둘 함정
+
+  - **Oracle은 빈 문자열 `''`을 NULL로 본다.** `WHERE name = ''`은 아무것도 못 찾는다. `WHERE name IS NULL`로 쓴다. PostgreSQL에서 `''`과 NULL은 다르다.
+  - **DESC 정렬에서 NULL의 자리.** PostgreSQL·Oracle은 `DESC`에서 NULL이 맨 앞, MySQL·SQL Server는 맨 뒤다. 자리를 정해야 하면 `NULLS FIRST`/`NULLS LAST`를 쓴다(MySQL·SQL Server엔 없어 `CASE`로 정렬).
+  - **`GROUP BY`에 없는 컬럼을 SELECT.** PostgreSQL·Oracle·SQL Server는 오류다. MySQL은 설정에 따라 아무 값이나 하나 골라 보여 준다. 오류가 나는 쪽이 맞다.
+  - **정수 나눗셈.** PostgreSQL·SQL Server에서 `5 / 2`는 `2`다. 소수가 필요하면 `5 / 2.0`이나 `CAST`를 쓴다. Oracle·MySQL은 `2.5`다.
+  - **`ORDER BY` 없는 결과의 순서는 어느 DB에서도 보장되지 않는다.** DB를 바꾸면 순서가 달라진다.

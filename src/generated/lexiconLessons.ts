@@ -2389,7 +2389,8 @@ export const lexiconTracks: LexiconTrack[] = [
             "answer": "Toast",
             "displayAnswer": "Toast",
             "aliases": [
-              "Snackbar"
+              "Snackbar",
+              "Notifications"
             ],
             "example": "예: 장바구니에 담기면 toast로 짧게 알려주자.",
             "relatedDrills": []
@@ -2401,7 +2402,9 @@ export const lexiconTracks: LexiconTrack[] = [
             "prompt": "화면 옆에서 서랍처럼 밀려 나오는 패널. 모바일 메뉴나 상세 설정에 자주 쓴다.",
             "answer": "Drawer",
             "displayAnswer": "Drawer",
-            "aliases": [],
+            "aliases": [
+              "Drawers"
+            ],
             "example": "예: 모바일에서는 네비게이션을 drawer로 접어 두자.",
             "relatedDrills": []
           },
@@ -2414,7 +2417,8 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Modal Dialog",
             "aliases": [
               "Modal",
-              "Dialog"
+              "Dialog",
+              "Modal Dialogs"
             ],
             "example": "예: 삭제 확인은 modal dialog로 한 번 더 물어보자.",
             "relatedDrills": []
@@ -2426,7 +2430,9 @@ export const lexiconTracks: LexiconTrack[] = [
             "prompt": "화면 옆쪽에 두는 보조 네비게이션이나 패널 영역.",
             "answer": "Sidebar",
             "displayAnswer": "Sidebar",
-            "aliases": [],
+            "aliases": [
+              "Sidebar Navigation"
+            ],
             "example": "예: 설정 메뉴는 sidebar에 모아 두자.",
             "relatedDrills": []
           },
@@ -2512,7 +2518,9 @@ export const lexiconTracks: LexiconTrack[] = [
             "prompt": "상태·개수·라벨을 작게 표시하는 UI. New, 3, Sale 같은 표시에 쓴다.",
             "answer": "Badge",
             "displayAnswer": "Badge",
-            "aliases": [],
+            "aliases": [
+              "Badges"
+            ],
             "example": "예: 읽지 않은 알림 개수는 badge로 보여 주자.",
             "relatedDrills": []
           },
@@ -2523,7 +2531,9 @@ export const lexiconTracks: LexiconTrack[] = [
             "prompt": "관련 정보를 하나의 블록으로 묶은 UI 단위. 기능·상품·후기 목록에 자주 쓴다.",
             "answer": "Card",
             "displayAnswer": "Card",
-            "aliases": [],
+            "aliases": [
+              "Cards"
+            ],
             "example": "예: Feature 목록은 card 그리드로 배치한다.",
             "relatedDrills": []
           },
@@ -2605,7 +2615,8 @@ export const lexiconTracks: LexiconTrack[] = [
             "answer": "Switch",
             "displayAnswer": "Switch",
             "aliases": [
-              "Toggle"
+              "Toggle",
+              "Toggles"
             ],
             "example": "예: 알림 수신 여부는 switch로 바꾼다.",
             "relatedDrills": []
@@ -2617,7 +2628,9 @@ export const lexiconTracks: LexiconTrack[] = [
             "prompt": "사용자나 엔티티를 나타내는 원형·사각 프로필 이미지 UI.",
             "answer": "Avatar",
             "displayAnswer": "Avatar",
-            "aliases": [],
+            "aliases": [
+              "Avatars"
+            ],
             "example": "예: 댓글 작성자는 avatar와 닉네임을 함께 보여 준다.",
             "relatedDrills": []
           },
@@ -2641,7 +2654,9 @@ export const lexiconTracks: LexiconTrack[] = [
             "prompt": "구역을 가로·세로 선으로 나누는 구분선 UI.",
             "answer": "Divider",
             "displayAnswer": "Divider",
-            "aliases": [],
+            "aliases": [
+              "Dividers"
+            ],
             "example": "예: 메뉴 항목 그룹 사이에 divider를 넣는다.",
             "relatedDrills": []
           },
@@ -2663,7 +2678,9 @@ export const lexiconTracks: LexiconTrack[] = [
             "prompt": "제목·본문·캡션 등 텍스트 위계를 맞추는 타이포 컴포넌트·체계.",
             "answer": "Typography",
             "displayAnswer": "Typography",
-            "aliases": [],
+            "aliases": [
+              "Text"
+            ],
             "example": "예: 페이지 제목은 Typography의 h1 스타일로 통일한다.",
             "relatedDrills": []
           },
@@ -2674,7 +2691,9 @@ export const lexiconTracks: LexiconTrack[] = [
             "prompt": "성공·경고·오류 메시지를 페이지 안에 고정해 보여 주는 피드백 UI.",
             "answer": "Alert",
             "displayAnswer": "Alert",
-            "aliases": [],
+            "aliases": [
+              "Alerts"
+            ],
             "example": "예: 저장 실패는 alert로 원인을 보여 준다.",
             "relatedDrills": []
           },
@@ -2687,7 +2706,8 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Progress Bar",
             "aliases": [
               "Progress",
-              "Circular Progress"
+              "Circular Progress",
+              "Progress Bars"
             ],
             "example": "예: 파일 업로드는 progress bar로 진행률을 표시한다.",
             "relatedDrills": []
@@ -2700,7 +2720,9 @@ export const lexiconTracks: LexiconTrack[] = [
             "answer": "App Bar",
             "displayAnswer": "App Bar",
             "aliases": [
-              "AppBar"
+              "AppBar",
+              "Navbar",
+              "Navbars"
             ],
             "example": "예: 대시보드 상단은 app bar에 검색과 프로필을 둔다.",
             "relatedDrills": []
@@ -2724,7 +2746,9 @@ export const lexiconTracks: LexiconTrack[] = [
             "answer": "Menu",
             "displayAnswer": "Menu",
             "aliases": [
-              "Dropdown Menu"
+              "Dropdown Menu",
+              "Dropdown",
+              "Dropdowns"
             ],
             "example": "예: 계정 설정은 아바타 옆 menu로 연다.",
             "relatedDrills": []
@@ -2795,6 +2819,1085 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Primary Button",
             "aliases": [],
             "example": "예: 저장은 primary button, 취소는 텍스트 버튼으로 둔다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rule-dev-terms-readme-terms-web-term-1",
+            "title": "페이지 섹션",
+            "section": "페이지 / 섹션 명칭",
+            "prompt": "웹페이지를 구성하는 여러 구역을 통틀어 부르는 일반 명칭.",
+            "answer": "Page Sections",
+            "displayAnswer": "페이지 섹션[Page Sections]",
+            "aliases": [],
+            "example": "예: 이 랜딩 페이지는 5개의 페이지 섹션[Page Sections]으로 나뉜다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rule-dev-terms-readme-terms-web-term-5",
+            "title": "벤토 그리드",
+            "section": "페이지 / 섹션 명칭",
+            "prompt": "카드 크기를 다르게 섞어 배치하는 격자형 레이아웃.",
+            "answer": "Bento Grids",
+            "displayAnswer": "벤토 그리드[Bento Grids]",
+            "aliases": [],
+            "example": "예: 대시보드 소개는 벤토 그리드[Bento Grids]가 잘 어울린다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rule-dev-terms-readme-terms-web-term-6",
+            "title": "가격 섹션",
+            "section": "페이지 / 섹션 명칭",
+            "prompt": "요금제나 플랜을 비교해서 보여주는 섹션.",
+            "answer": "Pricing Sections",
+            "displayAnswer": "가격 섹션[Pricing Sections]",
+            "aliases": [],
+            "example": "예: SaaS 사이트에서는 가격 섹션[Pricing Sections]이 전환율에 큰 영향을 준다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rule-dev-terms-readme-terms-web-term-7",
+            "title": "헤더 섹션",
+            "section": "페이지 / 섹션 명칭",
+            "prompt": "페이지 상단에 로고, 메뉴, 버튼 등이 들어가는 머리 영역.",
+            "answer": "Header Sections",
+            "displayAnswer": "헤더 섹션[Header Sections]",
+            "aliases": [],
+            "example": "예: 헤더 섹션[Header Sections]에는 로고와 네비게이션을 넣는다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rule-dev-terms-readme-terms-web-term-8",
+            "title": "뉴스레터 섹션",
+            "section": "페이지 / 섹션 명칭",
+            "prompt": "이메일 구독을 유도하는 뉴스레터 신청 영역.",
+            "answer": "Newsletter Sections",
+            "displayAnswer": "뉴스레터 섹션[Newsletter Sections]",
+            "aliases": [],
+            "example": "예: 푸터 위에 뉴스레터 섹션[Newsletter Sections]을 배치해 보자.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rule-dev-terms-readme-terms-web-term-9",
+            "title": "통계 섹션",
+            "section": "페이지 / 섹션 명칭",
+            "prompt": "숫자 지표로 성과나 규모를 강조하는 섹션.",
+            "answer": "Stats",
+            "displayAnswer": "통계 섹션[Stats]",
+            "aliases": [],
+            "example": "예: 사용자 수와 전환율은 통계 섹션[Stats]에서 강조한다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rule-dev-terms-readme-terms-web-term-10",
+            "title": "후기 섹션",
+            "section": "페이지 / 섹션 명칭",
+            "prompt": "사용자 후기나 고객 리뷰를 보여주는 신뢰 확보 섹션.",
+            "answer": "Testimonials",
+            "displayAnswer": "후기 섹션[Testimonials]",
+            "aliases": [],
+            "example": "예: B2B 서비스는 후기 섹션[Testimonials]이 신뢰 형성에 중요하다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rule-dev-terms-readme-terms-web-term-11",
+            "title": "블로그 섹션",
+            "section": "페이지 / 섹션 명칭",
+            "prompt": "최신 글이나 추천 글 목록을 보여주는 블로그 영역.",
+            "answer": "Blog Sections",
+            "displayAnswer": "블로그 섹션[Blog Sections]",
+            "aliases": [],
+            "example": "예: 메인 하단에 블로그 섹션[Blog Sections]을 두면 SEO에 도움 된다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rule-dev-terms-readme-terms-web-term-12",
+            "title": "문의 섹션",
+            "section": "페이지 / 섹션 명칭",
+            "prompt": "문의 폼, 이메일, 전화번호 같은 연락 수단을 모아둔 섹션.",
+            "answer": "Contact Sections",
+            "displayAnswer": "문의 섹션[Contact Sections]",
+            "aliases": [],
+            "example": "예: 마지막 구역은 문의 섹션[Contact Sections]으로 마무리하자.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rule-dev-terms-readme-terms-web-term-13",
+            "title": "팀 섹션",
+            "section": "페이지 / 섹션 명칭",
+            "prompt": "팀원 소개를 위한 구성원 안내 섹션.",
+            "answer": "Team Sections",
+            "displayAnswer": "팀 섹션[Team Sections]",
+            "aliases": [],
+            "example": "예: 회사 소개 페이지에는 팀 섹션[Team Sections]이 자주 들어간다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rule-dev-terms-readme-terms-web-term-14",
+            "title": "콘텐츠 섹션",
+            "section": "페이지 / 섹션 명칭",
+            "prompt": "설명문, 가이드, 문서성 텍스트를 담는 일반 콘텐츠 영역.",
+            "answer": "Content Sections",
+            "displayAnswer": "콘텐츠 섹션[Content Sections]",
+            "aliases": [],
+            "example": "예: 긴 설명은 콘텐츠 섹션[Content Sections]으로 따로 빼는 편이 좋다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rule-dev-terms-readme-terms-web-term-15",
+            "title": "로고 클라우드",
+            "section": "페이지 / 섹션 명칭",
+            "prompt": "고객사, 파트너사, 협업사 로고를 모아 보여주는 영역.",
+            "answer": "Logo Clouds",
+            "displayAnswer": "로고 클라우드[Logo Clouds]",
+            "aliases": [],
+            "example": "예: 협업사를 보여줄 때는 로고 클라우드[Logo Clouds]를 많이 쓴다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rule-dev-terms-readme-terms-web-term-18",
+            "title": "요소",
+            "section": "컴포넌트 / UI 명칭",
+            "prompt": "버튼, 카드, 입력창처럼 페이지를 구성하는 작은 단위 요소.",
+            "answer": "Elements",
+            "displayAnswer": "요소[Elements]",
+            "aliases": [],
+            "example": "예: 버튼과 입력창은 가장 기본적인 요소[Elements]다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rule-dev-terms-readme-terms-web-term-22",
+            "title": "피드백",
+            "section": "컴포넌트 / UI 명칭",
+            "prompt": "사용자 의견을 받기 위한 별점, 설문, 의견 입력 UI.",
+            "answer": "Feedback",
+            "displayAnswer": "피드백[Feedback]",
+            "aliases": [],
+            "example": "예: 결제 완료 후 피드백[Feedback] 팝업을 띄울 수 있다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rule-dev-terms-readme-terms-web-term-24",
+            "title": "페이지 예시",
+            "section": "전체 페이지 명칭",
+            "prompt": "완성된 페이지 템플릿이나 샘플 화면을 모아 둔 카테고리.",
+            "answer": "Page Examples",
+            "displayAnswer": "페이지 예시[Page Examples]",
+            "aliases": [],
+            "example": "예: 디자인 방향을 잡을 때 페이지 예시[Page Examples]를 먼저 본다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rule-dev-terms-readme-terms-web-term-26",
+            "title": "가격 페이지",
+            "section": "전체 페이지 명칭",
+            "prompt": "가격 정책과 플랜 비교를 중심으로 구성한 전용 페이지.",
+            "answer": "Pricing Pages",
+            "displayAnswer": "가격 페이지[Pricing Pages]",
+            "aliases": [],
+            "example": "예: 가격 정책이 복잡하면 가격 페이지[Pricing Pages]를 따로 만드는 편이 낫다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rule-dev-terms-readme-terms-web-term-27",
+            "title": "소개 페이지",
+            "section": "전체 페이지 명칭",
+            "prompt": "회사, 팀, 미션, 연혁을 소개하는 페이지.",
+            "answer": "About Pages",
+            "displayAnswer": "소개 페이지[About Pages]",
+            "aliases": [],
+            "example": "예: 회사 철학은 소개 페이지[About Pages]에서 자연스럽게 풀어낸다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-rating",
+            "title": "평점",
+            "section": "입력",
+            "prompt": "별점처럼 점수를 고르거나 표시하는 입력·표시 UI.",
+            "answer": "Rating",
+            "displayAnswer": "Rating",
+            "aliases": [],
+            "example": "예: 리뷰 작성 시 rating으로 점수를 받는다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-paper",
+            "title": "페이퍼",
+            "section": "서피스",
+            "prompt": "배경 위에 살짝 떠 보이는 면 컨테이너. 카드·패널의 기본 표면으로 쓴다.",
+            "answer": "Paper",
+            "displayAnswer": "Paper",
+            "aliases": [],
+            "example": "예: 설정 패널은 paper 위에 폼을 올린다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-stack",
+            "title": "스택",
+            "section": "레이아웃",
+            "prompt": "자식 요소를 세로·가로로 일정한 간격 두고 쌓는 레이아웃 헬퍼.",
+            "answer": "Stack",
+            "displayAnswer": "Stack",
+            "aliases": [],
+            "example": "예: 폼 필드는 stack으로 세로 간격을 맞춘다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-link",
+            "title": "링크",
+            "section": "네비게이션",
+            "prompt": "다른 페이지·앵커로 이동하는 텍스트·인라인 내비게이션 요소.",
+            "answer": "Link",
+            "displayAnswer": "Link",
+            "aliases": [],
+            "example": "예: 약관 문구 안의 link로 상세 페이지를 연다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-button-group",
+            "title": "버튼 그룹",
+            "section": "입력",
+            "prompt": "관련 버튼을 한 묶음으로 붙여 배치하는 UI.",
+            "answer": "Button Group",
+            "displayAnswer": "Button Group",
+            "aliases": [
+              "Button Groups"
+            ],
+            "example": "예: 정렬 옵션은 button group으로 묶는다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-card-layout",
+            "title": "카드 레이아웃",
+            "section": "실무 패턴",
+            "prompt": "카드 단위로 콘텐츠를 격자·목록 배치하는 화면 구성 방식.",
+            "answer": "Card Layout",
+            "displayAnswer": "Card Layout",
+            "aliases": [],
+            "example": "예: 기능 소개는 card layout으로 3열 배치한다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-cta-button",
+            "title": "행동 유도 버튼",
+            "section": "실무 패턴",
+            "prompt": "가입·구매·문의처럼 전환을 유도하는 핵심 클릭 버튼.",
+            "answer": "Call-to-action Button",
+            "displayAnswer": "Call-to-action Button",
+            "aliases": [
+              "CTA Button"
+            ],
+            "example": "예: 히어로에는 call-to-action button을 하나만 둔다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-toggle-button",
+            "title": "토글 버튼",
+            "section": "입력",
+            "prompt": "눌린/안 눌린 상태를 유지하는 버튼. 정렬·필터처럼 선택 상태를 보여 줄 때 쓴다.",
+            "answer": "Toggle Button",
+            "displayAnswer": "Toggle Button",
+            "aliases": [],
+            "example": "예: 그리드/리스트 전환은 toggle button으로 둔다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-listbox",
+            "title": "리스트박스",
+            "section": "입력",
+            "prompt": "목록에서 하나 또는 여러 항목을 고르는 선택 UI.",
+            "answer": "Listbox",
+            "displayAnswer": "Listbox",
+            "aliases": [],
+            "example": "예: 권한 목록은 listbox로 다중 선택한다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-fieldset",
+            "title": "필드셋",
+            "section": "입력",
+            "prompt": "관련 폼 컨트롤을 하나의 그룹으로 묶는 HTML·UI 단위.",
+            "answer": "Fieldset",
+            "displayAnswer": "Fieldset",
+            "aliases": [],
+            "example": "예: 배송 주소 입력은 fieldset으로 묶는다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-signup-form",
+            "title": "회원가입 폼",
+            "section": "실무 패턴",
+            "prompt": "계정 생성을 위한 가입 입력 폼. 이메일·비밀번호·약관 동의가 흔하다.",
+            "answer": "Sign-up Form",
+            "displayAnswer": "Sign-up Form",
+            "aliases": [
+              "Signup Form",
+              "Registration Form"
+            ],
+            "example": "예: 랜딩 CTA는 sign-up form으로 연결한다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-button",
+            "title": "버튼",
+            "section": "컴포넌트 / UI 명칭",
+            "prompt": "클릭으로 행동을 실행하는 기본 UI. CTA, 제출, 취소에 쓴다.",
+            "answer": "Button",
+            "displayAnswer": "Button",
+            "aliases": [
+              "btn",
+              "Buttons"
+            ],
+            "example": "예: 가입 CTA는 큰 primary button으로 둔다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-application-shell",
+            "title": "앱 셸",
+            "section": "앱 화면 레이아웃",
+            "prompt": "로그인 후 앱 화면의 뼈대. 내비게이션·헤더·본문 자리를 정한 틀.",
+            "answer": "Application Shell",
+            "displayAnswer": "Application Shell",
+            "aliases": [
+              "Application Shells",
+              "App Shell"
+            ],
+            "example": "예: 관리자 화면은 사이드바형 application shell로 시작한다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-stacked-layout",
+            "title": "스택형 레이아웃",
+            "section": "앱 화면 레이아웃",
+            "prompt": "상단 내비게이션 아래에 본문을 위아래로 쌓는 앱 셸.",
+            "answer": "Stacked Layout",
+            "displayAnswer": "Stacked Layout",
+            "aliases": [
+              "Stacked Layouts"
+            ],
+            "example": "예: 메뉴가 적으면 stacked layout이 단순하다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-sidebar-layout",
+            "title": "사이드바 레이아웃",
+            "section": "앱 화면 레이아웃",
+            "prompt": "왼쪽 세로 내비게이션 + 오른쪽 본문으로 나눈 앱 셸.",
+            "answer": "Sidebar Layout",
+            "displayAnswer": "Sidebar Layout",
+            "aliases": [
+              "Sidebar Layouts"
+            ],
+            "example": "예: 메뉴가 많은 대시보드는 sidebar layout으로 간다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-multi-column-layout",
+            "title": "다단 레이아웃",
+            "section": "앱 화면 레이아웃",
+            "prompt": "내비·목록·상세를 여러 열로 나란히 둔 앱 셸. 메일 앱처럼.",
+            "answer": "Multi-Column Layout",
+            "displayAnswer": "Multi-Column Layout",
+            "aliases": [
+              "Multi-Column Layouts"
+            ],
+            "example": "예: 받은편지함은 multi-column layout으로 목록과 본문을 같이 본다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-auth-layout",
+            "title": "인증 레이아웃",
+            "section": "앱 화면 레이아웃",
+            "prompt": "로그인·가입 폼만 가운데 두는 단순한 페이지 틀.",
+            "answer": "Auth Layout",
+            "displayAnswer": "Auth Layout",
+            "aliases": [
+              "Auth Layouts"
+            ],
+            "example": "예: 로그인 화면은 auth layout을 공통으로 쓴다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-container",
+            "title": "컨테이너",
+            "section": "앱 화면 레이아웃",
+            "prompt": "내용의 최대 폭과 좌우 여백을 잡아 주는 감싸개.",
+            "answer": "Container",
+            "displayAnswer": "Container",
+            "aliases": [
+              "Containers"
+            ],
+            "example": "예: 본문은 container 안에 넣어 너무 넓어지지 않게 한다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-list-container",
+            "title": "목록 컨테이너",
+            "section": "앱 화면 레이아웃",
+            "prompt": "목록 항목들을 테두리·카드로 한데 묶어 담는 틀.",
+            "answer": "List Container",
+            "displayAnswer": "List Container",
+            "aliases": [
+              "List Containers"
+            ],
+            "example": "예: 설정 항목은 list container 하나에 담아 구분선으로 나눈다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-media-object",
+            "title": "미디어 오브젝트",
+            "section": "앱 화면 레이아웃",
+            "prompt": "이미지(아바타·썸네일) 옆에 제목·설명 텍스트를 붙이는 배치 패턴.",
+            "answer": "Media Object",
+            "displayAnswer": "Media Object",
+            "aliases": [
+              "Media Objects"
+            ],
+            "example": "예: 댓글 한 줄은 media object 패턴으로 만든다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-heading",
+            "title": "제목 컴포넌트",
+            "section": "제목·텍스트",
+            "prompt": "제목 텍스트를 단계(h1~h6)에 맞는 크기·굵기로 보여 주는 컴포넌트.",
+            "answer": "Heading",
+            "displayAnswer": "Heading",
+            "aliases": [
+              "Headings"
+            ],
+            "example": "예: 섹션 제목은 heading 컴포넌트로 통일한다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-page-heading",
+            "title": "페이지 제목 영역",
+            "section": "제목·텍스트",
+            "prompt": "페이지 맨 위 제목 + 메타 정보 + 주요 버튼을 묶은 영역.",
+            "answer": "Page Heading",
+            "displayAnswer": "Page Heading",
+            "aliases": [
+              "Page Headings"
+            ],
+            "example": "예: 상세 화면 page heading 오른쪽에 수정 버튼을 둔다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-section-heading",
+            "title": "섹션 제목 영역",
+            "section": "제목·텍스트",
+            "prompt": "페이지 안 구역마다 붙는 제목 줄. 오른쪽에 작은 액션을 두기도 한다.",
+            "answer": "Section Heading",
+            "displayAnswer": "Section Heading",
+            "aliases": [
+              "Section Headings"
+            ],
+            "example": "예: 최근 주문 section heading 옆에 전체 보기 링크를 둔다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-card-heading",
+            "title": "카드 제목 영역",
+            "section": "제목·텍스트",
+            "prompt": "카드 맨 위 제목 줄. 설명·버튼을 함께 둔다.",
+            "answer": "Card Heading",
+            "displayAnswer": "Card Heading",
+            "aliases": [
+              "Card Headings"
+            ],
+            "example": "예: 카드마다 card heading에 새로고침 버튼을 넣는다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-description-list",
+            "title": "설명 목록",
+            "section": "데이터 표시",
+            "prompt": "라벨-값 쌍을 줄지어 보여 주는 상세 정보 목록 (dl/dt/dd).",
+            "answer": "Description List",
+            "displayAnswer": "Description List",
+            "aliases": [
+              "Description Lists"
+            ],
+            "example": "예: 회원 상세는 description list로 이름·이메일·가입일을 보여 준다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-calendar",
+            "title": "캘린더",
+            "section": "데이터 표시",
+            "prompt": "월·주·일 단위로 일정을 칸에 배치해 보여 주는 UI.",
+            "answer": "Calendar",
+            "displayAnswer": "Calendar",
+            "aliases": [
+              "Calendars"
+            ],
+            "example": "예: 예약 현황은 calendar로 한눈에 본다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-stacked-list",
+            "title": "스택 목록",
+            "section": "데이터 표시",
+            "prompt": "항목을 한 줄씩 위아래로 쌓은 기본 목록.",
+            "answer": "Stacked List",
+            "displayAnswer": "Stacked List",
+            "aliases": [
+              "Stacked Lists"
+            ],
+            "example": "예: 팀원 목록은 stacked list에 아바타와 역할을 넣는다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-grid-list",
+            "title": "그리드 목록",
+            "section": "데이터 표시",
+            "prompt": "항목을 카드 타일처럼 격자로 늘어놓은 목록.",
+            "answer": "Grid List",
+            "displayAnswer": "Grid List",
+            "aliases": [
+              "Grid Lists"
+            ],
+            "example": "예: 프로젝트는 grid list로 썸네일과 함께 보여 준다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-feed",
+            "title": "피드",
+            "section": "데이터 표시",
+            "prompt": "누가 언제 무엇을 했는지 시간순으로 쌓는 활동 기록 목록.",
+            "answer": "Feed",
+            "displayAnswer": "Feed",
+            "aliases": [
+              "Feeds",
+              "Activity Feed"
+            ],
+            "example": "예: 이슈 상세 아래 feed에 변경 이력을 보여 준다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-table",
+            "title": "표",
+            "section": "데이터 표시",
+            "prompt": "행과 열로 데이터를 정리해 보여 주는 기본 표. 정렬·필터까지 붙으면 data grid.",
+            "answer": "Table",
+            "displayAnswer": "Table",
+            "aliases": [
+              "Tables"
+            ],
+            "example": "예: 간단한 목록은 table로 충분하다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-skeleton",
+            "title": "스켈레톤",
+            "section": "데이터 표시",
+            "prompt": "로딩 중 실제 내용 자리에 미리 보여 주는 회색 블록.",
+            "answer": "Skeleton",
+            "displayAnswer": "Skeleton",
+            "aliases": [
+              "Skeleton Loader"
+            ],
+            "example": "예: 목록을 불러오는 동안 skeleton을 보여 준다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-form-layout",
+            "title": "폼 레이아웃",
+            "section": "입력",
+            "prompt": "라벨·입력칸·도움말·버튼을 섹션별로 배치한 폼 틀.",
+            "answer": "Form Layout",
+            "displayAnswer": "Form Layout",
+            "aliases": [
+              "Form Layouts"
+            ],
+            "example": "예: 설정 화면 form layout은 왼쪽 설명, 오른쪽 입력칸으로 나눈다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-input",
+            "title": "입력칸",
+            "section": "입력",
+            "prompt": "한 줄 텍스트를 입력받는 기본 칸.",
+            "answer": "Input",
+            "displayAnswer": "Input",
+            "aliases": [
+              "Text Field",
+              "Text Input"
+            ],
+            "example": "예: 이메일은 type이 email인 input으로 받는다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-input-group",
+            "title": "입력 그룹",
+            "section": "입력",
+            "prompt": "입력칸 앞뒤에 아이콘·단위·버튼을 붙여 한 덩어리로 만든 것.",
+            "answer": "Input Group",
+            "displayAnswer": "Input Group",
+            "aliases": [
+              "Input Groups"
+            ],
+            "example": "예: 금액 입력은 원 단위를 붙인 input group으로 만든다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-select",
+            "title": "선택 상자",
+            "section": "입력",
+            "prompt": "정해진 목록에서 하나를 고르는 드롭다운 입력.",
+            "answer": "Select",
+            "displayAnswer": "Select",
+            "aliases": [
+              "Select Menu",
+              "Select Menus"
+            ],
+            "example": "예: 지역은 select로 고르게 한다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-textarea",
+            "title": "여러 줄 입력칸",
+            "section": "입력",
+            "prompt": "여러 줄 텍스트를 입력받는 칸.",
+            "answer": "Textarea",
+            "displayAnswer": "Textarea",
+            "aliases": [
+              "Textareas"
+            ],
+            "example": "예: 문의 내용은 textarea로 받는다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-radio-group",
+            "title": "라디오 그룹",
+            "section": "입력",
+            "prompt": "여러 선택지 중 하나만 고르게 하는 동그라미 버튼 묶음.",
+            "answer": "Radio Group",
+            "displayAnswer": "Radio Group",
+            "aliases": [
+              "Radio Groups"
+            ],
+            "example": "예: 배송 방법은 radio group으로 하나만 고르게 한다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-checkbox",
+            "title": "체크박스",
+            "section": "입력",
+            "prompt": "켜고 끄거나 여러 개를 함께 고르는 네모 선택 칸.",
+            "answer": "Checkbox",
+            "displayAnswer": "Checkbox",
+            "aliases": [
+              "Checkboxes"
+            ],
+            "example": "예: 약관 동의는 checkbox로 받는다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-action-panel",
+            "title": "액션 패널",
+            "section": "입력",
+            "prompt": "설명 문구와 버튼 하나를 담은 설정용 상자. 계정 삭제 같은 단일 행동.",
+            "answer": "Action Panel",
+            "displayAnswer": "Action Panel",
+            "aliases": [
+              "Action Panels"
+            ],
+            "example": "예: 계정 삭제는 빨간 버튼이 있는 action panel로 둔다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-sign-in-form",
+            "title": "로그인 폼",
+            "section": "입력",
+            "prompt": "아이디·비밀번호 입력과 로그인 버튼, 가입 링크를 묶은 폼.",
+            "answer": "Sign-in Form",
+            "displayAnswer": "Sign-in Form",
+            "aliases": [
+              "Sign-in and Registration",
+              "Login Form"
+            ],
+            "example": "예: sign-in form 아래에 소셜 로그인 버튼을 둔다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-copy-button",
+            "title": "복사 버튼",
+            "section": "입력",
+            "prompt": "누르면 옆의 값(코드·링크)을 클립보드에 복사하는 작은 버튼.",
+            "answer": "Copy Button",
+            "displayAnswer": "Copy Button",
+            "aliases": [],
+            "example": "예: API 키 옆에 copy button을 둔다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-disclosure",
+            "title": "디스클로저",
+            "section": "입력",
+            "prompt": "버튼 하나로 내용 한 덩어리를 펼치고 접는 헤드리스 UI 부품. 여러 개를 묶으면 accordion.",
+            "answer": "Disclosure",
+            "displayAnswer": "Disclosure",
+            "aliases": [],
+            "example": "예: 고급 옵션은 disclosure로 접어 둔다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-pagination",
+            "title": "페이지네이션",
+            "section": "네비게이션",
+            "prompt": "긴 목록을 페이지로 나누고 번호·이전·다음으로 이동하게 하는 UI.",
+            "answer": "Pagination",
+            "displayAnswer": "Pagination",
+            "aliases": [],
+            "example": "예: 검색 결과 아래에 pagination을 둔다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-vertical-navigation",
+            "title": "세로 내비게이션",
+            "section": "네비게이션",
+            "prompt": "메뉴 항목을 위아래로 세운 내비게이션. 설정 화면 왼쪽 메뉴 등.",
+            "answer": "Vertical Navigation",
+            "displayAnswer": "Vertical Navigation",
+            "aliases": [],
+            "example": "예: 설정 하위 메뉴는 vertical navigation으로 둔다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-command-palette",
+            "title": "명령 팔레트",
+            "section": "네비게이션",
+            "prompt": "단축키로 띄워 검색어로 페이지·명령을 바로 실행하는 검색창.",
+            "answer": "Command Palette",
+            "displayAnswer": "Command Palette",
+            "aliases": [
+              "Command Palettes"
+            ],
+            "example": "예: Ctrl+K를 누르면 command palette가 뜬다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-overlay",
+            "title": "오버레이",
+            "section": "오버레이 / 알림",
+            "prompt": "본문 위에 떠서 화면 일부·전체를 덮는 UI를 통틀어 부르는 말 (모달·드로어·팝오버).",
+            "answer": "Overlay",
+            "displayAnswer": "Overlay",
+            "aliases": [
+              "Overlays"
+            ],
+            "example": "예: 확인 창은 overlay로 띄우고 뒤는 어둡게 한다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-home-screen",
+            "title": "홈 화면",
+            "section": "전체 페이지 명칭",
+            "prompt": "로그인 후 처음 보는 앱의 첫 화면. 요약·바로가기를 모아 둔다.",
+            "answer": "Home Screen",
+            "displayAnswer": "Home Screen",
+            "aliases": [
+              "Home Screens"
+            ],
+            "example": "예: home screen에는 오늘 할 일 요약을 둔다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-detail-screen",
+            "title": "상세 화면",
+            "section": "전체 페이지 명칭",
+            "prompt": "목록에서 하나를 골라 들어간 항목 하나의 상세 화면.",
+            "answer": "Detail Screen",
+            "displayAnswer": "Detail Screen",
+            "aliases": [
+              "Detail Screens"
+            ],
+            "example": "예: 주문을 누르면 detail screen으로 간다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-settings-screen",
+            "title": "설정 화면",
+            "section": "전체 페이지 명칭",
+            "prompt": "계정·알림·결제 등 설정 항목을 모은 화면.",
+            "answer": "Settings Screen",
+            "displayAnswer": "Settings Screen",
+            "aliases": [
+              "Settings Screens"
+            ],
+            "example": "예: settings screen은 왼쪽 세로 메뉴로 나눈다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-product-overview",
+            "title": "상품 개요",
+            "section": "이커머스 컴포넌트",
+            "prompt": "상품 이미지·이름·가격·옵션·구매 버튼을 모은 상품 상세 상단 영역.",
+            "answer": "Product Overview",
+            "displayAnswer": "Product Overview",
+            "aliases": [
+              "Product Overviews"
+            ],
+            "example": "예: product overview에서 색상 옵션을 고른다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-product-list",
+            "title": "상품 목록",
+            "section": "이커머스 컴포넌트",
+            "prompt": "상품 카드를 격자로 늘어놓은 목록.",
+            "answer": "Product List",
+            "displayAnswer": "Product List",
+            "aliases": [
+              "Product Lists"
+            ],
+            "example": "예: 카테고리 페이지의 product list는 4열로 둔다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-category-preview",
+            "title": "카테고리 미리보기",
+            "section": "이커머스 컴포넌트",
+            "prompt": "대표 이미지로 카테고리들을 보여 주고 들어가게 하는 섹션.",
+            "answer": "Category Preview",
+            "displayAnswer": "Category Preview",
+            "aliases": [
+              "Category Previews"
+            ],
+            "example": "예: 메인에 category preview로 신상품·세일을 보여 준다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-shopping-cart",
+            "title": "장바구니",
+            "section": "이커머스 컴포넌트",
+            "prompt": "담은 상품·수량·합계를 보여 주는 장바구니 UI.",
+            "answer": "Shopping Cart",
+            "displayAnswer": "Shopping Cart",
+            "aliases": [
+              "Shopping Carts",
+              "Cart"
+            ],
+            "example": "예: shopping cart는 드로어로 열어 바로 결제로 간다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-category-filter",
+            "title": "카테고리 필터",
+            "section": "이커머스 컴포넌트",
+            "prompt": "색상·가격·사이즈 등으로 상품 목록을 좁히는 필터 UI.",
+            "answer": "Category Filter",
+            "displayAnswer": "Category Filter",
+            "aliases": [
+              "Category Filters"
+            ],
+            "example": "예: 모바일에서는 category filter를 드로어에 넣는다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-product-quickview",
+            "title": "상품 퀵뷰",
+            "section": "이커머스 컴포넌트",
+            "prompt": "목록에서 페이지 이동 없이 모달로 상품 정보를 빠르게 보는 UI.",
+            "answer": "Product Quickview",
+            "displayAnswer": "Product Quickview",
+            "aliases": [
+              "Product Quickviews",
+              "Quick View"
+            ],
+            "example": "예: product quickview에서 바로 장바구니에 담는다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-product-features",
+            "title": "상품 특징",
+            "section": "이커머스 컴포넌트",
+            "prompt": "상품의 소재·기능·사양을 이미지와 함께 설명하는 섹션.",
+            "answer": "Product Features",
+            "displayAnswer": "Product Features",
+            "aliases": [
+              "Product Feature"
+            ],
+            "example": "예: product features 섹션에 방수 기능을 강조한다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-store-navigation",
+            "title": "쇼핑몰 내비게이션",
+            "section": "이커머스 컴포넌트",
+            "prompt": "카테고리 메가 메뉴·검색·장바구니 아이콘을 담은 쇼핑몰 상단 내비게이션.",
+            "answer": "Store Navigation",
+            "displayAnswer": "Store Navigation",
+            "aliases": [],
+            "example": "예: store navigation에 장바구니 개수 배지를 붙인다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-promo-section",
+            "title": "프로모션 섹션",
+            "section": "이커머스 컴포넌트",
+            "prompt": "할인·기획전을 크게 알리는 홍보 구역.",
+            "answer": "Promo Section",
+            "displayAnswer": "Promo Section",
+            "aliases": [
+              "Promo Sections"
+            ],
+            "example": "예: 블랙프라이데이 promo section을 메인 상단에 둔다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-checkout-form",
+            "title": "결제 폼",
+            "section": "이커머스 컴포넌트",
+            "prompt": "배송지·결제 수단·주문 요약을 입력하고 확정하는 폼.",
+            "answer": "Checkout Form",
+            "displayAnswer": "Checkout Form",
+            "aliases": [
+              "Checkout Forms"
+            ],
+            "example": "예: checkout form은 단계를 줄여 이탈을 막는다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-reviews",
+            "title": "리뷰",
+            "section": "이커머스 컴포넌트",
+            "prompt": "별점 분포와 구매자 후기를 보여 주는 섹션.",
+            "answer": "Reviews",
+            "displayAnswer": "Reviews",
+            "aliases": [
+              "Review"
+            ],
+            "example": "예: 상품 상세 아래 reviews에 사진 후기를 먼저 보여 준다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-order-summary",
+            "title": "주문 요약",
+            "section": "이커머스 컴포넌트",
+            "prompt": "상품·배송비·할인·합계를 정리한 주문 요약 상자.",
+            "answer": "Order Summary",
+            "displayAnswer": "Order Summary",
+            "aliases": [
+              "Order Summaries"
+            ],
+            "example": "예: 결제 화면 오른쪽에 order summary를 고정한다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-order-history",
+            "title": "주문 내역",
+            "section": "이커머스 컴포넌트",
+            "prompt": "지난 주문들을 날짜·상태별로 보여 주는 목록.",
+            "answer": "Order History",
+            "displayAnswer": "Order History",
+            "aliases": [],
+            "example": "예: 마이페이지 order history에서 배송 조회를 누른다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-incentives",
+            "title": "혜택 안내",
+            "section": "이커머스 컴포넌트",
+            "prompt": "무료 배송·반품 보장 같은 구매 혜택을 아이콘과 함께 늘어놓은 띠.",
+            "answer": "Incentives",
+            "displayAnswer": "Incentives",
+            "aliases": [
+              "Incentive"
+            ],
+            "example": "예: 상품 목록 위에 incentives 띠로 무료 배송을 알린다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-storefront-page",
+            "title": "스토어 메인 페이지",
+            "section": "이커머스 페이지",
+            "prompt": "쇼핑몰 첫 화면. 프로모션·카테고리·추천 상품을 모은다.",
+            "answer": "Storefront Page",
+            "displayAnswer": "Storefront Page",
+            "aliases": [
+              "Storefront Pages"
+            ],
+            "example": "예: storefront page 첫 화면에 기획전 배너를 둔다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-product-page",
+            "title": "상품 페이지",
+            "section": "이커머스 페이지",
+            "prompt": "상품 하나의 상세 페이지 (개요·특징·리뷰).",
+            "answer": "Product Page",
+            "displayAnswer": "Product Page",
+            "aliases": [
+              "Product Pages"
+            ],
+            "example": "예: product page에서 옵션을 고르고 구매한다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-category-page",
+            "title": "카테고리 페이지",
+            "section": "이커머스 페이지",
+            "prompt": "한 카테고리의 상품 목록 + 필터 페이지.",
+            "answer": "Category Page",
+            "displayAnswer": "Category Page",
+            "aliases": [
+              "Category Pages"
+            ],
+            "example": "예: category page 왼쪽에 필터를 둔다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-shopping-cart-page",
+            "title": "장바구니 페이지",
+            "section": "이커머스 페이지",
+            "prompt": "장바구니 내용을 전체 화면으로 보고 수량을 고치는 페이지.",
+            "answer": "Shopping Cart Page",
+            "displayAnswer": "Shopping Cart Page",
+            "aliases": [
+              "Shopping Cart Pages",
+              "Cart Page"
+            ],
+            "example": "예: shopping cart page에서 쿠폰을 적용한다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-checkout-page",
+            "title": "결제 페이지",
+            "section": "이커머스 페이지",
+            "prompt": "결제 폼과 주문 요약이 있는 주문 확정 페이지.",
+            "answer": "Checkout Page",
+            "displayAnswer": "Checkout Page",
+            "aliases": [
+              "Checkout Pages"
+            ],
+            "example": "예: checkout page는 헤더 메뉴를 숨겨 집중시킨다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-order-detail-page",
+            "title": "주문 상세 페이지",
+            "section": "이커머스 페이지",
+            "prompt": "주문 하나의 상품·배송 상태·결제 정보를 보여 주는 페이지.",
+            "answer": "Order Detail Page",
+            "displayAnswer": "Order Detail Page",
+            "aliases": [
+              "Order Detail Pages"
+            ],
+            "example": "예: order detail page에서 반품을 신청한다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "web-ui-order-history-page",
+            "title": "주문 내역 페이지",
+            "section": "이커머스 페이지",
+            "prompt": "지난 주문 목록 전체를 보는 페이지.",
+            "answer": "Order History Page",
+            "displayAnswer": "Order History Page",
+            "aliases": [
+              "Order History Pages"
+            ],
+            "example": "예: order history page는 기간 필터를 둔다.",
             "relatedDrills": []
           }
         ]
@@ -3166,6 +4269,116 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "Accept",
             "aliases": [],
             "example": "예: Accept에 application/json을 넣으면 JSON 응답을 기대한다는 뜻이다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rest-header-cache-control",
+            "title": "캐시 지시",
+            "section": "주요 헤더",
+            "prompt": "사본을 저장해도 되는지, 얼마 동안 써도 되는지 알려 주는 헤더. no-store · no-cache · max-age 값을 쓴다.",
+            "answer": "Cache-Control",
+            "displayAnswer": "Cache-Control",
+            "aliases": [],
+            "example": "예: 빌드된 JS 파일은 Cache-Control에 max-age를 길게 둔다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rest-header-etag",
+            "title": "응답 버전 표",
+            "section": "주요 헤더",
+            "prompt": "응답 내용의 버전을 나타내는 응답 헤더. 다음 요청에서 이 값으로 바뀌었는지 묻는다.",
+            "answer": "ETag",
+            "displayAnswer": "ETag",
+            "aliases": [],
+            "example": "예: 응답의 ETag가 \"v7\"이면 다음엔 그 값으로 변경 여부를 묻는다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rest-header-if-none-match",
+            "title": "버전 확인 요청",
+            "section": "주요 헤더",
+            "prompt": "내가 가진 사본의 버전을 보내 같으면 본문 없이 304를 받게 하는 요청 헤더.",
+            "answer": "If-None-Match",
+            "displayAnswer": "If-None-Match",
+            "aliases": [],
+            "example": "예: If-None-Match에 지난 ETag를 실으면 바뀌지 않았을 때 304가 온다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rest-header-set-cookie",
+            "title": "쿠키 맡기기",
+            "section": "주요 헤더",
+            "prompt": "서버가 브라우저에 값을 저장하라고 보내는 응답 헤더. HttpOnly·Secure·SameSite 속성을 붙인다.",
+            "answer": "Set-Cookie",
+            "displayAnswer": "Set-Cookie",
+            "aliases": [],
+            "example": "예: 로그인 응답의 Set-Cookie로 세션 id를 맡긴다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rest-header-location",
+            "title": "새 주소",
+            "section": "주요 헤더",
+            "prompt": "201 Created의 새 자원 주소나, 301·302 리다이렉트의 이동할 주소를 알려 주는 응답 헤더.",
+            "answer": "Location",
+            "displayAnswer": "Location",
+            "aliases": [],
+            "example": "예: 주문을 만들면 201과 함께 Location에 /orders/1024가 온다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rest-header-retry-after",
+            "title": "재시도 대기",
+            "section": "주요 헤더",
+            "prompt": "429나 503 응답에서 몇 초 뒤에 다시 요청하라고 알려 주는 헤더.",
+            "answer": "Retry-After",
+            "displayAnswer": "Retry-After",
+            "aliases": [],
+            "example": "예: 429가 오면 Retry-After 초만큼 기다렸다가 다시 보낸다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rest-header-origin",
+            "title": "요청 출처",
+            "section": "주요 헤더",
+            "prompt": "이 요청을 보낸 화면의 출처(스킴·도메인·포트)를 브라우저가 실어 보내는 요청 헤더. CORS 판단의 기준이다.",
+            "answer": "Origin",
+            "displayAnswer": "Origin",
+            "aliases": [],
+            "example": "예: shop.test 화면이 API를 부르면 Origin에 https://shop.test가 실린다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rest-header-range",
+            "title": "범위 요청",
+            "section": "주요 헤더",
+            "prompt": "큰 파일의 일부 바이트만 달라고 하는 요청 헤더. 영상 재생·이어받기에 쓴다.",
+            "answer": "Range",
+            "displayAnswer": "Range",
+            "aliases": [],
+            "example": "예: 음악 앞부분만 받으려면 Range에 bytes=0-1023을 싣는다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rest-header-content-encoding",
+            "title": "압축 방식",
+            "section": "주요 헤더",
+            "prompt": "응답 본문을 어떤 방식으로 압축했는지 알려 주는 응답 헤더. 요청의 Accept-Encoding에 대한 답이다.",
+            "answer": "Content-Encoding",
+            "displayAnswer": "Content-Encoding",
+            "aliases": [],
+            "example": "예: Content-Encoding이 gzip이면 브라우저가 풀어서 쓴다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "rest-status-206",
+            "title": "부분 응답",
+            "section": "자주 보는 상태 코드",
+            "prompt": "Range 요청에 대해 파일의 일부만 보냈다는 상태 코드. Content-Range에 범위가 적힌다.",
+            "answer": "206 Partial Content",
+            "displayAnswer": "부분 응답[206 Partial Content]",
+            "aliases": [],
+            "example": "예: 영상 플레이어는 부분 응답[206 Partial Content]으로 조금씩 받는다.",
             "relatedDrills": []
           },
           {

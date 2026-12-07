@@ -84,12 +84,15 @@ terms:
     answer: Toast
     aliases:
       - Snackbar
+      - Notifications
     example: 장바구니에 담기면 toast로 짧게 알려주자.
   - id: web-extra-drawer
     section: 오버레이 / 알림
     title: 드로어
     prompt: 화면 옆에서 서랍처럼 밀려 나오는 패널. 모바일 메뉴나 상세 설정에 자주 쓴다.
     answer: Drawer
+    aliases:
+      - Drawers
     example: 모바일에서는 네비게이션을 drawer로 접어 두자.
   - id: web-extra-modal
     section: 오버레이 / 알림
@@ -99,12 +102,15 @@ terms:
     aliases:
       - Modal
       - Dialog
+      - Modal Dialogs
     example: 삭제 확인은 modal dialog로 한 번 더 물어보자.
   - id: web-sidebar
     section: 컴포넌트 / UI 명칭
     title: 사이드바
     prompt: 화면 옆쪽에 두는 보조 네비게이션이나 패널 영역.
     answer: Sidebar
+    aliases:
+      - Sidebar Navigation
     example: 설정 메뉴는 sidebar에 모아 두자.
   - id: web-dashboard
     section: 컴포넌트 / UI 명칭
@@ -156,12 +162,16 @@ terms:
     title: 뱃지
     prompt: 상태·개수·라벨을 작게 표시하는 UI. New, 3, Sale 같은 표시에 쓴다.
     answer: Badge
+    aliases:
+      - Badges
     example: 읽지 않은 알림 개수는 badge로 보여 주자.
   - id: web-card
     section: 컴포넌트 / UI 명칭
     title: 카드
     prompt: 관련 정보를 하나의 블록으로 묶은 UI 단위. 기능·상품·후기 목록에 자주 쓴다.
     answer: Card
+    aliases:
+      - Cards
     example: Feature 목록은 card 그리드로 배치한다.
   - id: web-design-system
     section: 화면 상태·디자인 체계
@@ -215,12 +225,15 @@ terms:
     answer: Switch
     aliases:
       - Toggle
+      - Toggles
     example: 알림 수신 여부는 switch로 바꾼다.
   - id: web-ui-avatar
     section: 데이터 표시
     title: 아바타
     prompt: 사용자나 엔티티를 나타내는 원형·사각 프로필 이미지 UI.
     answer: Avatar
+    aliases:
+      - Avatars
     example: 댓글 작성자는 avatar와 닉네임을 함께 보여 준다.
   - id: web-ui-chip
     section: 데이터 표시
@@ -235,6 +248,8 @@ terms:
     title: 디바이더
     prompt: 구역을 가로·세로 선으로 나누는 구분선 UI.
     answer: Divider
+    aliases:
+      - Dividers
     example: 메뉴 항목 그룹 사이에 divider를 넣는다.
   - id: web-ui-tooltip
     section: 데이터 표시
@@ -247,12 +262,16 @@ terms:
     title: 타이포그래피
     prompt: 제목·본문·캡션 등 텍스트 위계를 맞추는 타이포 컴포넌트·체계.
     answer: Typography
+    aliases:
+      - Text
     example: 페이지 제목은 Typography의 h1 스타일로 통일한다.
   - id: web-ui-alert
     section: 피드백
     title: 알림 배너
     prompt: 성공·경고·오류 메시지를 페이지 안에 고정해 보여 주는 피드백 UI.
     answer: Alert
+    aliases:
+      - Alerts
     example: 저장 실패는 alert로 원인을 보여 준다.
   - id: web-ui-progress
     section: 피드백
@@ -262,6 +281,7 @@ terms:
     aliases:
       - Progress
       - Circular Progress
+      - Progress Bars
     example: 파일 업로드는 progress bar로 진행률을 표시한다.
   - id: web-ui-app-bar
     section: 서피스
@@ -270,6 +290,8 @@ terms:
     answer: App Bar
     aliases:
       - AppBar
+      - Navbar
+      - Navbars
     example: 대시보드 상단은 app bar에 검색과 프로필을 둔다.
   - id: web-ui-bottom-nav
     section: 네비게이션
@@ -284,6 +306,8 @@ terms:
     answer: Menu
     aliases:
       - Dropdown Menu
+      - Dropdown
+      - Dropdowns
     example: 계정 설정은 아바타 옆 menu로 연다.
   - id: web-ui-stepper
     section: 네비게이션
@@ -323,3 +347,665 @@ terms:
     prompt: 화면에서 가장 중요한 행동을 강조하는 기본(강조) 버튼.
     answer: Primary Button
     example: 저장은 primary button, 취소는 텍스트 버튼으로 둔다.
+  - id: rule-dev-terms-readme-terms-web-term-1
+    section: 페이지 / 섹션 명칭
+    title: 페이지 섹션
+    prompt: 웹페이지를 구성하는 여러 구역을 통틀어 부르는 일반 명칭.
+    answer: Page Sections
+    answerDisplay: 페이지 섹션[Page Sections]
+    example: 이 랜딩 페이지는 5개의 페이지 섹션[Page Sections]으로 나뉜다.
+  - id: rule-dev-terms-readme-terms-web-term-5
+    section: 페이지 / 섹션 명칭
+    title: 벤토 그리드
+    prompt: 카드 크기를 다르게 섞어 배치하는 격자형 레이아웃.
+    answer: Bento Grids
+    answerDisplay: 벤토 그리드[Bento Grids]
+    example: 대시보드 소개는 벤토 그리드[Bento Grids]가 잘 어울린다.
+  - id: rule-dev-terms-readme-terms-web-term-6
+    section: 페이지 / 섹션 명칭
+    title: 가격 섹션
+    prompt: 요금제나 플랜을 비교해서 보여주는 섹션.
+    answer: Pricing Sections
+    answerDisplay: 가격 섹션[Pricing Sections]
+    example: SaaS 사이트에서는 가격 섹션[Pricing Sections]이 전환율에 큰 영향을 준다.
+  - id: rule-dev-terms-readme-terms-web-term-7
+    section: 페이지 / 섹션 명칭
+    title: 헤더 섹션
+    prompt: 페이지 상단에 로고, 메뉴, 버튼 등이 들어가는 머리 영역.
+    answer: Header Sections
+    answerDisplay: 헤더 섹션[Header Sections]
+    example: 헤더 섹션[Header Sections]에는 로고와 네비게이션을 넣는다.
+  - id: rule-dev-terms-readme-terms-web-term-8
+    section: 페이지 / 섹션 명칭
+    title: 뉴스레터 섹션
+    prompt: 이메일 구독을 유도하는 뉴스레터 신청 영역.
+    answer: Newsletter Sections
+    answerDisplay: 뉴스레터 섹션[Newsletter Sections]
+    example: 푸터 위에 뉴스레터 섹션[Newsletter Sections]을 배치해 보자.
+  - id: rule-dev-terms-readme-terms-web-term-9
+    section: 페이지 / 섹션 명칭
+    title: 통계 섹션
+    prompt: 숫자 지표로 성과나 규모를 강조하는 섹션.
+    answer: Stats
+    answerDisplay: 통계 섹션[Stats]
+    example: 사용자 수와 전환율은 통계 섹션[Stats]에서 강조한다.
+  - id: rule-dev-terms-readme-terms-web-term-10
+    section: 페이지 / 섹션 명칭
+    title: 후기 섹션
+    prompt: 사용자 후기나 고객 리뷰를 보여주는 신뢰 확보 섹션.
+    answer: Testimonials
+    answerDisplay: 후기 섹션[Testimonials]
+    example: B2B 서비스는 후기 섹션[Testimonials]이 신뢰 형성에 중요하다.
+  - id: rule-dev-terms-readme-terms-web-term-11
+    section: 페이지 / 섹션 명칭
+    title: 블로그 섹션
+    prompt: 최신 글이나 추천 글 목록을 보여주는 블로그 영역.
+    answer: Blog Sections
+    answerDisplay: 블로그 섹션[Blog Sections]
+    example: 메인 하단에 블로그 섹션[Blog Sections]을 두면 SEO에 도움 된다.
+  - id: rule-dev-terms-readme-terms-web-term-12
+    section: 페이지 / 섹션 명칭
+    title: 문의 섹션
+    prompt: 문의 폼, 이메일, 전화번호 같은 연락 수단을 모아둔 섹션.
+    answer: Contact Sections
+    answerDisplay: 문의 섹션[Contact Sections]
+    example: 마지막 구역은 문의 섹션[Contact Sections]으로 마무리하자.
+  - id: rule-dev-terms-readme-terms-web-term-13
+    section: 페이지 / 섹션 명칭
+    title: 팀 섹션
+    prompt: 팀원 소개를 위한 구성원 안내 섹션.
+    answer: Team Sections
+    answerDisplay: 팀 섹션[Team Sections]
+    example: 회사 소개 페이지에는 팀 섹션[Team Sections]이 자주 들어간다.
+  - id: rule-dev-terms-readme-terms-web-term-14
+    section: 페이지 / 섹션 명칭
+    title: 콘텐츠 섹션
+    prompt: 설명문, 가이드, 문서성 텍스트를 담는 일반 콘텐츠 영역.
+    answer: Content Sections
+    answerDisplay: 콘텐츠 섹션[Content Sections]
+    example: 긴 설명은 콘텐츠 섹션[Content Sections]으로 따로 빼는 편이 좋다.
+  - id: rule-dev-terms-readme-terms-web-term-15
+    section: 페이지 / 섹션 명칭
+    title: 로고 클라우드
+    prompt: 고객사, 파트너사, 협업사 로고를 모아 보여주는 영역.
+    answer: Logo Clouds
+    answerDisplay: 로고 클라우드[Logo Clouds]
+    example: 협업사를 보여줄 때는 로고 클라우드[Logo Clouds]를 많이 쓴다.
+  - id: rule-dev-terms-readme-terms-web-term-18
+    section: 컴포넌트 / UI 명칭
+    title: 요소
+    prompt: 버튼, 카드, 입력창처럼 페이지를 구성하는 작은 단위 요소.
+    answer: Elements
+    answerDisplay: 요소[Elements]
+    example: 버튼과 입력창은 가장 기본적인 요소[Elements]다.
+  - id: rule-dev-terms-readme-terms-web-term-22
+    section: 컴포넌트 / UI 명칭
+    title: 피드백
+    prompt: 사용자 의견을 받기 위한 별점, 설문, 의견 입력 UI.
+    answer: Feedback
+    answerDisplay: 피드백[Feedback]
+    example: 결제 완료 후 피드백[Feedback] 팝업을 띄울 수 있다.
+  - id: rule-dev-terms-readme-terms-web-term-24
+    section: 전체 페이지 명칭
+    title: 페이지 예시
+    prompt: 완성된 페이지 템플릿이나 샘플 화면을 모아 둔 카테고리.
+    answer: Page Examples
+    answerDisplay: 페이지 예시[Page Examples]
+    example: 디자인 방향을 잡을 때 페이지 예시[Page Examples]를 먼저 본다.
+  - id: rule-dev-terms-readme-terms-web-term-26
+    section: 전체 페이지 명칭
+    title: 가격 페이지
+    prompt: 가격 정책과 플랜 비교를 중심으로 구성한 전용 페이지.
+    answer: Pricing Pages
+    answerDisplay: 가격 페이지[Pricing Pages]
+    example: 가격 정책이 복잡하면 가격 페이지[Pricing Pages]를 따로 만드는 편이 낫다.
+  - id: rule-dev-terms-readme-terms-web-term-27
+    section: 전체 페이지 명칭
+    title: 소개 페이지
+    prompt: 회사, 팀, 미션, 연혁을 소개하는 페이지.
+    answer: About Pages
+    answerDisplay: 소개 페이지[About Pages]
+    example: 회사 철학은 소개 페이지[About Pages]에서 자연스럽게 풀어낸다.
+  - id: web-ui-rating
+    section: 입력
+    title: 평점
+    prompt: 별점처럼 점수를 고르거나 표시하는 입력·표시 UI.
+    answer: Rating
+    example: 리뷰 작성 시 rating으로 점수를 받는다.
+  - id: web-ui-paper
+    section: 서피스
+    title: 페이퍼
+    prompt: 배경 위에 살짝 떠 보이는 면 컨테이너. 카드·패널의 기본 표면으로 쓴다.
+    answer: Paper
+    example: 설정 패널은 paper 위에 폼을 올린다.
+  - id: web-ui-stack
+    section: 레이아웃
+    title: 스택
+    prompt: 자식 요소를 세로·가로로 일정한 간격 두고 쌓는 레이아웃 헬퍼.
+    answer: Stack
+    example: 폼 필드는 stack으로 세로 간격을 맞춘다.
+  - id: web-ui-link
+    section: 네비게이션
+    title: 링크
+    prompt: 다른 페이지·앵커로 이동하는 텍스트·인라인 내비게이션 요소.
+    answer: Link
+    example: 약관 문구 안의 link로 상세 페이지를 연다.
+  - id: web-ui-button-group
+    section: 입력
+    title: 버튼 그룹
+    prompt: 관련 버튼을 한 묶음으로 붙여 배치하는 UI.
+    answer: Button Group
+    aliases:
+      - Button Groups
+    example: 정렬 옵션은 button group으로 묶는다.
+  - id: web-ui-card-layout
+    section: 실무 패턴
+    title: 카드 레이아웃
+    prompt: 카드 단위로 콘텐츠를 격자·목록 배치하는 화면 구성 방식.
+    answer: Card Layout
+    example: 기능 소개는 card layout으로 3열 배치한다.
+
+  - id: web-ui-cta-button
+    section: 실무 패턴
+    title: 행동 유도 버튼
+    prompt: 가입·구매·문의처럼 전환을 유도하는 핵심 클릭 버튼.
+    answer: Call-to-action Button
+    aliases:
+      - CTA Button
+    example: 히어로에는 call-to-action button을 하나만 둔다.
+  - id: web-ui-toggle-button
+    section: 입력
+    title: 토글 버튼
+    prompt: 눌린/안 눌린 상태를 유지하는 버튼. 정렬·필터처럼 선택 상태를 보여 줄 때 쓴다.
+    answer: Toggle Button
+    example: 그리드/리스트 전환은 toggle button으로 둔다.
+  - id: web-ui-listbox
+    section: 입력
+    title: 리스트박스
+    prompt: 목록에서 하나 또는 여러 항목을 고르는 선택 UI.
+    answer: Listbox
+    example: 권한 목록은 listbox로 다중 선택한다.
+  - id: web-ui-fieldset
+    section: 입력
+    title: 필드셋
+    prompt: 관련 폼 컨트롤을 하나의 그룹으로 묶는 HTML·UI 단위.
+    answer: Fieldset
+    example: 배송 주소 입력은 fieldset으로 묶는다.
+  - id: web-ui-signup-form
+    section: 실무 패턴
+    title: 회원가입 폼
+    prompt: 계정 생성을 위한 가입 입력 폼. 이메일·비밀번호·약관 동의가 흔하다.
+    answer: Sign-up Form
+    aliases:
+      - Signup Form
+      - Registration Form
+    example: 랜딩 CTA는 sign-up form으로 연결한다.
+  - id: web-button
+    section: 컴포넌트 / UI 명칭
+    title: 버튼
+    prompt: 클릭으로 행동을 실행하는 기본 UI. CTA, 제출, 취소에 쓴다.
+    answer: Button
+    aliases:
+      - btn
+      - Buttons
+    example: 가입 CTA는 큰 primary button으로 둔다.
+  - id: web-ui-application-shell
+    section: 앱 화면 레이아웃
+    title: 앱 셸
+    prompt: 로그인 후 앱 화면의 뼈대. 내비게이션·헤더·본문 자리를 정한 틀.
+    answer: Application Shell
+    aliases:
+      - Application Shells
+      - App Shell
+    example: 관리자 화면은 사이드바형 application shell로 시작한다.
+  - id: web-ui-stacked-layout
+    section: 앱 화면 레이아웃
+    title: 스택형 레이아웃
+    prompt: 상단 내비게이션 아래에 본문을 위아래로 쌓는 앱 셸.
+    answer: Stacked Layout
+    aliases:
+      - Stacked Layouts
+    example: 메뉴가 적으면 stacked layout이 단순하다.
+  - id: web-ui-sidebar-layout
+    section: 앱 화면 레이아웃
+    title: 사이드바 레이아웃
+    prompt: 왼쪽 세로 내비게이션 + 오른쪽 본문으로 나눈 앱 셸.
+    answer: Sidebar Layout
+    aliases:
+      - Sidebar Layouts
+    example: 메뉴가 많은 대시보드는 sidebar layout으로 간다.
+  - id: web-ui-multi-column-layout
+    section: 앱 화면 레이아웃
+    title: 다단 레이아웃
+    prompt: 내비·목록·상세를 여러 열로 나란히 둔 앱 셸. 메일 앱처럼.
+    answer: Multi-Column Layout
+    aliases:
+      - Multi-Column Layouts
+    example: 받은편지함은 multi-column layout으로 목록과 본문을 같이 본다.
+  - id: web-ui-auth-layout
+    section: 앱 화면 레이아웃
+    title: 인증 레이아웃
+    prompt: 로그인·가입 폼만 가운데 두는 단순한 페이지 틀.
+    answer: Auth Layout
+    aliases:
+      - Auth Layouts
+    example: 로그인 화면은 auth layout을 공통으로 쓴다.
+  - id: web-ui-container
+    section: 앱 화면 레이아웃
+    title: 컨테이너
+    prompt: 내용의 최대 폭과 좌우 여백을 잡아 주는 감싸개.
+    answer: Container
+    aliases:
+      - Containers
+    example: 본문은 container 안에 넣어 너무 넓어지지 않게 한다.
+  - id: web-ui-list-container
+    section: 앱 화면 레이아웃
+    title: 목록 컨테이너
+    prompt: 목록 항목들을 테두리·카드로 한데 묶어 담는 틀.
+    answer: List Container
+    aliases:
+      - List Containers
+    example: 설정 항목은 list container 하나에 담아 구분선으로 나눈다.
+  - id: web-ui-media-object
+    section: 앱 화면 레이아웃
+    title: 미디어 오브젝트
+    prompt: 이미지(아바타·썸네일) 옆에 제목·설명 텍스트를 붙이는 배치 패턴.
+    answer: Media Object
+    aliases:
+      - Media Objects
+    example: 댓글 한 줄은 media object 패턴으로 만든다.
+  - id: web-ui-heading
+    section: 제목·텍스트
+    title: 제목 컴포넌트
+    prompt: 제목 텍스트를 단계(h1~h6)에 맞는 크기·굵기로 보여 주는 컴포넌트.
+    answer: Heading
+    aliases:
+      - Headings
+    example: 섹션 제목은 heading 컴포넌트로 통일한다.
+  - id: web-ui-page-heading
+    section: 제목·텍스트
+    title: 페이지 제목 영역
+    prompt: 페이지 맨 위 제목 + 메타 정보 + 주요 버튼을 묶은 영역.
+    answer: Page Heading
+    aliases:
+      - Page Headings
+    example: 상세 화면 page heading 오른쪽에 수정 버튼을 둔다.
+  - id: web-ui-section-heading
+    section: 제목·텍스트
+    title: 섹션 제목 영역
+    prompt: 페이지 안 구역마다 붙는 제목 줄. 오른쪽에 작은 액션을 두기도 한다.
+    answer: Section Heading
+    aliases:
+      - Section Headings
+    example: 최근 주문 section heading 옆에 전체 보기 링크를 둔다.
+  - id: web-ui-card-heading
+    section: 제목·텍스트
+    title: 카드 제목 영역
+    prompt: 카드 맨 위 제목 줄. 설명·버튼을 함께 둔다.
+    answer: Card Heading
+    aliases:
+      - Card Headings
+    example: 카드마다 card heading에 새로고침 버튼을 넣는다.
+  - id: web-ui-description-list
+    section: 데이터 표시
+    title: 설명 목록
+    prompt: 라벨-값 쌍을 줄지어 보여 주는 상세 정보 목록 (dl/dt/dd).
+    answer: Description List
+    aliases:
+      - Description Lists
+    example: 회원 상세는 description list로 이름·이메일·가입일을 보여 준다.
+  - id: web-ui-calendar
+    section: 데이터 표시
+    title: 캘린더
+    prompt: 월·주·일 단위로 일정을 칸에 배치해 보여 주는 UI.
+    answer: Calendar
+    aliases:
+      - Calendars
+    example: 예약 현황은 calendar로 한눈에 본다.
+  - id: web-ui-stacked-list
+    section: 데이터 표시
+    title: 스택 목록
+    prompt: 항목을 한 줄씩 위아래로 쌓은 기본 목록.
+    answer: Stacked List
+    aliases:
+      - Stacked Lists
+    example: 팀원 목록은 stacked list에 아바타와 역할을 넣는다.
+  - id: web-ui-grid-list
+    section: 데이터 표시
+    title: 그리드 목록
+    prompt: 항목을 카드 타일처럼 격자로 늘어놓은 목록.
+    answer: Grid List
+    aliases:
+      - Grid Lists
+    example: 프로젝트는 grid list로 썸네일과 함께 보여 준다.
+  - id: web-ui-feed
+    section: 데이터 표시
+    title: 피드
+    prompt: 누가 언제 무엇을 했는지 시간순으로 쌓는 활동 기록 목록.
+    answer: Feed
+    aliases:
+      - Feeds
+      - Activity Feed
+    example: 이슈 상세 아래 feed에 변경 이력을 보여 준다.
+  - id: web-ui-table
+    section: 데이터 표시
+    title: 표
+    prompt: 행과 열로 데이터를 정리해 보여 주는 기본 표. 정렬·필터까지 붙으면 data grid.
+    answer: Table
+    aliases:
+      - Tables
+    example: 간단한 목록은 table로 충분하다.
+  - id: web-ui-skeleton
+    section: 데이터 표시
+    title: 스켈레톤
+    prompt: 로딩 중 실제 내용 자리에 미리 보여 주는 회색 블록.
+    answer: Skeleton
+    aliases:
+      - Skeleton Loader
+    example: 목록을 불러오는 동안 skeleton을 보여 준다.
+  - id: web-ui-form-layout
+    section: 입력
+    title: 폼 레이아웃
+    prompt: 라벨·입력칸·도움말·버튼을 섹션별로 배치한 폼 틀.
+    answer: Form Layout
+    aliases:
+      - Form Layouts
+    example: 설정 화면 form layout은 왼쪽 설명, 오른쪽 입력칸으로 나눈다.
+  - id: web-ui-input
+    section: 입력
+    title: 입력칸
+    prompt: 한 줄 텍스트를 입력받는 기본 칸.
+    answer: Input
+    aliases:
+      - Text Field
+      - Text Input
+    example: 이메일은 type이 email인 input으로 받는다.
+  - id: web-ui-input-group
+    section: 입력
+    title: 입력 그룹
+    prompt: 입력칸 앞뒤에 아이콘·단위·버튼을 붙여 한 덩어리로 만든 것.
+    answer: Input Group
+    aliases:
+      - Input Groups
+    example: 금액 입력은 원 단위를 붙인 input group으로 만든다.
+  - id: web-ui-select
+    section: 입력
+    title: 선택 상자
+    prompt: 정해진 목록에서 하나를 고르는 드롭다운 입력.
+    answer: Select
+    aliases:
+      - Select Menu
+      - Select Menus
+    example: 지역은 select로 고르게 한다.
+  - id: web-ui-textarea
+    section: 입력
+    title: 여러 줄 입력칸
+    prompt: 여러 줄 텍스트를 입력받는 칸.
+    answer: Textarea
+    aliases:
+      - Textareas
+    example: 문의 내용은 textarea로 받는다.
+  - id: web-ui-radio-group
+    section: 입력
+    title: 라디오 그룹
+    prompt: 여러 선택지 중 하나만 고르게 하는 동그라미 버튼 묶음.
+    answer: Radio Group
+    aliases:
+      - Radio Groups
+    example: 배송 방법은 radio group으로 하나만 고르게 한다.
+  - id: web-ui-checkbox
+    section: 입력
+    title: 체크박스
+    prompt: 켜고 끄거나 여러 개를 함께 고르는 네모 선택 칸.
+    answer: Checkbox
+    aliases:
+      - Checkboxes
+    example: 약관 동의는 checkbox로 받는다.
+  - id: web-ui-action-panel
+    section: 입력
+    title: 액션 패널
+    prompt: 설명 문구와 버튼 하나를 담은 설정용 상자. 계정 삭제 같은 단일 행동.
+    answer: Action Panel
+    aliases:
+      - Action Panels
+    example: 계정 삭제는 빨간 버튼이 있는 action panel로 둔다.
+  - id: web-ui-sign-in-form
+    section: 입력
+    title: 로그인 폼
+    prompt: 아이디·비밀번호 입력과 로그인 버튼, 가입 링크를 묶은 폼.
+    answer: Sign-in Form
+    aliases:
+      - Sign-in and Registration
+      - Login Form
+    example: sign-in form 아래에 소셜 로그인 버튼을 둔다.
+  - id: web-ui-copy-button
+    section: 입력
+    title: 복사 버튼
+    prompt: 누르면 옆의 값(코드·링크)을 클립보드에 복사하는 작은 버튼.
+    answer: Copy Button
+    example: API 키 옆에 copy button을 둔다.
+  - id: web-ui-disclosure
+    section: 입력
+    title: 디스클로저
+    prompt: 버튼 하나로 내용 한 덩어리를 펼치고 접는 헤드리스 UI 부품. 여러 개를 묶으면 accordion.
+    answer: Disclosure
+    example: 고급 옵션은 disclosure로 접어 둔다.
+  - id: web-ui-pagination
+    section: 네비게이션
+    title: 페이지네이션
+    prompt: 긴 목록을 페이지로 나누고 번호·이전·다음으로 이동하게 하는 UI.
+    answer: Pagination
+    example: 검색 결과 아래에 pagination을 둔다.
+  - id: web-ui-vertical-navigation
+    section: 네비게이션
+    title: 세로 내비게이션
+    prompt: 메뉴 항목을 위아래로 세운 내비게이션. 설정 화면 왼쪽 메뉴 등.
+    answer: Vertical Navigation
+    example: 설정 하위 메뉴는 vertical navigation으로 둔다.
+  - id: web-ui-command-palette
+    section: 네비게이션
+    title: 명령 팔레트
+    prompt: 단축키로 띄워 검색어로 페이지·명령을 바로 실행하는 검색창.
+    answer: Command Palette
+    aliases:
+      - Command Palettes
+    example: Ctrl+K를 누르면 command palette가 뜬다.
+  - id: web-ui-overlay
+    section: 오버레이 / 알림
+    title: 오버레이
+    prompt: 본문 위에 떠서 화면 일부·전체를 덮는 UI를 통틀어 부르는 말 (모달·드로어·팝오버).
+    answer: Overlay
+    aliases:
+      - Overlays
+    example: 확인 창은 overlay로 띄우고 뒤는 어둡게 한다.
+  - id: web-ui-home-screen
+    section: 전체 페이지 명칭
+    title: 홈 화면
+    prompt: 로그인 후 처음 보는 앱의 첫 화면. 요약·바로가기를 모아 둔다.
+    answer: Home Screen
+    aliases:
+      - Home Screens
+    example: home screen에는 오늘 할 일 요약을 둔다.
+  - id: web-ui-detail-screen
+    section: 전체 페이지 명칭
+    title: 상세 화면
+    prompt: 목록에서 하나를 골라 들어간 항목 하나의 상세 화면.
+    answer: Detail Screen
+    aliases:
+      - Detail Screens
+    example: 주문을 누르면 detail screen으로 간다.
+  - id: web-ui-settings-screen
+    section: 전체 페이지 명칭
+    title: 설정 화면
+    prompt: 계정·알림·결제 등 설정 항목을 모은 화면.
+    answer: Settings Screen
+    aliases:
+      - Settings Screens
+    example: settings screen은 왼쪽 세로 메뉴로 나눈다.
+  - id: web-ui-product-overview
+    section: 이커머스 컴포넌트
+    title: 상품 개요
+    prompt: 상품 이미지·이름·가격·옵션·구매 버튼을 모은 상품 상세 상단 영역.
+    answer: Product Overview
+    aliases:
+      - Product Overviews
+    example: product overview에서 색상 옵션을 고른다.
+  - id: web-ui-product-list
+    section: 이커머스 컴포넌트
+    title: 상품 목록
+    prompt: 상품 카드를 격자로 늘어놓은 목록.
+    answer: Product List
+    aliases:
+      - Product Lists
+    example: 카테고리 페이지의 product list는 4열로 둔다.
+  - id: web-ui-category-preview
+    section: 이커머스 컴포넌트
+    title: 카테고리 미리보기
+    prompt: 대표 이미지로 카테고리들을 보여 주고 들어가게 하는 섹션.
+    answer: Category Preview
+    aliases:
+      - Category Previews
+    example: 메인에 category preview로 신상품·세일을 보여 준다.
+  - id: web-ui-shopping-cart
+    section: 이커머스 컴포넌트
+    title: 장바구니
+    prompt: 담은 상품·수량·합계를 보여 주는 장바구니 UI.
+    answer: Shopping Cart
+    aliases:
+      - Shopping Carts
+      - Cart
+    example: shopping cart는 드로어로 열어 바로 결제로 간다.
+  - id: web-ui-category-filter
+    section: 이커머스 컴포넌트
+    title: 카테고리 필터
+    prompt: 색상·가격·사이즈 등으로 상품 목록을 좁히는 필터 UI.
+    answer: Category Filter
+    aliases:
+      - Category Filters
+    example: 모바일에서는 category filter를 드로어에 넣는다.
+  - id: web-ui-product-quickview
+    section: 이커머스 컴포넌트
+    title: 상품 퀵뷰
+    prompt: 목록에서 페이지 이동 없이 모달로 상품 정보를 빠르게 보는 UI.
+    answer: Product Quickview
+    aliases:
+      - Product Quickviews
+      - Quick View
+    example: product quickview에서 바로 장바구니에 담는다.
+  - id: web-ui-product-features
+    section: 이커머스 컴포넌트
+    title: 상품 특징
+    prompt: 상품의 소재·기능·사양을 이미지와 함께 설명하는 섹션.
+    answer: Product Features
+    aliases:
+      - Product Feature
+    example: product features 섹션에 방수 기능을 강조한다.
+  - id: web-ui-store-navigation
+    section: 이커머스 컴포넌트
+    title: 쇼핑몰 내비게이션
+    prompt: 카테고리 메가 메뉴·검색·장바구니 아이콘을 담은 쇼핑몰 상단 내비게이션.
+    answer: Store Navigation
+    example: store navigation에 장바구니 개수 배지를 붙인다.
+  - id: web-ui-promo-section
+    section: 이커머스 컴포넌트
+    title: 프로모션 섹션
+    prompt: 할인·기획전을 크게 알리는 홍보 구역.
+    answer: Promo Section
+    aliases:
+      - Promo Sections
+    example: 블랙프라이데이 promo section을 메인 상단에 둔다.
+  - id: web-ui-checkout-form
+    section: 이커머스 컴포넌트
+    title: 결제 폼
+    prompt: 배송지·결제 수단·주문 요약을 입력하고 확정하는 폼.
+    answer: Checkout Form
+    aliases:
+      - Checkout Forms
+    example: checkout form은 단계를 줄여 이탈을 막는다.
+  - id: web-ui-reviews
+    section: 이커머스 컴포넌트
+    title: 리뷰
+    prompt: 별점 분포와 구매자 후기를 보여 주는 섹션.
+    answer: Reviews
+    aliases:
+      - Review
+    example: 상품 상세 아래 reviews에 사진 후기를 먼저 보여 준다.
+  - id: web-ui-order-summary
+    section: 이커머스 컴포넌트
+    title: 주문 요약
+    prompt: 상품·배송비·할인·합계를 정리한 주문 요약 상자.
+    answer: Order Summary
+    aliases:
+      - Order Summaries
+    example: 결제 화면 오른쪽에 order summary를 고정한다.
+  - id: web-ui-order-history
+    section: 이커머스 컴포넌트
+    title: 주문 내역
+    prompt: 지난 주문들을 날짜·상태별로 보여 주는 목록.
+    answer: Order History
+    example: 마이페이지 order history에서 배송 조회를 누른다.
+  - id: web-ui-incentives
+    section: 이커머스 컴포넌트
+    title: 혜택 안내
+    prompt: 무료 배송·반품 보장 같은 구매 혜택을 아이콘과 함께 늘어놓은 띠.
+    answer: Incentives
+    aliases:
+      - Incentive
+    example: 상품 목록 위에 incentives 띠로 무료 배송을 알린다.
+  - id: web-ui-storefront-page
+    section: 이커머스 페이지
+    title: 스토어 메인 페이지
+    prompt: 쇼핑몰 첫 화면. 프로모션·카테고리·추천 상품을 모은다.
+    answer: Storefront Page
+    aliases:
+      - Storefront Pages
+    example: storefront page 첫 화면에 기획전 배너를 둔다.
+  - id: web-ui-product-page
+    section: 이커머스 페이지
+    title: 상품 페이지
+    prompt: 상품 하나의 상세 페이지 (개요·특징·리뷰).
+    answer: Product Page
+    aliases:
+      - Product Pages
+    example: product page에서 옵션을 고르고 구매한다.
+  - id: web-ui-category-page
+    section: 이커머스 페이지
+    title: 카테고리 페이지
+    prompt: 한 카테고리의 상품 목록 + 필터 페이지.
+    answer: Category Page
+    aliases:
+      - Category Pages
+    example: category page 왼쪽에 필터를 둔다.
+  - id: web-ui-shopping-cart-page
+    section: 이커머스 페이지
+    title: 장바구니 페이지
+    prompt: 장바구니 내용을 전체 화면으로 보고 수량을 고치는 페이지.
+    answer: Shopping Cart Page
+    aliases:
+      - Shopping Cart Pages
+      - Cart Page
+    example: shopping cart page에서 쿠폰을 적용한다.
+  - id: web-ui-checkout-page
+    section: 이커머스 페이지
+    title: 결제 페이지
+    prompt: 결제 폼과 주문 요약이 있는 주문 확정 페이지.
+    answer: Checkout Page
+    aliases:
+      - Checkout Pages
+    example: checkout page는 헤더 메뉴를 숨겨 집중시킨다.
+  - id: web-ui-order-detail-page
+    section: 이커머스 페이지
+    title: 주문 상세 페이지
+    prompt: 주문 하나의 상품·배송 상태·결제 정보를 보여 주는 페이지.
+    answer: Order Detail Page
+    aliases:
+      - Order Detail Pages
+    example: order detail page에서 반품을 신청한다.
+  - id: web-ui-order-history-page
+    section: 이커머스 페이지
+    title: 주문 내역 페이지
+    prompt: 지난 주문 목록 전체를 보는 페이지.
+    answer: Order History Page
+    aliases:
+      - Order History Pages
+    example: order history page는 기간 필터를 둔다.

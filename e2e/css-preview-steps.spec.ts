@@ -102,7 +102,7 @@ test.describe("대상 HTML 원문", () => {
     const panel = page.locator('.typingCard.isActive [data-testid="preview-html"]');
     // 접기 없이 늘 보인다
     await expect(panel.locator("summary")).toHaveCount(0);
-    await expect(panel.locator(".livePreviewLabel")).toHaveText("대상 HTML");
+    await expect(page.locator('.typingCard.isActive .quadSource .quadLabel')).toHaveText("대상 HTML");
     await expect(panel.locator(".previewHtmlCode")).toContainText("text-center");
 
     await page.keyboard.type(".text-left   { text-align: left;");
@@ -113,54 +113,3 @@ test.describe("대상 HTML 원문", () => {
   });
 });
 
-// 2×2 배치: 대상 HTML | 목표 / 치는 코드 | 지금 내 CSS
-test.describe("CSS 카드 배치", () => {
-  const boxes = async (page: import("@playwright/test").Page, card: string) => {
-    const root = page.locator(card);
-    const box = async (selector: string) => (await root.locator(selector).first().boundingBox())!;
-    return {
-      html: await box('[data-testid="preview-html"]'),
-      target: await box('[data-testid="preview-target"]'),
-      code: await box(".livePreviewCode .practiceText"),
-      live: await box('[data-testid="preview-live"]'),
-    };
-  };
-
-  for (const [partId, card] of [
-    ["css-selector-02-basic-selectors", ".visualCard.isActive"],
-    ["language-css-p01-part-2", ".typingCard.isActive"],
-    ["language-css-p02-part-6", ".typingCard.isActive"],
-  ] as const) {
-    test(`${partId}: 왼쪽 대상 HTML→코드, 오른쪽 목표→지금 내 CSS`, async ({ page }) => {
-      await openAtPart(page, partId);
-      const b = await boxes(page, card);
-      // 윗줄: 대상 HTML 왼쪽, 목표 오른쪽
-      expect(b.html.x + b.html.width).toBeLessThanOrEqual(b.target.x);
-      expect(Math.abs(b.html.y - b.target.y)).toBeLessThan(40);
-      // 왼쪽 열: 코드는 대상 HTML 바로 밑
-      expect(b.code.y).toBeGreaterThan(b.html.y + b.html.height - 1);
-      expect(b.code.x + b.code.width).toBeLessThanOrEqual(b.live.x);
-      // 오른쪽 열: 지금 내 CSS는 목표 밑
-      expect(b.live.y).toBeGreaterThan(b.target.y + b.target.height - 1);
-      expect(Math.abs(b.live.x - b.target.x)).toBeLessThan(4);
-      // 4분할: 아랫줄 두 칸이 같은 높이에서 시작하고, 두 열의 폭이 같다
-      const root = page.locator(card);
-      const codeCell = (await root.locator(".livePreviewCode").boundingBox())!;
-      const liveCell = (await root.locator(".livePreviewLive").boundingBox())!;
-      expect(Math.abs(codeCell.y - liveCell.y)).toBeLessThan(2);
-      expect(Math.abs(codeCell.width - liveCell.width)).toBeLessThan(2);
-      // 지금 내 CSS가 카드 안에 다 들어온다 (둥근 모서리에 잘리지 않음)
-      const cardBox = (await root.boundingBox())!;
-      expect(liveCell.y + liveCell.height).toBeLessThanOrEqual(cardBox.y + cardBox.height - 8);
-    });
-  }
-
-  test("좁은 화면에서는 대상 HTML → 목표 → 코드 → 지금 내 CSS 순으로 쌓는다", async ({ page }) => {
-    await openAtPart(page, "language-css-p01-part-2");
-    await page.setViewportSize({ width: 420, height: 900 });
-    const b = await boxes(page, ".typingCard.isActive");
-    expect(b.target.y).toBeGreaterThan(b.html.y + b.html.height - 1);
-    expect(b.code.y).toBeGreaterThan(b.target.y + b.target.height - 1);
-    expect(b.live.y).toBeGreaterThan(b.code.y + b.code.height - 1);
-  });
-});

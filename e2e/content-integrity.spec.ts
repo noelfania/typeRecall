@@ -11,7 +11,7 @@ import { typingTarget } from "./helpers";
 const KEYBOARD_ONLY =
   /^[\x21-\x7eᄀ-ᇿ぀-ヿ㄰-㆏㐀-鿿가-힣]+$/;
 
-const COMMAND_TRACKS = new Set(["bash-shell", "git", "docker", "vscode", "excel"]);
+const COMMAND_TRACKS = new Set(["bash-shell", "git", "docker", "excel"]);
 
 // 설명이 없어도 되는 자명한 줄: 닫는 괄호, 여는 중괄호, import류, 닫는 태그, 셸 블록 끝
 const TRIVIAL_LINE =

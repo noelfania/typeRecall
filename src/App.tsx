@@ -12,6 +12,7 @@ import type { JSX } from "solid-js";
 
 import { languageTracks } from "./generated/languageLessons";
 import { lexiconTracks } from "./generated/lexiconLessons";
+import { languageNoteLessons } from "./generated/languageNoteLessons";
 import { noteTracks } from "./generated/noteLessons";
 import { visualTracks } from "./generated/visualLessons";
 import { annotateCode } from "./lib/codeAnnotations";
@@ -27,7 +28,9 @@ import { CssLivePreview } from "./components/CssLivePreview";
 import { LayerDiagram } from "./components/LayerDiagram";
 import { MermaidDiagram } from "./components/MermaidDiagram";
 import { RegexMatchPanel } from "./components/RegexMatchPanel";
+import { HttpExchangePanel } from "./components/HttpExchangePanel";
 import { ShellIoPanel } from "./components/ShellIoPanel";
+import { conditionEnds } from "./lib/httpExchange";
 import { SqlTablePanel } from "./components/SqlTablePanel";
 import { ExcelSheetPanel } from "./components/ExcelSheetPanel";
 import { codeWithoutComments, extractRegexCases } from "./lib/regexCases";
@@ -100,6 +103,8 @@ type NavLesson = {
   parts: NavPart[];
   language?: string;
   kind: TrackKind;
+  /** 부모 트랙 아래 소제목 (TypeScript·PostgreSQL·Spring Boot 등) */
+  section?: string;
 };
 type NavTrack = {
   id: string;
@@ -153,8 +158,24 @@ function buildLanguageNavTracks(): NavTrack[] {
       title: lesson.title,
       language: lesson.language,
       kind: "language" as const,
+      section: lesson.section,
       parts: lesson.parts.map((part) => ({ id: part.id, title: part.title })),
     }));
+    // 특정 언어 전용 노트(정규식 참고표 등)는 그 소제목 끝에 읽기 레슨으로 붙인다
+    for (const note of languageNoteLessons.filter((item) => item.trackId === track.id)) {
+      const navNote: NavLesson = {
+        id: note.id,
+        title: note.title,
+        kind: "notes" as const,
+        section: note.section,
+        parts: note.parts.map((part) => ({ id: part.id, title: part.title })),
+      };
+      let at = -1;
+      codeLessons.forEach((lesson, index) => {
+        if (lesson.section === note.section) at = index;
+      });
+      codeLessons.splice(at === -1 ? codeLessons.length : at + 1, 0, navNote);
+    }
 
     // Option A: CSS 코드 레슨(P01/P02)과 Visual(Grid/Selector)을 한 트랙에 합친다
     if (track.id === CSS_LANGUAGE_TRACK_ID) {
@@ -220,7 +241,19 @@ function findNoteLessonParts(lessonId: string): NotePart[] {
       return lesson.parts;
     }
   }
-  return [];
+  return languageNoteLessons.find((item) => item.id === lessonId)?.parts ?? [];
+}
+
+/** 레슨이 지금 어느 탭·트랙에 있는지 — 트랙을 묶거나 노트를 옮긴 뒤에도 옛 위치·링크가 열리게 */
+function locateLesson(
+  lessonId: string,
+  tracks: Record<AppTab, NavTrack[]>,
+): { tab: AppTab; trackId: string } | null {
+  for (const tab of ["language", "lexicon", "notes"] as AppTab[]) {
+    const track = tracks[tab].find((item) => item.lessons.some((lesson) => lesson.id === lessonId));
+    if (track) return { tab, trackId: track.id };
+  }
+  return null;
 }
 
 type LexiconJumpTarget = {
@@ -771,11 +804,23 @@ function LessonNavigation(props: LessonNavProps) {
                   <div class="navRail" aria-hidden="true" />
                   <ul class="navList" role="list">
                     <For each={track.lessons}>
-                      {(lesson) => {
+                      {(lesson, index) => {
                         const isLessonActive = () =>
                           isTrackOpen() && lesson.id === props.selectedLessonId;
+                        const sectionStart = () =>
+                          lesson.section && lesson.section !== track.lessons[index() - 1]?.section
+                            ? lesson.section
+                            : null;
                         return (
-                          <li class="navItem">
+                          <>
+                          <Show when={sectionStart()}>
+                            {(section) => (
+                              <li class="navSection" role="presentation">
+                                <span class="navSectionChip">{section()}</span>
+                              </li>
+                            )}
+                          </Show>
+                          <li class={lesson.section ? "navItem inSection" : "navItem"}>
                             <Show when={isLessonActive()}>
                               <span class="navMarker" aria-hidden="true" />
                             </Show>
@@ -808,6 +853,7 @@ function LessonNavigation(props: LessonNavProps) {
                               />
                             </Show>
                           </li>
+                          </>
                         );
                       }}
                     </For>
@@ -967,6 +1013,45 @@ function TypingCard(props: TypingCardProps) {
       props.part.title,
     ),
   );
+  // 표시문에서 마지막으로 칠 글자 바로 뒤 — 여기까지 치면 코드를 다 친 것 (SQL 실행 결과를 보여 줄 때)
+  const codeDoneAt = createMemo(() => {
+    const chars = buildHighlightChars(props.part.displayContent || props.part.content, props.language);
+    for (let index = chars.length - 1; index >= 0; index -= 1) {
+      if (chars[index].logicalIndex !== null) return index + 1;
+    }
+    return 0;
+  });
+  // 셸 입출력: 명령마다 표시문에서 끝나는 위치 (앞 명령 뒤에서 차례로 찾는다). 못 찾으면 코드 끝
+  const shellStepEnds = createMemo(() => {
+    if (!props.part.io) return [];
+    // 주석(# …)은 가린다 — 제목 주석의 "sort" 같은 글자를 명령으로 잡지 않게
+    const text = buildHighlightChars(props.part.displayContent || props.part.content, props.language)
+      .map((item) => (item.tone === "comment" ? "\u0000" : item.char))
+      .join("");
+    let from = 0;
+    return props.part.io.steps.map((step) => {
+      const at = text.indexOf(step.cmd, from);
+      if (at < 0) return codeDoneAt();
+      // 명령 뒤 인자(sort access.log)까지 — 다음 |, 줄 끝, 주석 직전까지 쳐야 그 단계가 끝난다
+      let end = at + step.cmd.length;
+      while (end < text.length && !["|", "\n", "\u0000"].includes(text[end])) end += 1;
+      while (end > at + step.cmd.length && text[end - 1] === " ") end -= 1;
+      from = end;
+      return end;
+    });
+  });
+
+  // HTTP: 조건(헤더 이름·body)마다 그 줄을 다 실은 위치
+  const httpEnds = createMemo(() => {
+    const exchange = props.part.exchange;
+    if (!exchange) return new Map<string, number>();
+    const names = [...new Set(exchange.responses.flatMap((response) => response.when))];
+    return conditionEnds(
+      buildHighlightChars(props.part.displayContent || props.part.content, props.language),
+      names,
+      codeDoneAt(),
+    );
+  });
 
   const code = () => (
     <AnnotatedCode
@@ -1011,24 +1096,70 @@ function TypingCard(props: TypingCardProps) {
       <Show when={props.part.sketch}>
         <pre class="partSketch" aria-label={`${props.part.title} 그림`}>{props.part.sketch}</pre>
       </Show>
-      <Show when={props.part.io}>{(io) => <ShellIoPanel io={io()} />}</Show>
-      <Show when={props.part.sqlView}>{(view) => <SqlTablePanel view={view()} />}</Show>
+      <Show when={props.part.io}>
+        {(io) => (
+          <ShellIoPanel
+            io={io()}
+            typedLength={props.isActive ? props.typedDisplayLength : null}
+            stepEnds={shellStepEnds()}
+          >
+            {code()}
+          </ShellIoPanel>
+        )}
+      </Show>
+      <Show when={props.part.exchange}>
+        {(exchange) => (
+          <HttpExchangePanel
+            exchange={exchange()}
+            typedLength={props.isActive ? props.typedDisplayLength : null}
+            ends={httpEnds()}
+          >
+            {code()}
+          </HttpExchangePanel>
+        )}
+      </Show>
+      <Show when={props.part.sqlView}>
+        {(view) => (
+          <SqlTablePanel
+            view={view()}
+            typedLength={props.isActive ? props.typedDisplayLength : null}
+            doneAt={codeDoneAt()}
+          >
+            {code()}
+          </SqlTablePanel>
+        )}
+      </Show>
       <Show when={props.part.sheet && sheetFormula()}>
         <ExcelSheetPanel
           spec={props.part.sheet!}
           formula={sheetFormula()!.text}
           formulaOffset={sheetFormula()!.offset}
           typedLength={props.isActive ? props.typedDisplayLength : null}
-        />
+        >
+          {code()}
+        </ExcelSheetPanel>
       </Show>
       <Show when={regexCases().length > 0}>
         <RegexMatchPanel
           cases={regexCases()}
           typedLength={props.isActive ? props.typedDisplayLength : null}
-        />
+        >
+          {code()}
+        </RegexMatchPanel>
       </Show>
-      {/* CSS 미리보기가 있으면 치는 코드는 미리보기 격자 안에 들어간다 */}
-      <Show when={!props.part.preview}>{code()}</Show>
+      {/* CSS 미리보기·엑셀 시트·정규식 칸이 있으면 치는 코드는 그 격자 안에 들어간다 */}
+      <Show
+        when={
+          !props.part.preview &&
+          !props.part.sqlView &&
+          !props.part.io &&
+          !props.part.exchange &&
+          !(props.part.sheet && sheetFormula()) &&
+          regexCases().length === 0
+        }
+      >
+        {code()}
+      </Show>
     </article>
   );
 }
@@ -1300,7 +1431,10 @@ function App() {
   const [isNarrowLayout, setIsNarrowLayout] = createSignal(false);
 
   // 저장된 위치로 초기값 결정
-  const _savedPos = readSavedPosition();
+  const _storedPos = readSavedPosition();
+  // 옛 위치(묶이기 전 트랙 typescript, 옮겨진 노트 등)는 레슨이 지금 있는 탭·트랙으로 고친다
+  const _relocated = _storedPos ? locateLesson(_storedPos.lessonId, allNavTracks) : null;
+  const _savedPos = _storedPos && _relocated ? { ..._storedPos, ..._relocated } : _storedPos;
   const _initTab: AppTab = _savedPos?.tab ?? "language";
   const _initTracks = navTracksForTab(_initTab, allNavTracks);
   // 처음 온 사용자는 "치면 결과가 바로 보이는" CSS Grid 미리보기부터 시작한다
@@ -1329,7 +1463,8 @@ function App() {
   const [spyPartId, setSpyPartId] = createSignal("");
 
   const navTracks = createMemo(() => navTracksForTab(appTab(), allNavTracks));
-  const isNotesTab = createMemo(() => appTab() === "notes");
+  // 노트를 보여 주는 중 — 노트 탭, 또는 언어 탭 안 읽기 레슨(정규식 참고표 등)
+  const isNotesTab = () => appTab() === "notes" || selectedLesson()?.kind === "notes";
 
   onMount(() => {
     const initial = readStoredTheme();
@@ -1436,9 +1571,10 @@ function App() {
     tab: AppTab,
     target: { trackId: string; lessonId: string; partId: string },
   ) => {
+    const located = locateLesson(target.lessonId, allNavTracks);
     batch(() => {
-      setAppTab(tab);
-      setSelectedTrackId(target.trackId);
+      setAppTab(located?.tab ?? tab);
+      setSelectedTrackId(located?.trackId ?? target.trackId);
       setSelectedLessonId(target.lessonId);
       setSelectedPartId(target.partId);
       clearTyping();
@@ -1988,7 +2124,7 @@ function App() {
   const pageHeading = createMemo(() =>
     appTab() === "lexicon"
       ? "실무 용어 타이핑 연습"
-      : appTab() === "notes"
+      : isNotesTab()
         ? noteLessonHasScenarios()
           ? "아키텍처 판단 연습"
           : "참고 노트"
@@ -1998,7 +2134,7 @@ function App() {
   const scrollLabel = createMemo(() =>
     appTab() === "lexicon"
       ? "용어 카드"
-      : appTab() === "notes"
+      : isNotesTab()
         ? noteLessonHasScenarios()
           ? "판단 시나리오"
           : "참고 노트"
@@ -2154,7 +2290,7 @@ function App() {
             aria-label={scrollLabel()}
           >
             <Show
-              when={appTab() === "notes"}
+              when={isNotesTab()}
               fallback={
                 <Show
                   when={appTab() === "lexicon"}

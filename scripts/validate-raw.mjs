@@ -76,6 +76,20 @@ function validateParts(file, doc) {
         if (!step.cmd || step.text === undefined) fail(file, `io step에 cmd/text 필요: ${part.id}`);
       }
     }
+    if (part.exchange) {
+      const ex = part.exchange;
+      const responses = Array.isArray(ex.responses) ? ex.responses : [];
+      if (!ex.server || responses.length === 0) fail(file, `exchange에 server와 responses 필요: ${part.id}`);
+      if (responses.length && (responses.at(-1).when ?? []).length !== 0) fail(file, `exchange 마지막 응답은 when: [] (기본 응답): ${part.id}`);
+      for (const response of responses) {
+        if (!/^\d{3} /.test(String(response.status ?? ''))) fail(file, `exchange status 형식 오류 (예: 200 OK): ${part.id}`);
+        for (const name of response.when ?? []) {
+          if (name === 'body') continue;
+          if (!new RegExp(`(^|\\n)${name}:`, 'i').test(String(part.display))) fail(file, `exchange when의 헤더가 요청에 없음 (${name}): ${part.id}`);
+        }
+      }
+      // 요청을 다 치면 첫 응답(목표)이 나와야 한다 — when이 모두 요청에 있으므로 첫 응답이 곧 목표
+    }
     if (part.preview?.page) {
       if (!doc.previewPage?.html?.trim()) fail(file, `preview.page인데 previewPage.html 없음: ${part.id}`);
     } else {
@@ -233,6 +247,10 @@ async function main() {
     if (doc.kind === 'code-snippet' || doc.kind === 'command') validateParts(file, doc);
     if (doc.kind === 'term') validateTerms(file, doc);
     if (doc.kind === 'note') {
+      // 특정 언어 전용 노트는 언어 탭 그 트랙 소제목에 놓는다
+      if (doc.placement && (!['javascript', 'java', 'sql'].includes(doc.placement.track) || !doc.placement.section)) {
+        fail(file, `placement는 track(javascript·java·sql)과 section이 필요: ${JSON.stringify(doc.placement)}`);
+      }
       validateNoteScenarios(file, doc, termIds);
       validateNoteCrossRefs(file, doc, termIds, scenarioIds, noteIds);
       stats.notes += 1;

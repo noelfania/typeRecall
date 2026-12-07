@@ -108,6 +108,15 @@ function tokenizeLine(line: string, language: string) {
     return tones;
   }
 
+  // HTTP 요청 원문: 메서드·헤더 이름·값의 문자열
+  if (language === 'http') {
+    applyMatches(line, tones, /^(GET|POST|PUT|PATCH|DELETE|OPTIONS|HEAD)\b/g, 'keyword');
+    applyMatches(line, tones, /^[A-Za-z][A-Za-z0-9-]*(?=:)/g, 'property');
+    applyMatches(line, tones, /HTTP\/\d(\.\d)?/g, 'type');
+    applyMatches(line, tones, /"([^"\\]|\\.)*"/g, 'string');
+    return tones;
+  }
+
   tokenizeCodeLine(line, language, tones);
   return tones;
 }
@@ -205,7 +214,7 @@ function buildTypableMask(line: string, language: string, blockCommentState: { a
       return mask;
     }
 
-    if (['python', 'shell'].includes(language) && line[index] === '#' && (index === 0 || /\s/.test(line[index - 1])) && (index === line.length - 1 || /\s/.test(line[index + 1]))) {
+    if (['python', 'shell', 'http'].includes(language) && line[index] === '#' && (index === 0 || /\s/.test(line[index - 1])) && (index === line.length - 1 || /\s/.test(line[index + 1]))) {
       markCommentRange(index, line.length);
       return mask;
     }

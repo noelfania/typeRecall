@@ -74,9 +74,10 @@ test.describe("아키텍처 판단 훈련", () => {
   });
 
   test("계층 노트는 계층도와 오가는 데이터를 그린다", async ({ page }) => {
-    await page.getByRole("tab", { name: "노트" }).click();
+    // 스프링 부트 전용 노트라 언어 탭 Java › Spring Boot 아래에 있다
+    await page.getByRole("tab", { name: "언어" }).click();
     await page
-      .getByRole("navigation", { name: "노트·파일 선택" })
+      .getByRole("navigation", { name: "언어·파일 선택" })
       .getByRole("button", { name: /스프링 부트 계층/ })
       .click();
 

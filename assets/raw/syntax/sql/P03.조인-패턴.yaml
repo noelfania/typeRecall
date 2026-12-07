@@ -4,7 +4,7 @@ kind: code-snippet
 language: sql
 track:
   id: sql
-  label: SQL
+  label: SQL (PostgreSQL)
 title: P03.조인-패턴
 source:
   origin: chat-raw MSSQL JOIN 심화 → 표준 SQL 2026-07-18

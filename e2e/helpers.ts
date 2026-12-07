@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 
 import { languageTracks } from "../src/generated/languageLessons";
 import { lexiconTracks } from "../src/generated/lexiconLessons";
@@ -28,7 +28,12 @@ function findPosition(partId: string) {
   for (const track of languageTracks) {
     for (const lesson of track.lessons) {
       if (lesson.parts.some((part) => part.id === partId)) {
-        return { tab: "language", trackId: track.id, lessonId: lesson.id, partId };
+        return {
+          tab: "language",
+          trackId: track.id,
+          lessonId: lesson.id,
+          partId,
+        };
       }
     }
   }
@@ -43,9 +48,52 @@ function findPosition(partId: string) {
   for (const track of lexiconTracks) {
     for (const lesson of track.lessons) {
       if (lesson.parts.some((part) => part.id === partId)) {
-        return { tab: "lexicon", trackId: track.id, lessonId: lesson.id, partId };
+        return {
+          tab: "lexicon",
+          trackId: track.id,
+          lessonId: lesson.id,
+          partId,
+        };
       }
     }
   }
   throw new Error(`파트를 찾을 수 없음: ${partId}`);
+}
+
+/**
+ * UI 대전제(CLAUDE.md) 검사 — 대상 | 목표 / 타이핑 | 지금 내 것.
+ * 대상은 목표 왼쪽 같은 줄, 코드와 지금 내 것은 같은 줄·같은 폭, 모든 칸은 카드 안, 접기 없음.
+ */
+export async function expectQuadLayout(card: Locator) {
+  const quad = card.locator(".quad").first();
+  await expect(quad).toBeVisible();
+  await expect(quad.locator("details")).toHaveCount(0);
+  const box = async (selector: string) =>
+    (await quad.locator(`:scope > ${selector}`).boundingBox())!;
+  const hasSource = (await quad.locator(":scope > .quadSource").count()) > 0;
+  const target = await box(".quadTarget");
+  const code = await box(".quadCode");
+  const live = await box(".quadLive");
+  const cardBox = (await card.boundingBox())!;
+  const cells = [target, code, live];
+  if (hasSource) {
+    const source = await box(".quadSource");
+    expect(Math.abs(source.y - target.y)).toBeLessThan(2);
+    expect(source.x + source.width).toBeLessThanOrEqual(target.x + 1);
+    expect(Math.abs(source.width - target.width)).toBeLessThan(2);
+    cells.push(source);
+  }
+  expect(Math.abs(code.y - live.y)).toBeLessThan(2);
+  expect(Math.abs(code.width - live.width)).toBeLessThan(2);
+  expect(code.x + code.width).toBeLessThanOrEqual(live.x + 1);
+  expect(code.y).toBeGreaterThanOrEqual(target.y + target.height - 1);
+  for (const cell of cells) {
+    expect(cell.x).toBeGreaterThanOrEqual(cardBox.x - 1);
+    expect(cell.x + cell.width).toBeLessThanOrEqual(
+      cardBox.x + cardBox.width + 1,
+    );
+    expect(cell.y + cell.height).toBeLessThanOrEqual(
+      cardBox.y + cardBox.height - 8,
+    );
+  }
 }

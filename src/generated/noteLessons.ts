@@ -547,272 +547,6 @@ export const noteTracks: NoteTrack[] = [
             ]
           }
         ]
-      },
-      {
-        "id": "knowledge-notes-spring-boot-layers",
-        "title": "스프링 부트 계층 (Controller · Service · Repository · Entity)",
-        "fileName": "spring-boot-layers.yaml",
-        "sourcePath": "assets/raw/knowledge/notes/spring-boot-layers.yaml",
-        "parts": [
-          {
-            "id": "knowledge-notes-spring-boot-layers__한-장-그림",
-            "title": "한 장 그림",
-            "blocks": [
-              {
-                "type": "prose",
-                "text": "요청은 위에서 아래로 내려가고, 응답은 같은 길로 올라온다.\n**선 색이 바뀌는 곳이 변환하는 곳**이다. Controller는 JSON↔DTO, Service는 DTO↔Entity를 바꾼다."
-              },
-              {
-                "type": "layers",
-                "layers": [
-                  {
-                    "name": "Client",
-                    "label": "브라우저 · 앱",
-                    "role": "HTTP 요청을 보내고 JSON 응답을 받는다",
-                    "code": "POST /api/users  {\"name\": \"kim\", \"email\": \"kim@a.com\"}",
-                    "outside": true
-                  },
-                  {
-                    "name": "Controller",
-                    "label": "입출력 창구",
-                    "role": "URL을 메서드에 연결하고 JSON을 DTO로 바꾼다. 입력 형식 검증(@Valid)까지만, 업무 판단은 Service에 맡긴다",
-                    "code": "create(@Valid @RequestBody CreateUserRequest request)"
-                  },
-                  {
-                    "name": "Service",
-                    "label": "업무 규칙 · 트랜잭션",
-                    "role": "규칙을 검사하고 Repository를 조합한다. DTO를 Entity로, Entity를 DTO로 바꾼다. @Transactional 경계",
-                    "code": "userRepository.save(new User(request.name(), request.email()))"
-                  },
-                  {
-                    "name": "Repository",
-                    "label": "DB 접근",
-                    "role": "저장 · 조회만 한다. 메서드 이름(findByEmail)으로 쿼리가 만들어진다",
-                    "code": "interface UserRepository extends JpaRepository<User, Long>"
-                  },
-                  {
-                    "name": "Database",
-                    "label": "users 테이블",
-                    "role": "Entity 필드 하나 = 컬럼 하나",
-                    "code": "users (id, name, email)",
-                    "outside": true
-                  }
-                ],
-                "links": [
-                  {
-                    "down": "JSON 본문",
-                    "up": "201 Created + JSON",
-                    "zone": "http"
-                  },
-                  {
-                    "down": "CreateUserRequest",
-                    "up": "UserResponse",
-                    "zone": "dto"
-                  },
-                  {
-                    "down": "User (id 없음)",
-                    "up": "User (id 채워짐)",
-                    "zone": "entity"
-                  },
-                  {
-                    "down": "INSERT INTO users",
-                    "up": "생성된 행",
-                    "zone": "sql"
-                  }
-                ]
-              },
-              {
-                "type": "prose",
-                "text": "- **파란 선(DTO)** 은 Controller와 Service 사이에만 있다. API가 약속한 모양이다\n- **초록 선(Entity)** 은 Service 아래에만 있다. Controller까지 올라오지 않는다\n- Entity는 계층이 아니다. Service와 Repository 사이를 오가는 **데이터**다"
-              }
-            ],
-            "relatedLinks": [
-              {
-                "kind": "note",
-                "trackId": "notes-architecture",
-                "lessonId": "knowledge-notes-project-structure",
-                "partId": "knowledge-notes-project-structure__개요",
-                "title": "백엔드·프론트엔드 프로젝트 폴더 구조"
-              },
-              {
-                "kind": "note",
-                "trackId": "notes-rest",
-                "lessonId": "knowledge-notes-rest-patterns",
-                "partId": "knowledge-notes-rest-patterns__패턴1-로그인-요청",
-                "title": "REST 통신 필수 패턴"
-              },
-              {
-                "kind": "lexicon",
-                "trackId": "terms-architecture",
-                "lessonId": "knowledge-terms-architecture",
-                "partId": "arch-layered",
-                "title": "계층형 아키텍처"
-              },
-              {
-                "kind": "lexicon",
-                "trackId": "terms-architecture",
-                "lessonId": "knowledge-terms-architecture",
-                "partId": "arch-controller",
-                "title": "컨트롤러"
-              },
-              {
-                "kind": "lexicon",
-                "trackId": "terms-architecture",
-                "lessonId": "knowledge-terms-architecture",
-                "partId": "arch-service",
-                "title": "서비스"
-              },
-              {
-                "kind": "lexicon",
-                "trackId": "terms-architecture",
-                "lessonId": "knowledge-terms-architecture",
-                "partId": "arch-repository",
-                "title": "리포지토리"
-              },
-              {
-                "kind": "lexicon",
-                "trackId": "terms-architecture",
-                "lessonId": "knowledge-terms-architecture",
-                "partId": "arch-dto",
-                "title": "전송 객체"
-              },
-              {
-                "kind": "lexicon",
-                "trackId": "terms-architecture",
-                "lessonId": "knowledge-terms-architecture",
-                "partId": "arch-entity",
-                "title": "엔티티"
-              },
-              {
-                "kind": "lexicon",
-                "trackId": "terms-architecture",
-                "lessonId": "knowledge-terms-architecture",
-                "partId": "arch-mapper",
-                "title": "매퍼"
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-spring-boot-layers__계층마다-하는-일-하지-않는-일",
-            "title": "계층마다 하는 일 · 하지 않는 일",
-            "blocks": [
-              {
-                "type": "table",
-                "headers": [
-                  "계층",
-                  "하는 일",
-                  "하지 않는 일",
-                  "붙는 어노테이션"
-                ],
-                "rows": [
-                  [
-                    "Controller",
-                    "URL 매핑, JSON↔DTO, 입력 형식 검증, 상태 코드 결정",
-                    "업무 규칙 판단, Repository 직접 호출",
-                    "`@RestController` `@GetMapping` `@Valid`"
-                  ],
-                  [
-                    "Service",
-                    "업무 규칙, 여러 Repository 조합, DTO↔Entity 변환, 트랜잭션",
-                    "HTTP 다루기(요청 객체·상태 코드)",
-                    "`@Service` `@Transactional`"
-                  ],
-                  [
-                    "Repository",
-                    "저장 · 조회 · 삭제",
-                    "업무 규칙, 다른 Repository 호출",
-                    "`JpaRepository` 상속 (구현 클래스 없음)"
-                  ],
-                  [
-                    "Entity",
-                    "테이블 구조 표현, 자기 값을 바꾸는 메서드(`rename`)",
-                    "API 응답으로 그대로 나가기",
-                    "`@Entity` `@Id` `@Column`"
-                  ],
-                  [
-                    "DTO",
-                    "계층 사이 전달 모양 고정",
-                    "저장 · 업무 로직",
-                    "`record` + 검증 어노테이션"
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-spring-boot-layers__요청-한-번-따라가기",
-            "title": "요청 한 번 따라가기",
-            "blocks": [
-              {
-                "type": "prose",
-                "text": "`POST /api/users` 로 사용자를 만드는 요청이 지나가는 순서다. 번호가 그림의 위→아래→위 순서다."
-              },
-              {
-                "type": "pre",
-                "text": "// ① Controller — JSON을 DTO로 받고, 결과 DTO를 201로 돌려준다\n@PostMapping\npublic ResponseEntity<UserResponse> create(@Valid @RequestBody CreateUserRequest request) {\n    UserResponse user = userService.create(request);              // ② Service에 맡김\n    return ResponseEntity.created(URI.create(\"/api/users/\" + user.id())).body(user); // ⑦ 201 + JSON\n}\n\n// ③ Service — 트랜잭션 안에서 규칙 검사 후 Entity로 바꿔 저장\n@Transactional\npublic UserResponse create(CreateUserRequest request) {\n    if (userRepository.existsByEmail(request.email())) {         // 업무 규칙\n        throw new DuplicateEmailException(request.email());       // → 예외 흐름(아래)\n    }\n    User saved = userRepository.save(new User(request.name(), request.email())); // ④ DTO → Entity, ⑤ INSERT\n    return UserResponse.from(saved);                              // ⑥ Entity → DTO (트랜잭션 안에서)\n}\n\n// ⑤ Repository — 구현 없이 인터페이스만\npublic interface UserRepository extends JpaRepository<User, Long> {\n    boolean existsByEmail(String email);                          // 이름으로 쿼리 생성\n}"
-              },
-              {
-                "type": "prose",
-                "text": "**예외가 나면** 같은 길을 거슬러 올라가지 않고 `@RestControllerAdvice` 가 가로채 상태 코드로 바꾼다.\nService → (예외) → ExceptionHandler → `409 Conflict` + 에러 JSON. Controller에 try/catch를 쓰지 않는다."
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-spring-boot-layers__데이터-모양-세-가지",
-            "title": "데이터 모양 세 가지",
-            "blocks": [
-              {
-                "type": "table",
-                "headers": [
-                  "모양",
-                  "예",
-                  "만드는 곳",
-                  "어디까지 가나"
-                ],
-                "rows": [
-                  [
-                    "JSON",
-                    "`{\"name\": \"kim\"}`",
-                    "Client · 스프링이 자동 변환",
-                    "Client ↔ Controller"
-                  ],
-                  [
-                    "DTO",
-                    "`CreateUserRequest`, `UserResponse`",
-                    "Controller(요청) · Service(응답)",
-                    "Controller ↔ Service"
-                  ],
-                  [
-                    "Entity",
-                    "`User`",
-                    "Service · Repository",
-                    "Service ↔ Repository ↔ DB"
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-spring-boot-layers__왜-entity를-controller-밖으로-내보내지-않나",
-            "title": "왜 Entity를 Controller 밖으로 내보내지 않나",
-            "blocks": [
-              {
-                "type": "prose",
-                "text": "- **필요 없는 필드 노출**: `password`, 내부 상태 컬럼이 응답에 그대로 실린다. 응답 DTO에는 보여 줄 필드만 둔다\n- **순환 참조**: 양방향 연관(`User ↔ Order`)을 JSON으로 바꾸면 서로를 끝없이 따라가 `StackOverflowError`가 난다\n- **강한 결합**: 컬럼 이름을 바꾸면 API 응답이 깨지고, API 요구로 Entity 구조를 바꾸게 된다. DTO가 사이에서 충격을 흡수한다\n- **지연 로딩 예외**: 트랜잭션이 끝난 뒤 `user.getOrders()`를 읽으면 `LazyInitializationException`. 스프링 부트 기본값(`spring.jpa.open-in-view=true`)은 이를 숨겨 주지만 DB 연결을 응답 끝까지 잡고 있어 끄는 것을 권장한다. 그래서 DTO 변환은 **Service의 트랜잭션 안에서** 끝낸다"
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-spring-boot-layers__자가-점검",
-            "title": "자가 점검",
-            "blocks": [
-              {
-                "type": "prose",
-                "text": "- Controller에 `if`로 업무 규칙을 판단하는 코드가 있지 않은가? → Service로\n- Controller 메서드가 `User`(Entity)를 반환하지 않는가? → `UserResponse`로\n- Service가 `HttpServletRequest`나 `ResponseEntity`를 다루지 않는가? → Controller로\n- 저장 후 다시 조회하는 로직이 Controller에 흩어져 있지 않은가? → 한 Service 메서드 + `@Transactional`\n- 예외를 Controller마다 try/catch 하지 않는가? → `@RestControllerAdvice` 한 곳"
-              }
-            ]
-          }
-        ]
       }
     ]
   },
@@ -1070,603 +804,219 @@ export const noteTracks: NoteTrack[] = [
     ]
   },
   {
-    "id": "notes-web",
-    "label": "웹 UI",
-    "folderName": "web",
+    "id": "notes-rest",
+    "label": "HTTP·REST 통신",
+    "folderName": "rest",
     "lessons": [
       {
-        "id": "knowledge-notes-ui-taxonomy",
-        "title": "UI 부품 분류 트리 (Tailwind UI Blocks 기준)",
-        "fileName": "ui-taxonomy.yaml",
-        "sourcePath": "assets/raw/knowledge/notes/ui-taxonomy.yaml",
+        "id": "knowledge-notes-http-response",
+        "title": "HTTP 통신 한 장 (요청 · 응답 · 헤더)",
+        "fileName": "http-response.yaml",
+        "sourcePath": "assets/raw/knowledge/notes/http-response.yaml",
         "parts": [
           {
-            "id": "knowledge-notes-ui-taxonomy__marketing",
-            "title": "Marketing",
+            "id": "knowledge-notes-http-response__http-통신-한-장-요청-응답-헤더",
+            "title": "HTTP 통신 한 장 (요청 · 응답 · 헤더)",
             "blocks": [
               {
-                "type": "heading",
-                "text": "Page Sections"
+                "type": "prose",
+                "text": "HTTP 통신은 **편지 한 통을 보내고 답장 한 통을 받는 것**이다. 요청과 응답은 생김새가 같다."
               },
               {
-                "type": "list",
-                "items": [
-                  "Hero Sections",
-                  "Feature Sections",
-                  "CTA Sections",
-                  "Bento Grids",
-                  "Pricing Sections",
-                  "Header Sections",
-                  "Newsletter Sections",
-                  "Stats",
-                  "Testimonials",
-                  "Blog Sections",
-                  "Contact Sections",
-                  "Team Sections",
-                  "Content Sections",
-                  "Logo Clouds",
-                  "FAQs",
-                  "Footers"
+                "type": "table",
+                "headers": [
+                  "부분",
+                  "요청(편지)",
+                  "응답(답장)"
+                ],
+                "rows": [
+                  [
+                    "시작줄",
+                    "받는 곳과 용건 `GET /orders HTTP/1.1`",
+                    "결과 `HTTP/1.1 200 OK`"
+                  ],
+                  [
+                    "헤더",
+                    "봉투 겉면 메모: 누가 · 무슨 형식으로 · 어떤 조건으로",
+                    "답장 겉면 메모: 본문 형식 · 보관 방법 · 다음에 할 일"
+                  ],
+                  [
+                    "빈 줄",
+                    "메모 끝",
+                    "메모 끝"
+                  ],
+                  [
+                    "본문",
+                    "내용물 (POST의 JSON 등)",
+                    "내용물 (데이터 · 화면)"
+                  ]
                 ]
               },
               {
-                "type": "heading",
-                "text": "Elements"
-              },
+                "type": "pre",
+                "text": "GET /me/orders HTTP/1.1          ← 받는 곳과 용건\nHost: api.shop.test              ← 어느 사이트\nAccept: application/json         ← 이런 형식으로 주세요\nAuthorization: Bearer eyJ...     ← 나는 user42입니다\n\nHTTP/1.1 200 OK                  ← 결과\nContent-Type: application/json   ← 본문은 JSON입니다\nCache-Control: no-cache          ← 쓸 때마다 확인하세요\n                                 ← 빈 줄\n[{\"id\":1024,\"status\":\"SHIPPED\"}] ← 내용물"
+              }
+            ],
+            "relatedLinks": [
               {
-                "type": "list",
-                "items": [
-                  "Headers",
-                  "Flyout Menus",
-                  "Banners"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "Feedback"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "404 Pages"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "Page Examples"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Landing Pages",
-                  "Pricing Pages",
-                  "About Pages"
-                ]
+                "kind": "note",
+                "trackId": "notes-rest",
+                "lessonId": "knowledge-notes-rest-patterns",
+                "partId": "knowledge-notes-rest-patterns__패턴1-로그인-요청",
+                "title": "REST 통신 필수 패턴"
               }
             ]
           },
           {
-            "id": "knowledge-notes-ui-taxonomy__application-ui",
-            "title": "Application UI",
-            "blocks": [
-              {
-                "type": "heading",
-                "text": "Application Shells"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Stacked Layouts",
-                  "Sidebar Layouts",
-                  "Multi-Column Layouts"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "Headings"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Page Headings",
-                  "Card Headings",
-                  "Section Headings"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "Data Display"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Description Lists",
-                  "Stats",
-                  "Calendars"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "Lists"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Stacked Lists",
-                  "Tables",
-                  "Grid Lists",
-                  "Feeds"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "Forms"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Form Layouts",
-                  "Input Groups",
-                  "Select Menus",
-                  "Sign-in and Registration",
-                  "Textareas",
-                  "Radio Groups",
-                  "Checkboxes",
-                  "Toggles",
-                  "Action Panels",
-                  "Comboboxes"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "Feedback"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Alerts",
-                  "Empty States"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "Navigation"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Navbars",
-                  "Pagination",
-                  "Tabs",
-                  "Vertical Navigation",
-                  "Sidebar Navigation",
-                  "Breadcrumbs",
-                  "Progress Bars",
-                  "Command Palettes"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "Overlays"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Modal Dialogs",
-                  "Drawers",
-                  "Notifications"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "Elements"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Avatars",
-                  "Badges",
-                  "Dropdowns",
-                  "Buttons",
-                  "Button Groups"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "Layout"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Containers",
-                  "Cards",
-                  "List containers",
-                  "Media Objects",
-                  "Dividers"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "Page Examples"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Home Screens",
-                  "Detail Screens",
-                  "Settings Screens"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-ui-taxonomy__ecommerce",
-            "title": "Ecommerce",
-            "blocks": [
-              {
-                "type": "heading",
-                "text": "Components"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Product Overviews",
-                  "Product Lists",
-                  "Category Previews",
-                  "Shopping Carts",
-                  "Category Filters",
-                  "Product Quickviews",
-                  "Product Features",
-                  "Store Navigation",
-                  "Promo Sections",
-                  "Checkout Forms",
-                  "Reviews",
-                  "Order Summaries",
-                  "Order History",
-                  "Incentives"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "Page Examples"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Storefront Pages",
-                  "Product Pages",
-                  "Category Pages",
-                  "Shopping Cart Pages",
-                  "Checkout Pages",
-                  "Order Detail Pages",
-                  "Order History Pages"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-ui-taxonomy__interactive-elements",
-            "title": "Interactive Elements",
-            "blocks": [
-              {
-                "type": "heading",
-                "text": "Elements"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Autocomplete",
-                  "Command palette",
-                  "Copy button",
-                  "Dialog",
-                  "Disclosure",
-                  "Dropdown menu",
-                  "Popover",
-                  "Select",
-                  "Tabs"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-ui-taxonomy__ui-kit-components",
-            "title": "UI Kit Components",
-            "blocks": [
-              {
-                "type": "heading",
-                "text": "Components"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Button",
-                  "Input",
-                  "Table",
-                  "Sidebar",
-                  "Checkbox",
-                  "Combobox",
-                  "Radio groups",
-                  "Switch",
-                  "Description list",
-                  "Badge",
-                  "Listbox",
-                  "Pagination",
-                  "Dropdown",
-                  "Alert",
-                  "Navbar",
-                  "Avatar",
-                  "Divider",
-                  "Textarea",
-                  "Heading",
-                  "Text",
-                  "Fieldset",
-                  "Dialog",
-                  "Sidebar layout",
-                  "Stacked layout",
-                  "Auth layout"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-ui-taxonomy__역할-그룹",
-            "title": "역할 그룹",
+            "id": "knowledge-notes-http-response__한-번의-왕복-헤더는-길목마다-읽힌다",
+            "title": "한 번의 왕복 — 헤더는 길목마다 읽힌다",
             "blocks": [
               {
                 "type": "mermaid",
-                "code": "mindmap\n  root((랜딩 섹션 역할))\n    소개\n      Hero\n      About\n      Content\n    신뢰\n      Logo Cloud\n      Testimonials\n      Stats\n    기능\n      Features\n      Bento Grid\n    판매\n      Pricing\n      CTA\n    지원\n      FAQ\n      Contact\n      Newsletter\n    공통 UI\n      Header\n      Footer\n      Banner\n      Flyout Menu\n      Navigation\n      Sidebar"
-              },
-              {
-                "type": "heading",
-                "text": "소개 (Introduction)"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Hero",
-                  "About",
-                  "Content"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "신뢰 (Trust)"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Logo Cloud",
-                  "Testimonials",
-                  "Stats"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "기능 (Function)"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Features",
-                  "Bento Grid"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "판매 (Sales)"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Pricing",
-                  "CTA"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "지원 (Support)"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "FAQ",
-                  "Contact",
-                  "Newsletter"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "공통 UI (Common)"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Header",
-                  "Footer",
-                  "Banner",
-                  "Flyout Menu",
-                  "Navigation",
-                  "Sidebar"
-                ]
+                "code": "sequenceDiagram\n  participant B as 브라우저\n  participant C as CDN 캐시\n  participant S as API 서버\n  B->>C: GET /products + Accept-Encoding · If-None-Match\n  Note over C: Cache-Control로 사본을 써도 되는지 판단\n  C->>S: 사본이 없거나 오래됨 → 원본에 묻기\n  Note over S: Host로 사이트 고르기<br/>Authorization · Cookie로 누구인지<br/>Content-Type으로 본문 읽기\n  S-->>C: 200 + ETag · Cache-Control\n  C-->>B: 200 + Content-Encoding: gzip\n  Note over B: Set-Cookie 저장<br/>CORS 헤더 보고 JS에 넘길지 결정"
               }
             ]
           },
           {
-            "id": "knowledge-notes-ui-taxonomy__mui",
-            "title": "MUI",
+            "id": "knowledge-notes-http-response__헤더는-질문과-대답이-짝이다",
+            "title": "헤더는 질문과 대답이 짝이다",
             "blocks": [
               {
-                "type": "heading",
-                "text": "Inputs"
+                "type": "prose",
+                "text": "요청이 묻고(왼쪽) 응답이 답한다(오른쪽). 짝으로 기억하면 헤더 이름이 왜 있는지 보인다."
               },
               {
-                "type": "list",
-                "items": [
-                  "Autocomplete",
-                  "Button Group",
-                  "Rating",
-                  "Switch",
-                  "Toggle Button",
-                  "Date Picker"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "Data Display"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Avatar",
-                  "Chip",
-                  "Divider",
-                  "Tooltip",
-                  "Typography",
-                  "Data Grid"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "Feedback"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Alert",
-                  "Progress",
-                  "Skeleton",
-                  "Toast/Snackbar"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "Surfaces"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "App Bar",
-                  "Paper",
-                  "Accordion",
-                  "Card"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "Navigation"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Bottom Navigation",
-                  "Breadcrumbs",
-                  "Link",
-                  "Menu",
-                  "Stepper",
-                  "Tabs",
-                  "Drawer"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "Layout"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Stack",
-                  "Container"
-                ]
-              },
-              {
-                "type": "heading",
-                "text": "Utils"
-              },
-              {
-                "type": "list",
-                "items": [
-                  "Popover",
-                  "Modal Dialog"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-ui-taxonomy__고빈도",
-            "title": "고빈도",
-            "blocks": [
-              {
-                "type": "kv",
+                "type": "table",
+                "headers": [
+                  "요청이 묻는다",
+                  "응답이 답한다",
+                  "무엇이 바뀌나"
+                ],
                 "rows": [
-                  {
-                    "key": "Header",
-                    "value": "★★★★★"
-                  },
-                  {
-                    "key": "Hero",
-                    "value": "★★★★★"
-                  },
-                  {
-                    "key": "Feature",
-                    "value": "★★★★★"
-                  },
-                  {
-                    "key": "CTA",
-                    "value": "★★★★★"
-                  },
-                  {
-                    "key": "Footer",
-                    "value": "★★★★★"
-                  },
-                  {
-                    "key": "Pricing",
-                    "value": "★★★★"
-                  },
-                  {
-                    "key": "FAQ",
-                    "value": "★★★★"
-                  },
-                  {
-                    "key": "Testimonials",
-                    "value": "★★★★"
-                  },
-                  {
-                    "key": "Contact",
-                    "value": "★★★★"
-                  },
-                  {
-                    "key": "Stats",
-                    "value": "★★★"
-                  },
-                  {
-                    "key": "Logo Cloud",
-                    "value": "★★★"
-                  },
-                  {
-                    "key": "Newsletter",
-                    "value": "★★★"
-                  },
-                  {
-                    "key": "Team",
-                    "value": "★★"
-                  },
-                  {
-                    "key": "Bento Grid",
-                    "value": "★★"
-                  }
+                  [
+                    "`Accept`",
+                    "`Content-Type`",
+                    "본문 형식 (JSON ↔ HTML)"
+                  ],
+                  [
+                    "`Content-Type` (보낼 때)",
+                    "415 / 201",
+                    "서버가 본문을 읽을 수 있나"
+                  ],
+                  [
+                    "`Authorization`, `Cookie`",
+                    "401 / 403 / 200",
+                    "누구인지 · 권한이 있는지"
+                  ],
+                  [
+                    "(로그인 응답)",
+                    "`Set-Cookie`",
+                    "다음 요청부터 브라우저가 `Cookie`로 실어 보냄"
+                  ],
+                  [
+                    "`If-None-Match`",
+                    "`ETag`, 304",
+                    "같은 버전이면 본문 없이 끝"
+                  ],
+                  [
+                    "`Cache-Control`",
+                    "`Cache-Control`, `Age`",
+                    "사본을 써도 되나, 얼마나 오래"
+                  ],
+                  [
+                    "`Origin`",
+                    "`Access-Control-Allow-Origin`",
+                    "브라우저가 응답을 JS에 넘겨도 되나 (CORS)"
+                  ],
+                  [
+                    "`Range`",
+                    "206, `Content-Range`",
+                    "큰 파일의 일부만"
+                  ],
+                  [
+                    "`Accept-Encoding`",
+                    "`Content-Encoding`",
+                    "압축해서 작게"
+                  ],
+                  [
+                    "`Accept-Language`",
+                    "`Content-Language`",
+                    "사용자 언어로"
+                  ],
+                  [
+                    "(너무 잦은 요청)",
+                    "429, `Retry-After`",
+                    "몇 초 뒤에 다시"
+                  ],
+                  [
+                    "`X-Request-Id`",
+                    "`X-Request-Id`",
+                    "요청 하나를 로그에서 끝까지 추적"
+                  ]
                 ]
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-http-response__상태-코드-첫-자리만-봐도-누구-문제인지-안다",
+            "title": "상태 코드 첫 자리만 봐도 누구 문제인지 안다",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [
+                  "첫 자리",
+                  "뜻",
+                  "먼저 볼 곳"
+                ],
+                "rows": [
+                  [
+                    "2xx",
+                    "됐다",
+                    "본문"
+                  ],
+                  [
+                    "3xx",
+                    "다른 곳 · 가진 것 그대로 (301 `Location`, 304)",
+                    "`Location`, 캐시"
+                  ],
+                  [
+                    "4xx",
+                    "**요청**에 문제 (400 · 401 · 403 · 404 · 415 · 429)",
+                    "내가 실은 헤더 · 본문"
+                  ],
+                  [
+                    "5xx",
+                    "**서버**에 문제 (500 · 502 · 503)",
+                    "서버 로그 (`X-Request-Id`로 찾기)"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-http-response__실제로-읽어-보기-curl-i",
+            "title": "실제로 읽어 보기 — `curl -I`",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "`curl -I`는 본문 없이 응답의 첫 줄과 헤더만 받는다. `-v`는 내가 보낸 요청 헤더(`>`)와 받은 응답 헤더(`<`)를 같이 보여 준다."
+              },
+              {
+                "type": "pre",
+                "text": "curl -I http://localhost:3000/uploads/sample.mp3"
+              },
+              {
+                "type": "pre",
+                "text": "HTTP/1.1 404 Not Found\naccess-control-allow-origin: *\naccess-control-expose-headers: Retry-After,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset\ncontent-type: application/json\nDate: Tue, 30 Jun 2026 14:18:37 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5"
+              },
+              {
+                "type": "prose",
+                "text": "읽는 법:\n- 첫 줄 `404 Not Found`: 4xx라서 요청 쪽 문제다. 경로(파일 이름)부터 의심한다.\n- `access-control-allow-origin: *`: 어느 출처의 화면이든 이 응답을 JS로 읽을 수 있다.\n- `access-control-expose-headers`: 브라우저 JS가 읽을 수 있게 따로 열어 준 헤더(레이트 리밋 정보)다. 여기 없는 헤더는 JS에서 보이지 않는다.\n- `content-type: application/json`: 404여도 에러 본문은 JSON이다.\n- `Connection: keep-alive` / `Keep-Alive: timeout=5`: 연결을 5초 동안 다음 요청에 다시 쓴다.\n\n직접 쳐 보기: 언어 탭 **HTTP** 트랙. 요청 원문을 한 줄씩 치면 옆 칸의 응답이 바뀐다."
               }
             ]
           }
         ]
-      }
-    ]
-  },
-  {
-    "id": "notes-rest",
-    "label": "REST",
-    "folderName": "rest",
-    "lessons": [
+      },
       {
         "id": "knowledge-notes-rest-patterns",
         "title": "REST 통신 필수 패턴",
@@ -1785,379 +1135,115 @@ export const noteTracks: NoteTrack[] = [
     ]
   },
   {
-    "id": "notes-http",
-    "label": "HTTP",
-    "folderName": "http",
+    "id": "notes-tools",
+    "label": "도구·검색",
+    "folderName": "tools",
     "lessons": [
       {
-        "id": "knowledge-notes-http-response",
-        "title": "HTTP 응답 헤더 읽기 (curl -I)",
-        "fileName": "http-response.yaml",
-        "sourcePath": "assets/raw/knowledge/notes/http-response.yaml",
+        "id": "knowledge-notes-vscode-search",
+        "title": "VS Code 참조·검색 치트시트",
+        "fileName": "vscode-search.yaml",
+        "sourcePath": "assets/raw/knowledge/notes/vscode-search.yaml",
         "parts": [
           {
-            "id": "knowledge-notes-http-response__http-응답-헤더-읽기-curl-i",
-            "title": "HTTP 응답 헤더 읽기 (curl -I)",
+            "id": "knowledge-notes-vscode-search__vs-code-참조-검색-치트시트",
+            "title": "VS Code 참조·검색 치트시트",
             "blocks": [
               {
                 "type": "prose",
-                "text": "curl -I 로 헤더만 요청하면 상태 코드와 응답 메타데이터를 빠르게 확인할 수 있다."
-              },
-              {
-                "type": "pre",
-                "text": "curl -I http://localhost:3000/uploads/sample.mp3"
-              },
-              {
-                "type": "pre",
-                "text": "HTTP/1.1 404 Not Found\naccess-control-allow-origin: *\naccess-control-expose-headers: Retry-After,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset\ncontent-type: application/json\nDate: Tue, 30 Jun 2026 14:18:37 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5"
-              },
+                "text": "함수가 어디서 불리는지 찾을 때 정확도는 **References > Call Hierarchy > 문자열·regex 검색** 순이다."
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-vscode-search__추천-순서",
+            "title": "추천 순서",
+            "blocks": [
               {
                 "type": "prose",
-                "text": "읽는 법:\n- 첫 줄 `HTTP/1.1 404 Not Found` — 프로토콜 버전과 상태 코드[status code]\n- `access-control-allow-origin: *` — CORS 허용 범위\n- `access-control-expose-headers` — 브라우저 JS에서 읽을 수 있게 노출한 헤더 목록 (레이트 리밋 정보 등)\n- `content-type: application/json` — 본문 형식 (404여도 에러 본문이 JSON이라는 뜻)\n- `Connection: keep-alive` / `Keep-Alive: timeout=5` — 연결을 5초까지 재사용"
+                "text": "1. `Shift+F12` Find All References: 언어 서버가 있으면 가장 정확하다.\n2. Call Hierarchy → Incoming Calls: 호출 흐름을 따라간다.\n3. `Ctrl+Shift+F` + regex `\\bAAA\\s*\\(`: 언어 서버가 없을 때 쓴다."
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-vscode-search__참조-정의",
+            "title": "참조·정의",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [
+                  "단축키",
+                  "이름",
+                  "하는 일"
+                ],
+                "rows": [
+                  [
+                    "`Shift+F12`",
+                    "Find All References",
+                    "정의부에 커서를 두면 호출 위치가 전부 나온다"
+                  ],
+                  [
+                    "`Alt+Shift+F12`",
+                    "Peek References",
+                    "사이드 패널 대신 그 자리에서 참조를 미리 본다"
+                  ],
+                  [
+                    "`F12`",
+                    "Go to Definition",
+                    "정의로 이동한다"
+                  ],
+                  [
+                    "`Alt+F12`",
+                    "Peek Definition",
+                    "이동하지 않고 그 자리에서 정의를 본다"
+                  ],
+                  [
+                    "`Ctrl+Shift+H`",
+                    "Call Hierarchy",
+                    "정의부 우클릭 → Peek → Call Hierarchy → Incoming Calls로 실제 호출 흐름을 추적한다"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-vscode-search__심볼-이동",
+            "title": "심볼 이동",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [
+                  "단축키",
+                  "이름",
+                  "하는 일"
+                ],
+                "rows": [
+                  [
+                    "`Ctrl+T`",
+                    "Go to Symbol in Workspace",
+                    "워크스페이스의 함수·클래스를 빠르게 찾는다"
+                  ],
+                  [
+                    "`Ctrl+Shift+O`",
+                    "Go to Symbol in Editor",
+                    "파일 안 심볼로 간다. 입력창에 `:`를 넣으면 종류별로 묶어 보여 준다"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-vscode-search__워크스페이스-검색-ctrl-shift-f-regex-on",
+            "title": "워크스페이스 검색 (`Ctrl+Shift+F` → `.*` Regex ON)",
+            "blocks": [
+              {
+                "type": "pre",
+                "text": "\\bAAA\\s*\\(                    AAA( 호출만 (AAA라는 단어 뒤에 여는 괄호)\n(?<!function\\s)\\bAAA\\s*\\(     JS/TS에서 function AAA 정의는 빼고 호출만 (lookbehind)"
               }
             ]
           }
         ]
-      }
-    ]
-  },
-  {
-    "id": "notes-regex",
-    "label": "정규식",
-    "folderName": "regex",
-    "lessons": [
-      {
-        "id": "knowledge-notes-regex-reference",
-        "title": "정규식 참고표 (JavaScript)",
-        "fileName": "regex-reference.yaml",
-        "sourcePath": "assets/raw/knowledge/notes/regex-reference.yaml",
-        "parts": [
-          {
-            "id": "knowledge-notes-regex-reference__일반-문자",
-            "title": "일반 문자",
-            "blocks": [
-              {
-                "type": "kv",
-                "rows": [
-                  {
-                    "key": ". 또는 [^\\n\\r]",
-                    "value": "줄바꿈을 제외한 아무 문자"
-                  },
-                  {
-                    "key": "[A-Za-z]",
-                    "value": "알파벳"
-                  },
-                  {
-                    "key": "[a-z]",
-                    "value": "소문자 알파벳"
-                  },
-                  {
-                    "key": "[A-Z]",
-                    "value": "대문자 알파벳"
-                  },
-                  {
-                    "key": "\\d 또는 [0-9]",
-                    "value": "숫자"
-                  },
-                  {
-                    "key": "\\D 또는 [^0-9]",
-                    "value": "숫자가 아닌 문자"
-                  },
-                  {
-                    "key": "\\w 또는 [A-Za-z0-9_]",
-                    "value": "알파벳·숫자·밑줄"
-                  },
-                  {
-                    "key": "\\W 또는 [^A-Za-z0-9_]",
-                    "value": "\\w의 반대"
-                  },
-                  {
-                    "key": "\\S",
-                    "value": "\\s의 반대 (공백이 아닌 문자)"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-regex-reference__공백-문자",
-            "title": "공백 문자",
-            "blocks": [
-              {
-                "type": "kv",
-                "rows": [
-                  {
-                    "key": "\\t",
-                    "value": "탭"
-                  },
-                  {
-                    "key": "\\n",
-                    "value": "줄바꿈"
-                  },
-                  {
-                    "key": "\\r",
-                    "value": "캐리지 리턴"
-                  },
-                  {
-                    "key": "\\s",
-                    "value": "공백·탭·줄바꿈·캐리지 리턴"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-regex-reference__문자-집합",
-            "title": "문자 집합",
-            "blocks": [
-              {
-                "type": "kv",
-                "rows": [
-                  {
-                    "key": "[xyz]",
-                    "value": "x, y, z 중 하나"
-                  },
-                  {
-                    "key": "[^xyz]",
-                    "value": "x, y, z가 아닌 문자"
-                  },
-                  {
-                    "key": "[1-3]",
-                    "value": "1, 2, 3 중 하나"
-                  },
-                  {
-                    "key": "[^1-3]",
-                    "value": "1, 2, 3이 아닌 문자"
-                  }
-                ]
-              },
-              {
-                "type": "prose",
-                "text": "문자 집합[character set]은 대괄호 안 문자들의 OR 연산이다.\n여는 [ 바로 뒤의 ^는 부정을 뜻한다. 집합 안의 .은 글자 그대로 마침표다."
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-regex-reference__이스케이프가-필요한-문자",
-            "title": "이스케이프가 필요한 문자",
-            "blocks": [
-              {
-                "type": "kv",
-                "rows": [
-                  {
-                    "key": "집합 밖",
-                    "value": "\\. \\^ \\$ \\| \\\\ \\/ \\( \\) \\[ \\] \\{ \\}"
-                  },
-                  {
-                    "key": "집합 안",
-                    "value": "\\\\ 와 \\] 만 필수"
-                  }
-                ]
-              },
-              {
-                "type": "prose",
-                "text": "^는 집합의 여는 [ 바로 뒤에 올 때만, -는 알파벳이나 숫자 사이에 올 때만 이스케이프한다."
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-regex-reference__수량자",
-            "title": "수량자",
-            "blocks": [
-              {
-                "type": "kv",
-                "rows": [
-                  {
-                    "key": "{2}",
-                    "value": "정확히 2개"
-                  },
-                  {
-                    "key": "{2,}",
-                    "value": "2개 이상"
-                  },
-                  {
-                    "key": "{2,7}",
-                    "value": "2개 이상 7개 이하"
-                  },
-                  {
-                    "key": "*",
-                    "value": "0개 이상"
-                  },
-                  {
-                    "key": "+",
-                    "value": "1개 이상"
-                  },
-                  {
-                    "key": "?",
-                    "value": "0개 또는 1개"
-                  }
-                ]
-              },
-              {
-                "type": "prose",
-                "text": "수량자[quantifier]는 대상 표현식 뒤에 붙인다."
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-regex-reference__경계",
-            "title": "경계",
-            "blocks": [
-              {
-                "type": "kv",
-                "rows": [
-                  {
-                    "key": "^",
-                    "value": "문자열 시작"
-                  },
-                  {
-                    "key": "$",
-                    "value": "문자열 끝"
-                  },
-                  {
-                    "key": "\\b",
-                    "value": "단어 경계[word boundary]"
-                  }
-                ]
-              },
-              {
-                "type": "prose",
-                "text": "단어 경계는 \\w와 \\W가 맞닿는 지점, 그리고 문자열 양 끝의 \\w 앞뒤에서 매칭된다."
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-regex-reference__매칭-전후-탐색",
-            "title": "매칭 (전후 탐색)",
-            "blocks": [
-              {
-                "type": "kv",
-                "rows": [
-                  {
-                    "key": "foo|bar",
-                    "value": "foo 또는 bar"
-                  },
-                  {
-                    "key": "foo(?=bar)",
-                    "value": "뒤에 bar가 오는 foo (lookahead)"
-                  },
-                  {
-                    "key": "foo(?!bar)",
-                    "value": "뒤에 bar가 오지 않는 foo"
-                  },
-                  {
-                    "key": "(?<=bar)foo",
-                    "value": "앞에 bar가 있는 foo (lookbehind)"
-                  },
-                  {
-                    "key": "(?<!bar)foo",
-                    "value": "앞에 bar가 없는 foo"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-regex-reference__그룹과-캡처",
-            "title": "그룹과 캡처",
-            "blocks": [
-              {
-                "type": "kv",
-                "rows": [
-                  {
-                    "key": "(foo)",
-                    "value": "캡처 그룹 — 매칭하고 저장"
-                  },
-                  {
-                    "key": "(?:foo)",
-                    "value": "비캡처 그룹 — 매칭만 하고 저장 안 함"
-                  },
-                  {
-                    "key": "(foo)bar\\1",
-                    "value": "\\1은 첫 캡처 그룹 역참조 — foobarfoo 매칭"
-                  }
-                ]
-              },
-              {
-                "type": "prose",
-                "text": "캡처 그룹은 string.match, string.matchAll, string.replace(regexp, callback)에서 의미가 있다.\n\\N은 N번째 캡처 그룹의 역참조[backreference]이고, 번호는 1부터 시작한다."
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-regex-reference__연습-사이트",
-            "title": "연습 사이트",
-            "blocks": [
-              {
-                "type": "list",
-                "items": [
-                  "Regex Crossword — https://regexcrossword.com (정규식 퍼즐 — lookaround·앵커 감각)",
-                  "Codewars Regex — https://www.codewars.com/kata/search?tags=regex (JS/TS 8kyu~6kyu 위주)",
-                  "HackerRank Regex — https://www.hackerrank.com/domains/regex (기초 단계별)"
-                ]
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-regex-reference__루틴",
-            "title": "루틴",
-            "blocks": [
-              {
-                "type": "prose",
-                "text": "평일 10~15분: Regex Crossword 1판 + Codewars regex 1문제\n주말: VS Code Ctrl+Shift+F 로 실무 코드에서 함수 호출·로그·치환 미션\n타이핑 연습: syntax/regex-for-javascript P01~P03"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "notes-typescript",
-    "label": "TypeScript",
-    "folderName": "typescript",
-    "lessons": [
-      {
-        "id": "knowledge-notes-typescript-maybe",
-        "title": "중첩 Maybe 타입 다루기",
-        "fileName": "typescript-maybe.yaml",
-        "sourcePath": "assets/raw/knowledge/notes/typescript-maybe.yaml",
-        "parts": [
-          {
-            "id": "knowledge-notes-typescript-maybe__중첩-maybe-타입-다루기",
-            "title": "중첩 Maybe 타입 다루기",
-            "blocks": [
-              {
-                "type": "prose",
-                "text": "Maybe<Maybe<Array>> 같은 타입은 \"있을 수도 있고, 없을 수도 있고,\n그 안에도 또 없을 수도 있는 배열\"이다.\n핵심은 null/undefined를 단계적으로 제거하면서 안전하게 접근하는 것.\n\nTypeScript로 표현하면:"
-              },
-              {
-                "type": "pre",
-                "text": "type Maybe<T> = T | null | undefined;\ntype Data = Maybe<Maybe<string[]>>;"
-              },
-              {
-                "type": "mermaid",
-                "code": "flowchart LR\n  D[\"data: Maybe#lt;Maybe#lt;string[]#gt;#gt;\"] --> Q1{null 또는<br/>undefined?}\n  Q1 -- 예 --> F[\"?? 기본값<br/>[] 또는 'default'\"]\n  Q1 -- 아니오 --> A[\"string[] 확정\"]\n  A --> Q2{\"[0]이 있나?\"}\n  Q2 -- 없음 --> F\n  Q2 -- 있음 --> V[string 값]"
-              },
-              {
-                "type": "prose",
-                "text": "접근할 때는 옵셔널 체이닝[optional chaining]과 널 병합[nullish coalescing]으로\n단계마다 없음을 처리한다:"
-              },
-              {
-                "type": "pre",
-                "text": "const list = data ?? [];\nconst first = data?.[0] ?? 'default';"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "notes-windows",
-    "label": "Windows",
-    "folderName": "windows",
-    "lessons": [
+      },
       {
         "id": "knowledge-notes-windows-search",
         "title": "Windows 탐색기 검색 치트시트",
