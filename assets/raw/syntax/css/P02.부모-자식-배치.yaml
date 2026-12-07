@@ -157,18 +157,3 @@ parts:
       baseCss: |
         .grid-center { border: 1px dashed #94a3b8; }
         .box { padding: 8px 14px; border-radius: 6px; background: #bfdbfe; }
-  - id: language-css-p02-part-7
-    title: 배치 마크업[layout markup]
-    display: |-
-      /* 배치 마크업[layout markup] — 부모 클래스 아래 자식 박스 */
-      <div class="row-parent">
-        <div class="box">A</div> /* 자식 1 */
-        <div class="box">B</div> /* 자식 2 */
-        <div class="box">C</div> /* 자식 3 */
-      </div>
-    typing: |-
-      <div class="row-parent">
-        <div class="box">A</div>
-        <div class="box">B</div>
-        <div class="box">C</div>
-      </div>

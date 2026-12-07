@@ -1,4 +1,5 @@
 import { For, Show, createEffect, createSignal, on, onCleanup } from "solid-js";
+import type { JSX } from "solid-js";
 import type { CssPreview } from "../data/cssPreviewTypes";
 import { matchedSourceLines, tokenizeHtmlLines } from "../lib/htmlSource";
 import { closeCompleted } from "../lib/liveCss";
@@ -140,6 +141,8 @@ type CssLivePreviewProps = {
   liveCss: string | null;
   selector?: string;
   lastNote?: LiveNote | null;
+  /** 치는 코드 — 대상 HTML 아래, 지금 내 CSS 옆 칸에 놓인다 */
+  children?: JSX.Element;
 };
 
 export function CssLivePreview(props: CssLivePreviewProps) {
@@ -175,26 +178,69 @@ export function CssLivePreview(props: CssLivePreviewProps) {
         if (target instanceof HTMLInputElement) {
           returnFocus(target);
         }
-        // 대상 HTML 접기/펼치기도 포커스를 가져가지 않게
-        const summary = target instanceof Element ? target.closest("summary") : null;
-        if (summary instanceof HTMLElement) {
-          queueMicrotask(() => returnFocus(summary));
-        }
       }}
     >
-      <div class="livePreviewPanes">
-        <figure class="livePreviewPane">
-          <figcaption class="livePreviewLabel">목표</figcaption>
-          <PreviewFrame
-            preview={props.preview}
-            css={props.targetCss}
-            widthPercent={widthPercent()}
-            showGuides={showGuides()}
-            testId="preview-target"
-            title="목표 결과"
-          />
+      {/* 2×2: 대상 HTML | 목표 / 치는 코드 | 지금 내 CSS — 두 열은 따로 흐른다 */}
+      <div class="livePreviewCol isLeft">
+      <div class="livePreviewCell livePreviewHtml">
+        {/* CSS가 고르는 대상 — 목표와 같은 줄에 늘 보인다 */}
+        <figure class="livePreviewPane" data-testid="preview-html">
+          <figcaption class="livePreviewLabel">대상 HTML</figcaption>
+          <pre class="previewHtml previewHtmlCode">
+            <For each={htmlLines}>
+              {(line, index) => (
+                <span
+                  class={isMatchLine(index()) ? "previewHtmlLine isMatch" : "previewHtmlLine"}
+                  data-match={isMatchLine(index()) ? "true" : undefined}
+                >
+                  <For each={line}>{(token) => <span class={`htmlTok-${token.kind}`}>{token.text}</span>}</For>
+                </span>
+              )}
+            </For>
+          </pre>
         </figure>
-        <Show when={isLive()}>
+      </div>
+      <div class="livePreviewCell livePreviewCode">{props.children}</div>
+      </div>
+      <div class="livePreviewCol isRight">
+      <div class="livePreviewCell livePreviewTarget">
+          <figure class="livePreviewPane">
+            <figcaption class="livePreviewLabel">목표</figcaption>
+            <PreviewFrame
+              preview={props.preview}
+              css={props.targetCss}
+              widthPercent={widthPercent()}
+              showGuides={showGuides()}
+              testId="preview-target"
+              title="목표 결과"
+            />
+          </figure>
+        <div class="livePreviewControls">
+          <label class="livePreviewToggle">
+            <input
+              type="checkbox"
+              checked={showGuides()}
+              onChange={(event) => setShowGuides(event.currentTarget.checked)}
+            />
+            <span>레이아웃 선</span>
+          </label>
+          <Show when={props.preview.resizable}>
+            <label class="livePreviewWidth">
+              <span>폭 {widthPercent()}%</span>
+              <input
+                type="range"
+                min="30"
+                max="100"
+                step="5"
+                value={widthPercent()}
+                onInput={(event) => setWidthPercent(Number(event.currentTarget.value))}
+              />
+            </label>
+          </Show>
+        </div>
+      </div>
+      <Show when={isLive()}>
+        <div class="livePreviewCell livePreviewLive">
           <figure class="livePreviewPane isLive">
             <figcaption class="livePreviewLabel">
               {isDone() ? "지금 내 CSS · 목표와 같음" : "지금 내 CSS"}
@@ -218,62 +264,24 @@ export function CssLivePreview(props: CssLivePreviewProps) {
               onChanged={setChangedCount}
             />
           </figure>
+        <Show when={isLive() && props.lastNote}>
+          {(lastNote) => (
+            <p class="livePreviewNote" data-testid="preview-note">
+              <span class="livePreviewNoteTag">방금</span>
+              <code>{lastNote().code}</code>
+              <Show when={lastNote().note}>
+                <span> — {lastNote().note}</span>
+              </Show>
+              <Show when={changedCount() !== null}>
+                <span class="livePreviewNoteCount">
+                  {changedCount() === 0 ? " · 화면 변화 없음" : ` · 요소 ${changedCount()}개 변경`}
+                </span>
+              </Show>
+            </p>
+          )}
         </Show>
-      </div>
-      {/* CSS가 고르는 대상이라 늘 펼쳐 둔다 — 접는 건 사용자 몫 */}
-      <details class="previewHtml" open data-testid="preview-html">
-        <summary>대상 HTML</summary>
-        <pre class="previewHtmlCode">
-          <For each={htmlLines}>
-            {(line, index) => (
-              <span
-                class={isMatchLine(index()) ? "previewHtmlLine isMatch" : "previewHtmlLine"}
-                data-match={isMatchLine(index()) ? "true" : undefined}
-              >
-                <For each={line}>{(token) => <span class={`htmlTok-${token.kind}`}>{token.text}</span>}</For>
-              </span>
-            )}
-          </For>
-        </pre>
-      </details>
-      <Show when={isLive() && props.lastNote}>
-        {(lastNote) => (
-          <p class="livePreviewNote" data-testid="preview-note">
-            <span class="livePreviewNoteTag">방금</span>
-            <code>{lastNote().code}</code>
-            <Show when={lastNote().note}>
-              <span> — {lastNote().note}</span>
-            </Show>
-            <Show when={changedCount() !== null}>
-              <span class="livePreviewNoteCount">
-                {changedCount() === 0 ? " · 화면 변화 없음" : ` · 요소 ${changedCount()}개 변경`}
-              </span>
-            </Show>
-          </p>
-        )}
+        </div>
       </Show>
-      <div class="livePreviewControls">
-        <label class="livePreviewToggle">
-          <input
-            type="checkbox"
-            checked={showGuides()}
-            onChange={(event) => setShowGuides(event.currentTarget.checked)}
-          />
-          <span>레이아웃 선</span>
-        </label>
-        <Show when={props.preview.resizable}>
-          <label class="livePreviewWidth">
-            <span>폭 {widthPercent()}%</span>
-            <input
-              type="range"
-              min="30"
-              max="100"
-              step="5"
-              value={widthPercent()}
-              onInput={(event) => setWidthPercent(Number(event.currentTarget.value))}
-            />
-          </label>
-        </Show>
       </div>
     </div>
   );

@@ -686,12 +686,6 @@ export const languageTracks: LanguageTrack[] = [
               "wrap": "",
               "resizable": false
             }
-          },
-          {
-            "id": "language-css-p02-part-7",
-            "title": "배치 마크업[layout markup]",
-            "content": "<div class=\"row-parent\">\n  <div class=\"box\">A</div>\n  <div class=\"box\">B</div>\n  <div class=\"box\">C</div>\n</div>",
-            "displayContent": "/* 배치 마크업[layout markup] — 부모 클래스 아래 자식 박스 */\n<div class=\"row-parent\">\n  <div class=\"box\">A</div> /* 자식 1 */\n  <div class=\"box\">B</div> /* 자식 2 */\n  <div class=\"box\">C</div> /* 자식 3 */\n</div>"
           }
         ]
       },

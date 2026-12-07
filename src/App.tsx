@@ -968,6 +968,15 @@ function TypingCard(props: TypingCardProps) {
     ),
   );
 
+  const code = () => (
+    <AnnotatedCode
+      lines={lines()}
+      isActive={props.isActive}
+      typed={props.typed}
+      preview={props.preview}
+    />
+  );
+
   return (
     <article
       class={props.isActive ? "typingCard isActive" : "typingCard isInactive"}
@@ -994,7 +1003,9 @@ function TypingCard(props: TypingCardProps) {
             liveCss={props.isActive ? props.liveCss : null}
             selector={props.liveSelector}
             lastNote={props.liveNote}
-          />
+          >
+            {code()}
+          </CssLivePreview>
         )}
       </Show>
       <Show when={props.part.sketch}>
@@ -1016,12 +1027,8 @@ function TypingCard(props: TypingCardProps) {
           typedLength={props.isActive ? props.typedDisplayLength : null}
         />
       </Show>
-      <AnnotatedCode
-        lines={lines()}
-        isActive={props.isActive}
-        typed={props.typed}
-        preview={props.preview}
-      />
+      {/* CSS 미리보기가 있으면 치는 코드는 미리보기 격자 안에 들어간다 */}
+      <Show when={!props.part.preview}>{code()}</Show>
     </article>
   );
 }
@@ -1190,6 +1197,10 @@ function VisualCard(props: VisualCardProps) {
           {props.part.title}
         </span>
       </div>
+      {/* 설명을 먼저 읽고 2×2 미리보기를 본다 */}
+      <Show when={props.part.caption}>
+        <p class="visualCaption">{props.part.caption}</p>
+      </Show>
       <Show when={props.part.preview}>
         {(preview) => (
           <CssLivePreview
@@ -1198,21 +1209,29 @@ function VisualCard(props: VisualCardProps) {
             liveCss={props.isActive ? props.liveCss : null}
             selector={props.liveSelector}
             lastNote={props.liveNote}
-          />
+          >
+            {/* 치는 코드는 대상 HTML 아래, 지금 내 CSS 옆 — 치면서 결과를 함께 보도록 */}
+            <div class="visualCode">
+              <AnnotatedCode
+                lines={lines()}
+                isActive={props.isActive}
+                typed={props.typed}
+                preview={props.preview}
+              />
+            </div>
+          </CssLivePreview>
         )}
       </Show>
-      <Show when={props.part.caption}>
-        <p class="visualCaption">{props.part.caption}</p>
+      <Show when={!props.part.preview}>
+        <div class="visualCode">
+          <AnnotatedCode
+            lines={lines()}
+            isActive={props.isActive}
+            typed={props.typed}
+            preview={props.preview}
+          />
+        </div>
       </Show>
-      {/* 치는 코드를 미리보기 바로 아래에 둔다 — 치면서 결과를 함께 보도록 */}
-      <div class="visualCode">
-        <AnnotatedCode
-          lines={lines()}
-          isActive={props.isActive}
-          typed={props.typed}
-          preview={props.preview}
-        />
-      </div>
       <Show when={props.part.explanation || props.part.displayCaptions.length > 0}>
         <details class="visualMore">
           <summary>자세한 설명</summary>

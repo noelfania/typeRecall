@@ -231,7 +231,7 @@ test.describe("표시와 판정 일치", () => {
 
     await page.keyboard.type("}");
     await expect(
-      page.locator(".visualCard.isActive .livePreviewLabel").nth(1),
+      page.locator(".visualCard.isActive .livePreviewLive .livePreviewLabel"),
     ).toContainText("목표와 같음");
   });
 

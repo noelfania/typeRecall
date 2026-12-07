@@ -834,21 +834,49 @@ html.dark .themeToggle .moonIcon {
 
 /* —— CSS 실시간 미리보기 —— */
 
+/* 2×2 — 대상 HTML | 목표 / 치는 코드 | 지금 내 CSS
+   줄을 맞춘 4분할: 아랫줄(코드·지금 내 CSS)은 양쪽이 같은 높이에서 시작한다 */
 .livePreview {
+  container-type: inline-size;
   display: grid;
-  gap: 0.5rem;
-  padding: 1rem 1.25rem 0;
-}
-
-.livePreviewPanes {
-  display: grid;
+  /* 반반 — 미리보기 폭이 줄면 반응형 레슨(auto-fill 등)의 "넓을 때" 모습이 안 나온다 */
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "html target"
+    "code live";
   align-items: start;
-  gap: 0.75rem;
+  gap: 1rem 0.75rem;
+  /* 아래 여백이 없으면 지금 내 CSS가 카드 둥근 모서리(overflow: hidden)에 잘린다 */
+  padding: 1rem 1.25rem 1.25rem;
 }
 
-.livePreview.isTargetOnly .livePreviewPanes {
+/* 열 묶음은 마크업용 — 칸은 격자에 직접 놓인다 */
+.livePreviewCol {
+  display: contents;
+}
+
+.livePreviewHtml { grid-area: html; }
+.livePreviewTarget { grid-area: target; }
+.livePreviewCode { grid-area: code; }
+.livePreviewLive { grid-area: live; }
+
+.livePreviewCell {
+  display: grid;
+  /* 긴 HTML 줄이 칸을 밀어 넓히지 않게 — 칸 안에서 가로 스크롤 */
   grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+/* 치는 코드는 격자 칸 안 — 카드 가장자리용 큰 여백을 줄여 옆 칸과 맞춘다 */
+.livePreviewCode .practiceText {
+  padding: 0.25rem 0 1rem;
+  font-size: 1rem;
+}
+
+.livePreviewCode .visualCode {
+  margin-top: 0;
 }
 
 .livePreviewPane {
@@ -913,16 +941,9 @@ html.dark .themeToggle .moonIcon {
   box-shadow: inset 0 0 0 1px var(--code-border);
 }
 
-.previewHtml > summary {
-  padding: 0.375rem 0.625rem;
-  font-size: 0.75rem;
-  color: var(--muted);
-  cursor: pointer;
-}
-
 .previewHtmlCode {
   margin: 0;
-  padding: 0.25rem 0 0.5rem;
+  padding: 0.5rem 0;
   overflow-x: auto;
   font-family: ui-monospace, "Cascadia Code", "Consolas", "Noto Sans KR", monospace;
   font-size: 0.78rem;
@@ -1462,15 +1483,23 @@ html.dark .themeToggle .moonIcon {
   accent-color: var(--accent);
 }
 
-/* 좁은 화면에서도 목표·내 CSS를 나란히 둔다 — 세로로 쌓으면 치는 코드가 화면 밖으로 밀린다 */
 @media (max-width: 639px) {
   .livePreview {
-    padding: 0.75rem 0.75rem 0;
+    padding: 0.75rem 0.75rem 1rem;
+  }
+}
+
+/* 카드가 좁으면 한 줄로 — 읽는 순서 그대로, 치는 코드 바로 밑에 결과 */
+/* (컨테이너 자신은 못 바꾸니 칸을 직접 놓는다) */
+@container (max-width: 560px) {
+  .livePreviewCell {
+    grid-column: 1 / -1;
   }
 
-  .livePreviewPanes {
-    gap: 0.5rem;
-  }
+  .livePreviewHtml { grid-row: 1; }
+  .livePreviewTarget { grid-row: 2; }
+  .livePreviewCode { grid-row: 3; }
+  .livePreviewLive { grid-row: 4; }
 }
 
 .visualCaption {
