@@ -8,104 +8,169 @@ source:
   note: |
     feature 단위 + 계층(레이어) 조합이 실무에서 가장 흔함.
     용어 카드는 terms/architecture-terms.yaml 참고. 타이핑 예문 없음.
-scope: |
-  ✅ feature 단위 폴더 (user / order / payment)
-  ✅ BE: controller · service · repository · dto · entity
-  ✅ FE: api · hooks · components · types
-  ❌ 프레임워크별 세부 컨벤션, monorepo 도구, 희귀 아키텍처
 relatedNoteIds:
   - knowledge-notes-spring-boot-layers
+  - knowledge-notes-frontend-design-process
+relatedTermIds:
+  - arch-feature-based
+  - arch-layered
+  - arch-controller
+  - arch-service
+  - arch-repository
+  - arch-dto
+  - arch-entity
+body: |
+  ## 개요
 
-# 핵심: 기능[Feature]으로 묶고, 그 안에서 계층[Layer]을 나눈다
-idea: |
-  도메인(기능)별로 폴더를 먼저 나누면 관련 코드가 한곳에 모인다.
-  각 feature 안에서는 역할(요청 처리 / 비즈니스 / 저장 / 전송 형태)을 계층으로 분리한다.
+  폴더 구조의 목적은 하나다. **고칠 코드를 빨리 찾는 것.**
 
-backend:
-  title: 백엔드 (feature + 계층)
-  # 사용자 원본 트리 (파일 예시 포함) — 앱/마크다운에서 pre·code fence로 표시
-  tree: |
-    src
-     ├ user
-     │   ├ controller
-     │   │   └ UserController.java
-     │   │
-     │   ├ service
-     │   │   └ UserService.java
-     │   │
-     │   ├ repository
-     │   │   └ UserRepository.java
-     │   │
-     │   ├ dto
-     │   │   ├ UserCreateRequest.java
-     │   │   └ UserResponse.java
-     │   │
-     │   └ entity
-     │       └ User.java
-     │
-     ├ order
-     │   ├ controller
-     │   ├ service
-     │   ├ repository
-     │   └ dto
-     │
-     └ payment
-  flow: |
-    flowchart LR
-      C([HTTP 요청]) -->|Request DTO| CT[controller<br/>UserController]
-      CT --> SV[service<br/>UserService]
-      SV --> RP[repository<br/>UserRepository]
-      RP <-->|entity User| DB[(DB)]
-      SV -.->|entity → Response DTO| CT
-      CT -->|JSON| R([HTTP 응답])
-  layers:
-    - { name: Controller, role: "HTTP 요청 수신·응답. 검증·라우팅만, 비즈니스는 Service로" }
-    - { name: Service, role: "비즈니스 로직[Business Logic]. 트랜잭션·규칙·여러 Repository 조합" }
-    - { name: Repository, role: "DB 접근 추상화. 쿼리·영속화만 담당" }
-    - { name: DTO, role: "계층 간 데이터 전달 객체. API 입출력 형태를 Entity와 분리" }
-    - { name: Entity, role: "DB 테이블에 대응하는 도메인/영속 모델" }
+  먼저 **기능[Feature]** 으로 묶고(회원 · 주문 · 결제), 그 안에서 **역할[Layer]** 로 나눈다(요청 받기 · 규칙 처리 · 저장).
+  주문 기능을 고칠 때 `order` 폴더만 열면 되도록 만드는 것이다.
 
-frontend:
-  title: 프론트엔드 (feature + 역할)
-  # 사용자 원본 트리 (파일 예시 포함) — 앱/마크다운에서 pre·code fence로 표시
-  tree: |
-    src
-     ├ user
-     │   ├ api
-     │   │   └ userApi.ts
-     │   │
-     │   ├ hooks
-     │   │   └ useUser.ts
-     │   │
-     │   ├ components
-     │   │   ├ UserList.tsx
-     │   │   └ UserProfileCard.tsx
-     │   │
-     │   └ types
-     │       └ user.ts
-     │
-     ├ order
-     │   ├ api
-     │   ├ hooks
-     │   └ components
-     │
-     └ payment
-  flow: |
-    flowchart LR
-      CP[components<br/>UserList] -->|useUser 호출| HK[hooks<br/>useUser]
-      HK -->|fetch·캐시| API[api<br/>userApi]
-      API <-->|HTTP| BE[(백엔드)]
-      TY[types<br/>user.ts] -.-> API
-      TY -.-> HK
-      TY -.-> CP
-  folders:
-    - { name: api, role: "엔드포인트 호출·클라이언트 래퍼" }
-    - { name: hooks, role: "데이터 fetch·상태·사이드이펙트를 훅으로 묶음" }
-    - { name: components, role: "해당 feature UI만. 공통 UI는 shared로" }
-    - { name: types, role: "요청/응답·화면용 타입 정의" }
+  ## 두 가지 나누는 방법
 
-quickChecks:
-  - "새 기능이 생기면 기존 layers에 끼워 넣지 말고 feature 폴더를 먼저 만들었는가?"
-  - "Controller에 비즈니스 로직이 들어가 있지 않은가?"
-  - "DTO와 Entity를 섞어 API에 그대로 노출하지 않았는가?"
-  - "프론트에서 api 호출이 컴포넌트에 직접 흩어져 있지 않은가?"
+  ```text
+  역할별로 먼저                     기능별로 먼저 (추천)
+  src                              src
+   ├ controller                     ├ user
+   │   ├ UserController              │   ├ controller
+   │   └ OrderController             │   ├ service
+   ├ service                         │   └ repository
+   │   ├ UserService                └ order
+   │   └ OrderService                    ├ controller
+   └ repository                          ├ service
+       ├ UserRepository                  └ repository
+       └ OrderRepository
+  ```
+
+  | 비교 | 역할별 | 기능별 |
+  |------|--------|--------|
+  | 주문을 고칠 때 | 폴더 세 곳을 오간다 | `order` 한 곳 |
+  | 파일이 많아지면 | 한 폴더에 수십 개가 쌓인다 | 기능마다 나뉜다 |
+  | 어울리는 때 | 기능이 몇 개뿐인 작은 프로젝트, 처음 배울 때 | 계속 커지는 프로젝트 |
+
+  이미 있는 프로젝트라면 **그 프로젝트의 방식을 따른다**. 섞이는 것이 가장 찾기 어렵다.
+
+  ## 백엔드
+
+  ```text
+  src
+   ├ user
+   │   ├ controller
+   │   │   └ UserController.java
+   │   ├ service
+   │   │   └ UserService.java
+   │   ├ repository
+   │   │   └ UserRepository.java
+   │   ├ dto
+   │   │   ├ UserCreateRequest.java
+   │   │   └ UserResponse.java
+   │   └ entity
+   │       └ User.java
+   │
+   ├ order
+   │   ├ controller
+   │   ├ service
+   │   ├ repository
+   │   ├ dto
+   │   └ entity
+   │
+   ├ payment
+   │
+   └ common                    ← 여러 기능이 함께 쓰는 것
+       ├ config                ← 설정 (보안, CORS)
+       └ exception             ← 공통 에러 처리
+  ```
+
+  식당에 비유하면 이렇다. 요청은 위에서 아래로 내려가고 결과는 거꾸로 올라온다.
+
+  | 폴더 | 비유 | 하는 일 |
+  |------|------|---------|
+  | controller | 홀 직원 | 요청을 받고 응답을 준다. 값의 형식만 확인하고 판단은 맡기지 않는다 |
+  | service | 요리사 | 업무 규칙을 처리한다. "재고가 있어야 주문할 수 있다" 같은 판단 |
+  | repository | 창고 담당 | DB에서 꺼내고 넣는 일만 한다 |
+  | dto | 주문서 · 영수증 | 밖과 주고받는 값의 모양 |
+  | entity | 창고의 물건 | DB 테이블과 짝이 되는 객체 |
+
+  ```mermaid
+  flowchart LR
+    C([HTTP 요청]) -->|요청 DTO| CT[controller<br/>UserController]
+    CT --> SV[service<br/>UserService]
+    SV --> RP[repository<br/>UserRepository]
+    RP <-->|entity User| DB[(DB)]
+    SV -.->|entity → 응답 DTO| CT
+    CT -->|JSON| R([HTTP 응답])
+  ```
+
+  **왜 DTO와 Entity를 나누나**: Entity를 그대로 응답으로 주면 비밀번호 같은 필드까지 나갈 수 있다. DTO에는 보여 줄 것만 담는다.
+
+  ## 프론트엔드
+
+  ```text
+  src
+   ├ pages (또는 app · routes)   ← 주소마다 화면 하나. features를 가져와 배치만 한다
+   │   └ OrderListPage.tsx
+   │
+   ├ features
+   │   ├ user
+   │   │   ├ api
+   │   │   │   └ userApi.ts
+   │   │   ├ hooks
+   │   │   │   └ useUser.ts
+   │   │   ├ components
+   │   │   │   ├ UserList.tsx
+   │   │   │   └ UserProfileCard.tsx
+   │   │   └ types
+   │   │       └ user.ts
+   │   ├ order
+   │   └ payment
+   │
+   └ shared                      ← 여러 기능이 함께 쓰는 것
+       ├ components               ← Button, Modal
+       ├ hooks                    ← useDebounce
+       └ lib                      ← fetch 공통 처리, 날짜 표시
+  ```
+
+  | 폴더 | 하는 일 |
+  |------|---------|
+  | pages | 주소와 화면을 잇는다. 이름과 위치는 프레임워크가 정해 주기도 한다 |
+  | api | 서버를 부르는 함수. 주소를 아는 곳은 여기뿐이다 |
+  | hooks | 데이터 불러오기와 상태를 묶은 함수. 이름은 `use`로 시작한다 |
+  | components | 그 기능에서만 쓰는 화면 조각 |
+  | types | 주고받는 값의 타입 |
+  | shared | 기능과 상관없이 쓰는 부품 |
+
+  ```mermaid
+  flowchart LR
+    CP[components<br/>UserList] -->|useUser 호출| HK[hooks<br/>useUser]
+    HK -->|데이터 요청| API[api<br/>userApi]
+    API <-->|HTTP| BE[(백엔드)]
+    TY[types<br/>user.ts] -.-> API
+    TY -.-> HK
+    TY -.-> CP
+  ```
+
+  **왜 컴포넌트에서 바로 fetch하지 않나**: 주소가 바뀌면 그 주소를 쓴 화면을 모두 찾아 고쳐야 한다. `api` 폴더에 모아 두면 한 곳만 고친다.
+
+  ## 이 코드는 어디에?
+
+  | 하려는 일 | 넣을 곳 |
+  |-----------|---------|
+  | 주문 금액이 5만 원 넘으면 배송비 무료 | 백엔드 `order/service` |
+  | 요청 값에 이메일 형식이 맞는지 확인 | 백엔드 요청 `dto`의 검증 규칙 |
+  | 이메일로 회원 찾기 | 백엔드 `user/repository` |
+  | 주문 목록 주소 부르기 | 프론트 `order/api` |
+  | 주문 상태 배지 | 프론트 `order/components` |
+  | 어디서나 쓰는 버튼 | 프론트 `shared/components` |
+  | DB 비밀번호, API 키 | 코드가 아니라 **환경 변수** |
+
+  처음부터 `shared`에 넣지 않는다. 두세 곳에서 정말 같은 것을 쓰게 됐을 때 옮긴다.
+
+  ## 체크
+
+  - 새 기능이 생겼을 때 그 기능의 폴더부터 만들었는가?
+  - Controller에 업무 규칙이 들어가 있지 않은가?
+  - Entity를 API 응답으로 그대로 내보내지 않는가?
+  - 프론트에서 서버를 부르는 코드가 컴포넌트마다 흩어져 있지 않은가?
+  - `order`가 `user` 폴더의 안쪽 파일을 마구 가져다 쓰지 않는가?
+  - 비밀번호나 키가 든 `.env` 파일이 `.gitignore`에 있는가?

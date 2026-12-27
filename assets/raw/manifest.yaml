@@ -2,7 +2,7 @@
 # 검증: npm run validate:raw
 
 version: 2
-updated: 2026-12-27
+updated: 2026-12-28
 
 categories:
   syntax:
@@ -55,9 +55,13 @@ knowledge:
   notes:
     - { file: notes/regex-reference.yaml, topic: regex, title: 정규식 참고표 (JavaScript), placement: javascript/RegEx }   # 언어 탭에 놓임
     - { file: notes/typescript-maybe.yaml, topic: typescript, title: 중첩 Maybe 타입 다루기, placement: javascript/TypeScript }   # 언어 탭에 놓임
+    - { file: notes/web-request-journey.yaml, topic: rest, title: 웹 요청의 여정 (주소 입력부터 화면까지) }
     - { file: notes/http-response.yaml, topic: rest, title: HTTP 통신 한 장 (요청 · 응답 · 헤더) }   # HTTP·REST 통신 큰 그림
     - { file: notes/rest-patterns.yaml, topic: rest, title: REST 통신 필수 패턴 }
+    - { file: notes/auth-session-vs-jwt.yaml, topic: rest, title: 로그인 유지 방식 (세션 · JWT) }
+    - { file: notes/rendering-csr-ssr.yaml, topic: frontend, title: 화면 그리는 방식 (CSR · SSR · SSG) }
     - { file: notes/frontend-design-process.yaml, topic: frontend, title: 프론트엔드 화면 상세설계 방식 }
+    - { file: notes/browser-devtools.yaml, topic: tools, title: 개발자 도구로 원인 찾기 (Chrome · Edge) }
     - { file: notes/windows-search.yaml, topic: tools, title: Windows 탐색기 검색 치트시트 }
     - { file: notes/sql-dialects.yaml, topic: sql, title: 다른 DB에서는 (Oracle · MySQL · SQL Server), placement: sql/다른 DB에서는 }   # 언어 탭 SQL 끝에 놓임
     - { file: notes/vscode-search.yaml, topic: tools, title: VS Code 참조·검색 치트시트 }   # 2026-12-07 syntax/vscode 트랙에서 옮김

@@ -5,117 +5,259 @@ topic: rest
 title: REST 통신 필수 패턴
 source:
   origin: chat-raw REST 공부방 2026-07-18
-  note: 특수 케이스 제외. 용어 카드는 terms/rest-terms.yaml. 아래는 실무 흐름·Express 예시 참고.
-scope: |
-  ✅ GET/POST/PUT/PATCH/DELETE, 200·201·400·401·403·404·500
-  ✅ Header: Content-Type, Authorization, Accept, Cookie
-  ✅ Body: application/json, form-urlencoded, multipart/form-data
-  ✅ cookie / localStorage / sessionStorage, Session, JWT Bearer
-  ✅ CORS, Same-Origin, Preflight(OPTIONS), Allow-Origin
-  ❌ 난해한 캐시 헤더 조합, 희귀 상태 코드, 특수 프록시 설정
+  note: 특수 케이스 제외. 용어 카드는 terms/rest-terms.yaml. 로그인 유지 방식의 비교·판단은 auth-session-vs-jwt.yaml.
+relatedNoteIds:
+  - knowledge-notes-http-response
+  - knowledge-notes-auth-session-vs-jwt
+relatedScenarioIds:
+  - arch-sc-list-paging
+relatedTermIds:
+  - rule-rest-readme-rest-term-6
+  - rule-rest-readme-rest-term-23
+  - rule-rest-readme-rest-term-25
+  - rule-rest-readme-rest-term-26
+  - rule-rest-readme-rest-term-31
+  - rest-credentials
+  - rest-api-contract
+body: |
+  ## 주소 짓기 — REST의 기본
 
-patterns:
-  - id: login-json
-    title: 패턴1 - 로그인 요청
-    diagram: |
-      sequenceDiagram
-        participant B as 브라우저
-        participant S as API 서버
-        B->>S: POST /login (Content-Type: application/json)
-        Note right of B: body { id, pw }
-        alt 아이디·비밀번호 맞음
-          S-->>B: 200 + token (또는 Set-Cookie)
-        else 틀림
-          S-->>B: 401 Unauthorized
-        end
-    steps:
-      - "POST /login"
-      - "Content-Type: application/json"
-      - 'Body: { "id": "test", "pw": "1234" }'
-      - "성공 → 200 + token 또는 Set-Cookie"
-      - "실패 → 401"
-  - id: bearer-call
-    title: 패턴2 - 토큰을 헤더에 넣어 API 호출
-    diagram: |
-      sequenceDiagram
-        participant B as 브라우저
-        participant S as API 서버
-        Note over B: localStorage 등에 token 보관
-        B->>S: GET /orders + Authorization: Bearer jwt
-        S->>S: 서명·만료 검사
-        alt 유효
-          S-->>B: 200 + 데이터
-        else 없음 또는 만료
-          S-->>B: 401
-          Note over B: 다시 로그인 (또는 토큰 갱신)
-        end
-    steps:
-      - "Authorization: Bearer <jwt>"
-      - "보호된 GET/POST 호출"
-      - "없거나 만료 → 401"
-  - id: cookie-session
-    title: 패턴3 - 쿠키 저장 후 자동 인증
-    diagram: |
-      sequenceDiagram
-        participant B as 브라우저
-        participant S as API 서버
-        participant R as 세션 저장소
-        B->>S: POST /login
-        S->>R: 세션 생성 (sid → 사용자)
-        S-->>B: 200 + Set-Cookie: sid (HttpOnly)
-        Note over B: 쿠키 저장 — JS로 못 읽음
-        B->>S: GET /me (Cookie: sid 자동 첨부)
-        S->>R: sid 조회
-        R-->>S: 로그인한 사용자
-        S-->>B: 200 + 내 정보
-    steps:
-      - "로그인 응답 Set-Cookie (가능하면 HttpOnly)"
-      - "이후 같은 출처 요청에 쿠키 자동 첨부"
-      - "서버는 세션 저장소에서 로그인 상태 확인"
-  - id: cors-allow
-    title: 패턴4 - 다른 도메인 + CORS
-    diagram: |
-      sequenceDiagram
-        participant B as 브라우저 (localhost:3000)
-        participant S as API (localhost:4000)
-        Note over B,S: 출처(포트)가 다름 → CORS 검사
-        B->>S: OPTIONS /orders (Preflight)
-        S-->>B: 204 + Access-Control-Allow-Origin: localhost:3000
-        alt 허용된 출처
-          B->>S: POST /orders (실제 요청)
-          S-->>B: 201 + Allow-Origin
-        else 허용 안 됨
-          Note over B: 브라우저가 응답을 막음 (CORS 오류)
-        end
-    steps:
-      - "프론트 localhost:3000 / API localhost:4000 → 다른 출처"
-      - "브라우저가 Preflight OPTIONS 먼저 보낼 수 있음"
-      - "서버 Access-Control-Allow-Origin (+ credentials면 Allow-Credentials)"
+  REST는 **주소에는 "무엇을", 메서드에는 "어떻게"를 적는** API 관례다. 주소만 봐도 하는 일을 짐작할 수 있다.
 
-expressExample: |
+  | 하고 싶은 일 | 좋은 예 | 피할 예 |
+  |--------------|---------|---------|
+  | 주문 목록 | `GET /orders` | `GET /getOrderList` |
+  | 주문 하나 | `GET /orders/1024` | `GET /order?id=1024` |
+  | 주문하기 | `POST /orders` | `POST /createOrder` |
+  | 배송지만 수정 | `PATCH /orders/1024` | `POST /updateOrder` |
+  | 주문 삭제 | `DELETE /orders/1024` | `GET /orders/1024/delete` |
+  | 그 주문의 상품들 | `GET /orders/1024/items` | `GET /getItemsByOrder` |
+  | 배송 중인 것만 | `GET /orders?status=SHIPPED` | `GET /shippedOrders` |
+
+  - 이름은 명사, 여러 개를 다루므로 복수형(`orders`)으로 쓴다.
+  - 하나를 가리키는 값은 경로에, 거르기·정렬 같은 조건은 `?` 뒤에 둔다.
+  - `GET`으로 데이터를 바꾸지 않는다. 브라우저나 검색 로봇이 주소를 미리 열어 보기만 해도 삭제될 수 있다.
+
+  ## 요청 보내기 — fetch의 함정
+
+  ```js
+  async function getOrders() {
+    const res = await fetch('/api/orders');      // 응답의 첫 줄과 헤더가 도착할 때까지 기다린다
+    if (!res.ok) {                               // 4xx·5xx는 직접 확인해야 한다
+      throw new Error(`주문 조회 실패: ${res.status}`);
+    }
+    return res.json();                           // 본문을 JSON으로 읽는다
+  }
+  ```
+
+  - **fetch는 404나 500을 받아도 실패로 처리하지 않는다.** 서버와 통신은 됐기 때문이다. `res.ok`(200~299면 `true`)를 꼭 확인한다.
+  - `catch`로 바로 가는 것은 서버에 닿지 못했거나 CORS로 막힌 경우다.
+  - 본문이 없는 204 응답에 `res.json()`을 부르면 오류가 난다.
+
+  ## 에러 본문 — 약속한 모양으로 받기
+
+  상태 코드만으로는 "무엇이" 잘못됐는지 알 수 없다. 에러도 정해진 모양의 JSON으로 주고받는다.
+
+  ```json
+  {
+    "code": "OUT_OF_STOCK",
+    "message": "재고가 부족합니다",
+    "fields": { "quantity": "최대 3개까지 주문할 수 있습니다" }
+  }
+  ```
+
+  - `code`는 프로그램이 구분하는 값이다. 화면 코드는 문장이 아니라 `code`로 나눈다.
+  - `message`는 사람이 읽는 설명, `fields`는 입력 칸 옆에 보여 줄 내용이다.
+  - 서버 내부 오류 내용(쿼리, 파일 경로)은 본문에 넣지 않는다. 공격의 단서가 된다.
+
+  필드 이름은 팀마다 다르다. 프론트와 백엔드가 **한 가지로 정하는 것**이 중요하다.
+
+  ## 목록 나눠 받기 — 페이지네이션
+
+  주문이 10만 건이면 한 번에 다 받을 수 없다. 조금씩 나눠 받는다.
+
+  | 방식 | 요청 | 잘 맞는 화면 | 약점 |
+  |------|------|--------------|------|
+  | 페이지 번호 | `GET /orders?page=3&size=20` | 관리자 표, 원하는 쪽으로 이동 | 뒤쪽일수록 느려지고, 보는 사이 새 글이 들어오면 항목이 겹친다 |
+  | 커서 | `GET /orders?cursor=1004&size=20` | 무한 스크롤, 실시간 목록 | 5쪽으로 바로 갈 수 없다 |
+
+  커서[cursor]는 "여기까지 봤다"는 책갈피다. 마지막으로 받은 항목의 값을 보내면 그다음부터 준다.
+  응답에는 다음이 있는지 알려 주는 값을 함께 담는다. 예: `{ "items": [...], "nextCursor": 984 }`
+
+  ## 패턴1 - 로그인 요청
+
+  아이디와 비밀번호를 보내고, 앞으로 "나"를 증명할 **출입증**을 받는다. 출입증은 토큰이거나 쿠키다.
+
+  ```mermaid
+  sequenceDiagram
+    participant B as 브라우저
+    participant S as API 서버
+    B->>S: POST /login (Content-Type: application/json)
+    Note right of B: body { id, pw }
+    alt 아이디·비밀번호 맞음
+      S-->>B: 200 + token (또는 Set-Cookie)
+    else 틀림
+      S-->>B: 401 Unauthorized
+    end
+  ```
+
+  ```js
+  const res = await fetch('/api/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },  // 본문이 JSON이라고 알린다
+    body: JSON.stringify({ id: 'test', pw: '1234' }), // 객체를 JSON 글자로 바꾼다
+  });
+  ```
+
+  - **왜 GET이 아니라 POST인가**: `GET`은 값이 주소에 붙어 방문 기록과 서버 로그에 비밀번호가 남는다.
+  - **왜 "비밀번호가 틀렸습니다"라고 하지 않나**: 아이디가 있다는 사실을 알려 주게 된다. "아이디 또는 비밀번호가 맞지 않습니다"로 쓴다.
+  - 비밀번호는 반드시 HTTPS로 보낸다.
+
+  ## 패턴2 - 토큰을 헤더에 넣어 API 호출
+
+  토큰은 **놀이공원 손목띠**와 같다. 놀이기구(API)마다 손목띠를 보여 준다. 서버는 띠가 진짜인지, 기간이 남았는지만 본다.
+
+  ```mermaid
+  sequenceDiagram
+    participant B as 브라우저
+    participant S as API 서버
+    Note over B: 로그인 때 받은 token 보관
+    B->>S: GET /orders + Authorization: Bearer jwt
+    S->>S: 서명·만료 검사
+    alt 유효
+      S-->>B: 200 + 데이터
+    else 없음 또는 만료
+      S-->>B: 401
+      Note over B: 다시 로그인 (또는 토큰 갱신)
+    end
+  ```
+
+  ```js
+  const res = await fetch('/api/orders', {
+    headers: { Authorization: `Bearer ${token}` },    // Bearer 뒤에 한 칸 띄운다
+  });
+  if (res.status === 401) location.href = '/login';   // 없거나 만료됐으면 로그인 화면으로
+  ```
+
+  - `Bearer`는 "이것을 가진 사람"이라는 뜻이다. **주운 사람도 쓸 수 있으므로** 새어 나가지 않게 한다.
+  - JWT는 내용에 서명을 붙인 토큰이다. 서명은 위조를 막을 뿐 **내용을 숨기지 않는다**. 비밀번호 같은 값을 넣지 않는다.
+
+  ## 패턴3 - 쿠키 저장 후 자동 인증
+
+  세션 쿠키는 **옷 보관소 번호표**와 같다. 번호표(sid)만 들고 있고, 진짜 정보는 서버가 보관한다.
+
+  ```mermaid
+  sequenceDiagram
+    participant B as 브라우저
+    participant S as API 서버
+    participant R as 세션 저장소
+    B->>S: POST /login
+    S->>R: 세션 생성 (sid → 사용자)
+    S-->>B: 200 + Set-Cookie: sid (HttpOnly)
+    Note over B: 쿠키 저장 — JS로 못 읽음
+    B->>S: GET /me (Cookie: sid 자동 첨부)
+    S->>R: sid 조회
+    R-->>S: 로그인한 사용자
+    S-->>B: 200 + 내 정보
+  ```
+
+  화면과 API의 출처가 **같으면** 쿠키는 저절로 붙는다. 출처가 **다르면** 양쪽이 모두 허락해야 한다.
+
+  ```js
+  // 화면 localhost:3000 → API localhost:4000 (포트가 다르니 다른 출처)
+  await fetch('http://localhost:4000/me', { credentials: 'include' }); // 쿠키도 함께 보낸다
+  ```
+
+  | 어디에 | 필요한 것 |
+  |--------|-----------|
+  | 프론트 | `credentials: 'include'` |
+  | 서버 | `Access-Control-Allow-Credentials: true`와 **정확한** 출처. 이때 `*`는 쓸 수 없다 |
+  | 쿠키 | 사이트가 아예 다르면(`shop.test` → `pay.example`) `SameSite=None; Secure` |
+
+  쿠키에 붙이는 안전장치 세 가지:
+  - `HttpOnly`: JS가 읽지 못하게 한다.
+  - `Secure`: HTTPS에서만 보낸다.
+  - `SameSite`: 다른 사이트에서 시작한 요청에 쿠키를 붙일지 정한다.
+
+  ## 패턴4 - 다른 도메인 + CORS
+
+  브라우저는 **다른 출처의 응답을 JS가 읽지 못하게** 막는다. CORS는 서버가 "이 출처는 괜찮다"고 허락하는 규칙이다.
+  이 보호가 없으면, 내가 로그인해 둔 은행의 정보를 악성 사이트의 JS가 읽어 갈 수 있다.
+
+  ```mermaid
+  sequenceDiagram
+    participant B as 브라우저 (localhost:3000)
+    participant S as API (localhost:4000)
+    Note over B,S: 출처(포트)가 다름 → CORS 검사
+    B->>S: OPTIONS /orders (Preflight)
+    S-->>B: 204 + Access-Control-Allow-Origin: localhost:3000
+    alt 허용된 출처
+      B->>S: POST /orders (실제 요청)
+      S-->>B: 201 + Allow-Origin
+    else 허용 안 됨
+      Note over B: 브라우저가 막음 (CORS 오류)
+    end
+  ```
+
+  **프리플라이트[Preflight]** 는 진짜 요청 전에 "보내도 되나요?"라고 묻는 `OPTIONS` 요청이다. 브라우저가 알아서 보낸다.
+  JSON 본문을 보내거나, `Authorization` 헤더를 붙이거나, `PUT`·`PATCH`·`DELETE`를 쓰면 생긴다.
+
+  ## CORS 오류가 났을 때
+
+  1. 콘솔 오류에서 **막힌 출처**를 확인한다. `localhost`와 `127.0.0.1`도 서로 다른 출처다.
+  2. Network 탭에서 그 요청의 상태 코드를 본다. 500이나 404면 CORS보다 그 오류가 먼저다. 에러 응답에 허용 헤더가 빠져 CORS 오류처럼 보이는 경우가 많다.
+  3. `OPTIONS` 요청이 실패했다면, 서버의 로그인 검사가 `OPTIONS`까지 막고 있지 않은지 본다.
+  4. **서버**의 허용 목록에 화면의 출처를 넣는다. 끝에 `/`를 붙이지 않는다.
+  5. 개발 중에는 개발 서버의 프록시(대신 전달) 기능으로 같은 출처처럼 만들 수도 있다.
+
+  - 프론트 코드만 고쳐서는 풀 수 없다. 요청에 `Access-Control-Allow-Origin`을 넣는 것은 소용없다. 응답에 있어야 하는 헤더다.
+  - `mode: 'no-cors'`는 해결책이 아니다. 오류는 사라지지만 응답 내용을 읽을 수 없다.
+  - Postman이나 `curl`에서는 잘 된다. CORS는 **브라우저만** 지키는 규칙이기 때문이다.
+
+  ## Express 예시
+
+  위의 패턴들을 받는 서버 쪽 코드다. Express는 Node.js로 API 서버를 만드는 도구다.
+
+  ```js
   import express from "express";
   import cors from "cors";
 
   const app = express();
-  app.use(express.json());
-  app.use(cors({ origin: "http://localhost:3000", credentials: true }));
+  app.use(express.json());                       // JSON 본문을 읽어 req.body에 넣는다
+  app.use(cors({                                 // 패턴4: 이 출처의 화면만 허락한다
+    origin: "http://localhost:3000",
+    credentials: true,                           // 패턴3: 쿠키를 주고받게 허락한다
+  }));
 
-  app.get("/set-cookie", (req, res) => {
-    res.cookie("user", "chatgpt", { httpOnly: true });
+  app.get("/set-cookie", (req, res) => {         // 패턴3: 쿠키 맡기기
+    res.cookie("user", "kim", { httpOnly: true });
     res.send("쿠키 저장 완료");
   });
 
-  app.post("/login", (req, res) => {
+  app.post("/login", (req, res) => {             // 패턴1: 로그인
     const { id, pw } = req.body;
-    if (id === "test" && pw === "1234") {
-      return res.json({ message: "로그인 성공", token: "jwt-token-example" });
+    if (id === "test" && pw === "1234") {        // 연습용. 실제로는 DB의 해시 값과 비교한다
+      return res.json({ message: "로그인 성공", token: "demo-token" });
     }
     res.status(401).json({ message: "로그인 실패" });
   });
 
-  app.listen(4000, () => console.log("Server running on 4000"));
+  app.get("/orders", (req, res) => {             // 패턴2: 토큰 확인
+    if (req.headers.authorization !== "Bearer demo-token") { // 연습용. 실제로는 서명·만료를 검사한다
+      return res.status(401).json({ message: "로그인이 필요합니다" });
+    }
+    res.json([{ id: 1024, status: "SHIPPED" }]);
+  });
 
-storageCompare:
-  - { name: Cookie, role: "서버↔브라우저 자동 전송, 세션 ID·HttpOnly에 적합" }
-  - { name: localStorage, role: "장기 보관, JS가 읽고 Authorization에 직접 넣음" }
-  - { name: sessionStorage, role: "탭 단위 임시 보관" }
+  app.listen(4000, () => console.log("Server running on 4000"));
+  ```
+
+  ## 저장소 비교
+
+  | 저장소 | 언제까지 남나 | 서버에 자동으로 가나 | 어울리는 값 |
+  |--------|---------------|----------------------|-------------|
+  | Cookie | 정한 기한까지 | 간다 | 세션 ID (`HttpOnly`) |
+  | localStorage | 지울 때까지 | 안 간다 | 테마, 글자 크기 같은 설정 |
+  | sessionStorage | 탭을 닫을 때까지 | 안 간다 | 작성 중인 입력 |
+
+  localStorage의 값은 그 페이지의 **모든 JS가 읽을 수 있다**. 토큰을 넣어도 되는지는 "로그인 유지 방식" 노트에서 비교한다.

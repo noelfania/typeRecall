@@ -30,6 +30,7 @@ body: |
   | 참·거짓 | `BOOLEAN` | 23c 전엔 없음 (`NUMBER(1)`, `'Y'/'N'`) | `TINYINT(1)` | `BIT` |
   | 지금 시각 | `NOW()` | `SYSDATE`, `SYSTIMESTAMP` | `NOW()` | `GETDATE()`, `SYSDATETIME()` |
   | 테이블 없이 SELECT | `SELECT 1` | `SELECT 1 FROM DUAL` | `SELECT 1` | `SELECT 1` |
+  | 이름을 감싸는 따옴표 | `"order"` | `"ORDER"` | `` `order` `` | `[order]` |
   | 문자열 잇기 | `a \|\| b` | `a \|\| b` | `CONCAT(a, b)` | `a + b`, `CONCAT(a, b)` |
   | 대소문자 무시 검색 | `ILIKE` | `UPPER(col) LIKE UPPER(...)` | `LIKE` (기본 정렬 규칙이 대소문자 무시) | `LIKE` (기본 정렬 규칙에 따름) |
   | 있으면 수정, 없으면 삽입 | `INSERT … ON CONFLICT DO UPDATE` | `MERGE INTO …` | `INSERT … ON DUPLICATE KEY UPDATE` | `MERGE INTO …` |
@@ -40,8 +41,9 @@ body: |
 
   ## 꼭 알아 둘 함정
 
-  - **Oracle은 빈 문자열 `''`을 NULL로 본다.** `WHERE name = ''`은 아무것도 못 찾는다. `WHERE name IS NULL`로 쓴다. PostgreSQL에서 `''`과 NULL은 다르다.
+  - **문자열은 작은따옴표 'kim', 이름은 큰따옴표 "order".** PostgreSQL에서 `WHERE name = "kim"`은 `kim`이라는 **컬럼**을 찾아 오류가 난다. MySQL은 기본 설정에서 큰따옴표도 문자열로 받아 준다. 어디서나 되는 작은따옴표를 쓴다.
+  - **Oracle은 빈 문자열 ''을 NULL로 본다.** `WHERE name = ''`은 아무것도 못 찾는다. `WHERE name IS NULL`로 쓴다. PostgreSQL에서 `''`과 NULL은 다르다.
   - **DESC 정렬에서 NULL의 자리.** PostgreSQL·Oracle은 `DESC`에서 NULL이 맨 앞, MySQL·SQL Server는 맨 뒤다. 자리를 정해야 하면 `NULLS FIRST`/`NULLS LAST`를 쓴다(MySQL·SQL Server엔 없어 `CASE`로 정렬).
-  - **`GROUP BY`에 없는 컬럼을 SELECT.** PostgreSQL·Oracle·SQL Server는 오류다. MySQL은 설정에 따라 아무 값이나 하나 골라 보여 준다. 오류가 나는 쪽이 맞다.
+  - **GROUP BY에 없는 컬럼을 SELECT.** PostgreSQL·Oracle·SQL Server는 오류다. MySQL은 설정에 따라 아무 값이나 하나 골라 보여 준다. 오류가 나는 쪽이 맞다.
   - **정수 나눗셈.** PostgreSQL·SQL Server에서 `5 / 2`는 `2`다. 소수가 필요하면 `5 / 2.0`이나 `CAST`를 쓴다. Oracle·MySQL은 `2.5`다.
-  - **`ORDER BY` 없는 결과의 순서는 어느 DB에서도 보장되지 않는다.** DB를 바꾸면 순서가 달라진다.
+  - **ORDER BY 없는 결과의 순서는 어느 DB에서도 보장되지 않는다.** DB를 바꾸면 순서가 달라진다.

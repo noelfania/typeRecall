@@ -1,0 +1,94 @@
+id: knowledge-notes-rendering-csr-ssr
+category: knowledge
+kind: note
+topic: frontend
+title: 화면 그리는 방식 (CSR · SSR · SSG)
+source:
+  origin: 노트 초보자 검토 2026-12-28
+  note: 프레임워크 전용 API는 넣지 않는다. 판단 연습은 architecture-scenarios.yaml의 arch-sc-rendering.
+relatedScenarioIds:
+  - arch-sc-rendering
+relatedNoteIds:
+  - knowledge-notes-web-request-journey
+  - knowledge-notes-frontend-design-process
+relatedTermIds:
+  - fe-csr
+  - fe-ssr
+  - fe-ssg
+  - fe-hydration
+  - fe-spa
+  - web-code-splitting
+body: |
+  세 방식의 차이는 하나다. **데이터가 채워진 HTML을 누가, 언제 만드는가.**
+
+  | 방식 | 누가 | 언제 | 비유 |
+  |------|------|------|------|
+  | CSR | 브라우저 | 사용자가 열 때 | 재료를 받아 집에서 요리 |
+  | SSR | 서버 | 요청이 올 때마다 | 주문받고 바로 요리해 배달 |
+  | SSG | 빌드 과정 | 배포하기 전에 미리 | 미리 만들어 둔 도시락 |
+
+  ## 첫 화면이 나오기까지
+
+  ```mermaid
+  sequenceDiagram
+    participant B as 브라우저
+    participant S as 서버
+    rect rgba(59, 130, 246, 0.12)
+      Note over B,S: CSR — 브라우저가 그린다
+      B->>S: 화면 요청
+      S-->>B: 거의 빈 HTML + JS
+      Note over B: JS 실행 (아직 빈 화면이나 로딩)
+      B->>S: 데이터 요청
+      S-->>B: JSON
+      Note over B: 내용이 보임
+    end
+    rect rgba(16, 185, 129, 0.12)
+      Note over B,S: SSR — 서버가 그려서 준다
+      B->>S: 화면 요청
+      Note over S: 데이터 조회 + HTML 만들기
+      S-->>B: 내용이 찬 HTML
+      Note over B: 내용이 보임 → JS 연결 → 클릭 가능
+    end
+  ```
+
+  SSG는 SSR과 받는 것이 같다. HTML을 **미리 만들어 둔 것**만 다르므로 가장 빨리 도착한다.
+
+  ## 비교표
+
+  | 비교 | CSR | SSR | SSG |
+  |------|-----|-----|-----|
+  | 첫 내용이 보이는 속도 | 느린 편 (JS를 받은 뒤) | 빠른 편 | 가장 빠름 |
+  | 화면 이동 | 빠르다. 필요한 데이터만 받는다 | 프레임워크를 쓰면 CSR처럼 빠르다 | 같음 |
+  | 검색 노출(SEO) | 불리할 수 있다 | 유리 | 유리 |
+  | 사용자마다 다른 내용 | 쉽다 | 가능 | 어렵다. 그 부분만 CSR로 채운다 |
+  | 서버 | 파일만 주면 된다 | 요청마다 일하는 서버가 필요 | 파일만 주면 된다 |
+  | 어울리는 화면 | 로그인 뒤 관리자·업무 화면 | 상품 상세처럼 자주 바뀌고 검색돼야 하는 화면 | 블로그 · 문서 · 회사 소개 |
+
+  한 서비스에서 **화면마다 다르게** 고를 수 있다. 상품 상세는 SSR, 이용 안내는 SSG, 내 주문은 CSR로 두는 식이다.
+
+  ## 하이드레이션 — 그림에 생명을 넣기
+
+  서버가 준 HTML은 처음에는 **눌러도 반응이 없는 그림**이다.
+  브라우저가 JS를 받아 그 HTML에 클릭 같은 동작을 연결하는 과정을 **하이드레이션[Hydration]** 이라고 한다.
+
+  서버가 만든 HTML과 브라우저가 처음 그린 결과가 다르면 **hydration mismatch** 경고가 난다. 흔한 원인:
+  - 그릴 때마다 바뀌는 값: `new Date()`, `Math.random()`
+  - 브라우저에만 있는 것: `window`, `localStorage`
+  - 해결: 이런 값은 처음 그린 다음에 채운다. React에서는 `useEffect` 안에서 읽는다.
+
+  ## SPA와 MPA
+
+  | 말 | 뜻 | 화면을 옮길 때 |
+  |----|----|----------------|
+  | SPA | HTML 한 장으로 여러 화면을 바꿔 그리는 앱 | 새로고침 없이 바뀐 부분만 |
+  | MPA | 화면마다 HTML이 따로 있는 사이트 | 새 HTML을 받는다 |
+
+  SPA는 "화면을 옮기는 방식", CSR·SSR은 "HTML을 만드는 곳"이라 서로 다른 이야기다. SPA라도 첫 화면은 SSR로 줄 수 있다.
+
+  SPA를 배포하면 **첫 화면은 되는데 /orders에서 새로고침하면 404**가 나는 일이 잦다. 서버에 `orders`라는 파일이 없기 때문이다. 모르는 주소에는 `index.html`을 주도록 서버를 설정한다.
+
+  ## 고르는 순서
+
+  1. 로그인해야만 보는 화면인가? → **CSR**로 충분하다.
+  2. 검색에 나와야 하고, 내용이 거의 안 바뀌는가? → **SSG**
+  3. 검색에 나와야 하고, 내용이 자주 바뀌는가? → **SSR**

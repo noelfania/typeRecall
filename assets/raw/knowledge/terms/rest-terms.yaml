@@ -114,7 +114,7 @@ terms:
   - id: rule-rest-readme-rest-term-16
     section: 자주 보는 상태 코드
     title: 권한 없음
-    prompt: 권한은 있지만 해당 작업이 허용되지 않음을 뜻하는 코드.
+    prompt: 누구인지는 확인됐지만 그 작업을 할 권한이 없음을 뜻하는 코드.
     answer: 403 Forbidden
     answerDisplay: 권한 없음[403 Forbidden]
     example: 일반 유저가 관리자 API를 호출하면 `403 Forbidden`이다.

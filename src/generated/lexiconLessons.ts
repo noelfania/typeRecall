@@ -2111,7 +2111,15 @@ export const lexiconTracks: LexiconTrack[] = [
               "Server-Side Rendering"
             ],
             "example": "예: 마케팅 랜딩은 SSR[Server-Side Rendering]로 첫 페인트와 검색 노출을 챙긴다.",
-            "relatedDrills": []
+            "relatedDrills": [
+              {
+                "kind": "note",
+                "trackId": "notes-architecture",
+                "lessonId": "knowledge-notes-architecture-scenarios",
+                "partId": "knowledge-notes-architecture-scenarios__상품-상세를-어디서-그릴까",
+                "title": "상품 상세를 어디서 그릴까"
+              }
+            ]
           },
           {
             "id": "fe-csr",
@@ -2122,7 +2130,15 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "클라이언트 사이드 렌더링[CSR]",
             "aliases": [],
             "example": "예: 관리자 화면은 클라이언트 사이드 렌더링[CSR]으로 충분하다.",
-            "relatedDrills": []
+            "relatedDrills": [
+              {
+                "kind": "note",
+                "trackId": "notes-architecture",
+                "lessonId": "knowledge-notes-architecture-scenarios",
+                "partId": "knowledge-notes-architecture-scenarios__상품-상세를-어디서-그릴까",
+                "title": "상품 상세를 어디서 그릴까"
+              }
+            ]
           },
           {
             "id": "fe-ssg",
@@ -2133,7 +2149,15 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "정적 사이트 생성[SSG]",
             "aliases": [],
             "example": "예: 문서 사이트는 정적 사이트 생성[SSG]으로 배포한다.",
-            "relatedDrills": []
+            "relatedDrills": [
+              {
+                "kind": "note",
+                "trackId": "notes-architecture",
+                "lessonId": "knowledge-notes-architecture-scenarios",
+                "partId": "knowledge-notes-architecture-scenarios__상품-상세를-어디서-그릴까",
+                "title": "상품 상세를 어디서 그릴까"
+              }
+            ]
           },
           {
             "id": "fe-hydration",
@@ -2144,7 +2168,15 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "하이드레이션[Hydration]",
             "aliases": [],
             "example": "예: 서버와 값이 달라 하이드레이션[Hydration] 경고가 났다.",
-            "relatedDrills": []
+            "relatedDrills": [
+              {
+                "kind": "note",
+                "trackId": "notes-architecture",
+                "lessonId": "knowledge-notes-architecture-scenarios",
+                "partId": "knowledge-notes-architecture-scenarios__상품-상세를-어디서-그릴까",
+                "title": "상품 상세를 어디서 그릴까"
+              }
+            ]
           },
           {
             "id": "fe-component",
@@ -3979,7 +4011,15 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "엔드포인트[Endpoint]",
             "aliases": [],
             "example": "예: 사용자 목록 엔드포인트[Endpoint]는 `/users`일 수 있다.",
-            "relatedDrills": []
+            "relatedDrills": [
+              {
+                "kind": "note",
+                "trackId": "notes-architecture",
+                "lessonId": "knowledge-notes-architecture-scenarios",
+                "partId": "knowledge-notes-architecture-scenarios__긴-목록을-어떻게-나눠-받을까",
+                "title": "긴 목록을 어떻게 나눠 받을까"
+              }
+            ]
           },
           {
             "id": "rule-rest-readme-rest-term-7",
@@ -4084,7 +4124,7 @@ export const lexiconTracks: LexiconTrack[] = [
             "id": "rule-rest-readme-rest-term-16",
             "title": "권한 없음",
             "section": "자주 보는 상태 코드",
-            "prompt": "권한은 있지만 해당 작업이 허용되지 않음을 뜻하는 코드.",
+            "prompt": "누구인지는 확인됐지만 그 작업을 할 권한이 없음을 뜻하는 코드.",
             "answer": "403 Forbidden",
             "displayAnswer": "권한 없음[403 Forbidden]",
             "aliases": [],
@@ -4134,7 +4174,15 @@ export const lexiconTracks: LexiconTrack[] = [
             "aliases": [],
             "example": "예: 서버는 세션[Session] 저장소에서 로그인 상태를 확인한다.",
             "diagram": "sequenceDiagram\n  participant B as 브라우저\n  participant S as 서버\n  participant R as 저장소\n  B->>S: 로그인\n  S->>R: sid=abc → kim 저장\n  S-->>B: 쿠키 sid=abc\n  B->>S: 다음 요청 (sid=abc)\n  S->>R: abc는 누구?\n  R-->>S: kim (로그인 상태)",
-            "relatedDrills": []
+            "relatedDrills": [
+              {
+                "kind": "note",
+                "trackId": "notes-architecture",
+                "lessonId": "knowledge-notes-architecture-scenarios",
+                "partId": "knowledge-notes-architecture-scenarios__로그인을-무엇으로-유지할까",
+                "title": "로그인을 무엇으로 유지할까"
+              }
+            ]
           },
           {
             "id": "rule-rest-readme-rest-term-21",
@@ -4156,7 +4204,15 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "제이더블유티[JWT]",
             "aliases": [],
             "example": "예: 로그인 성공 후 JWT를 발급해서 API 호출에 사용한다.",
-            "relatedDrills": []
+            "relatedDrills": [
+              {
+                "kind": "note",
+                "trackId": "notes-architecture",
+                "lessonId": "knowledge-notes-architecture-scenarios",
+                "partId": "knowledge-notes-architecture-scenarios__로그인을-무엇으로-유지할까",
+                "title": "로그인을 무엇으로 유지할까"
+              }
+            ]
           },
           {
             "id": "rule-rest-readme-rest-term-23",
@@ -4224,7 +4280,15 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "페이지네이션[Pagination]",
             "aliases": [],
             "example": "예: `/posts?page=2&limit=20`처럼 페이지네이션을 건다.",
-            "relatedDrills": []
+            "relatedDrills": [
+              {
+                "kind": "note",
+                "trackId": "notes-architecture",
+                "lessonId": "knowledge-notes-architecture-scenarios",
+                "partId": "knowledge-notes-architecture-scenarios__긴-목록을-어떻게-나눠-받을까",
+                "title": "긴 목록을 어떻게 나눠 받을까"
+              }
+            ]
           },
           {
             "id": "rule-rest-readme-rest-term-32",
@@ -4453,7 +4517,15 @@ export const lexiconTracks: LexiconTrack[] = [
               "httpOnly"
             ],
             "example": "예: 세션 쿠키는 httpOnly로 심어 document.cookie로 못 읽게 한다.",
-            "relatedDrills": []
+            "relatedDrills": [
+              {
+                "kind": "note",
+                "trackId": "notes-architecture",
+                "lessonId": "knowledge-notes-architecture-scenarios",
+                "partId": "knowledge-notes-architecture-scenarios__로그인을-무엇으로-유지할까",
+                "title": "로그인을 무엇으로 유지할까"
+              }
+            ]
           },
           {
             "id": "rest-options",
@@ -4651,7 +4723,15 @@ export const lexiconTracks: LexiconTrack[] = [
             "displayAnswer": "교차 사이트 스크립팅[XSS]",
             "aliases": [],
             "example": "예: 사용자 입력을 그대로 그리면 교차 사이트 스크립팅[XSS]에 뚫린다.",
-            "relatedDrills": []
+            "relatedDrills": [
+              {
+                "kind": "note",
+                "trackId": "notes-architecture",
+                "lessonId": "knowledge-notes-architecture-scenarios",
+                "partId": "knowledge-notes-architecture-scenarios__로그인을-무엇으로-유지할까",
+                "title": "로그인을 무엇으로 유지할까"
+              }
+            ]
           },
           {
             "id": "rest-security-csrf",

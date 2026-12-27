@@ -10,6 +10,24 @@ source:
   origin: chat-raw 2026-07-04 (https://it-tools.tech/regex-memo)
   note: 타이핑 연습용 예문은 syntax/regex-for-javascript 트랙에 있고, 이 파일은 조회용 참고표다.
 sections:
+  - title: 읽는 법
+    rows:
+      - { expression: "/abc/", description: "슬래시 사이가 찾을 모양이다. `/abc/.test('xabcx')`는 `true`" }
+      - { expression: "/\\d{3}-\\d{4}/", description: "숫자 3개, 하이픈, 숫자 4개 — `123-4567`에 맞는다" }
+      - { expression: "/^\\d+$/", description: "처음부터 끝까지 숫자만 — `123`은 맞고 `12a`는 안 맞는다" }
+    notes: |
+      정규식은 글자의 **모양**으로 찾는 규칙이다. 왼쪽부터 한 조각씩 "무엇이, 몇 번" 나오는지 읽는다.
+      `^`와 `$`가 없으면 글 중간에 있어도 맞는 것으로 본다. 입력값 전체를 검사할 때 빠뜨리기 쉽다.
+  - title: 플래그
+    rows:
+      - { expression: "g", description: "모두 찾기. 없으면 첫 번째 하나만 — `'a-b-c'.replace(/-/g, '')`는 `abc`" }
+      - { expression: "i", description: "대소문자 무시 — `/ok/i`는 `OK`에도 맞는다" }
+      - { expression: "m", description: "여러 줄. `^`와 `$`가 줄마다 시작과 끝이 된다" }
+      - { expression: "s", description: ".이 줄바꿈까지 포함한다" }
+      - { expression: "u", description: "유니코드 모드. `\\p{L}`(모든 언어의 글자)을 쓸 때 필요하다" }
+    notes: |
+      플래그[flag]는 닫는 슬래시 뒤에 붙이는 옵션이다. `/abc/gi`처럼 여러 개를 함께 쓴다.
+      한글만 찾을 때는 `[가-힣]`을 쓴다. `\w`에는 한글이 들어가지 않는다.
   - title: 일반 문자
     rows:
       - { expression: ". 또는 [^\\n\\r]", description: 줄바꿈을 제외한 아무 문자 }
@@ -49,19 +67,22 @@ sections:
       - { expression: "{2,7}", description: 2개 이상 7개 이하 }
       - { expression: "*", description: 0개 이상 }
       - { expression: "+", description: 1개 이상 }
-      - { expression: "?", description: 0개 또는 1개 }
-    notes: 수량자[quantifier]는 대상 표현식 뒤에 붙인다.
+      - { expression: "?", description: "0개 또는 1개 — `https?`는 `http`와 `https`" }
+      - { expression: "*?  +?", description: 될 수 있는 대로 짧게 (게으른 수량자) }
+    notes: |
+      수량자[quantifier]는 바로 앞의 한 조각에 붙는다. `ab+`는 `b`만 반복하고, `(ab)+`는 `ab`를 반복한다.
+      수량자는 원래 **될 수 있는 대로 길게** 잡는다. `<b>1</b><b>2</b>`에서 `<b>.*</b>`는 전체를, `<b>.*?</b>`는 `<b>1</b>`만 잡는다.
   - title: 경계
     rows:
       - { expression: "^", description: 문자열 시작 }
       - { expression: "$", description: 문자열 끝 }
-      - { expression: "\\b", description: "단어 경계[word boundary]" }
+      - { expression: "\\b", description: "단어 경계[word boundary] — `\\bcat\\b`는 `cat`에 맞고 `category`에는 안 맞는다" }
     notes: |
       단어 경계는 \w와 \W가 맞닿는 지점, 그리고 문자열 양 끝의 \w 앞뒤에서 매칭된다.
   - title: 매칭 (전후 탐색)
     rows:
       - { expression: "foo|bar", description: foo 또는 bar }
-      - { expression: "foo(?=bar)", description: 뒤에 bar가 오는 foo (lookahead) }
+      - { expression: "foo(?=bar)", description: "뒤에 bar가 오는 foo (lookahead). bar는 결과에 들어가지 않는다" }
       - { expression: "foo(?!bar)", description: 뒤에 bar가 오지 않는 foo }
       - { expression: "(?<=bar)foo", description: 앞에 bar가 있는 foo (lookbehind) }
       - { expression: "(?<!bar)foo", description: 앞에 bar가 없는 foo }
@@ -69,6 +90,7 @@ sections:
     rows:
       - { expression: "(foo)", description: 캡처 그룹 — 매칭하고 저장 }
       - { expression: "(?:foo)", description: 비캡처 그룹 — 매칭만 하고 저장 안 함 }
+      - { expression: "(?<year>\\d{4})", description: "이름 붙은 그룹 — `match.groups.year`로 꺼낸다" }
       - { expression: "(foo)bar\\1", description: "\\1은 첫 캡처 그룹 역참조 — foobarfoo 매칭" }
     notes: |
       캡처 그룹은 string.match, string.matchAll, string.replace(regexp, callback)에서 의미가 있다.
@@ -82,4 +104,4 @@ practiceSites:
 dailyRoutine: |
   평일 10~15분: Regex Crossword 1판 + Codewars regex 1문제
   주말: VS Code Ctrl+Shift+F 로 실무 코드에서 함수 호출·로그·치환 미션
-  타이핑 연습: syntax/regex-for-javascript P01~P03
+  타이핑 연습: 언어 탭 JavaScript → RegEx

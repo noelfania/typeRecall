@@ -13,7 +13,7 @@ export const languageNoteLessons: PlacedNoteLesson[] = [
         "blocks": [
           {
             "type": "prose",
-            "text": "요청은 위에서 아래로 내려가고, 응답은 같은 길로 올라온다.\n**선 색이 바뀌는 곳이 변환하는 곳**이다. Controller는 JSON↔DTO, Service는 DTO↔Entity를 바꾼다."
+            "text": "스프링 부트 서버는 역할이 다른 세 층으로 나눈다. 각 층은 **바로 아래 층만** 부른다.\n\n요청은 위에서 아래로 내려가고, 응답은 같은 길로 올라온다.\n**선 색이 바뀌는 곳이 변환하는 곳**이다. Controller는 JSON↔DTO, Service는 DTO↔Entity를 바꾼다."
           },
           {
             "type": "layers",
@@ -91,7 +91,7 @@ export const languageNoteLessons: PlacedNoteLesson[] = [
             "kind": "note",
             "trackId": "notes-rest",
             "lessonId": "knowledge-notes-rest-patterns",
-            "partId": "knowledge-notes-rest-patterns__패턴1-로그인-요청",
+            "partId": "knowledge-notes-rest-patterns__주소-짓기-rest의-기본",
             "title": "REST 통신 필수 패턴"
           },
           {
@@ -142,6 +142,45 @@ export const languageNoteLessons: PlacedNoteLesson[] = [
             "lessonId": "knowledge-terms-architecture",
             "partId": "arch-mapper",
             "title": "매퍼"
+          }
+        ]
+      },
+      {
+        "id": "knowledge-notes-spring-boot-layers__처음-보는-말-풀이",
+        "title": "처음 보는 말 풀이",
+        "blocks": [
+          {
+            "type": "table",
+            "headers": [
+              "말",
+              "쉬운 풀이"
+            ],
+            "rows": [
+              [
+                "DTO",
+                "밖과 주고받는 값의 모양. 주문서나 영수증처럼 필요한 칸만 있다"
+              ],
+              [
+                "Entity",
+                "DB 테이블의 한 줄을 자바 객체로 나타낸 것"
+              ],
+              [
+                "트랜잭션[Transaction]",
+                "여러 저장을 **전부 성공하거나 전부 취소**로 묶는 것. 주문은 저장됐는데 재고는 안 줄어드는 일을 막는다"
+              ],
+              [
+                "어노테이션[Annotation]",
+                "`@Service`처럼 `@`로 시작하는 표시. 스프링이 이것을 보고 할 일을 정한다"
+              ],
+              [
+                "JPA",
+                "SQL을 직접 쓰지 않고 객체로 DB를 다루게 해 주는 표준"
+              ],
+              [
+                "검증 `@Valid`",
+                "요청 값이 규칙(빈 값, 이메일 형식)에 맞는지 자동으로 확인한다"
+              ]
+            ]
           }
         ]
       },
@@ -275,6 +314,68 @@ export const languageNoteLessons: PlacedNoteLesson[] = [
     "fileName": "regex-reference.yaml",
     "sourcePath": "assets/raw/knowledge/notes/regex-reference.yaml",
     "parts": [
+      {
+        "id": "knowledge-notes-regex-reference__읽는-법",
+        "title": "읽는 법",
+        "blocks": [
+          {
+            "type": "kv",
+            "rows": [
+              {
+                "key": "/abc/",
+                "value": "슬래시 사이가 찾을 모양이다. `/abc/.test('xabcx')`는 `true`"
+              },
+              {
+                "key": "/\\d{3}-\\d{4}/",
+                "value": "숫자 3개, 하이픈, 숫자 4개 — `123-4567`에 맞는다"
+              },
+              {
+                "key": "/^\\d+$/",
+                "value": "처음부터 끝까지 숫자만 — `123`은 맞고 `12a`는 안 맞는다"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "text": "정규식은 글자의 **모양**으로 찾는 규칙이다. 왼쪽부터 한 조각씩 \"무엇이, 몇 번\" 나오는지 읽는다.\n`^`와 `$`가 없으면 글 중간에 있어도 맞는 것으로 본다. 입력값 전체를 검사할 때 빠뜨리기 쉽다."
+          }
+        ]
+      },
+      {
+        "id": "knowledge-notes-regex-reference__플래그",
+        "title": "플래그",
+        "blocks": [
+          {
+            "type": "kv",
+            "rows": [
+              {
+                "key": "g",
+                "value": "모두 찾기. 없으면 첫 번째 하나만 — `'a-b-c'.replace(/-/g, '')`는 `abc`"
+              },
+              {
+                "key": "i",
+                "value": "대소문자 무시 — `/ok/i`는 `OK`에도 맞는다"
+              },
+              {
+                "key": "m",
+                "value": "여러 줄. `^`와 `$`가 줄마다 시작과 끝이 된다"
+              },
+              {
+                "key": "s",
+                "value": ".이 줄바꿈까지 포함한다"
+              },
+              {
+                "key": "u",
+                "value": "유니코드 모드. `\\p{L}`(모든 언어의 글자)을 쓸 때 필요하다"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "text": "플래그[flag]는 닫는 슬래시 뒤에 붙이는 옵션이다. `/abc/gi`처럼 여러 개를 함께 쓴다.\n한글만 찾을 때는 `[가-힣]`을 쓴다. `\\w`에는 한글이 들어가지 않는다."
+          }
+        ]
+      },
       {
         "id": "knowledge-notes-regex-reference__일반-문자",
         "title": "일반 문자",
@@ -432,13 +533,17 @@ export const languageNoteLessons: PlacedNoteLesson[] = [
               },
               {
                 "key": "?",
-                "value": "0개 또는 1개"
+                "value": "0개 또는 1개 — `https?`는 `http`와 `https`"
+              },
+              {
+                "key": "*?  +?",
+                "value": "될 수 있는 대로 짧게 (게으른 수량자)"
               }
             ]
           },
           {
             "type": "prose",
-            "text": "수량자[quantifier]는 대상 표현식 뒤에 붙인다."
+            "text": "수량자[quantifier]는 바로 앞의 한 조각에 붙는다. `ab+`는 `b`만 반복하고, `(ab)+`는 `ab`를 반복한다.\n수량자는 원래 **될 수 있는 대로 길게** 잡는다. `<b>1</b><b>2</b>`에서 `<b>.*</b>`는 전체를, `<b>.*?</b>`는 `<b>1</b>`만 잡는다."
           }
         ]
       },
@@ -459,7 +564,7 @@ export const languageNoteLessons: PlacedNoteLesson[] = [
               },
               {
                 "key": "\\b",
-                "value": "단어 경계[word boundary]"
+                "value": "단어 경계[word boundary] — `\\bcat\\b`는 `cat`에 맞고 `category`에는 안 맞는다"
               }
             ]
           },
@@ -482,7 +587,7 @@ export const languageNoteLessons: PlacedNoteLesson[] = [
               },
               {
                 "key": "foo(?=bar)",
-                "value": "뒤에 bar가 오는 foo (lookahead)"
+                "value": "뒤에 bar가 오는 foo (lookahead). bar는 결과에 들어가지 않는다"
               },
               {
                 "key": "foo(?!bar)",
@@ -516,6 +621,10 @@ export const languageNoteLessons: PlacedNoteLesson[] = [
                 "value": "비캡처 그룹 — 매칭만 하고 저장 안 함"
               },
               {
+                "key": "(?<year>\\d{4})",
+                "value": "이름 붙은 그룹 — `match.groups.year`로 꺼낸다"
+              },
+              {
                 "key": "(foo)bar\\1",
                 "value": "\\1은 첫 캡처 그룹 역참조 — foobarfoo 매칭"
               }
@@ -547,7 +656,7 @@ export const languageNoteLessons: PlacedNoteLesson[] = [
         "blocks": [
           {
             "type": "prose",
-            "text": "평일 10~15분: Regex Crossword 1판 + Codewars regex 1문제\n주말: VS Code Ctrl+Shift+F 로 실무 코드에서 함수 호출·로그·치환 미션\n타이핑 연습: syntax/regex-for-javascript P01~P03"
+            "text": "평일 10~15분: Regex Crossword 1판 + Codewars regex 1문제\n주말: VS Code Ctrl+Shift+F 로 실무 코드에서 함수 호출·로그·치환 미션\n타이핑 연습: 언어 탭 JavaScript → RegEx"
           }
         ]
       }
@@ -649,13 +758,16 @@ export const languageNoteLessons: PlacedNoteLesson[] = [
                 "`SELECT 1`"
               ],
               [
+                "이름을 감싸는 따옴표",
+                "`\"order\"`",
+                "`\"ORDER\"`",
+                "`` `order` ``",
+                "`[order]`"
+              ],
+              [
                 "문자열 잇기",
-                "`a \\",
-                "\\",
-                "b`",
-                "`a \\",
-                "\\",
-                "b`",
+                "`a || b`",
+                "`a || b`",
                 "`CONCAT(a, b)`",
                 "`a + b`, `CONCAT(a, b)`"
               ],
@@ -711,7 +823,7 @@ export const languageNoteLessons: PlacedNoteLesson[] = [
         "blocks": [
           {
             "type": "prose",
-            "text": "- **Oracle은 빈 문자열 `''`을 NULL로 본다.** `WHERE name = ''`은 아무것도 못 찾는다. `WHERE name IS NULL`로 쓴다. PostgreSQL에서 `''`과 NULL은 다르다.\n- **DESC 정렬에서 NULL의 자리.** PostgreSQL·Oracle은 `DESC`에서 NULL이 맨 앞, MySQL·SQL Server는 맨 뒤다. 자리를 정해야 하면 `NULLS FIRST`/`NULLS LAST`를 쓴다(MySQL·SQL Server엔 없어 `CASE`로 정렬).\n- **`GROUP BY`에 없는 컬럼을 SELECT.** PostgreSQL·Oracle·SQL Server는 오류다. MySQL은 설정에 따라 아무 값이나 하나 골라 보여 준다. 오류가 나는 쪽이 맞다.\n- **정수 나눗셈.** PostgreSQL·SQL Server에서 `5 / 2`는 `2`다. 소수가 필요하면 `5 / 2.0`이나 `CAST`를 쓴다. Oracle·MySQL은 `2.5`다.\n- **`ORDER BY` 없는 결과의 순서는 어느 DB에서도 보장되지 않는다.** DB를 바꾸면 순서가 달라진다."
+            "text": "- **문자열은 작은따옴표 'kim', 이름은 큰따옴표 \"order\".** PostgreSQL에서 `WHERE name = \"kim\"`은 `kim`이라는 **컬럼**을 찾아 오류가 난다. MySQL은 기본 설정에서 큰따옴표도 문자열로 받아 준다. 어디서나 되는 작은따옴표를 쓴다.\n- **Oracle은 빈 문자열 ''을 NULL로 본다.** `WHERE name = ''`은 아무것도 못 찾는다. `WHERE name IS NULL`로 쓴다. PostgreSQL에서 `''`과 NULL은 다르다.\n- **DESC 정렬에서 NULL의 자리.** PostgreSQL·Oracle은 `DESC`에서 NULL이 맨 앞, MySQL·SQL Server는 맨 뒤다. 자리를 정해야 하면 `NULLS FIRST`/`NULLS LAST`를 쓴다(MySQL·SQL Server엔 없어 `CASE`로 정렬).\n- **GROUP BY에 없는 컬럼을 SELECT.** PostgreSQL·Oracle·SQL Server는 오류다. MySQL은 설정에 따라 아무 값이나 하나 골라 보여 준다. 오류가 나는 쪽이 맞다.\n- **정수 나눗셈.** PostgreSQL·SQL Server에서 `5 / 2`는 `2`다. 소수가 필요하면 `5 / 2.0`이나 `CAST`를 쓴다. Oracle·MySQL은 `2.5`다.\n- **ORDER BY 없는 결과의 순서는 어느 DB에서도 보장되지 않는다.** DB를 바꾸면 순서가 달라진다."
           }
         ]
       }
@@ -731,7 +843,7 @@ export const languageNoteLessons: PlacedNoteLesson[] = [
         "blocks": [
           {
             "type": "prose",
-            "text": "Maybe<Maybe<Array>> 같은 타입은 \"있을 수도 있고, 없을 수도 있고,\n그 안에도 또 없을 수도 있는 배열\"이다.\n핵심은 null/undefined를 단계적으로 제거하면서 안전하게 접근하는 것.\n\nTypeScript로 표현하면:"
+            "text": "`Maybe<T>`는 \"**T이거나, 없거나**\"라는 뜻이다. 상자를 열었는데 비어 있을 수도 있다는 표시다.\n직접 만들기보다 **GraphQL 코드 생성기가 만든 타입**에서 자주 만난다. 서버가 `null`을 줄 수 있는 필드마다 `Maybe`가 붙는다.\n`Maybe<Maybe<string[]>>`처럼 겹쳐도 겁낼 것 없다. 겹친 `Maybe`는 한 겹과 같다. \"없음\"을 한 번만 처리하면 된다.\n\nTypeScript로 표현하면:"
           },
           {
             "type": "pre",
@@ -743,11 +855,79 @@ export const languageNoteLessons: PlacedNoteLesson[] = [
           },
           {
             "type": "prose",
-            "text": "접근할 때는 옵셔널 체이닝[optional chaining]과 널 병합[nullish coalescing]으로\n단계마다 없음을 처리한다:"
+            "text": "접근할 때는 옵셔널 체이닝[optional chaining]과 널 병합[nullish coalescing]으로\n없음을 처리한다:"
           },
           {
             "type": "pre",
-            "text": "const list = data ?? [];\nconst first = data?.[0] ?? 'default';"
+            "text": "const list = data ?? [];                // 없으면 빈 배열\nconst first = data?.[0] ?? 'default';   // data가 없거나 첫 값이 없으면 'default'"
+          }
+        ]
+      },
+      {
+        "id": "knowledge-notes-typescript-maybe__배열-안의-값도-없을-수-있을-때",
+        "title": "배열 안의 값도 없을 수 있을 때",
+        "blocks": [
+          {
+            "type": "prose",
+            "text": "실제로 더 자주 만나는 모양은 **배열 안쪽**에 `Maybe`가 있는 것이다."
+          },
+          {
+            "type": "pre",
+            "text": "type Rows = Maybe<Array<Maybe<string>>>;   // 배열도, 그 안의 값도 없을 수 있다\nconst rows: Rows = ['kim', null, 'lee'];\n\nconst names = (rows ?? []).filter((v): v is string => v != null);\n// ['kim', 'lee'] — 타입도 string[]이 된다"
+          },
+          {
+            "type": "prose",
+            "text": "`v != null`은 `null`과 `undefined`를 함께 거른다. `v is string`은 \"통과한 값은 string\"이라고 TypeScript에 알려 주는 표시다."
+          }
+        ]
+      },
+      {
+        "id": "knowledge-notes-typescript-maybe__와-는-다르다",
+        "title": "??와 ||는 다르다",
+        "blocks": [
+          {
+            "type": "table",
+            "headers": [
+              "값",
+              "`값 ?? '기본'`",
+              "`값 || '기본'`"
+            ],
+            "rows": [
+              [
+                "`null`, `undefined`",
+                "`'기본'`",
+                "`'기본'`"
+              ],
+              [
+                "`0`",
+                "`0`",
+                "`'기본'`"
+              ],
+              [
+                "`''` (빈 글자)",
+                "`''`",
+                "`'기본'`"
+              ],
+              [
+                "`false`",
+                "`false`",
+                "`'기본'`"
+              ]
+            ]
+          },
+          {
+            "type": "prose",
+            "text": "수량 `0`이나 빈 글자도 올바른 값이면 `??`를 쓴다. `||`를 쓰면 0개가 기본값으로 바뀌는 버그가 난다."
+          }
+        ]
+      },
+      {
+        "id": "knowledge-notes-typescript-maybe__자주-하는-실수",
+        "title": "자주 하는 실수",
+        "blocks": [
+          {
+            "type": "prose",
+            "text": "- `data!`로 \"없을 리 없다\"고 우긴다 → 타입 오류만 사라지고, 실제로 없으면 실행 중에 멈춘다.\n- `data?.length > 0`으로 비교한다 → `undefined`와 숫자를 비교한다는 타입 오류가 난다. `(data?.length ?? 0) > 0`으로 쓴다."
           }
         ]
       }

@@ -1,0 +1,116 @@
+id: knowledge-notes-browser-devtools
+category: knowledge
+kind: note
+topic: tools
+title: 개발자 도구로 원인 찾기 (Chrome · Edge)
+source:
+  origin: 노트 초보자 검토 2026-12-28
+  note: 탭 이름은 영어 화면 기준. 상태 코드 뜻은 http-response.yaml, CORS 해결은 rest-patterns.yaml.
+relatedNoteIds:
+  - knowledge-notes-web-request-journey
+  - knowledge-notes-http-response
+  - knowledge-notes-rest-patterns
+relatedTermIds:
+  - rule-rest-readme-rest-term-5
+  - rule-rest-readme-rest-term-25
+body: |
+  화면이 이상할 때 코드를 짐작으로 고치지 말고 **개발자 도구부터 연다**. 대부분은 여기서 원인이 보인다.
+  여는 법: `F12` 또는 `Ctrl+Shift+I` (Mac은 `Cmd+Option+I`).
+
+  ## 탭마다 보는 것
+
+  | 탭 | 답해 주는 질문 |
+  |----|----------------|
+  | Console | JS에서 오류가 났나? |
+  | Network | 요청이 나갔나? 무엇이 돌아왔나? |
+  | Elements | HTML이 있나? 어떤 CSS가 먹었나? |
+  | Application | 쿠키와 localStorage에 무엇이 있나? |
+  | Sources | 코드를 한 줄씩 멈춰 볼 수 있나? |
+
+  ## 화면이 안 나와요 — 찾는 순서
+
+  ```mermaid
+  flowchart TD
+    S([화면이 이상하다]) --> C{Console에<br/>빨간 오류?}
+    C -- JS 오류 --> J["오류 첫 줄과<br/>내 파일 줄 번호 보기"]
+    C -- CORS 오류 --> K["서버의 허용 출처 확인"]
+    C -- 없음 --> N{Network에<br/>요청이 있나?}
+    N -- 없음 --> F["프론트: 요청 코드가<br/>실행됐는지 보기"]
+    N -- 있음 --> T{상태 코드?}
+    T -- 4xx --> Q["요청: 주소 · 로그인 ·<br/>보낸 값 보기"]
+    T -- 5xx --> V["서버: 서버 로그 보기"]
+    T -- 2xx --> D{응답 내용이<br/>맞나?}
+    D -- 아니오 --> V2["서버: 쿼리 · 조건 보기"]
+    D -- 예 --> E["프론트: 그리는 코드와<br/>CSS 보기"]
+  ```
+
+  이 순서로 보면 "프론트 문제인지 서버 문제인지"를 **근거를 가지고** 말할 수 있다.
+
+  ## Network 탭 보는 법
+
+  1. 개발자 도구를 연 **다음에** 새로고침한다. 닫혀 있는 동안의 요청은 기록되지 않는다.
+  2. `Fetch/XHR`을 눌러 API 요청만 남긴다.
+  3. 빨간 줄이나 의심되는 요청을 눌러 아래를 차례로 본다.
+
+  | 칸 | 볼 것 |
+  |----|-------|
+  | Headers | 주소와 메서드가 맞나? 상태 코드는? `Authorization`이나 `Cookie`가 실렸나? |
+  | Payload | 내가 보낸 값이 생각한 그대로인가? |
+  | Preview / Response | 서버가 준 내용과 에러 문장 |
+  | Timing | 어디서 오래 걸렸나? `Waiting for server response`가 길면 서버가 느린 것 |
+
+  켜 두면 좋은 것:
+  - **Preserve log**: 화면이 옮겨 가도 기록을 남긴다. 로그인 직후 사라지는 요청을 볼 때 쓴다.
+  - **Disable cache**: 옛 파일이 보이는 문제를 막는다. 개발자 도구가 열려 있을 때만 적용된다.
+  - **Throttling → 3G**: 느린 인터넷을 흉내 내 로딩 화면을 확인한다.
+  - 요청 오른쪽 클릭 → **Copy → Copy as cURL**: 같은 요청을 터미널에서 다시 보낸다. 로그인 정보가 들어 있으니 남에게 그대로 보내지 않는다.
+
+  ## Console의 흔한 오류 읽기
+
+  | 오류 | 뜻 | 볼 곳 |
+  |------|----|-------|
+  | `Cannot read properties of undefined (reading 'map')` | `map` **앞의 값**이 아직 없다 | 데이터가 오기 전에 그리지 않았나 |
+  | `x is not defined` | 그런 이름의 변수가 없다 | 오타, `import` 빠짐 |
+  | `x is not a function` | 함수가 아닌 것을 불렀다 | 이름, `import`의 중괄호 |
+  | `Failed to fetch` | 서버에 닿지 못했거나 CORS로 막혔다 | 서버가 켜졌나, 바로 위의 CORS 오류 |
+  | `Unexpected token '<' ... is not valid JSON` | JSON을 기대했는데 HTML이 왔다 | 주소가 틀려 404 화면을 받지 않았나 |
+  | `blocked by CORS policy` | 서버가 이 출처를 허락하지 않았다 | 서버의 CORS 설정 |
+
+  오류가 여러 개면 **맨 위 것부터** 본다. 아래 오류는 첫 오류 때문에 따라 난 경우가 많다.
+
+  ## 값 찍어 보기와 멈춰 보기
+
+  ```js
+  console.log({ orders, page });   // 중괄호로 감싸면 이름과 값이 함께 보인다
+  console.table(orders);           // 배열을 표로 보여 준다
+  debugger;                        // 개발자 도구가 열려 있으면 여기서 멈춘다
+  ```
+
+  멈춘 뒤에는 `F10`으로 한 줄씩 넘기고, `F8`로 계속 실행한다. 변수에 마우스를 올리면 그때의 값이 보인다.
+  확인이 끝나면 `console.log`와 `debugger`를 지운다.
+
+  ## Elements 탭 — CSS가 안 먹을 때
+
+  1. `Ctrl+Shift+C`를 누르고 화면에서 요소를 고른다.
+  2. 오른쪽 Styles에서 내가 쓴 규칙을 찾는다.
+
+  | 보이는 모습 | 뜻 |
+  |-------------|----|
+  | 규칙이 아예 없다 | 클래스 이름이 다르거나 CSS 파일이 안 왔다 |
+  | 취소선이 그어져 있다 | 더 센 다른 규칙이 이겼다 |
+  | 노란 경고 표시가 있다 | 속성 이름이나 값을 잘못 썼다 |
+
+  값을 여기서 바로 바꿔 볼 수 있다. 새로고침하면 사라지므로, 맞는 값을 찾으면 코드에 옮겨 적는다.
+
+  ## Application 탭 — 로그인이 풀릴 때
+
+  - **Cookies**: 세션 쿠키가 있는지, 기한이 지났는지, `HttpOnly`·`Secure`·`SameSite` 값을 본다.
+  - **Local Storage**: 저장한 값을 보고 지울 수 있다.
+  - "내 컴퓨터에서만 이상하다"면 **시크릿 창**에서 열어 본다. 거기서 잘 되면 저장된 값이나 캐시가 원인이다.
+
+  ## 도움을 청할 때 함께 줄 것
+
+  - 무엇을 했고, 무엇을 기대했고, 실제로 무엇이 나왔는지
+  - 요청 주소, 메서드, 상태 코드, 응답 내용
+  - 콘솔의 첫 오류 글자 (화면 사진보다 글자가 검색하기 좋다)
+  - 토큰, 쿠키, 비밀번호는 지우고 보낸다

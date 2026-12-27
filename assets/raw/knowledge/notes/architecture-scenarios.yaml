@@ -17,16 +17,136 @@ scope: |
   참고: CQRS·N+1 등은 terms 카드만. 비교 표는 architecture-boundary-map.yaml.
 relatedNoteIds:
   - knowledge-notes-architecture-boundary-map
+  - knowledge-notes-auth-session-vs-jwt
+  - knowledge-notes-rendering-csr-ssr
 scenarios:
+  - id: arch-sc-login-keep
+    title: 로그인을 무엇으로 유지할까
+    context: |
+      쇼핑몰 웹 사이트를 처음 만든다. 화면은 웹 하나, 서버도 하나다.
+      로그인하면 주문 목록과 내 정보를 볼 수 있어야 한다.
+    symptom: |
+      로그인은 성공하는데 다음 화면으로 가면 다시 로그인하라고 나온다. HTTP는 앞의 요청을 기억하지 못하기 때문이다.
+      "요즘은 JWT를 쓴다던데"와 "그냥 세션이면 되지 않나"로 의견이 갈린다.
+    options:
+      - id: session-cookie
+        label: 세션 + HttpOnly 쿠키
+        whenPreferred: 웹 하나와 서버 하나처럼 단순할 때. 문제가 생긴 계정을 바로 로그아웃시켜야 할 때.
+        whenAvoid: 여러 회사나 서비스의 서버가 같은 로그인을 각자 확인해야 할 때.
+      - id: jwt-two-tokens
+        label: JWT (짧은 액세스 + 긴 리프레시)
+        whenPreferred: 모바일 앱과 여러 서버가 같은 로그인을 함께 써야 할 때.
+        whenAvoid: 서버가 하나인데 토큰 갱신·폐기까지 직접 만들 여유가 없을 때.
+      - id: jwt-local-storage
+        label: 만료가 긴 JWT를 localStorage에 보관
+        whenPreferred: 혼자 쓰는 연습용 앱처럼 새어 나가도 피해가 없을 때.
+        whenAvoid: 실제 사용자의 정보나 돈이 걸린 서비스일 때. 악성 JS가 토큰을 읽어 가면 만료될 때까지 막기 어렵다.
+    defaultPick: session-cookie
+    rationale: 화면도 서버도 하나라 토큰의 장점을 쓸 곳이 없다. 세션은 서버에서 지우면 바로 로그아웃되고, HttpOnly 쿠키는 JS가 읽지 못한다. 앱이나 다른 서비스가 생기면 그때 토큰을 검토한다.
+    answerDiagram: |
+      sequenceDiagram
+        participant B as 브라우저
+        participant S as 서버
+        participant R as 세션 저장소
+        B->>S: 로그인 (아이디·비밀번호)
+        S->>R: 번호표 만들기 (sid → 회원)
+        S-->>B: Set-Cookie: sid (HttpOnly)
+        B->>S: 주문 목록 (쿠키 자동 첨부)
+        S->>R: 이 번호표는 누구?
+        R-->>S: 회원 kim
+        S-->>B: kim의 주문 목록
+    relatedTermIds:
+      - rule-rest-readme-rest-term-20
+      - rule-rest-readme-rest-term-22
+      - rest-httponly
+      - rest-security-xss
+
+  - id: arch-sc-list-paging
+    title: 긴 목록을 어떻게 나눠 받을까
+    context: |
+      관리자용 주문 관리 화면이다. 주문은 지금 10만 건이고 매일 늘어난다.
+      관리자는 상태로 거르고, 날짜로 정렬하고, "아까 본 37쪽"으로 다시 가기도 한다.
+    symptom: |
+      처음에는 전부 받아서 화면에서 나눴다. 주문이 늘자 열 때마다 몇 초씩 걸리고 브라우저가 버벅거린다.
+      디자이너는 앱처럼 아래로 계속 내리는 방식을, 운영팀은 쪽 번호를 원한다.
+    options:
+      - id: page-number
+        label: 페이지 번호
+        whenPreferred: 표에서 찾고, 비교하고, 원하는 쪽으로 바로 가야 할 때.
+        whenAvoid: 새 글이 쉴 새 없이 올라와 쪽 사이에 항목이 겹치거나 빠지면 곤란할 때.
+      - id: infinite-scroll
+        label: 무한 스크롤 (커서)
+        whenPreferred: 위에서부터 훑어보는 화면일 때. 상품 구경, 소식 목록이 그렇다.
+        whenAvoid: 특정 위치로 돌아가야 하거나 화면 맨 아래(푸터)에 볼 것이 있을 때.
+      - id: load-all
+        label: 전부 받아서 화면에서 나누기
+        whenPreferred: 수백 건을 넘지 않고 앞으로도 크게 늘지 않을 때. 거르기와 정렬이 즉시 된다.
+        whenAvoid: 데이터가 계속 늘어나는 목록일 때.
+    defaultPick: page-number
+    rationale: 관리자는 구경하는 것이 아니라 찾는다. 쪽 번호는 위치를 기억하고 다시 가기 쉽다. 쪽 번호와 거르기 조건을 주소에 두면 새로고침하거나 동료에게 링크를 보내도 같은 화면이 나온다.
+    answerDiagram: |
+      sequenceDiagram
+        participant F as 관리자 화면
+        participant S as API 서버
+        participant DB as DB
+        F->>S: GET /orders?status=PAID&page=37&size=20
+        S->>DB: 조건에 맞는 20건 + 전체 건수
+        DB-->>S: 결과
+        S-->>F: items 20건, total 100000
+        Note over F: 표 + 쪽 번호 표시
+    relatedTermIds:
+      - rule-rest-readme-rest-term-31
+      - rule-rest-readme-rest-term-6
+
+  - id: arch-sc-rendering
+    title: 상품 상세를 어디서 그릴까
+    context: |
+      쇼핑몰의 상품 상세 화면이다. 구글 검색에서 들어오는 손님이 많다.
+      상품은 1만 개이고, 가격과 재고가 하루에도 여러 번 바뀐다.
+    symptom: |
+      지금은 빈 HTML을 받은 뒤 JS가 데이터를 불러와 그린다(CSR).
+      휴대폰에서는 몇 초 동안 빈 화면이 보이고, 메신저에 링크를 붙여도 상품 이름과 사진이 나오지 않는다.
+    options:
+      - id: ssr
+        label: SSR (요청마다 서버가 그리기)
+        whenPreferred: 검색에 나와야 하고 내용이 자주 바뀔 때.
+        whenAvoid: 로그인한 사람만 보는 화면이라 검색 노출이 필요 없을 때.
+      - id: ssg
+        label: SSG (배포할 때 미리 그리기)
+        whenPreferred: 회사 소개, 도움말, 블로그처럼 내용이 거의 안 바뀔 때.
+        whenAvoid: 가격이나 재고처럼 배포와 상관없이 계속 바뀌는 값이 핵심일 때.
+      - id: csr
+        label: CSR 유지 (브라우저가 그리기)
+        whenPreferred: 관리자 화면이나 내 주문처럼 로그인 뒤에 쓰는 화면일 때.
+        whenAvoid: 첫 화면이 빨라야 하고 검색과 링크 미리보기가 중요할 때.
+    defaultPick: ssr
+    rationale: 검색 노출과 최신 가격이 둘 다 필요하므로 SSR이 기본안이다. 모든 화면을 바꿀 필요는 없다. 이용 안내는 SSG, 내 주문은 CSR처럼 화면마다 고른다.
+    answerDiagram: |
+      sequenceDiagram
+        participant B as 브라우저 · 검색 로봇
+        participant S as 화면 서버
+        participant A as 상품 API
+        B->>S: GET /products/7
+        S->>A: 상품 7 조회
+        A-->>S: 이름·가격·재고
+        S-->>B: 내용이 찬 HTML
+        Note over B: 바로 보임 → JS 연결 → 버튼 동작
+    relatedTermIds:
+      - fe-ssr
+      - fe-csr
+      - fe-ssg
+      - fe-hydration
+
   - id: arch-sc-waterfall-bundle
     title: 클라이언트 워터폴을 서버에서 묶기
     context: |
-      주문 상세 화면 설계서에 헤더(주문번호·상태)·상품 라인·배송지·결제수단이 한 뷰로 잡혀 있다.
-      OpenAPI에는 GET /orders/{id}, /order-items, /shipments, /payments 가 각각 있고,
-      Figma에는 Loading 스켈레톤 후 영역별 순차 채움으로 그려져 있다.
+      주문 상세 화면 하나에 주문 정보, 상품 목록, 배송지, 결제수단이 함께 나온다.
+      API는 GET /orders/{id}, /order-items, /shipments, /payments로 나뉘어 있고, 서로 다른 서비스가 맡고 있다.
+      웹과 앱의 화면 구성도 조금씩 다르다.
     symptom: |
-      FE가 주문 응답의 id로 나머지를 이어 호출해 요청 워터폴[Request Waterfall]이 길다.
-      첫 페인트는 빠르지만 하단 영역 Empty→Loading이 계단처럼 이어진다.
+      브라우저가 주문을 먼저 받고, 그 안의 번호로 나머지를 차례로 부른다.
+      앞 요청이 끝나야 다음을 보낼 수 있어 기다리는 시간이 계단처럼 쌓인다. 이것을 요청 워터폴[Request Waterfall]이라고 한다.
+      화면 위쪽은 금방 나오지만 아래쪽은 로딩 표시가 하나씩 늦게 사라진다.
     symptomDiagram: |
       sequenceDiagram
         participant F as 프론트(브라우저)
@@ -44,18 +164,18 @@ scenarios:
     options:
       - id: nested-query
         label: Nested Query
-        whenPreferred: 한 API(또는 한 쿼리)에서 연관 데이터를 깊게 묶어 줄 수 있을 때.
-        whenAvoid: 도메인이 여러 배포 단위로 갈라져 단일 쿼리 경계가 없을 때.
+        whenPreferred: 필요한 데이터가 서버 하나에 다 있어서 API 하나가 한꺼번에 꺼내 줄 수 있을 때.
+        whenAvoid: 데이터가 여러 서비스에 나뉘어 있어 한 번의 조회로 꺼낼 수 없을 때.
       - id: bff
         label: BFF
-        whenPreferred: 웹·앱 화면 단위로 응답 형태를 맞추는 전용 백엔드가 필요할 때.
-        whenAvoid: 모든 클라이언트·서비스에 동일한 공통 API만으로 충분할 때.
+        whenPreferred: 여러 서비스의 데이터를 모아 웹·앱 화면에 맞는 모양으로 줘야 할 때.
+        whenAvoid: 서버가 하나이거나, 모든 화면이 같은 API로 충분할 때.
       - id: client-parallel
         label: 클라이언트 병렬 호출 유지
-        whenPreferred: 호출이 독립적이고 워터폴이 아닌 단순 병렬이며, 서버 합칠 이득이 작을 때.
-        whenAvoid: 호출이 서로 의존해 대기 시간이 계단처럼 쌓일 때.
+        whenPreferred: 요청끼리 서로 기다릴 필요가 없어 한꺼번에 보낼 수 있을 때.
+        whenAvoid: 앞 응답의 값이 있어야 다음 요청을 보낼 수 있을 때.
     defaultPick: bff
-    rationale: 화면 전용 DTO로 맞추면 BFF가 기본안. 백엔드가 하나면 Nested Query로 같은 효과를 낼 수 있다.
+    rationale: 데이터가 여러 서비스에 나뉘어 있고 웹과 앱의 모양도 다르므로 BFF가 기본안이다. 서버끼리는 가까워서 여러 번 불러도 빠르다. 서버가 하나라면 BFF 없이 Nested Query로 같은 효과를 낸다. 주소의 주문 번호만으로 네 API를 모두 부를 수 있다면, 먼저 한꺼번에 보내도록 고치는 것이 가장 싸다.
     answerDiagram: |
       sequenceDiagram
         participant F as 프론트(브라우저)
@@ -82,26 +202,27 @@ scenarios:
   - id: arch-sc-bff-vs-gateway
     title: BFF와 API Gateway 중 어디를 둘까
     context: |
-      웹 상세설계와 앱 상세설계의 필드·섹션이 다르다(웹은 리뷰 탭, 앱은 하단 시트).
-      API 계약은 서비스별로 열려 있고, 공통으로는 인증·라우팅만 Gateway 초안이 있다.
+      같은 상품 화면인데 웹에는 리뷰 탭이 있고, 앱에는 아래에서 올라오는 요약 창이 있다. 필요한 데이터가 다르다.
+      API는 상품·리뷰 서비스로 나뉘어 있다.
+      로그인 확인과 길 안내를 맡을 API Gateway를 두기로 이미 이야기됐다.
     symptom: |
-      화면별 조합·필드 rename이 FE에 남거나, Gateway에 “화면용 조립”까지 넣자는 의견이 섞인다.
-      API Contract와 화면 명세가 한곳에서 안 만난다.
+      여러 API를 합치고 필드 이름을 바꾸는 코드가 웹과 앱에 각각 들어 있다.
+      "어차피 Gateway가 있으니 거기서 화면용 데이터까지 합치자"는 의견이 나온다.
     options:
       - id: bff
         label: BFF
-        whenPreferred: 클라이언트(웹/앱)별로 응답을 모아 형태를 맞출 때.
-        whenAvoid: 인증·라우팅만 공통화하면 되고 화면 조합이 거의 없을 때.
+        whenPreferred: 웹과 앱에 필요한 데이터가 달라 각각에 맞게 모아 줘야 할 때.
+        whenAvoid: 로그인 확인과 길 안내만 공통으로 처리하면 되고, 데이터를 합칠 일이 거의 없을 때.
       - id: api-gateway
         label: API Gateway
-        whenPreferred: 라우팅·인증·제한 등 횡단 관심사를 한곳에서 처리할 때.
-        whenAvoid: 화면용 데이터 조립까지 Gateway에 넣으려 할 때(책임이 비대해짐).
+        whenPreferred: 로그인 확인, 요청 횟수 제한처럼 모든 API에 똑같이 필요한 일을 한곳에서 할 때.
+        whenAvoid: 화면용 데이터 합치기까지 넣으려 할 때. 화면이 바뀔 때마다 모두의 입구를 고치게 된다.
       - id: both
         label: Gateway + BFF
-        whenPreferred: 공통 진입은 Gateway, 화면 조립은 클라이언트별 BFF로 나눌 때.
-        whenAvoid: 팀·트래픽 규모가 작아 계층이 운영 부담만 키울 때.
+        whenPreferred: 공통 입구가 필요하고, 화면별로 모아 줄 곳도 필요할 때.
+        whenAvoid: 팀과 서비스가 작아 서버 두 종류를 더 관리하는 것이 부담일 때.
     defaultPick: both
-    rationale: Gateway는 횡단, BFF는 화면 조립. 웹/앱 명세가 갈라지면 둘을 나누는 편이 경계가 맑다.
+    rationale: 지키는 일은 Gateway, 모으는 일은 BFF다. 이 화면에는 둘 다 필요하므로 나눠서 둔다. 그러면 웹 화면이 바뀌어도 웹 BFF만 고치면 된다.
     answerDiagram: |
       flowchart LR
         W[웹] --> G{{API Gateway<br/>인증·라우팅·제한}}
@@ -120,27 +241,26 @@ scenarios:
   - id: arch-sc-deploy-unit
     title: 초기 제품의 배포 단위
     context: |
-      신규 프로젝트 폴더 초안에 user·order·payment feature가 있고,
-      화면 상세는 출시 MVP 10화면, API는 한 OpenAPI 문서로 관리할 예정이다.
-      팀은 소수라 배포 파이프라인은 하나다.
+      쇼핑몰을 새로 만든다. 회원·주문·결제 기능이 있고, 첫 출시에 화면 10개가 필요하다.
+      개발자는 몇 명뿐이고, 배포 과정도 하나다.
     symptom: |
-      “처음부터 서비스로 쪼개자”와 “한 배포로 먼저 내자”가 기본설계에서 충돌한다.
-      경계는 그려져 있지만 독립 배포·관측 비용 근거는 아직 없다.
+      "처음부터 서비스를 쪼개야 나중에 편하다"와 "일단 하나로 빨리 내자"가 부딪힌다.
+      기능을 나누는 선은 대강 그렸지만, 따로 배포해야 할 이유는 아직 없다.
     options:
       - id: monolith
         label: Monolith
-        whenPreferred: 출시 속도·운영 단순이 최우선이고 경계가 아직 흔들릴 때.
-        whenAvoid: 팀·배포 주기가 이미 충돌하고 독립 스케일이 필요할 때.
+        whenPreferred: 빨리 내는 것이 가장 중요하고, 기능을 나누는 선이 아직 자주 바뀔 때.
+        whenAvoid: 팀이 여럿이라 배포할 때마다 서로 기다리고, 한 기능만 서버를 늘려야 할 때.
       - id: modular-monolith
         label: Modular monolith
-        whenPreferred: 배포는 하나로 두되 모듈 경계를 강하게 나눠 나중에 분리할 여지를 남길 때.
-        whenAvoid: 모듈 간 DB·트랜잭션을 마구 공유해 경계가 명목만 남을 때.
+        whenPreferred: 배포는 하나로 하되, 기능 사이의 선을 지켜 나중에 떼어 낼 수 있게 할 때.
+        whenAvoid: 선을 그어 놓고도 서로의 DB 테이블을 마음대로 읽고 쓸 때. 이름만 나뉜 것이다.
       - id: microservice
         label: Microservice
-        whenPreferred: 독립 배포·스케일·팀 소유가 명확하고 운영 역량이 뒷받침될 때.
-        whenAvoid: 초기 제품에서 네트워크·관측·배포 비용이 기능보다 클 때.
+        whenPreferred: 팀마다 맡은 기능이 분명하고, 따로 배포하고 감시할 사람과 도구가 있을 때.
+        whenAvoid: 첫 출시 전일 때. 서버 사이 통신, 배포, 장애 추적에 드는 품이 기능 개발보다 커진다.
     defaultPick: modular-monolith
-    rationale: MVP·단일 OpenAPI 단계에서는 Modular monolith로 경계를 연습하고, 증거가 쌓이면 뺀다.
+    rationale: 팀도 배포도 하나이므로 하나로 배포한다. 대신 기능마다 폴더를 나누고 정해진 통로로만 부르게 해서 선을 지킨다. 따로 배포해야 할 이유가 실제로 생기면 그 기능만 떼어 낸다.
     answerDiagram: |
       flowchart LR
         C[클라이언트] --> APP
@@ -158,26 +278,26 @@ scenarios:
   - id: arch-sc-headless
     title: 콘텐츠를 Headless로 둘까
     context: |
-      마케팅 랜딩(Figma)·앱 홈·키오스크가 같은 배너·상품 문구를 쓴다.
-      채널별 UI 컴포넌트·디자인 토큰은 팀마다 다르고, CMS 초안은 페이지 템플릿형이다.
+      웹 광고 페이지, 앱 첫 화면, 매장 키오스크가 같은 배너와 상품 문구를 쓴다.
+      CMS는 개발자 없이도 글과 이미지를 고칠 수 있는 관리 도구다. 지금 후보는 웹 페이지 틀까지 함께 만들어 주는 제품이다.
     symptom: |
-      CMS에 화면 레이아웃까지 묶이면 앱·키오스크는 콘텐츠만 빼 쓰기 어렵다.
-      “Headless UI 라이브러리”와 “Headless CMS” 말이 회의에서 섞인다.
+      CMS가 글과 화면 모양을 한 덩어리로 주면, 앱과 키오스크는 글만 가져다 쓰기 어렵다.
+      회의에서는 "Headless CMS"와 "Headless UI 라이브러리"가 섞여 나와 이야기가 엇갈린다.
     options:
       - id: headless
         label: Headless
-        whenPreferred: 콘텐츠 API만 공유하고 각 클라이언트가 UI를 가질 때.
-        whenAvoid: 단일 웹사이트만 있고 CMS 테마로 충분한 때.
+        whenPreferred: 글과 이미지는 한곳에서 관리하고, 모양은 웹·앱·키오스크가 각자 정할 때.
+        whenAvoid: 웹 사이트 하나뿐이고 CMS가 주는 디자인으로 충분할 때.
       - id: coupled-cms
         label: 결합형 CMS
-        whenPreferred: 한 사이트·한 템플릿으로 빠르게 운영할 때.
-        whenAvoid: 앱·다중 채널이 같은 콘텐츠를 각자 렌더해야 할 때.
+        whenPreferred: 웹 사이트 하나를 정해진 틀로 빨리 운영할 때.
+        whenAvoid: 앱이나 키오스크도 같은 글을 각자의 모양으로 보여 줘야 할 때.
       - id: headless-ui-lib
         label: Headless UI (컴포넌트)
-        whenPreferred: 동작·접근성만 라이브러리에 맡기고 스타일은 디자인 시스템으로 칠할 때.
-        whenAvoid: CMS/콘텐츠 아키텍처 선택과 혼동할 때(다른 층의 문제).
+        whenPreferred: 버튼·창의 동작만 가져오고 모양은 우리 디자인으로 입히고 싶을 때.
+        whenAvoid: 지금처럼 글을 어디서 관리할지 정하는 자리일 때. 다른 문제의 답이다.
     defaultPick: headless
-    rationale: 다중 채널·다중 Figma면 Headless CMS가 기본안. Headless UI는 컴포넌트 층이라 별개다.
+    rationale: 같은 글을 세 곳에서 다른 모양으로 쓰므로 Headless CMS가 기본안이다. Headless는 "화면이 없다"는 뜻이다. CMS는 글만, UI 라이브러리는 동작만 준다. 이름은 비슷해도 푸는 문제가 다르다.
     answerDiagram: |
       flowchart LR
         CMS[(Headless CMS<br/>배너·상품 문구)] -->|콘텐츠 API| W[마케팅 랜딩<br/>웹 컴포넌트]
@@ -190,26 +310,28 @@ scenarios:
   - id: arch-sc-federation
     title: Schema Federation이 필요한가
     context: |
-      상품 상세 화면에 상품·재고·리뷰 섹션이 있고, 팀별로 GraphQL 스키마 초안이 생겼다.
-      FE는 “한 번의 중첩 쿼리로 화면을 채우고 싶다”고 하고, BFF REST 조립안도 테이블에 있다.
+      상품 상세 화면에 상품·재고·리뷰가 함께 나온다. 세 가지를 세 팀이 각각 맡고 있다.
+      팀마다 GraphQL 스키마(어떤 데이터를 줄 수 있는지 적은 설계도) 초안을 만들기 시작했다.
+      프론트는 한 번의 요청으로 화면을 채우고 싶어 한다.
     symptom: |
-      클라이언트가 여러 그래프 결과를 이어 붙이거나, BFF에 조합이 몰린다.
-      스키마 소유권·배포 단위는 갈라져 있는데 화면 명세는 하나다.
+      지금은 브라우저가 세 곳에서 받은 결과를 직접 이어 붙인다.
+      "세 스키마를 하나로 합치자(Federation)"와 "REST로 두고 BFF가 모아 주자"가 함께 후보에 올라 있다.
+      아직 GraphQL을 운영해 본 사람은 적다.
     options:
       - id: federation
         label: Schema Federation
-        whenPreferred: 서비스별 스키마 소유를 유지하면서 게이트웨이 연합 그래프로 중첩 조회할 때.
-        whenAvoid: 스키마·팀이 하나이거나 GraphQL 자체가 과한 규모일 때.
+        whenPreferred: 팀마다 GraphQL을 이미 운영하고 있고, 화면마다 필요한 필드가 많이 다를 때.
+        whenAvoid: 팀이 하나이거나 GraphQL을 처음 써 볼 때.
       - id: single-graph
         label: 단일 GraphQL 스키마
-        whenPreferred: 한 팀·한 배포가 그래프 전체를 소유할 수 있을 때.
-        whenAvoid: 서비스 경계·팀 소유가 이미 갈라져 스키마 충돌이 잦을 때.
+        whenPreferred: 한 팀이 전체 스키마를 맡아 함께 배포할 수 있을 때.
+        whenAvoid: 여러 팀이 한 스키마를 같이 고치느라 자주 부딪힐 때.
       - id: rest-bff
         label: REST + BFF
-        whenPreferred: GraphQL 없이도 화면 조립만으로 충분한 때.
-        whenAvoid: 클라이언트가 필드 단위로 그래프를 깊게 골라야 할 때.
+        whenPreferred: 화면 몇 개에 맞게 모아 주기만 하면 충분할 때.
+        whenAvoid: 화면이 아주 많고 저마다 다른 필드를 깊게 골라 받아야 할 때.
     defaultPick: rest-bff
-    rationale: 화면 조립이 목표면 REST+BFF가 싸다. Federation은 스키마·팀 분산이 이미 명확할 때.
+    rationale: 지금 필요한 것은 화면 하나에 데이터를 모아 주는 일이다. REST + BFF로 충분하고 배울 것도 적다. Federation은 팀별 GraphQL이 실제로 자리 잡은 뒤에 검토한다.
     answerDiagram: |
       flowchart LR
         F[상품 상세 화면] -->|REST 한 번| B[BFF<br/>화면 조립]

@@ -324,9 +324,23 @@ const NOTE_TOPIC_LABEL_MAP = {
   rest: 'HTTP·REST 통신',
   tools: '도구·검색',
 };
-const NOTE_TOPIC_ORDER = ['architecture', 'frontend', 'rest', 'tools'];
+// 쉬운 것부터: 통신 → 화면 → 도구 → 아키텍처
+const NOTE_TOPIC_ORDER = ['rest', 'frontend', 'tools', 'architecture'];
 // 같은 주제 안 순서 (기초 → 패턴). 없는 노트는 파일 순서 뒤
-const NOTE_LESSON_ORDER = ['knowledge-notes-http-response', 'knowledge-notes-rest-patterns'];
+const NOTE_LESSON_ORDER = [
+  'knowledge-notes-web-request-journey',
+  'knowledge-notes-http-response',
+  'knowledge-notes-rest-patterns',
+  'knowledge-notes-auth-session-vs-jwt',
+  'knowledge-notes-rendering-csr-ssr',
+  'knowledge-notes-frontend-design-process',
+  'knowledge-notes-browser-devtools',
+  'knowledge-notes-vscode-search',
+  'knowledge-notes-windows-search',
+  'knowledge-notes-project-structure',
+  'knowledge-notes-architecture-boundary-map',
+  'knowledge-notes-architecture-scenarios',
+];
 
 function trimText(value) {
   return String(value ?? '')
@@ -414,6 +428,15 @@ function toLayersBlock(lessonId, source) {
   return { type: 'layers', layers, links };
 }
 
+/** 표 한 줄 → 칸 배열. `\\|`는 칸 구분이 아니라 글자 `|`다 */
+function splitTableRow(line) {
+  return line
+    .trim()
+    .slice(1, -1)
+    .split(/(?<!\\)\|/)
+    .map((cell) => cell.trim().replaceAll('\\|', '|'));
+}
+
 /** 마크다운 body → 섹션(파트) 배열 */
 function sectionsFromMarkdownBody(lessonId, title, body) {
   const text = trimText(body);
@@ -456,21 +479,11 @@ function sectionsFromMarkdownBody(lessonId, title, body) {
         continue;
       }
       if (/^\|.+\|$/.test(line.trim()) && i + 1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i + 1].trim())) {
-        const headers = line
-          .trim()
-          .slice(1, -1)
-          .split('|')
-          .map((cell) => cell.trim());
+        const headers = splitTableRow(line);
         i += 2;
         const rows = [];
         while (i < lines.length && /^\|.+\|$/.test(lines[i].trim())) {
-          rows.push(
-            lines[i]
-              .trim()
-              .slice(1, -1)
-              .split('|')
-              .map((cell) => cell.trim()),
-          );
+          rows.push(splitTableRow(lines[i]));
           i += 1;
         }
         pushTable(current().blocks, headers, rows);
@@ -510,53 +523,6 @@ function sectionsFromMarkdownBody(lessonId, title, body) {
       title: section.title,
       blocks: section.blocks,
     }));
-}
-
-function convertProjectStructure(doc) {
-  const parts = [];
-  {
-    const blocks = [];
-    pushProse(blocks, doc.idea);
-    parts.push({
-      id: sectionId(doc.id, '개요', 0),
-      title: '개요',
-      blocks,
-    });
-  }
-  if (doc.backend) {
-    const blocks = [];
-    pushProse(blocks, doc.backend.title);
-    pushPre(blocks, doc.backend.tree);
-    pushMermaid(blocks, doc.backend.flow);
-    pushKv(blocks, doc.backend.layers);
-    parts.push({
-      id: sectionId(doc.id, '백엔드', 1),
-      title: '백엔드',
-      blocks,
-    });
-  }
-  if (doc.frontend) {
-    const blocks = [];
-    pushProse(blocks, doc.frontend.title);
-    pushPre(blocks, doc.frontend.tree);
-    pushMermaid(blocks, doc.frontend.flow);
-    pushKv(blocks, doc.frontend.folders);
-    parts.push({
-      id: sectionId(doc.id, '프론트엔드', 2),
-      title: '프론트엔드',
-      blocks,
-    });
-  }
-  if (doc.quickChecks?.length) {
-    const blocks = [];
-    pushList(blocks, doc.quickChecks);
-    parts.push({
-      id: sectionId(doc.id, '체크', 3),
-      title: '체크',
-      blocks,
-    });
-  }
-  return parts;
 }
 
 // 랜딩 섹션 역할 묶음을 마인드맵으로 — 데이터(roleGroups)에서 바로 만든다
@@ -663,89 +629,6 @@ function convertRegexReference(doc) {
   return parts;
 }
 
-function convertRestPatterns(doc) {
-  const parts = [];
-  for (const [index, pattern] of (doc.patterns ?? []).entries()) {
-    const blocks = [];
-    pushMermaid(blocks, pattern.diagram);
-    pushList(blocks, pattern.steps);
-    parts.push({
-      id: sectionId(doc.id, pattern.title, index + 1),
-      title: pattern.title,
-      blocks,
-    });
-  }
-  if (doc.expressExample) {
-    const blocks = [];
-    pushPre(blocks, doc.expressExample);
-    parts.push({
-      id: sectionId(doc.id, 'Express 예시', parts.length),
-      title: 'Express 예시',
-      blocks,
-    });
-  }
-  if (doc.storageCompare?.length) {
-    const blocks = [];
-    pushKv(blocks, doc.storageCompare);
-    parts.push({
-      id: sectionId(doc.id, '저장소 비교', parts.length),
-      title: '저장소 비교',
-      blocks,
-    });
-  }
-  return parts;
-}
-
-function convertFrontendDesign(doc) {
-  const parts = [];
-  {
-    const blocks = [];
-    pushProse(blocks, doc.trend);
-    pushMermaid(blocks, doc.diagram);
-    parts.push({
-      id: sectionId(doc.id, '개요', 0),
-      title: '개요',
-      blocks,
-    });
-  }
-  for (const [index, layer] of (doc.layers ?? []).entries()) {
-    const blocks = [];
-    pushProse(blocks, layer.role);
-    pushHeading(blocks, '산출물');
-    pushList(blocks, layer.artifacts);
-    pushHeading(blocks, '체크');
-    pushList(blocks, layer.checklist);
-    parts.push({
-      id: sectionId(doc.id, layer.name, index + 1),
-      title: layer.name,
-      blocks,
-    });
-  }
-  if (doc.specTemplate?.length) {
-    const blocks = [];
-    for (const section of doc.specTemplate) {
-      pushHeading(blocks, section.section);
-      pushMermaid(blocks, section.diagram);
-      pushList(blocks, section.items);
-    }
-    parts.push({
-      id: sectionId(doc.id, '설계서 템플릿', parts.length),
-      title: '설계서 템플릿',
-      blocks,
-    });
-  }
-  if (doc.quickChecks?.length) {
-    const blocks = [];
-    pushList(blocks, doc.quickChecks);
-    parts.push({
-      id: sectionId(doc.id, '체크', parts.length),
-      title: '체크',
-      blocks,
-    });
-  }
-  return parts;
-}
-
 function convertArchitectureScenarios(doc) {
   const parts = [];
   {
@@ -795,20 +678,11 @@ function convertNoteDoc(doc) {
   if (doc.body) {
     return sectionsFromMarkdownBody(doc.id, doc.title, doc.body);
   }
-  if (doc.backend || doc.frontend) {
-    return convertProjectStructure(doc);
-  }
   if (doc.taxonomy) {
     return convertUiTaxonomy(doc);
   }
   if (doc.sections && Array.isArray(doc.sections) && doc.sections[0]?.rows) {
     return convertRegexReference(doc);
-  }
-  if (doc.patterns) {
-    return convertRestPatterns(doc);
-  }
-  if (doc.layers && doc.specTemplate !== undefined) {
-    return convertFrontendDesign(doc);
   }
   // 미지 스키마: 남은 필드를 JSON pre로 노출
   const skip = new Set(['id', 'category', 'kind', 'topic', 'title', 'source']);
