@@ -164,6 +164,29 @@ test.describe("개발 예문 타이핑 연습", () => {
     await expect(page.locator(".drawerTypingSize output")).toHaveText("90%");
   });
 
+  test("GitHub 저장소 링크를 헤더와 좁은 화면 메뉴에 둔다", async ({ page }, testInfo) => {
+    const link = page.getByRole("link", { name: "View on GitHub" });
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", "https://github.com/noelfania/typeRecall");
+    await expect(link).toHaveAttribute("target", "_blank");
+    await page.screenshot({ path: testInfo.outputPath("github-header.png") });
+
+    await page.setViewportSize({ width: 375, height: 800 });
+    await expect(link).toHaveCount(0);
+    await page.getByRole("button", { name: "메뉴 열기" }).click();
+    await link.scrollIntoViewIfNeeded();
+    await expect(link).toBeVisible();
+    await page.screenshot({ path: testInfo.outputPath("github-drawer.png") });
+
+    await link.focus();
+    await page.keyboard.press("Tab");
+    await expect(page.locator(".mobileDrawer button").first()).toBeFocused();
+    await page.keyboard.press("Shift+Tab");
+    await expect(link).toBeFocused();
+  });
+
   test("레슨을 옮겨도 웹 제목은 typeRecall 그대로다", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/");
