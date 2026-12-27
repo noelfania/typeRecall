@@ -31,6 +31,54 @@ parts:
               this.userRepository = userRepository;
           }
       }
+  - id: language-spring-boot-p02-part-7
+    title: 생성자 줄이기[@RequiredArgsConstructor]
+    display: |-
+      // 생성자 줄이기[@RequiredArgsConstructor] — Lombok
+      @Service // 서비스 빈으로 등록
+      @RequiredArgsConstructor // final 필드를 받는 생성자를 만들어 줌 → 생성자 주입
+      public class UserService {
+          private final UserRepository userRepository; // final이 빠지면 주입되지 않아 null
+          private final PasswordEncoder passwordEncoder; // 의존성을 더할 때 필드만 추가
+      }
+    typing: |-
+      @Service
+      @RequiredArgsConstructor
+      public class UserService {
+          private final UserRepository userRepository;
+          private final PasswordEncoder passwordEncoder;
+      }
+  - id: language-spring-boot-p02-part-8
+    title: 로그 남기기[@Slf4j]
+    display: |-
+      // 로그 남기기[@Slf4j] — Lombok
+      @Slf4j // log 필드를 만들어 줌
+      @Service // 서비스 빈으로 등록
+      public class OrderService {
+          public void pay(Long orderId) { // 결제 처리
+              log.info("결제 시작 orderId={}", orderId); // {} 자리에 값이 들어감. +로 잇지 않는다
+              try { // 실패할 수 있는 외부 호출
+                  paymentClient.pay(orderId); // 결제 요청
+              } catch (PaymentException e) { // 결제 실패
+                  log.error("결제 실패 orderId={}", orderId, e); // 예외를 마지막에 넘기면 스택 트레이스까지 남음
+                  throw e; // 삼키지 않고 다시 던짐
+              }
+          }
+      }
+    typing: |-
+      @Slf4j
+      @Service
+      public class OrderService {
+          public void pay(Long orderId) {
+              log.info("결제 시작 orderId={}", orderId);
+              try {
+                  paymentClient.pay(orderId);
+              } catch (PaymentException e) {
+                  log.error("결제 실패 orderId={}", orderId, e);
+                  throw e;
+              }
+          }
+      }
   - id: language-spring-boot-p02-part-2
     title: 쓰기 트랜잭션[@Transactional]
     display: |-
@@ -62,6 +110,44 @@ parts:
           User user = userRepository.findById(id)
                   .orElseThrow(() -> new UserNotFoundException(id));
           return UserResponse.from(user);
+      }
+  - id: language-spring-boot-p02-part-9
+    title: 같은 클래스 호출 함정[self-invocation]
+    display: |-
+      // 같은 클래스 호출 함정[self-invocation]
+      @Service // 스프링은 이 객체를 감싼 프록시로 트랜잭션을 건다
+      @RequiredArgsConstructor // final 필드 주입
+      public class OrderFacade {
+          private final OrderWriter orderWriter; // 트랜잭션 메서드를 다른 빈으로 분리 → 해결
+
+          public void importAll(List<OrderRow> rows) { // 트랜잭션 없는 바깥 메서드
+              // this.saveOne(row); // 같은 클래스 안에서 부르면 프록시를 거치지 않아 @Transactional이 무시됨
+              rows.forEach(orderWriter::saveOne); // 다른 빈을 거치므로 건마다 트랜잭션이 걸림
+          }
+      }
+
+      @Service // 별도 빈
+      class OrderWriter {
+          @Transactional(rollbackFor = Exception.class) // 기본은 RuntimeException만 롤백 → 체크 예외도 포함
+          public void saveOne(OrderRow row) { // 한 건 저장
+          }
+      }
+    typing: |-
+      @Service
+      @RequiredArgsConstructor
+      public class OrderFacade {
+          private final OrderWriter orderWriter;
+
+          public void importAll(List<OrderRow> rows) {
+              rows.forEach(orderWriter::saveOne);
+          }
+      }
+
+      @Service
+      class OrderWriter {
+          @Transactional(rollbackFor = Exception.class)
+          public void saveOne(OrderRow row) {
+          }
       }
   - id: language-spring-boot-p02-part-4
     title: 입력 검증[@Valid]
@@ -106,6 +192,25 @@ parts:
               return ResponseEntity.status(HttpStatus.NOT_FOUND)
                       .body(new ErrorResponse(e.getMessage()));
           }
+      }
+  - id: language-spring-boot-p02-part-10
+    title: 검증 오류 응답[MethodArgumentNotValidException]
+    display: |-
+      // 검증 오류 응답[MethodArgumentNotValidException]
+      @ExceptionHandler(MethodArgumentNotValidException.class) // @Valid가 실패하면 나는 예외. @RestControllerAdvice 안에 둔다
+      public ResponseEntity<Map<String, String>> handleInvalid(MethodArgumentNotValidException e) { // 필드 → 메시지로 응답
+          Map<String, String> errors = new LinkedHashMap<>(); // 넣은 순서 유지
+          e.getBindingResult().getFieldErrors() // 실패한 필드 목록
+                  .forEach(error -> errors.putIfAbsent(error.getField(), error.getDefaultMessage())); // 필드마다 첫 메시지만
+          return ResponseEntity.badRequest().body(errors); // 400 + {"email": "..."}
+      }
+    typing: |-
+      @ExceptionHandler(MethodArgumentNotValidException.class)
+      public ResponseEntity<Map<String, String>> handleInvalid(MethodArgumentNotValidException e) {
+          Map<String, String> errors = new LinkedHashMap<>();
+          e.getBindingResult().getFieldErrors()
+                  .forEach(error -> errors.putIfAbsent(error.getField(), error.getDefaultMessage()));
+          return ResponseEntity.badRequest().body(errors);
       }
   - id: language-spring-boot-p02-part-6
     title: 업무 예외[custom exception]

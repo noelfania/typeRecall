@@ -21,6 +21,29 @@ parts:
       function assertNever(value: never): never {
         throw new Error(String(value));
       }
+  - id: language-typescript-p04-part-9
+    title: catch의 err는 unknown[instanceof Error]
+    display: |-
+      // catch의 err는 unknown[instanceof Error]
+      function toMessage(err: unknown): string { // 무엇이든 throw될 수 있어 unknown으로 받음
+        return err instanceof Error ? err.message : String(err); // Error일 때만 message가 있음
+      }
+
+      try { // 실패할 수 있는 코드
+        JSON.parse("{"); // 잘못된 JSON → SyntaxError
+      } catch (err) { // strict 모드에서 err의 타입은 unknown
+        console.error(toMessage(err)); // err.message를 바로 쓰면 컴파일 오류
+      }
+    typing: |-
+      function toMessage(err: unknown): string {
+        return err instanceof Error ? err.message : String(err);
+      }
+
+      try {
+        JSON.parse("{");
+      } catch (err) {
+        console.error(toMessage(err));
+      }
   - id: language-typescript-p04-part-2
     title: 타입 만족 검사[satisfies]
     display: |-
@@ -77,6 +100,22 @@ parts:
     typing: |-
       type MaybeName = string | null | undefined;
       type Name = NonNullable<MaybeName>;
+  - id: language-typescript-p04-part-10
+    title: 유니온에서 빼고 고르기[Exclude / Extract]
+    display: |-
+      // 유니온에서 빼고 고르기[Exclude / Extract]
+      type Status = "idle" | "loading" | "success" | "error"; // 전체 상태
+      type Settled = Exclude<Status, "idle" | "loading">; // 빼기 → "success" | "error"
+      type Busy = Extract<Status, "loading" | "saving">; // 겹치는 것만 → "loading"
+
+      const result: Settled = "success"; // "loading"을 넣으면 컴파일 오류
+      // Omit은 객체의 속성을, Exclude는 유니온의 항목을 뺀다
+    typing: |-
+      type Status = "idle" | "loading" | "success" | "error";
+      type Settled = Exclude<Status, "idle" | "loading">;
+      type Busy = Extract<Status, "loading" | "saving">;
+
+      const result: Settled = "success";
   - id: language-typescript-p04-part-7
     title: 인터페이스 구현[implements]
     display: |-

@@ -87,6 +87,27 @@ parts:
       const a1 = wrapArray(123);
       const a2 = wrapArray({ x: 1 });
       console.log(a1, a2);
+  - id: language-typescript-p02-part-12
+    title: 제네릭 제약[T extends]
+    display: |-
+      // 제네릭 제약[T extends]
+      type HasId = { id: number }; // 최소한 갖춰야 할 모양
+
+      function findById<T extends HasId>(items: T[], id: number): T | undefined { // T는 id가 있는 타입만
+        return items.find((item) => item.id === id); // 제약이 있어 item.id를 쓸 수 있음
+      }
+
+      const found = findById([{ id: 1, name: "kim" }], 1); // T = { id: number; name: string }
+      console.log(found?.name); // kim
+    typing: |-
+      type HasId = { id: number };
+
+      function findById<T extends HasId>(items: T[], id: number): T | undefined {
+        return items.find((item) => item.id === id);
+      }
+
+      const found = findById([{ id: 1, name: "kim" }], 1);
+      console.log(found?.name);
   - id: language-typescript-p02-part-4
     title: 제네릭 + keyof[getProp]
     display: |-
@@ -137,6 +158,29 @@ parts:
 
       printLen("abc");
       printLen(10);
+  - id: language-typescript-p02-part-11
+    title: in으로 좁히기[in narrowing]
+    display: |-
+      // in으로 좁히기[in narrowing]
+      type Admin = { name: string; permissions: string[] }; // 관리자만 permissions를 가짐
+      type Guest = { name: string; visitedAt: string }; // 손님만 visitedAt을 가짐
+
+      function describe(user: Admin | Guest) { // 두 모양 중 하나
+        if ("permissions" in user) { // 이 속성이 있으면 Admin으로 좁혀짐
+          return user.permissions.join(", "); // Admin 전용 속성 사용 가능
+        }
+        return user.visitedAt; // 남은 쪽은 Guest
+      }
+    typing: |-
+      type Admin = { name: string; permissions: string[] };
+      type Guest = { name: string; visitedAt: string };
+
+      function describe(user: Admin | Guest) {
+        if ("permissions" in user) {
+          return user.permissions.join(", ");
+        }
+        return user.visitedAt;
+      }
   - id: language-typescript-p02-part-6
     title: 판별 유니온[ok]
     display: |-
@@ -220,6 +264,24 @@ parts:
       }
 
       console.log(t("ko"));
+  - id: language-typescript-p02-part-13
+    title: 모양을 모르는 객체[Record<string, unknown>]
+    display: |-
+      // 모양을 모르는 객체[Record<string, unknown>]
+      const payload: Record<string, unknown> = { id: 1, name: "kim" }; // 키는 문자열, 값은 아직 모름
+
+      const name = payload.name; // 타입은 unknown → 바로 쓸 수 없음
+      if (typeof name === "string") { // 확인하고 나서 사용
+        console.log(name.toUpperCase()); // KIM
+      }
+      // any로 두면 검사가 꺼져 오타도 통과한다
+    typing: |-
+      const payload: Record<string, unknown> = { id: 1, name: "kim" };
+
+      const name = payload.name;
+      if (typeof name === "string") {
+        console.log(name.toUpperCase());
+      }
   - id: language-typescript-p02-part-9
     title: typeof로 타입 뽑기[typeof]
     display: |-
@@ -253,26 +315,3 @@ parts:
       }
 
       console.log(isFeatureOn("metrics"));
-  - id: language-typescript-p02-part-10
-    title: 상태 객체[State]
-    display: |-
-      // 상태 객체[State]
-      type User = { id: number; name: string }; // 불러올 데이터 타입
-
-      type State = { // 화면 상태 묶음
-        loading: boolean; // 요청 중 여부
-        data: User | null; // 로딩 전에는 null. 사용 전에 확인 필요
-      };
-
-      const state: State = { loading: false, data: null }; // 초기 상태
-      console.log(state.loading); // false
-    typing: |-
-      type User = { id: number; name: string };
-
-      type State = {
-        loading: boolean;
-        data: User | null;
-      };
-
-      const state: State = { loading: false, data: null };
-      console.log(state.loading);

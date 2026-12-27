@@ -66,6 +66,23 @@ parts:
       undefined ?? 'default'
       0         ?? 'default'
       ''        ?? 'default'
+  - id: language-javascript-p01-part-14
+    title: 비교와 거짓 값[=== / falsy]
+    display: |-
+      // 비교와 거짓 값[=== / falsy]
+      0 == ''            // true (==는 형변환 후 비교 → 피한다)
+      0 === ''           // false (타입까지 같아야 참)
+      null == undefined  // true (value == null은 둘 다 거를 때만 씀)
+      Boolean('')        // false (falsy: false 0 '' null undefined NaN)
+      Boolean([])        // true (빈 배열·빈 객체는 참 → length로 확인)
+      [1, 0, null, 2].filter(Boolean)  // [1, 2]
+    typing: |-
+      0 == ''
+      0 === ''
+      null == undefined
+      Boolean('')
+      Boolean([])
+      [1, 0, null, 2].filter(Boolean)
   - id: language-javascript-p01-part-4
     title: 옵셔널 체이닝[optional chaining] (?.)
     display: |-
@@ -85,9 +102,11 @@ parts:
       /* 스프레드 연산자[spread operator] */
       var mergedObj = { x: 1, ...{ y: 2, z: 3 } };   // { x: 1, y: 2, z: 3 }
       var mergedArr = [1, ...[2, 3]];                 // [1, 2, 3]
+      [1].concat([2, 3], 4);  // [1, 2, 3, 4] (concat도 원본을 바꾸지 않음)
     typing: |-
       var mergedObj = { x: 1, ...{ y: 2, z: 3 } };
       var mergedArr = [1, ...[2, 3]];
+      [1].concat([2, 3], 4);
   - id: language-javascript-p01-part-6
     title: 배열 구조분해[array destructuring]
     display: |-

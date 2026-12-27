@@ -89,6 +89,17 @@ parts:
       SELECT user_name, user_age
       FROM users
       WHERE user_age >= 30;
+  - id: language-sql-p01-part-16
+    title: 비어 있는 값 찾기[IS NULL]
+    display: |-
+      -- 비어 있는 값 찾기[IS NULL]
+      SELECT user_name, user_age -- 나이를 안 적은 사용자
+      FROM users -- 전체 사용자 중에서
+      WHERE user_age IS NULL; -- = NULL 은 한 행도 안 나온다. 값이 있는 행은 IS NOT NULL
+    typing: |-
+      SELECT user_name, user_age
+      FROM users
+      WHERE user_age IS NULL;
   - id: language-sql-p01-part-15
     title: 대소문자 무시 검색[ilike]
     display: |-
@@ -127,6 +138,19 @@ parts:
       FROM users
       ORDER BY user_id
       LIMIT 1;
+  - id: language-sql-p01-part-17
+    title: 페이지 나누기[OFFSET]
+    display: |-
+      -- 페이지 나누기[OFFSET]
+      SELECT user_id, user_name -- 목록에 보여 줄 컬럼
+      FROM users -- 전체 사용자
+      ORDER BY user_id -- 순서를 고정해야 페이지끼리 겹치지 않음
+      LIMIT 2 OFFSET 2; -- 2개씩 볼 때 2페이지. OFFSET = (페이지 - 1) * 크기
+    typing: |-
+      SELECT user_id, user_name
+      FROM users
+      ORDER BY user_id
+      LIMIT 2 OFFSET 2;
   - id: language-sql-p01-part-7
     title: 수정[update]
     display: |-
@@ -170,21 +194,6 @@ parts:
       SELECT created_at, COUNT(*) AS row_count
       FROM users
       GROUP BY created_at;
-  - id: language-sql-p01-part-11
-    title: 내부 조인[inner join]
-    display: |-
-      -- 내부 조인[inner join]
-      -- 조인 조건이 맞는 행만 합친다
-      SELECT u.user_name, o.total_price
-      FROM users u -- u = users의 별칭
-      INNER JOIN orders o -- o = orders의 별칭
-        ON u.user_id = o.user_id;
-      -- 결과: 주문이 있는 사용자만
-    typing: |-
-      SELECT u.user_name, o.total_price
-      FROM users u
-      INNER JOIN orders o
-        ON u.user_id = o.user_id;
   - id: language-sql-p01-part-12
     title: 서브쿼리[subquery]
     display: |-

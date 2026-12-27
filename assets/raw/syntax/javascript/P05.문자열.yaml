@@ -62,8 +62,8 @@ parts:
       /* 추출[extraction] */
       'Mozilla'.substring(2, 5)  // 'zil' (startIndex, endIndex)
       'Mozilla'.slice(2, 5)      // 'zil'
-      'Mozilla'.slice(-5)        // 'ozilla' (음수 인덱스[negative index])
-      'Mozilla'.slice(-5, -2)    // 'ozil'
+      'Mozilla'.slice(-5)        // 'zilla' (음수 인덱스[negative index])
+      'Mozilla'.slice(-5, -2)    // 'zil'
     typing: |-
       'Mozilla'.substring(2, 5)
       'Mozilla'.slice(2, 5)
@@ -101,19 +101,13 @@ parts:
     title: 치환[replace]
     display: |-
       /* 치환[replace] */
-      'aabbcc'.replace('b', 'X')      // 'aXbcc'  (첫 번째만)
+      'aabbcc'.replace('b', 'X')      // 'aaXbcc' (첫 번째만)
       'aabbcc'.replaceAll('b', 'X')   // 'aaXXcc' (전체)
       'aabbcc'.replace(/b/g, 'X')     // 'aaXXcc' (정규식[regex] 플래그 g)
     typing: |-
       'aabbcc'.replace('b', 'X')
       'aabbcc'.replaceAll('b', 'X')
       'aabbcc'.replace(/b/g, 'X')
-  - id: language-javascript-p05-part-8
-    title: 캡처 그룹[capture group] 참조 ($1, $2, ...)
-    display: |-
-      // 캡처 그룹[capture group] 참조 ($1, $2, ...)
-      '2024-03-18'.replace(/(\d{4})-(\d{2})-(\d{2})/, '$3/$2/$1')  // '18/03/2024'
-    typing: "'2024-03-18'.replace(/(\\d{4})-(\\d{2})-(\\d{2})/, '$3/$2/$1')"
   - id: language-javascript-p05-part-9
     title: 정규식 매치[regex match]
     display: |-
@@ -125,17 +119,25 @@ parts:
       var str2 = 'cat bat sat';
       str2.match(/[bcs]at/g)
       str2.replace(/[bcs]at/g, 'hat')
-  - id: language-javascript-p05-part-10
-    title: matchAll - 이터레이터[iterator] 반환
+  - id: language-javascript-p05-part-19
+    title: g 플래그와 test 함정[lastIndex]
     display: |-
-      // matchAll - 이터레이터[iterator] 반환
-      var regexAll = /(\d+)/g; // 숫자 1개 이상을 그룹으로, g 필수
-      var str3 = 'abc 123 def 456'; // 숫자 묶음 2개
-      [...str3.matchAll(regexAll)].map(m => m[0])  // ['123', '456']
+      // g 플래그와 test 함정[lastIndex]
+      var reGlobal = /cat/g; // g가 있으면 다음 검색 위치를 기억함
+      reGlobal.test('cat')  // true
+      reGlobal.test('cat')  // false (lastIndex 3부터 찾아서 실패)
+
+      var reOnce = /cat/; // 있는지만 볼 때는 g를 빼면 해결
+      reOnce.test('cat')  // true
+      reOnce.test('cat')  // true
     typing: |-
-      var regexAll = /(\d+)/g;
-      var str3 = 'abc 123 def 456';
-      [...str3.matchAll(regexAll)].map(m => m[0])
+      var reGlobal = /cat/g;
+      reGlobal.test('cat')
+      reGlobal.test('cat')
+
+      var reOnce = /cat/;
+      reOnce.test('cat')
+      reOnce.test('cat')
   - id: language-javascript-p05-part-11
     title: 연결[concatenation]
     display: |-
@@ -206,3 +208,20 @@ parts:
       (255).toString(16)
       (255).toString(2)
       (3.14159).toFixed(2)
+  - id: language-javascript-p05-part-18
+    title: 문자열→숫자 변환[Number / parseInt]
+    display: |-
+      // 문자열→숫자 변환[Number / parseInt]
+      Number('42')         // 42
+      Number('')           // 0 (빈 입력이 0이 되는 함정)
+      Number('12px')       // NaN (숫자가 아닌 글자가 섞이면 실패)
+      parseInt('12px', 10) // 12 (앞의 숫자만, 10 = 10진수)
+      Number.isNaN(Number('abc'))  // true (NaN === NaN은 false라 전용 함수로 확인)
+      (1234567).toLocaleString('ko-KR')  // '1,234,567'
+    typing: |-
+      Number('42')
+      Number('')
+      Number('12px')
+      parseInt('12px', 10)
+      Number.isNaN(Number('abc'))
+      (1234567).toLocaleString('ko-KR')

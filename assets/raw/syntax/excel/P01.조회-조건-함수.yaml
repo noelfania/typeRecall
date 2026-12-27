@@ -124,24 +124,6 @@ parts:
       =IF(COUNTIF(D4:F4, "●") > 0, "●", "")
     typing: |-
       =IF(COUNTIF(D4:F4, "●") > 0, "●", "")
-  - id: language-excel-p01-part-7
-    title: IF+COUNTIF 두 기호[● 또는 ※]
-    sheet:
-      formulaCell: G4
-      expect: ["●"]
-      sheets:
-        - name: "출석"
-          rows:
-            - ["출석표"]
-            - []
-            - ["이름","팀","메모","월","화","수","결과"]
-            - ["kim","dev",null,null,"※",null]
-    display: |-
-      # IF+COUNTIF 두 기호[● 또는 ※]
-      # ● 또는 ※가 하나라도 있으면 ● 표시
-      =IF(COUNTIF(D4:F4, "●") + COUNTIF(D4:F4, "※") > 0, "●", "")
-    typing: |-
-      =IF(COUNTIF(D4:F4, "●") + COUNTIF(D4:F4, "※") > 0, "●", "")
   - id: language-excel-p01-part-8
     title: COUNTIF 배열 - 기호 추가 쉽게[array]
     sheet:
@@ -156,7 +138,46 @@ parts:
             - ["kim","dev",null,null,"※",null]
     display: |-
       # COUNTIF 배열 - 기호 추가 쉽게[array]
+      # ● 또는 ※가 하나라도 있으면 ●. COUNTIF를 기호마다 +로 더하는 것과 같다
       # {} 안에 기호만 더하면 유지보수가 쉽다
       =IF(SUM(COUNTIF(D4:F4, {"●", "※"})) > 0, "●", "")
     typing: |-
       =IF(SUM(COUNTIF(D4:F4, {"●", "※"})) > 0, "●", "")
+  - id: language-excel-p01-part-9
+    title: 아래로 채워도 고정[$ 절대 참조]
+    sheet:
+      formulaCell: C2
+      fill: C2:C4
+      expect: [1100, 2200, 550]
+      sheets:
+        - name: "단가"
+          rows:
+            - ["상품","공급가","판매가",null,"배율"]
+            - ["pen",1000,null,null,1.1]
+            - ["cup",2000]
+            - ["ink",500]
+    display: |-
+      # 아래로 채워도 고정[$ 절대 참조]
+      # 채우기를 하면 B2는 B3, B4로 내려가고 $E$2는 그대로 남는다. F4로 전환
+      =B2*$E$2
+    typing: |-
+      =B2*$E$2
+  - id: language-excel-p01-part-10
+    title: 조건에 따라 다른 값[IF]
+    sheet:
+      formulaCell: C2
+      fill: C2:C4
+      expect: ["합격", "불합격", "합격"]
+      sheets:
+        - name: "점수"
+          rows:
+            - ["이름","점수","결과"]
+            - ["kim",90]
+            - ["lee",55]
+            - ["park",60]
+    display: |-
+      # 조건에 따라 다른 값[IF]
+      # =IF(조건, 참일 때, 거짓일 때)
+      =IF(B2>=60, "합격", "불합격")
+    typing: |-
+      =IF(B2>=60, "합격", "불합격")

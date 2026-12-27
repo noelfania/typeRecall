@@ -56,6 +56,19 @@ parts:
     typing: |-
       'grey gray'.match(/gr[ae]y/g);
       'hello123'.match(/[^a-z]+/g);
+  - id: language-regex-for-javascript-p01-part-14
+    title: 특수 문자 이스케이프[\. \( \?]
+    display: |-
+      // 특수 문자 이스케이프[\. \( \?]
+      'cat cut ct'.match(/c.t/g);  // ['cat', 'cut'] (. = 아무 글자 하나)
+      'b.js bxjs'.match(/b.js/g);  // ['b.js', 'bxjs'] (점을 그대로 쓰면 bxjs도 걸림)
+      'b.js bxjs'.match(/b\.js/g);  // ['b.js'] (\. = 진짜 점)
+      'sum(1)'.match(/sum\(\d\)/);  // ['sum(1)'] (괄호도 \( \) 로)
+    typing: |-
+      'cat cut ct'.match(/c.t/g);
+      'b.js bxjs'.match(/b.js/g);
+      'b.js bxjs'.match(/b\.js/g);
+      'sum(1)'.match(/sum\(\d\)/);
   - id: language-regex-for-javascript-p01-part-6
     title: 수량자[quantifier]
     display: |-
@@ -92,33 +105,23 @@ parts:
   - id: language-regex-for-javascript-p01-part-9
     title: 전방탐색[lookahead]
     display: |-
-      // 전방탐색[lookahead]
+      // 전방탐색[lookahead] — 뒤에 오는 것을 검사만 하고 결과에는 넣지 않음
       '100px 200em 50px'.match(/\d+(?=px)/g);  // ['100', '50']
-    typing: "'100px 200em 50px'.match(/\\d+(?=px)/g);"
+      // (?!…)는 부정. \d도 함께 막아야 100이 10으로 잘려 걸리지 않는다
+      '100px 200em 50px'.match(/\d+(?!px|\d)/g);  // ['200']
+    typing: |-
+      '100px 200em 50px'.match(/\d+(?=px)/g);
+      '100px 200em 50px'.match(/\d+(?!px|\d)/g);
   - id: language-regex-for-javascript-p01-part-10
     title: 후방탐색[lookbehind]
     display: |-
-      // 후방탐색[lookbehind]
-      '$100 £200 $50'.match(/(?<=\$)\d+/g);    // ['100', '50']
-
-      // replace
-      '2026-03-18'.replace(/(\d{4})-(\d{2})-(\d{2})/, '$3/$2/$1');
-      // '18/03/2026'
+      // 후방탐색[lookbehind] — 앞에 있는 것을 검사만 함
+      '$100 £200 $50'.match(/(?<=\$)\d+/g);  // ['100', '50']
+      // (?<!…)는 부정. $ 뒤도, 숫자 중간도 아닌 곳에서 시작
+      '$100 £200 $50'.match(/(?<![$\d])\d+/g);  // ['200']
     typing: |-
       '$100 £200 $50'.match(/(?<=\$)\d+/g);
-
-      '2026-03-18'.replace(/(\d{4})-(\d{2})-(\d{2})/, '$3/$2/$1');
-  - id: language-regex-for-javascript-p01-part-11
-    title: 실용 패턴[practical pattern] - 이메일[email]
-    display: |-
-      // 실용 패턴[practical pattern] - 이메일[email]
-      var emailRe = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9-]+\.[a-zA-Z]{2,}$/; // 아이디 @ 도메인 . 2글자 이상 끝
-      emailRe.test('user@example.com');  // true
-      emailRe.test('invalid@');          // false
-    typing: |-
-      var emailRe = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9-]+\.[a-zA-Z]{2,}$/;
-      emailRe.test('user@example.com');
-      emailRe.test('invalid@');
+      '$100 £200 $50'.match(/(?<![$\d])\d+/g);
   - id: language-regex-for-javascript-p01-part-12
     title: 실용 패턴[practical pattern] - 전화번호[phone number]
     display: |-
@@ -128,17 +131,3 @@ parts:
     typing: |-
       var phoneRe = /\d{2,3}[-.\s]\d{3,4}[-.\s]\d{4}/;
       phoneRe.test('010-1234-5678');
-  - id: language-regex-for-javascript-p01-part-13
-    title: 실용 패턴[practical pattern] - VS Code 여러 줄 함수 찾기
-    display: |-
-      // 실용 패턴[practical pattern] - VS Code 여러 줄 함수 찾기
-      var multiLineSource = `functionAAAAA(asdf,
-        qwer,
-        zxcv)`;
-      multiLineSource.match(/functionAAAAA\([\s\S]*?\)/);
-      // ['functionAAAAA(asdf,\n  qwer,\n  zxcv)']
-    typing: |-
-      var multiLineSource = `functionAAAAA(asdf,
-        qwer,
-        zxcv)`;
-      multiLineSource.match(/functionAAAAA\([\s\S]*?\)/);

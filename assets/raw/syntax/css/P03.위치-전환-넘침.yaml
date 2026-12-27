@@ -68,6 +68,34 @@ parts:
         .scroller { height: 150px; overflow: auto; border: 1px dashed #94a3b8; }
         .header { padding: 8px; background: #bfdbfe; }
         p { margin: 0; padding: 8px; }
+  - id: language-css-p03-part-6
+    title: 화면 덮기[fixed / inset]
+    preview:
+      html: |
+        <p>뒤쪽 본문</p>
+        <div class="backdrop">
+          <div class="dialog">삭제할까요?</div>
+        </div>
+      baseCss: |
+        body { min-height: 180px; }
+        .dialog { padding: 16px 24px; border-radius: 8px; background: #fff; border: 1px solid #cbd5e1; }
+    display: |-
+      /* 화면 덮기[fixed / inset] — 모달 배경 */
+      .backdrop {
+        position: fixed; /* 스크롤과 무관하게 화면 기준 */
+        inset: 0; /* top·right·bottom·left 를 모두 0 → 화면 전체 */
+        display: grid; /* 안쪽 대화상자 정렬용 */
+        place-items: center; /* 대화상자를 가운데로 */
+        background: rgba(0, 0, 0, 0.5); /* 뒤를 반투명하게 어둡게 */
+      }
+    typing: |-
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: rgba(0, 0, 0, 0.5);
+      }
   - id: language-css-p03-part-3
     title: 전환 효과[transition]
     display: |-
@@ -92,6 +120,48 @@ parts:
         <button class="button">마우스를 올려 보세요</button>
       baseCss: |
         .button { padding: 8px 16px; border: 0; border-radius: 6px; background-color: #2563eb; color: #fff; }
+  - id: language-css-p03-part-10
+    title: 반복 애니메이션[@keyframes]
+    preview:
+      html: |
+        <div class="spinner"></div>
+      baseCss: |
+        .spinner { width: 36px; height: 36px; border: 4px solid #bfdbfe; border-top-color: #2563eb; border-radius: 50%; }
+    display: |-
+      /* 반복 애니메이션[@keyframes] — 로딩 표시 */
+      @keyframes spin { /* 움직임에 이름을 붙임 */
+        to { transform: rotate(360deg); } /* 끝 상태만 적으면 현재 상태에서 시작 */
+      }
+
+      .spinner { /* 돌릴 요소 */
+        animation: spin 1s linear infinite; /* 이름 시간 곡선 반복. infinite = 계속 */
+      }
+    typing: |-
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      .spinner {
+        animation: spin 1s linear infinite;
+      }
+  - id: language-css-p03-part-9
+    title: 키보드 포커스 표시[focus-visible]
+    preview:
+      html: |
+        <button class="button">Tab 키로 이동해 보세요</button>
+      baseCss: |
+        .button { padding: 8px 16px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; }
+    display: |-
+      /* 키보드 포커스 표시[focus-visible] */
+      .button:focus-visible { /* 키보드로 이동했을 때만. 마우스 클릭에는 안 나옴 */
+        outline: 3px solid #f59e0b; /* outline: none만 쓰면 키보드 사용자가 위치를 잃는다 */
+        outline-offset: 2px; /* 버튼과 테두리 사이 간격 */
+      }
+    typing: |-
+      .button:focus-visible {
+        outline: 3px solid #f59e0b;
+        outline-offset: 2px;
+      }
   - id: language-css-p03-part-4
     title: 넘침 처리[overflow]
     display: |-
@@ -135,3 +205,45 @@ parts:
       baseCss: |
         .title { max-width: 220px; margin: 0; padding: 4px; border: 1px dashed #94a3b8; }
       resizable: true
+  - id: language-css-p03-part-7
+    title: 여러 줄 말줄임[line-clamp]
+    preview:
+      html: |
+        <p class="desc">상품 설명이 길어서 여러 줄이 되면 두 줄까지만 보여 주고 나머지는 말줄임표로 자릅니다. 카드 높이를 맞출 때 자주 씁니다.</p>
+      baseCss: |
+        .desc { max-width: 220px; margin: 0; border: 1px dashed #94a3b8; }
+    display: |-
+      /* 여러 줄 말줄임[line-clamp] */
+      .desc { /* 길이가 제각각인 설명 글 */
+        display: -webkit-box; /* 아래 두 줄과 함께 써야 동작. 최신 브라우저 모두 지원 */
+        -webkit-box-orient: vertical; /* 줄을 세로로 쌓음 */
+        -webkit-line-clamp: 2; /* 두 줄까지만 */
+        overflow: hidden; /* 셋째 줄부터 숨김 */
+      }
+    typing: |-
+      .desc {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+      }
+  - id: language-css-p03-part-8
+    title: 이미지 비율 맞추기[aspect-ratio / object-fit]
+    preview:
+      html: |
+        <img class="thumb" alt="세로로 긴 사진" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='200'%3E%3Crect width='100' height='200' fill='%23bfdbfe'/%3E%3Ccircle cx='50' cy='100' r='45' fill='%232563eb'/%3E%3C/svg%3E" />
+      baseCss: |
+        .thumb { border: 1px solid #94a3b8; }
+    display: |-
+      /* 이미지 비율 맞추기[aspect-ratio / object-fit] */
+      .thumb { /* 원본 비율이 제각각인 썸네일 */
+        width: 240px; /* 카드 폭에 맞춤 */
+        aspect-ratio: 16 / 9; /* 폭에 따라 높이가 정해짐. 이것만 쓰면 이미지가 찌그러짐 */
+        object-fit: cover; /* 비율을 지키며 꽉 채우고 넘치면 자름. contain은 여백을 남김 */
+      }
+    typing: |-
+      .thumb {
+        width: 240px;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+      }

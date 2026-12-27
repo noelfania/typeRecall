@@ -26,6 +26,39 @@ parts:
       boolean isAdmin = true;
       String userName = "kim";
       System.out.println(userAge + " " + scoreValue + " " + isAdmin + " " + userName);
+  - id: language-java-p01-part-13
+    title: 문자열 비교 함정[equals]
+    display: |-
+      // 문자열 비교 함정[equals]
+      String input = new String("admin"); // DB·요청에서 온 문자열처럼 새로 만든 객체
+      System.out.println(input == "admin"); // false. ==는 같은 객체인지 비교
+      System.out.println(input.equals("admin")); // true. 내용 비교는 equals
+      System.out.println("admin".equals(null)); // false. 상수를 앞에 두면 null이어도 안전
+      System.out.println("ADMIN".equalsIgnoreCase(input)); // true. 대소문자 무시
+    typing: |-
+      String input = new String("admin");
+      System.out.println(input == "admin");
+      System.out.println(input.equals("admin"));
+      System.out.println("admin".equals(null));
+      System.out.println("ADMIN".equalsIgnoreCase(input));
+  - id: language-java-p01-part-14
+    title: 문자열 다루기[String methods]
+    display: |-
+      // 문자열 다루기[String methods]
+      String line = " kim,lee,park "; // 앞뒤 공백이 있는 원본
+      String[] names = line.trim().split(","); // 공백 제거 후 쉼표로 나눔 → 3개
+      String joined = String.join("/", names); // kim/lee/park
+      boolean blank = "  ".isBlank(); // true. isEmpty()는 공백이 있으면 false
+      String text = String.format("%s 외 %d명", names[0], names.length - 1); // %s 문자열, %d 정수
+      System.out.println(joined + " " + blank + " " + text);
+      // 결과: kim/lee/park true kim 외 2명
+    typing: |-
+      String line = " kim,lee,park ";
+      String[] names = line.trim().split(",");
+      String joined = String.join("/", names);
+      boolean blank = "  ".isBlank();
+      String text = String.format("%s 외 %d명", names[0], names.length - 1);
+      System.out.println(joined + " " + blank + " " + text);
   - id: language-java-p01-part-2
     title: 조건문[if / else]
     display: |-
@@ -74,6 +107,26 @@ parts:
               System.out.println("unknown");
               break;
       }
+  - id: language-java-p01-part-15
+    title: 값을 돌려주는 switch[switch expression]
+    display: |-
+      // 값을 돌려주는 switch[switch expression] — Java 14부터
+      String role = "admin"; // 분기 기준
+      String label = switch (role) { // 결과를 바로 변수에 담음
+          case "admin", "owner" -> "관리자"; // 여러 값을 쉼표로. ->는 break가 필요 없음
+          case "user" -> "회원"; // 하나만 실행됨
+          default -> "손님"; // 값을 돌려주려면 모든 경우를 다뤄야 함
+      };
+      System.out.println(label);
+      // 결과: 관리자
+    typing: |-
+      String role = "admin";
+      String label = switch (role) {
+          case "admin", "owner" -> "관리자";
+          case "user" -> "회원";
+          default -> "손님";
+      };
+      System.out.println(label);
   - id: language-java-p01-part-4
     title: 반복[for]
     display: |-
@@ -107,7 +160,7 @@ parts:
     display: |-
       // 향상된 for[for-each]
       String[] colorList = { "red", "green", "blue" }; // 문자열 배열 선언과 초기화
-      for (String colorItem : colorList) { // "colorList의 각 colorItem에 대해"로 읽는다 (인덱스 불필요)
+      for (String colorItem : colorList) { // "colorList의 각 colorItem에 대해" — List·Set도 같은 문법
           System.out.println(colorItem); // 요소를 하나씩 출력
       }
       // 결과: red green blue
@@ -182,11 +235,12 @@ parts:
       import java.util.ArrayList;
       import java.util.List;
 
-      List<String> nameList = new ArrayList<>(); // 변수는 인터페이스(List)로, 구현은 ArrayList — <>는 타입 생략
+      List<String> nameList = new ArrayList<>(); // <String> → String만 담음. 변수는 List, 구현은 ArrayList
       nameList.add("kim"); // 맨 뒤에 추가
       nameList.add("lee"); // 순서 유지, 중복 허용
-      System.out.println(nameList);
-      // 결과: [kim, lee]
+      String firstName = nameList.get(0); // 타입이 정해져 캐스팅 불필요
+      System.out.println(firstName + " " + nameList.size());
+      // 결과: kim 2
     typing: |-
       import java.util.ArrayList;
       import java.util.List;
@@ -194,7 +248,8 @@ parts:
       List<String> nameList = new ArrayList<>();
       nameList.add("kim");
       nameList.add("lee");
-      System.out.println(nameList);
+      String firstName = nameList.get(0);
+      System.out.println(firstName + " " + nameList.size());
   - id: language-java-p01-part-10
     title: 맵[HashMap]
     display: |-
@@ -215,6 +270,26 @@ parts:
       ageMap.put("kim", 30);
       ageMap.put("lee", 25);
       System.out.println(ageMap.get("kim"));
+  - id: language-java-p01-part-16
+    title: 없을 때 기본값·만들기[getOrDefault / computeIfAbsent]
+    display: |-
+      // 없을 때 기본값·만들기[getOrDefault / computeIfAbsent]
+      Map<String, Integer> countMap = new HashMap<>(); // 개수 세기
+      countMap.put("a", countMap.getOrDefault("a", 0) + 1); // 없으면 0부터 시작
+      countMap.merge("a", 1, Integer::sum); // 같은 일을 한 줄로: 있으면 더하고 없으면 1
+
+      Map<String, List<String>> groupMap = new HashMap<>(); // 키마다 목록
+      groupMap.computeIfAbsent("dev", key -> new ArrayList<>()).add("kim"); // 목록이 없으면 만들고 바로 추가
+      System.out.println(countMap + " " + groupMap);
+      // 결과: {a=2} {dev=[kim]}
+    typing: |-
+      Map<String, Integer> countMap = new HashMap<>();
+      countMap.put("a", countMap.getOrDefault("a", 0) + 1);
+      countMap.merge("a", 1, Integer::sum);
+
+      Map<String, List<String>> groupMap = new HashMap<>();
+      groupMap.computeIfAbsent("dev", key -> new ArrayList<>()).add("kim");
+      System.out.println(countMap + " " + groupMap);
   - id: language-java-p01-part-11
     title: 집합[HashSet]
     display: |-
@@ -238,27 +313,3 @@ parts:
       tagSet.add("java");
       tagSet.add("sql");
       System.out.println(tagSet);
-  - id: language-java-p01-part-12
-    title: 컬렉션 순회[for-each]
-    display: |-
-      // 컬렉션 순회[for-each]
-      import java.util.ArrayList;
-      import java.util.List;
-
-      List<String> nameList = new ArrayList<>(); // 순회할 리스트
-      nameList.add("kim"); // 첫 요소
-      nameList.add("lee"); // 둘째 요소
-      for (String nameItem : nameList) { // 리스트도 배열처럼 for-each 가능
-          System.out.println(nameItem); // 추가한 순서대로 출력
-      }
-      // 결과: kim lee
-    typing: |-
-      import java.util.ArrayList;
-      import java.util.List;
-
-      List<String> nameList = new ArrayList<>();
-      nameList.add("kim");
-      nameList.add("lee");
-      for (String nameItem : nameList) {
-          System.out.println(nameItem);
-      }

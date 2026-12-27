@@ -101,12 +101,14 @@ parts:
       page: true
   - id: language-css-p01-part-4
     title: 화면 중앙 배치[place-items]
+    preview:
+      page: true
     display: |-
       /* 화면 중앙 배치[place-items] — grid 한 줄 중앙 정렬 */
       .page-wrapper {
         min-height: 100vh; /* 최소 화면 높이만큼 — 세로 가운데의 기준 공간 */
         display: grid; /* grid 컨테이너로 */
-        place-items: center; /* 자식을 가로·세로 가운데로 */
+        place-items: center; /* align-items + justify-items 를 한 번에 → 가로·세로 가운데 */
       }
     typing: |-
       .page-wrapper {
@@ -114,16 +116,16 @@ parts:
         display: grid;
         place-items: center;
       }
-    preview:
-      page: true
   - id: language-css-p01-part-5
     title: 카드 그리드[card grid]
+    preview:
+      page: true
     display: |-
       /* 카드 그리드[card grid] — min()으로 최대폭 제한 */
       .card-grid {
         width: min(900px, 100%); /* 둘 중 작은 값 → 넓은 화면에선 900px, 좁으면 꽉 참 */
         display: grid; /* grid 컨테이너로 */
-        grid-template-columns: repeat(3, 1fr); /* 같은 폭 3열 */
+        grid-template-columns: repeat(3, 1fr); /* 같은 폭 3열 → 4번째부터 다음 줄 */
         gap: var(--gap-size); /* 칸 사이 간격을 토큰으로 */
       }
     typing: |-
@@ -133,8 +135,6 @@ parts:
         grid-template-columns: repeat(3, 1fr);
         gap: var(--gap-size);
       }
-    preview:
-      page: true
   - id: language-css-p01-part-6
     title: 카드 스타일[card surface]
     display: |-

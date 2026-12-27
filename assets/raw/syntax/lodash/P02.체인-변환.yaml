@@ -156,95 +156,3 @@ parts:
         },
         {},
       );
-  - id: language-lodash-p02-part-6
-    title: 조건 누적[transform]
-    display: |-
-      // 조건 누적[transform] — 합격만 합산
-      import _ from "lodash";
-
-      const rows = [ // 합격 2건
-        { pass: true, score: 80 }, // 더함
-        { pass: false, score: 40 }, // 건너뜀
-        { pass: true, score: 90 }, // 더함
-      ];
-      const total = _.transform( // 조건부 누적
-        rows, // 순회 대상
-        (acc, row) => { // acc = { sum }
-          if (row.pass) acc.sum += row.score; // 합격만 더함 → 80 + 90
-        },
-        { sum: 0 }, // 시작값
-      );
-      // 결과: { sum: 170 }
-    typing: |-
-      import _ from "lodash";
-
-      const rows = [
-        { pass: true, score: 80 },
-        { pass: false, score: 40 },
-        { pass: true, score: 90 },
-      ];
-      const total = _.transform(
-        rows,
-        (acc, row) => {
-          if (row.pass) acc.sum += row.score;
-        },
-        { sum: 0 },
-      );
-  - id: language-lodash-p02-part-7
-    title: 커스텀 그룹[transform]
-    display: |-
-      // 커스텀 그룹[transform] — groupBy와 비슷하되 값을 직접 가공
-      import _ from "lodash";
-
-      const users = [ // 역할별로 이름 모으기
-        { role: "admin", name: "kim" }, // admin
-        { role: "member", name: "lee" }, // member
-        { role: "admin", name: "park" }, // admin
-      ];
-      const namesByRole = _.transform( // 역할 → 이름 배열
-        users, // 순회 대상
-        (acc, u) => { // acc = 결과 객체
-          (acc[u.role] || (acc[u.role] = [])).push(u.name); // 배열이 없으면 만들고, 이름 추가
-        },
-        {}, // 시작값
-      );
-      // 결과: { admin: ["kim","park"], member: ["lee"] }
-    typing: |-
-      import _ from "lodash";
-
-      const users = [
-        { role: "admin", name: "kim" },
-        { role: "member", name: "lee" },
-        { role: "admin", name: "park" },
-      ];
-      const namesByRole = _.transform(
-        users,
-        (acc, u) => {
-          (acc[u.role] || (acc[u.role] = [])).push(u.name);
-        },
-        {},
-      );
-  - id: language-lodash-p02-part-8
-    title: keyBy vs groupBy 비교
-    display: |-
-      // keyBy vs groupBy 비교
-      // keyBy: 키 → 단일 객체 (조회표[lookup])
-      // groupBy: 키 → 배열 (묶음[bucket])
-      import _ from "lodash";
-
-      const users = [ // 같은 dept 2명
-        { id: 1, dept: "dev", name: "kim" }, // id 1
-        { id: 2, dept: "dev", name: "lee" }, // id 2
-      ];
-      const byId = _.keyBy(users, "id"); // 키가 겹치면 마지막 것만 남음
-      const byDept = _.groupBy(users, "dept");
-      // byId[1] → 객체 하나 / byDept.dev → 배열
-    typing: |-
-      import _ from "lodash";
-
-      const users = [
-        { id: 1, dept: "dev", name: "kim" },
-        { id: 2, dept: "dev", name: "lee" },
-      ];
-      const byId = _.keyBy(users, "id");
-      const byDept = _.groupBy(users, "dept");

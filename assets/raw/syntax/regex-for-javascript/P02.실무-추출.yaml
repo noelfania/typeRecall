@@ -10,13 +10,6 @@ source:
   origin: assets/typingSource/Language-RegEx-for-Javascript/P02.실무-추출.js
   note: 원본에 섞여 있던 채팅 메모(Day 2/Day 4 등)를 제거하고 개념 단위 스니펫으로 재구성 (2026-07-09)
 parts:
-  - id: language-regex-for-javascript-p02-part-1
-    title: 파일 확장자[extension] 앞까지
-    display: |-
-      // 파일 확장자[extension] 앞까지 — 게으른 수량자 + 전방 탐색
-      'abc/def/video.mp4'.match(/.*?(?=mp4)/)[0];
-      // 결과: abc/def/video.
-    typing: "'abc/def/video.mp4'.match(/.*?(?=mp4)/)[0];"
   - id: language-regex-for-javascript-p02-part-2
     title: 숫자와 확장자 사이 텍스트[capture group]
     display: |-
@@ -31,7 +24,7 @@ parts:
       var fnSource = `functionAAAAA(a,
         b,
         c)`;
-      fnSource.match(/functionAAAAA\([\s\S]*?\)/)[0];
+      fnSource.match(/functionAAAAA\([\s\S]*?\)/)[0]; // *? = 가장 짧게 → 첫 ) 에서 멈춤
       // 결과: functionAAAAA(a, ... c) 전체
     typing: |-
       var fnSource = `functionAAAAA(a,
@@ -61,13 +54,3 @@ parts:
       '<title>Hello</title>'.match(/(?<=<title>).*?(?=<\/title>)/)[0];
       // 결과: Hello
     typing: "'<title>Hello</title>'.match(/(?<=<title>).*?(?=<\\/title>)/)[0];"
-  - id: language-regex-for-javascript-p02-part-6
-    title: 주석 줄 제외하고 호출만[negative lookahead]
-    display: |-
-      // 주석 줄 제외하고 호출만[negative lookahead] — m 플래그로 줄 단위 검사
-      var codeText = '// AAA()\nAAA()';
-      codeText.match(/^(?!\s*\/\/).*AAA\(\)/m)[0];
-      // 결과: AAA()  (주석 처리된 첫 줄은 제외)
-    typing: |-
-      var codeText = '// AAA()\nAAA()';
-      codeText.match(/^(?!\s*\/\/).*AAA\(\)/m)[0];

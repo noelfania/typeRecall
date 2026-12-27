@@ -25,9 +25,9 @@ parts:
       reLiteral.test('Hello World')
       reConstructor.test('HELLO')
   - id: language-javascript-p09-part-2
-    title: d  → 인덱스[indices]          - 매치 시작/끝 인덱스 제공
+    title: 플래그[flag] (g / i / m / s)
     display: |-
-      // d  → 인덱스[indices]          - 매치 시작/끝 인덱스 제공
+      // 플래그[flag] (g / i / m / s)
 
       'aBcDeF'.match(/[a-z]/g)   // ['a', 'c', 'e']       (g: 전체)
       'aBcDeF'.match(/[a-z]/gi)  // ['a', 'B', 'c', 'D', 'e', 'F'] (i: 대소문자 무시)
@@ -64,26 +64,6 @@ parts:
     typing: |-
       'aabbcc'.match(/(.)\1/)
       'abab'.match(/(ab)\1/)
-  - id: language-javascript-p09-part-11
-    title: 전방탐색[lookahead] / 후방탐색[lookbehind]
-    display: |-
-      /* 전방탐색[lookahead] / 후방탐색[lookbehind] */
-      // (?=x)  긍정 전방탐색[positive lookahead]  - x 앞에 있는 것
-      // (?!x)  부정 전방탐색[negative lookahead]  - x 앞에 없는 것
-      // (?<=x) 긍정 후방탐색[positive lookbehind] - x 뒤에 있는 것
-      // (?<!x) 부정 후방탐색[negative lookbehind] - x 뒤에 없는 것
-
-      '100px 200em 50px'.match(/\d+(?=px)/g)    // ['100', '50']   (px 앞의 숫자만)
-      '100px 200em 50px'.match(/\d+(?!px)/g)    // ['200', ...] (px 아닌 것 앞의 숫자)
-
-      '$100 £200 $50'.match(/(?<=\$)\d+/g)      // ['100', '50']   ($ 뒤의 숫자만)
-      '$100 £200 $50'.match(/(?<!\$)\d+/g)      // ['200']         ($ 아닌 것 뒤의 숫자)
-    typing: |-
-      '100px 200em 50px'.match(/\d+(?=px)/g)
-      '100px 200em 50px'.match(/\d+(?!px)/g)
-
-      '$100 £200 $50'.match(/(?<=\$)\d+/g)
-      '$100 £200 $50'.match(/(?<!\$)\d+/g)
   - id: language-javascript-p09-part-12
     title: 정규식 메서드[regex methods]
     display: |-

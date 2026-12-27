@@ -77,25 +77,31 @@ parts:
         id: number; // id는 수정 대상이 아님
         name: string; // 수정 가능
         email: string; // 수정 가능
-        role: "admin" | "member"; // 수정 가능
       };
 
-      type PatchUser = Partial<Pick<User, "name" | "email" | "role">>; // 안쪽부터: Pick으로 세 필드 고르고 → Partial로 모두 선택
+      type PatchUser = Partial<Pick<User, "name" | "email">>; // 안쪽부터: Pick으로 고르고 → Partial로 모두 선택
 
-      const body: PatchUser = { email: "new@x.com" }; // id를 넣으면 컴파일 오류
-      console.log(body); // { email: "new@x.com" }
+      function mergeUser(user: User, patch: PatchUser): User { // patch에 id를 넣으면 컴파일 오류
+        return { ...user, ...patch }; // 뒤쪽 값이 앞을 덮어쓴 새 객체
+      }
+
+      const user: User = { id: 1, name: "Jane", email: "j@x.com" }; // 원본은 바뀌지 않음
+      console.log(mergeUser(user, { name: "Jane Park" }).name); // Jane Park
     typing: |-
       type User = {
         id: number;
         name: string;
         email: string;
-        role: "admin" | "member";
       };
 
-      type PatchUser = Partial<Pick<User, "name" | "email" | "role">>;
+      type PatchUser = Partial<Pick<User, "name" | "email">>;
 
-      const body: PatchUser = { email: "new@x.com" };
-      console.log(body);
+      function mergeUser(user: User, patch: PatchUser): User {
+        return { ...user, ...patch };
+      }
+
+      const user: User = { id: 1, name: "Jane", email: "j@x.com" };
+      console.log(mergeUser(user, { name: "Jane Park" }).name);
   - id: language-typescript-p03-part-4
     title: Pick - 화면용 축소[Pick]
     display: |-
@@ -223,43 +229,6 @@ parts:
         data: { items: [{ id: 1, name: "AA" }], total: 1 },
       };
       console.log(list.data.total);
-  - id: language-typescript-p03-part-9
-    title: 얕은 머지[spread patch]
-    display: |-
-      // 얕은 머지[spread patch]
-      type UserDTO = { // 원본
-        id: number; // 머지해도 유지
-        name: string; // patch로 바뀔 수 있음
-        email: string; // patch로 바뀔 수 있음
-      };
-      type PatchUser = Partial<Pick<UserDTO, "name" | "email">>; // 고칠 수 있는 필드만 골라 전부 선택 사항으로
-
-      function mergeUser(u: UserDTO, patch: PatchUser): UserDTO { // 원본 + 일부 수정 → 새 객체
-        return { ...u, ...patch }; // 뒤쪽 값이 앞을 덮어씀
-      }
-
-      const merged = mergeUser( // 원본은 바뀌지 않음
-        { id: 1, name: "Jane", email: "j@x.com" }, // 원본
-        { name: "Jane Park" }, // 덮어쓸 값
-      );
-      console.log(merged.name); // Jane Park
-    typing: |-
-      type UserDTO = {
-        id: number;
-        name: string;
-        email: string;
-      };
-      type PatchUser = Partial<Pick<UserDTO, "name" | "email">>;
-
-      function mergeUser(u: UserDTO, patch: PatchUser): UserDTO {
-        return { ...u, ...patch };
-      }
-
-      const merged = mergeUser(
-        { id: 1, name: "Jane", email: "j@x.com" },
-        { name: "Jane Park" },
-      );
-      console.log(merged.name);
   - id: language-typescript-p03-part-10
     title: React Props 명시[Props]
     display: |-
@@ -290,3 +259,24 @@ parts:
       }
 
       Button({ label: "Save", onClick: () => console.log("click") });
+  - id: language-typescript-p03-part-11
+    title: React 이벤트 타입[ChangeEvent]
+    display: |-
+      // React 이벤트 타입[ChangeEvent]
+      import type { ChangeEvent, KeyboardEvent } from "react";
+
+      const handleChange = (event: ChangeEvent<HTMLInputElement>) => { // <> 안에 이벤트가 난 요소 타입
+        console.log(event.target.value); // 입력값, 항상 string
+      };
+      const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => { // 키 입력 이벤트
+        if (event.key === "Enter") console.log("submit"); // 누른 키 이름으로 비교
+      };
+    typing: |-
+      import type { ChangeEvent, KeyboardEvent } from "react";
+
+      const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+        console.log(event.target.value);
+      };
+      const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+        if (event.key === "Enter") console.log("submit");
+      };

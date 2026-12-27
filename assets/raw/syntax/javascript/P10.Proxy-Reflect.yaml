@@ -37,9 +37,9 @@ parts:
         },
       });
   - id: language-javascript-p10-proxy-reflect-part-14
-    title: 활용 패턴 1 - 읽기 전용[read-only] 객체
+    title: 읽기 전용 객체[read-only]
     display: |-
-      /* 활용 패턴 1 - 읽기 전용[read-only] 객체 */
+      // 읽기 전용 객체[read-only]
       function readOnly(obj) { // 원본을 감싼 읽기 전용 버전
         return new Proxy(obj, { // 쓰기 동작만 가로챔
           set(target, prop) { // 대입 시도 → 막음
@@ -67,9 +67,9 @@ parts:
       var frozenConfig = readOnly({ host: 'localhost', port: 3000 });
       frozenConfig.host
   - id: language-javascript-p10-proxy-reflect-part-16
-    title: 활용 패턴 3 - 관찰자[observable] / 반응형[reactive]
+    title: 값 변경 감지[observable]
     display: |-
-      /* 활용 패턴 3 - 관찰자[observable] / 반응형[reactive] */
+      // 값 변경 감지[observable]
       function observable(obj, onChange) { // 값이 바뀌면 알려 주는 객체
         return new Proxy(obj, { // set만 가로챔
           set(target, prop, value, receiver) { // 대입될 때마다
@@ -102,9 +102,9 @@ parts:
       state.count = 1;
       state.count = 5;
   - id: language-javascript-p10-proxy-reflect-part-17
-    title: Proxy 트랩 안에서 target에 대한 기본 동작을 안전하게 수행할 때 사용
+    title: 기본 동작 수행[Reflect]
     display: |-
-      // Proxy 트랩 안에서 target에 대한 기본 동작을 안전하게 수행할 때 사용
+      // 기본 동작 수행[Reflect] — 트랩 안에서 원래 동작을 그대로 부를 때
 
       var refObj = { x: 1 }; // 연산자 대신 함수로 다룰 대상
 

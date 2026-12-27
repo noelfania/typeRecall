@@ -305,27 +305,6 @@ parts:
               }
           }
       }
-  - id: language-java-p02-part-10
-    title: 제네릭[List of String]
-    display: |-
-      // 제네릭[List of String]
-      // 타입을 <>로 고정해 캐스팅을 줄인다
-      import java.util.ArrayList;
-      import java.util.List;
-
-      List<String> nameList = new ArrayList<>(); // <String> → String만 넣을 수 있는 리스트
-      nameList.add("kim"); // String이 아닌 값은 컴파일 에러
-      String firstName = nameList.get(0); // 꺼낼 때 (String) 캐스팅 불필요
-      System.out.println(firstName);
-      // 결과: kim
-    typing: |-
-      import java.util.ArrayList;
-      import java.util.List;
-
-      List<String> nameList = new ArrayList<>();
-      nameList.add("kim");
-      String firstName = nameList.get(0);
-      System.out.println(firstName);
   - id: language-java-p02-part-11
     title: 람다[forEach]
     display: |-
@@ -342,6 +321,19 @@ parts:
 
       List<String> nameList = Arrays.asList("kim", "lee");
       nameList.forEach(item -> System.out.println(item.toUpperCase()));
+  - id: language-java-p02-part-18
+    title: 메서드 참조[method reference]
+    display: |-
+      // 메서드 참조[method reference] — 람다가 메서드 하나만 부를 때
+      List<String> names = List.of("kim", "lee"); // 원본
+      names.forEach(System.out::println); // item -> System.out.println(item)
+      names.stream().map(String::toUpperCase).toList(); // item -> item.toUpperCase()
+      names.stream().map(StringBuilder::new).toList(); // item -> new StringBuilder(item)
+    typing: |-
+      List<String> names = List.of("kim", "lee");
+      names.forEach(System.out::println);
+      names.stream().map(String::toUpperCase).toList();
+      names.stream().map(StringBuilder::new).toList();
   - id: language-java-p02-part-12
     title: 스트림[filter / map / collect]
     display: |-
@@ -368,6 +360,74 @@ parts:
               .map(num -> num * 10)
               .collect(Collectors.toList());
       System.out.println(resultList);
+  - id: language-java-p02-part-15
+    title: 정렬하고 목록으로[sorted / toList]
+    display: |-
+      // 정렬하고 목록으로[sorted / toList]
+      record User(String name, int age) {} // 예제 데이터 타입
+      List<User> users = List.of(new User("kim", 30), new User("lee", 25), new User("park", 30)); // 원본
+
+      List<String> names = users.stream() // 스트림 시작
+              .sorted(Comparator.comparing(User::age).reversed().thenComparing(User::name)) // 나이 내림차순, 같으면 이름순
+              .map(User::name) // 이름만 → kim, park, lee
+              .toList(); // Java 16부터. 수정할 수 없는 목록
+      System.out.println(names);
+      // 결과: [kim, park, lee]
+    typing: |-
+      record User(String name, int age) {}
+      List<User> users = List.of(new User("kim", 30), new User("lee", 25), new User("park", 30));
+
+      List<String> names = users.stream()
+              .sorted(Comparator.comparing(User::age).reversed().thenComparing(User::name))
+              .map(User::name)
+              .toList();
+      System.out.println(names);
+  - id: language-java-p02-part-16
+    title: 묶어서 집계[groupingBy]
+    display: |-
+      // 묶어서 집계[groupingBy]
+      record Order(String city, int price) {} // 예제 데이터 타입
+      List<Order> orders = List.of(new Order("Seoul", 100), new Order("Busan", 50), new Order("Seoul", 200)); // 주문 3건
+
+      Map<String, List<Order>> byCity = orders.stream() // 도시별 목록
+              .collect(Collectors.groupingBy(Order::city)); // 키 = 도시, 값 = 주문 목록
+      Map<String, Integer> totalByCity = orders.stream() // 도시별 합계
+              .collect(Collectors.groupingBy(Order::city, Collectors.summingInt(Order::price))); // 두 번째 인자 = 묶음마다 할 계산
+      System.out.println(byCity.get("Seoul").size() + " " + totalByCity.get("Seoul"));
+      // 결과: 2 300
+    typing: |-
+      record Order(String city, int price) {}
+      List<Order> orders = List.of(new Order("Seoul", 100), new Order("Busan", 50), new Order("Seoul", 200));
+
+      Map<String, List<Order>> byCity = orders.stream()
+              .collect(Collectors.groupingBy(Order::city));
+      Map<String, Integer> totalByCity = orders.stream()
+              .collect(Collectors.groupingBy(Order::city, Collectors.summingInt(Order::price)));
+      System.out.println(byCity.get("Seoul").size() + " " + totalByCity.get("Seoul"));
+  - id: language-java-p02-part-17
+    title: 맵·문자열로 모으기[toMap / joining]
+    display: |-
+      // 맵·문자열로 모으기[toMap / joining]
+      record User(Long id, String name) {} // 예제 데이터 타입
+      List<User> users = List.of(new User(1L, "kim"), new User(2L, "lee")); // 원본
+
+      Map<Long, User> userMap = users.stream() // id로 바로 찾을 조회표
+              .collect(Collectors.toMap(User::id, Function.identity())); // 키, 값 순서. 키가 겹치면 예외 → 세 번째 인자로 (a, b) -> a
+      String names = users.stream() // 이름을 한 줄로
+              .map(User::name) // 이름만
+              .collect(Collectors.joining(", ")); // 구분자로 이어 붙임
+      System.out.println(userMap.get(2L).name() + " / " + names);
+      // 결과: lee / kim, lee
+    typing: |-
+      record User(Long id, String name) {}
+      List<User> users = List.of(new User(1L, "kim"), new User(2L, "lee"));
+
+      Map<Long, User> userMap = users.stream()
+              .collect(Collectors.toMap(User::id, Function.identity()));
+      String names = users.stream()
+              .map(User::name)
+              .collect(Collectors.joining(", "));
+      System.out.println(userMap.get(2L).name() + " / " + names);
   - id: language-java-p02-part-13
     title: 파일 읽기[BufferedReader]
     display: |-

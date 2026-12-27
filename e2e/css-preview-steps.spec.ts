@@ -22,6 +22,13 @@ const NO_CHANGE_ALLOWED = new Set<string>([
   // :hover는 포인터 상태, cursor는 모양만 바뀌어 미리보기 화면에 드러나지 않는다
   "language-css-p01-part-8|opacity: 0.9;",
   "language-css-p01-part-8|cursor: not-allowed;",
+  // 키보드로 포커스해야 보인다
+  "language-css-p03-part-9|outline: 3px solid #f59e0b;",
+  "language-css-p03-part-9|outline-offset: 2px;",
+  // 이름만 붙인 움직임 — animation으로 불러 쓰는 줄에서 바뀐다
+  "language-css-p03-part-10|to { transform: rotate(360deg); }",
+  // line-clamp와 함께 있어야 효과가 난다
+  "language-css-p03-part-7|-webkit-box-orient: vertical;",
 ]);
 
 type PreviewPart = { id: string; target: string; card: string };

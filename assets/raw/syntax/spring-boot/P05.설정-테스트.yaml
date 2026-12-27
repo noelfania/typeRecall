@@ -47,6 +47,41 @@ parts:
               return Clock.systemUTC();
           }
       }
+  - id: language-spring-boot-p05-part-7
+    title: 보안 설정[SecurityFilterChain]
+    display: |-
+      // 보안 설정[SecurityFilterChain] — 토큰을 쓰는 API 서버
+      @Configuration // 설정 클래스
+      @EnableWebSecurity // 스프링 시큐리티 설정 활성화
+      public class SecurityConfig {
+          @Bean // 필터 체인을 빈으로 등록
+          public SecurityFilterChain filterChain(HttpSecurity http) throws Exception { // 요청마다 거치는 보안 규칙
+              return http // 규칙을 이어서 적음
+                      .csrf(csrf -> csrf.disable()) // 쿠키 세션을 쓰지 않는 API일 때만 끈다
+                      .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // 세션을 만들지 않음
+                      .authorizeHttpRequests(auth -> auth // 위에서부터 먼저 맞는 규칙 적용
+                              .requestMatchers("/api/auth/**").permitAll() // 로그인은 누구나
+                              .requestMatchers("/api/admin/**").hasRole("ADMIN") // ROLE_ADMIN 권한 필요
+                              .anyRequest().authenticated()) // 나머지는 로그인 필요. 맨 마지막에 둔다
+                      .build(); // 완성된 체인
+          }
+      }
+    typing: |-
+      @Configuration
+      @EnableWebSecurity
+      public class SecurityConfig {
+          @Bean
+          public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+              return http
+                      .csrf(csrf -> csrf.disable())
+                      .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                      .authorizeHttpRequests(auth -> auth
+                              .requestMatchers("/api/auth/**").permitAll()
+                              .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                              .anyRequest().authenticated())
+                      .build();
+          }
+      }
   - id: language-spring-boot-p05-part-4
     title: 통합 테스트[@SpringBootTest]
     display: |-
@@ -72,6 +107,45 @@ parts:
           void createsUser() {
               UserResponse user = userService.create(new CreateUserRequest("kim", "kim@example.com"));
               assertThat(user.name()).isEqualTo("kim");
+          }
+      }
+  - id: language-spring-boot-p05-part-6
+    title: 서비스 단위 테스트[Mockito]
+    display: |-
+      // 서비스 단위 테스트[Mockito]
+      @ExtendWith(MockitoExtension.class) // 스프링을 띄우지 않아 빠름
+      class UserServiceUnitTest {
+          @Mock // 가짜 리포지토리
+          private UserRepository userRepository;
+
+          @InjectMocks // 가짜를 생성자로 넣어 진짜 서비스를 만듦
+          private UserService userService;
+
+          @Test // 테스트
+          void throwsWhenMissing() { // 없는 사용자 조회
+              when(userRepository.findById(1L)).thenReturn(Optional.empty()); // 호출 결과를 정해 둠
+
+              assertThatThrownBy(() -> userService.getUser(1L)) // 실행하면 예외가 나는지
+                      .isInstanceOf(UserNotFoundException.class); // 예외 종류 확인
+              verify(userRepository, never()).save(any()); // 저장은 부르지 않았는지 확인
+          }
+      }
+    typing: |-
+      @ExtendWith(MockitoExtension.class)
+      class UserServiceUnitTest {
+          @Mock
+          private UserRepository userRepository;
+
+          @InjectMocks
+          private UserService userService;
+
+          @Test
+          void throwsWhenMissing() {
+              when(userRepository.findById(1L)).thenReturn(Optional.empty());
+
+              assertThatThrownBy(() -> userService.getUser(1L))
+                      .isInstanceOf(UserNotFoundException.class);
+              verify(userRepository, never()).save(any());
           }
       }
   - id: language-spring-boot-p05-part-5

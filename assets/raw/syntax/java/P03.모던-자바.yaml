@@ -58,6 +58,26 @@ parts:
       StringBuilder builder = new StringBuilder();
       builder.append("id=").append(1);
       String text = builder.toString();
+  - id: language-java-p03-part-7
+    title: 여러 줄 문자열[text block]
+    display: |-
+      // 여러 줄 문자열[text block] — Java 15부터. SQL·JSON을 그대로 적을 때
+      // 공통 들여쓰기는 빠지고 줄바꿈은 그대로 남는다
+      String sql = """
+              SELECT name
+              FROM users
+              WHERE id = %d
+              """;
+      String query = sql.formatted(1); // %d 자리에 값을 채움. 실제 DB 조회 값은 바인딩으로 넘긴다
+      System.out.println(query); // 3줄 문자열, 끝에 줄바꿈 포함
+    typing: |-
+      String sql = """
+              SELECT name
+              FROM users
+              WHERE id = %d
+              """;
+      String query = sql.formatted(1);
+      System.out.println(query);
   - id: language-java-p03-part-5
     title: 불변 컬렉션[List.of / Map.of]
     display: |-
@@ -78,3 +98,35 @@ parts:
       LocalDate today = LocalDate.now();
       LocalDate nextWeek = today.plusDays(7);
       LocalDate parsed = LocalDate.parse("2026-01-31");
+  - id: language-java-p03-part-8
+    title: 날짜·시간 형식[LocalDateTime]
+    display: |-
+      // 날짜·시간 형식[LocalDateTime]
+      DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"); // MM 월, mm 분. 대소문자 주의
+      LocalDateTime start = LocalDateTime.parse("2026-01-31 09:30", formatter); // 문자열 → 날짜·시간
+      String text = start.plusHours(2).format(formatter); // 날짜·시간 → 문자열. 원본은 그대로
+      long days = ChronoUnit.DAYS.between(LocalDate.of(2026, 1, 1), start.toLocalDate()); // 두 날짜 사이 일수
+      System.out.println(text + " " + days);
+      // 결과: 2026-01-31 11:30 30
+    typing: |-
+      DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+      LocalDateTime start = LocalDateTime.parse("2026-01-31 09:30", formatter);
+      String text = start.plusHours(2).format(formatter);
+      long days = ChronoUnit.DAYS.between(LocalDate.of(2026, 1, 1), start.toLocalDate());
+      System.out.println(text + " " + days);
+  - id: language-java-p03-part-9
+    title: 돈 계산[BigDecimal]
+    display: |-
+      // 돈 계산[BigDecimal]
+      System.out.println(0.1 + 0.2); // 0.30000000000000004. double은 오차가 남
+      BigDecimal price = new BigDecimal("10.50"); // 반드시 문자열로 생성. 숫자로 만들면 오차까지 담김
+      BigDecimal total = price.multiply(BigDecimal.valueOf(3)); // 원본은 그대로, 새 값 반환 → 31.50
+      BigDecimal share = total.divide(BigDecimal.valueOf(4), 2, RoundingMode.HALF_UP); // 자릿수와 반올림을 정하지 않으면 예외가 날 수 있음
+      System.out.println(share + " " + (total.compareTo(new BigDecimal("31.5")) == 0)); // equals는 31.50과 31.5를 다르게 봄 → compareTo
+      // 결과: 7.88 true
+    typing: |-
+      System.out.println(0.1 + 0.2);
+      BigDecimal price = new BigDecimal("10.50");
+      BigDecimal total = price.multiply(BigDecimal.valueOf(3));
+      BigDecimal share = total.divide(BigDecimal.valueOf(4), 2, RoundingMode.HALF_UP);
+      System.out.println(share + " " + (total.compareTo(new BigDecimal("31.5")) == 0));

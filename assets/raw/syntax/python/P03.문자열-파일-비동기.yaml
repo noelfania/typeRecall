@@ -21,6 +21,21 @@ parts:
       name = "kim"
       age = 30
       print(f"{name} is {age}")
+  - id: language-python-p03-part-9
+    title: 나누고 합치고 다듬기[split / join / strip]
+    display: |-
+      # 나누고 합치고 다듬기[split / join / strip]
+      line = " kim, lee ,park \n" # 파일에서 읽은 한 줄
+      names = [name.strip() for name in line.split(",")] # 쉼표로 나누고 각각 앞뒤 공백·줄바꿈 제거
+      print(names) # ['kim', 'lee', 'park']
+      print("/".join(names)) # 구분자.join(목록) → kim/lee/park
+      print("a-b-a".replace("a", "x")) # 전부 바뀜 → x-b-x
+    typing: |-
+      line = " kim, lee ,park \n"
+      names = [name.strip() for name in line.split(",")]
+      print(names)
+      print("/".join(names))
+      print("a-b-a".replace("a", "x"))
   - id: language-python-p03-part-2
     title: 파일 읽기[with open]
     display: |-
@@ -30,6 +45,43 @@ parts:
     typing: |-
       with open("data.txt", encoding="utf-8") as file:
           text = file.read()
+  - id: language-python-p03-part-10
+    title: 파일 쓰기[write]
+    display: |-
+      # 파일 쓰기[write]
+      import json
+
+      data = [{"name": "김"}] # 저장할 데이터
+      with open("users.json", "w", encoding="utf-8") as file: # "w"는 기존 내용을 지움. 이어 쓰기는 "a"
+          json.dump(data, file, ensure_ascii=False, indent=2) # ensure_ascii=False라야 한글이 그대로 저장됨
+    typing: |-
+      import json
+
+      data = [{"name": "김"}]
+      with open("users.json", "w", encoding="utf-8") as file:
+          json.dump(data, file, ensure_ascii=False, indent=2)
+  - id: language-python-p03-part-11
+    title: 경로 다루기[pathlib]
+    display: |-
+      # 경로 다루기[pathlib]
+      from pathlib import Path
+
+      base = Path("output") # 문자열 대신 경로 객체
+      base.mkdir(parents=True, exist_ok=True) # 중간 폴더까지 만들고, 이미 있어도 오류 없음
+      target = base / "report.txt" # / 로 경로를 이음. 운영체제마다 다른 구분자를 알아서 처리
+      target.write_text("ok", encoding="utf-8") # 열고 쓰고 닫기를 한 번에
+      for path in base.glob("*.txt"): # 패턴에 맞는 파일
+          print(path.name, path.stem, path.suffix) # 이름, 확장자 뺀 이름, 확장자
+      # 결과: report.txt report .txt
+    typing: |-
+      from pathlib import Path
+
+      base = Path("output")
+      base.mkdir(parents=True, exist_ok=True)
+      target = base / "report.txt"
+      target.write_text("ok", encoding="utf-8")
+      for path in base.glob("*.txt"):
+          print(path.name, path.stem, path.suffix)
   - id: language-python-p03-part-3
     title: 인덱스 순회[enumerate]
     display: |-
@@ -78,6 +130,40 @@ parts:
       class User:
           name: str
           age: int = 0
+  - id: language-python-p03-part-12
+    title: 날짜[datetime]
+    display: |-
+      # 날짜[datetime]
+      from datetime import datetime, timedelta
+
+      start = datetime.strptime("2026-01-31 09:30", "%Y-%m-%d %H:%M") # 문자열 → 날짜. %m 월, %M 분
+      end = start + timedelta(days=1, hours=2) # 더하고 빼기
+      print(end.strftime("%Y-%m-%d %H:%M")) # 날짜 → 문자열
+      print((end - start).days) # 차이의 일수
+      # 결과: 2026-02-01 11:30 / 1
+    typing: |-
+      from datetime import datetime, timedelta
+
+      start = datetime.strptime("2026-01-31 09:30", "%Y-%m-%d %H:%M")
+      end = start + timedelta(days=1, hours=2)
+      print(end.strftime("%Y-%m-%d %H:%M"))
+      print((end - start).days)
+  - id: language-python-p03-part-13
+    title: 환경 변수[os.environ]
+    display: |-
+      # 환경 변수[os.environ]
+      import os
+
+      debug = os.environ.get("DEBUG", "false") == "true" # 값은 항상 문자열이라 직접 비교
+      port = int(os.environ.get("PORT", "8000")) # 없으면 기본값, 숫자로 변환
+      print(debug, port) # 꼭 있어야 하는 값은 os.environ["API_KEY"] → 없으면 바로 KeyError
+      # 결과: False 8000
+    typing: |-
+      import os
+
+      debug = os.environ.get("DEBUG", "false") == "true"
+      port = int(os.environ.get("PORT", "8000"))
+      print(debug, port)
   - id: language-python-p03-part-7
     title: 비동기 함수[async def]
     display: |-
@@ -106,3 +192,19 @@ parts:
       tags = {"py", "js", "py"}
       tags.add("go")
       unique = set(["a", "a", "b"])
+  - id: language-python-p03-part-14
+    title: 직접 실행할 때만[if __name__]
+    display: |-
+      # 직접 실행할 때만[if __name__]
+      def main(): # 프로그램의 시작 함수
+          print("run")
+
+      if __name__ == "__main__": # python app.py로 실행하면 참, 다른 파일이 import하면 거짓
+          main() # import만 했을 때 실행되는 사고를 막음
+      # 결과: run
+    typing: |-
+      def main():
+          print("run")
+
+      if __name__ == "__main__":
+          main()

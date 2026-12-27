@@ -43,6 +43,23 @@ parts:
         event.preventDefault();
         console.log(event.target);
       });
+  - id: language-javascript-p11-part-11
+    title: 이벤트 위임[event delegation]
+    display: |-
+      // 이벤트 위임[event delegation] — 나중에 추가된 항목도 부모 하나로 처리
+      const list = document.querySelector("#todo-list"); // 항목들의 부모
+      list.addEventListener("click", (event) => { // 자식 클릭이 부모까지 올라옴
+        const item = event.target.closest("[data-id]"); // 클릭한 곳에서 가장 가까운 항목
+        if (!item) return; // 항목 바깥을 누른 경우
+        console.log(item.dataset.id); // data-id 값, 항상 문자열
+      });
+    typing: |-
+      const list = document.querySelector("#todo-list");
+      list.addEventListener("click", (event) => {
+        const item = event.target.closest("[data-id]");
+        if (!item) return;
+        console.log(item.dataset.id);
+      });
   - id: language-javascript-p11-part-4
     title: 브라우저 저장소[localStorage]
     display: |-
@@ -54,6 +71,80 @@ parts:
       localStorage.setItem("theme", "dark");
       const theme = localStorage.getItem("theme");
       localStorage.removeItem("theme");
+  - id: language-javascript-p11-part-12
+    title: 조회 요청[fetch GET / res.ok]
+    display: |-
+      // 조회 요청[fetch GET / res.ok]
+      async function getUser(id) { // 사용자 한 명 조회
+        const res = await fetch(`/api/users/${id}`); // 응답 헤더가 오면 이행
+        if (!res.ok) { // 404·500도 예외가 아니라서 직접 확인해야 함
+          throw new Error(`HTTP ${res.status}`); // 호출한 쪽 catch로 넘김
+        }
+        return res.json(); // 본문을 JSON으로 읽은 Promise
+      }
+    typing: |-
+      async function getUser(id) {
+        const res = await fetch(`/api/users/${id}`);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        return res.json();
+      }
+  - id: language-javascript-p11-part-13
+    title: 저장 요청[fetch POST]
+    display: |-
+      // 저장 요청[fetch POST]
+      const res = await fetch("/api/users", { // 두 번째 인자 = 요청 옵션
+        method: "POST", // 생략하면 GET
+        headers: { "Content-Type": "application/json" }, // 본문 형식을 서버에 알림
+        credentials: "include", // 다른 출처에도 쿠키를 함께 보냄
+        body: JSON.stringify({ name: "kim" }), // 객체를 그대로 넣으면 "[object Object]"가 됨
+      });
+    typing: |-
+      const res = await fetch("/api/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ name: "kim" }),
+      });
+  - id: language-javascript-p11-part-14
+    title: 쿼리 문자열[URLSearchParams]
+    display: |-
+      // 쿼리 문자열[URLSearchParams]
+      const params = new URLSearchParams({ q: "a&b", page: "2" }); // 특수 문자를 알아서 인코딩
+      params.set("size", "20"); // 추가하거나 덮어씀
+      params.toString(); // 'q=a%26b&page=2&size=20'
+
+      const query = new URLSearchParams("?tab=info&page=3"); // 브라우저에서는 location.search를 넣음
+      query.get("tab"); // 'info'
+      Number(query.get("page")); // 3
+    typing: |-
+      const params = new URLSearchParams({ q: "a&b", page: "2" });
+      params.set("size", "20");
+      params.toString();
+
+      const query = new URLSearchParams("?tab=info&page=3");
+      query.get("tab");
+      Number(query.get("page"));
+  - id: language-javascript-p11-part-15
+    title: 폼·파일 전송[FormData]
+    display: |-
+      // 폼·파일 전송[FormData]
+      const form = document.querySelector("#profile-form"); // name이 붙은 입력들을 담은 폼
+      form.addEventListener("submit", async (event) => { // 버튼 클릭과 Enter 모두 잡힘
+        event.preventDefault(); // 페이지 새로고침 막기
+        const formData = new FormData(form); // name → 값, 파일도 포함
+        console.log(formData.get("nickname")); // name="nickname" 입력값
+        await fetch("/api/profile", { method: "POST", body: formData }); // Content-Type은 쓰지 않는다. 브라우저가 boundary까지 붙임
+      });
+    typing: |-
+      const form = document.querySelector("#profile-form");
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        console.log(formData.get("nickname"));
+        await fetch("/api/profile", { method: "POST", body: formData });
+      });
   - id: language-javascript-p11-part-5
     title: 요청 취소[AbortController]
     display: |-
@@ -74,6 +165,47 @@ parts:
     typing: |-
       const original = { user: { name: "kim" } };
       const copy = structuredClone(original);
+  - id: language-javascript-p11-part-16
+    title: 날짜[Date / Intl]
+    display: |-
+      // 날짜[Date / Intl]
+      const date = new Date(2026, 0, 31); // 월은 0부터 → 0 = 1월
+      date.getMonth() + 1; // 1
+      date.setDate(date.getDate() + 1); // 하루 뒤. 월이 넘어가면 알아서 2월 1일
+      date.toLocaleDateString("ko-KR"); // '2026. 2. 1.'
+
+      const format = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long" }); // 여러 번 쓸 포맷터
+      format.format(date); // '2026년 2월 1일'
+      // toISOString()은 UTC라 한국 자정이 전날로 나온다
+    typing: |-
+      const date = new Date(2026, 0, 31);
+      date.getMonth() + 1;
+      date.setDate(date.getDate() + 1);
+      date.toLocaleDateString("ko-KR");
+
+      const format = new Intl.DateTimeFormat("ko-KR", { dateStyle: "long" });
+      format.format(date);
+  - id: language-javascript-p11-part-17
+    title: 타이머와 정리[setTimeout / setInterval]
+    display: |-
+      // 타이머와 정리[setTimeout / setInterval]
+      const timeoutId = setTimeout(() => console.log("한 번"), 1000); // 1초 뒤 한 번
+      clearTimeout(timeoutId); // 실행 전이면 취소
+
+      const intervalId = setInterval(() => console.log("반복"), 1000); // 1초마다. 멈추지 않으면 계속 돈다
+      clearInterval(intervalId); // 화면을 떠날 때 반드시 정리
+
+      const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)); // await로 기다릴 수 있게 감쌈
+      await sleep(300); // 0.3초 대기
+    typing: |-
+      const timeoutId = setTimeout(() => console.log("한 번"), 1000);
+      clearTimeout(timeoutId);
+
+      const intervalId = setInterval(() => console.log("반복"), 1000);
+      clearInterval(intervalId);
+
+      const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      await sleep(300);
   - id: language-javascript-p11-part-7
     title: 이름 있는 내보내기[named export]
     display: |-

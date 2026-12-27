@@ -36,6 +36,29 @@ parts:
       function Card({ children }: { children: React.ReactNode }) {
         return <div className="card">{children}</div>;
       }
+  - id: language-react-p02-part-24
+    title: 상태 끌어올리기[lifting state up]
+    display: |-
+      // 상태 끌어올리기[lifting state up] — 형제끼리 같은 값을 쓸 때
+      function SearchPage() { // 두 자식의 공통 부모
+        const [keyword, setKeyword] = useState(""); // 상태는 부모가 가짐
+        return ( // 값은 아래로, 변경은 콜백으로 위로
+          <> // 감싸는 태그를 남기지 않는 Fragment
+            <SearchBox value={keyword} onChange={setKeyword} /> // 바꾸는 쪽
+            <ResultList keyword={keyword} /> // 읽는 쪽
+          </> // Fragment 끝
+        );
+      }
+    typing: |-
+      function SearchPage() {
+        const [keyword, setKeyword] = useState("");
+        return (
+          <>
+            <SearchBox value={keyword} onChange={setKeyword} />
+            <ResultList keyword={keyword} />
+          </>
+        );
+      }
   - id: language-react-p02-part-3
     title: 상태[useState]
     display: |-
@@ -58,6 +81,21 @@ parts:
       const [user, setUser] = useState({ name: "kim", age: 30 });
 
       setUser((prev) => ({ ...prev, age: 31 }));
+  - id: language-react-p02-part-19
+    title: 배열 상태 추가·수정·삭제[array state]
+    display: |-
+      // 배열 상태 추가·수정·삭제[array state]
+      const [todos, setTodos] = useState<Todo[]>([]); // 빈 배열은 요소 타입을 적어 줌
+
+      setTodos((prev) => [...prev, newTodo]); // 추가. push는 참조가 그대로라 다시 그리지 않음
+      setTodos((prev) => prev.map((todo) => (todo.id === id ? { ...todo, done: true } : todo))); // 수정. 해당 항목만 새 객체
+      setTodos((prev) => prev.filter((todo) => todo.id !== id)); // 삭제. 남길 것만 고름
+    typing: |-
+      const [todos, setTodos] = useState<Todo[]>([]);
+
+      setTodos((prev) => [...prev, newTodo]);
+      setTodos((prev) => prev.map((todo) => (todo.id === id ? { ...todo, done: true } : todo)));
+      setTodos((prev) => prev.filter((todo) => todo.id !== id));
   - id: language-react-p02-part-5
     title: 효과[useEffect]
     display: |-
@@ -69,6 +107,23 @@ parts:
       useEffect(() => {
         document.title = title;
       }, [title]);
+  - id: language-react-p02-part-20
+    title: 의존성 배열 함정[dependency array]
+    display: |-
+      // 의존성 배열 함정[dependency array]
+      const options = { page, size: 20 }; // 렌더할 때마다 새 객체
+
+      // useEffect(() => { load(options); }, [options]); // 매번 달라 보여 렌더마다 실행됨
+
+      useEffect(() => { // 객체는 effect 안에서 만든다
+        load({ page, size: 20 }); // page가 바뀔 때만 조회
+      }, [page]); // 문자열·숫자 같은 원시 값을 넣는다. 배열을 빼면 매 렌더마다 실행
+    typing: |-
+      const options = { page, size: 20 };
+
+      useEffect(() => {
+        load({ page, size: 20 });
+      }, [page]);
   - id: language-react-p02-part-6
     title: 효과 정리[cleanup]
     display: |-
@@ -140,6 +195,23 @@ parts:
       const handleSave = useCallback(() => {
         onSave(form);
       }, [form, onSave]);
+  - id: language-react-p02-part-25
+    title: 자식 다시 그리기 줄이기[memo]
+    display: |-
+      // 자식 다시 그리기 줄이기[memo]
+      const Row = memo(function Row({ item, onSelect }: RowProps) { // props가 같으면 다시 그리지 않음
+        return <li onClick={() => onSelect(item.id)}>{item.name}</li>; // 목록의 한 줄
+      });
+
+      const handleSelect = useCallback((id: number) => setSelectedId(id), []); // 함수 참조를 유지해야 memo가 효과 있음
+      <Row item={item} onSelect={handleSelect} />; // onSelect에 화살표 함수를 바로 쓰면 매번 새 props
+    typing: |-
+      const Row = memo(function Row({ item, onSelect }: RowProps) {
+        return <li onClick={() => onSelect(item.id)}>{item.name}</li>;
+      });
+
+      const handleSelect = useCallback((id: number) => setSelectedId(id), []);
+      <Row item={item} onSelect={handleSelect} />;
   - id: language-react-p02-part-11
     title: 컨텍스트[useContext]
     display: |-
@@ -155,6 +227,37 @@ parts:
       const theme = useContext(ThemeContext);
 
       <ThemeContext.Provider value="dark">{children}</ThemeContext.Provider>;
+  - id: language-react-p02-part-21
+    title: Provider와 전용 훅[context hook]
+    display: |-
+      // Provider와 전용 훅[context hook]
+      const AuthContext = createContext<Auth | null>(null); // Provider 밖에서는 null
+
+      function AuthProvider({ children }: { children: React.ReactNode }) { // 앱을 감싸는 컴포넌트
+        const [user, setUser] = useState<User | null>(null); // 공유할 상태
+        const value = useMemo(() => ({ user, setUser }), [user]); // user가 같으면 같은 객체 → 불필요한 렌더 방지
+        return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>; // 아래 어디서든 읽을 수 있음
+      }
+
+      function useAuth() { // 쓰는 쪽은 이 훅만 부른다
+        const auth = useContext(AuthContext); // 가장 가까운 Provider의 값
+        if (!auth) throw new Error("AuthProvider 안에서 사용하세요"); // 감싸는 걸 잊으면 바로 알려 줌
+        return auth; // null이 빠진 타입
+      }
+    typing: |-
+      const AuthContext = createContext<Auth | null>(null);
+
+      function AuthProvider({ children }: { children: React.ReactNode }) {
+        const [user, setUser] = useState<User | null>(null);
+        const value = useMemo(() => ({ user, setUser }), [user]);
+        return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+      }
+
+      function useAuth() {
+        const auth = useContext(AuthContext);
+        if (!auth) throw new Error("AuthProvider 안에서 사용하세요");
+        return auth;
+      }
   - id: language-react-p02-part-12
     title: 리듀서[useReducer]
     display: |-
@@ -228,6 +331,60 @@ parts:
       const [email, setEmail] = useState("");
 
       <input value={email} onChange={(event) => setEmail(event.target.value)} />;
+  - id: language-react-p02-part-22
+    title: 여러 입력을 한 상태로[name]
+    display: |-
+      // 여러 입력을 한 상태로[name]
+      const [form, setForm] = useState({ email: "", password: "" }); // 필드 이름 = input의 name
+
+      const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => { // 핸들러 하나를 같이 씀
+        const { name, value } = event.target; // 어느 입력의 무슨 값인지
+        setForm((prev) => ({ ...prev, [name]: value })); // 대괄호 = 변수 값을 키로 사용
+      };
+
+      <input name="email" value={form.email} onChange={handleChange} />; // name이 상태의 키와 같아야 함
+      <input name="password" type="password" value={form.password} onChange={handleChange} />; // 같은 핸들러 재사용
+    typing: |-
+      const [form, setForm] = useState({ email: "", password: "" });
+
+      const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const { name, value } = event.target;
+        setForm((prev) => ({ ...prev, [name]: value }));
+      };
+
+      <input name="email" value={form.email} onChange={handleChange} />;
+      <input name="password" type="password" value={form.password} onChange={handleChange} />;
+  - id: language-react-p02-part-23
+    title: 폼 제출[onSubmit]
+    display: |-
+      // 폼 제출[onSubmit]
+      const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => { // 버튼 클릭과 Enter 모두 처리
+        event.preventDefault(); // 페이지 새로고침 막기
+        setSaving(true); // 중복 제출 막기 시작
+        try { // 실패해도 버튼을 되살리려고 감쌈
+          await saveUser(form); // 저장 요청
+        } finally { // 성공·실패 모두
+          setSaving(false); // 버튼 다시 활성화
+        }
+      };
+
+      <form onSubmit={handleSubmit}> // onClick이 아니라 폼의 onSubmit에 연결
+        <button type="submit" disabled={saving}>저장</button> // 저장 중에는 누를 수 없음
+      </form>; // 폼 끝
+    typing: |-
+      const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        setSaving(true);
+        try {
+          await saveUser(form);
+        } finally {
+          setSaving(false);
+        }
+      };
+
+      <form onSubmit={handleSubmit}>
+        <button type="submit" disabled={saving}>저장</button>
+      </form>;
   - id: language-react-p02-part-17
     title: 커스텀 훅[custom hook]
     display: |-

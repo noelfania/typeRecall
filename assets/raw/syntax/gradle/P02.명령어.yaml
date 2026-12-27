@@ -50,3 +50,19 @@ parts:
     typing: |-
       ./gradlew dependencies --configuration runtimeClasspath
       ./gradlew tasks
+  - id: language-gradle-p02-part-5
+    title: 버전이 정해진 이유[dependencyInsight]
+    display: |-
+      # 버전이 정해진 이유[dependencyInsight]
+      ./gradlew dependencyInsight --dependency jackson-databind --configuration runtimeClasspath # 이 라이브러리를 누가 끌어왔고 왜 이 버전인지
+    typing: |-
+      ./gradlew dependencyInsight --dependency jackson-databind --configuration runtimeClasspath
+  - id: language-gradle-p02-part-6
+    title: 의존성 다시 받기[--refresh-dependencies]
+    display: |-
+      # 의존성 다시 받기[--refresh-dependencies]
+      ./gradlew build --refresh-dependencies # 캐시를 무시하고 다시 확인. SNAPSHOT이 갱신되지 않을 때
+      ./gradlew --stop # 떠 있는 Gradle 데몬 종료. 빌드가 이상하게 멈출 때
+    typing: |-
+      ./gradlew build --refresh-dependencies
+      ./gradlew --stop

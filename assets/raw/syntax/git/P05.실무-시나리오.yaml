@@ -20,7 +20,7 @@ parts:
       HEAD..origin/main = 원격엔 있고 내겐 없는 커밋 (C, D)
     display: |-
       # 페치로 최신 맞추기[fetch]
-      # 원격 이력만 가져오고 작업 트리는 건드리지 않는다
+      # 원격 이력만 가져오고 내 브랜치와 작업 트리는 건드리지 않는다
       git fetch origin
       git log --oneline HEAD..origin/main # 원격에만 있는 커밋 목록
     typing: |-
@@ -30,6 +30,7 @@ parts:
     title: 브랜치 만들고 main에 머지[branch + merge]
     display: |-
       # 브랜치 만들고 main에 머지[branch + merge]
+      git status # 남은 변경이 없는지 확인
       git switch main # 기준 브랜치로
       git pull origin main # 최신 상태로
       git switch -c feature/login # -c = 만들면서 이동
@@ -38,6 +39,7 @@ parts:
       git merge feature/login # 현재 브랜치(main)에 합침
       git push origin main # 원격에 올림
     typing: |-
+      git status
       git switch main
       git pull origin main
       git switch -c feature/login

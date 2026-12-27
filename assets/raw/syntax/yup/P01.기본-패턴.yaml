@@ -22,6 +22,27 @@ parts:
       import * as yup from "yup";
 
       const nameSchema = yup.string().required().min(2);
+  - id: language-yup-p01-part-12
+    title: 오류 메시지[message]
+    display: |-
+      // 오류 메시지[message]
+      import * as yup from "yup";
+
+      const nameSchema = yup // 규칙마다 마지막 인자로 메시지를 준다
+        .string() // 문자열
+        .trim() // 앞뒤 공백 제거 후 검사 → "  "도 빈 값
+        .required("이름을 입력하세요") // 비었을 때
+        .min(2, "2자 이상 입력하세요") // 2자보다 짧을 때
+        .max(20, ({ max }) => `${max}자까지 가능합니다`); // 함수로 쓰면 기준값을 받음
+    typing: |-
+      import * as yup from "yup";
+
+      const nameSchema = yup
+        .string()
+        .trim()
+        .required("이름을 입력하세요")
+        .min(2, "2자 이상 입력하세요")
+        .max(20, ({ max }) => `${max}자까지 가능합니다`);
   - id: language-yup-p01-part-2
     title: 객체 스키마[object]
     display: |-
@@ -44,14 +65,22 @@ parts:
   - id: language-yup-p01-part-3
     title: 배열 of[array of]
     display: |-
-      // 배열[array] · 요소 스키마[of]
+      // 배열 of[array of]
       import * as yup from "yup";
 
-      const tagsSchema = yup.array().of(yup.string().required()); // 배열 → 각 요소는 필수 문자열
+      const tagsSchema = yup // 태그 배열 스키마
+        .array() // 배열 타입
+        .of(yup.string().required()) // 각 요소 = 필수 문자열
+        .min(1) // 배열에서는 최소 개수 → 1개 이상
+        .required(); // 배열 자체도 필수
     typing: |-
       import * as yup from "yup";
 
-      const tagsSchema = yup.array().of(yup.string().required());
+      const tagsSchema = yup
+        .array()
+        .of(yup.string().required())
+        .min(1)
+        .required();
   - id: language-yup-p01-part-4
     title: 필수·널·선택[required nullable optional]
     display: |-
@@ -105,25 +134,25 @@ parts:
         .positive()
         .min(1)
         .max(120);
-  - id: language-yup-p01-part-7
-    title: 배열 of + min
+  - id: language-yup-p01-part-13
+    title: 빈 숫자 입력[transform / typeError]
     display: |-
-      // 배열[array] of + 최소 개수[min]
+      // 빈 숫자 입력[transform / typeError] — ""이 NaN이 되어 알 수 없는 오류가 뜰 때
       import * as yup from "yup";
 
-      const idsSchema = yup // id 배열 스키마
-        .array() // 배열 타입
-        .of(yup.number().integer().positive()) // 각 요소 = 양의 정수
-        .min(1) // 배열에서는 최소 개수 → 1개 이상
-        .required(); // 배열 자체도 필수
+      const priceSchema = yup // 가격 입력칸
+        .number() // ""은 NaN으로 바뀜
+        .transform((value, original) => (original === "" ? undefined : value)) // 원래 입력이 비었으면 값 없음으로
+        .typeError("숫자를 입력하세요") // "abc"처럼 숫자가 아닐 때
+        .required("가격을 입력하세요"); // 빈 칸일 때 이 메시지가 나옴
     typing: |-
       import * as yup from "yup";
 
-      const idsSchema = yup
-        .array()
-        .of(yup.number().integer().positive())
-        .min(1)
-        .required();
+      const priceSchema = yup
+        .number()
+        .transform((value, original) => (original === "" ? undefined : value))
+        .typeError("숫자를 입력하세요")
+        .required("가격을 입력하세요");
   - id: language-yup-p01-part-8
     title: 폼 스키마[agree boolean]
     display: |-
@@ -141,6 +170,79 @@ parts:
         email: yup.string().email().required(),
         agree: yup.boolean().oneOf([true]).required(),
       });
+  - id: language-yup-p01-part-14
+    title: 조건부 필수[when]
+    display: |-
+      // 조건부 필수[when]
+      import * as yup from "yup";
+
+      const schema = yup.object({ // 사업자일 때만 번호를 요구
+        isCompany: yup.boolean(), // 조건이 되는 필드
+        bizNo: yup.string().when("isCompany", { // isCompany 값을 보고 규칙을 고름
+          is: true, // 이 값이면
+          then: (base) => base.required("사업자번호를 입력하세요"), // 필수. v1부터 함수로 쓴다
+          otherwise: (base) => base.optional(), // 아니면 생략 가능
+        }),
+      });
+    typing: |-
+      import * as yup from "yup";
+
+      const schema = yup.object({
+        isCompany: yup.boolean(),
+        bizNo: yup.string().when("isCompany", {
+          is: true,
+          then: (base) => base.required("사업자번호를 입력하세요"),
+          otherwise: (base) => base.optional(),
+        }),
+      });
+  - id: language-yup-p01-part-15
+    title: 비밀번호 확인[ref]
+    display: |-
+      // 비밀번호 확인[ref]
+      import * as yup from "yup";
+
+      const schema = yup.object({ // 두 입력이 같아야 통과
+        password: yup.string().required().min(8), // 기준 필드
+        confirm: yup // 확인 필드
+          .string() // 문자열
+          .required("한 번 더 입력하세요") // 빈 값 거부
+          .oneOf([yup.ref("password")], "비밀번호가 다릅니다"), // ref = 다른 필드의 값
+      });
+    typing: |-
+      import * as yup from "yup";
+
+      const schema = yup.object({
+        password: yup.string().required().min(8),
+        confirm: yup
+          .string()
+          .required("한 번 더 입력하세요")
+          .oneOf([yup.ref("password")], "비밀번호가 다릅니다"),
+      });
+  - id: language-yup-p01-part-16
+    title: 직접 만든 규칙[test]
+    display: |-
+      // 직접 만든 규칙[test]
+      import * as yup from "yup";
+
+      const idSchema = yup // 내장 규칙으로 안 되는 검사
+        .string() // 문자열
+        .required() // 필수
+        .test( // 이름, 메시지, 검사 함수 순서
+          "no-space", // 규칙 이름
+          "공백은 쓸 수 없습니다", // 실패 메시지
+          (value) => !/\s/.test(value), // true면 통과. async 함수도 가능
+        );
+    typing: |-
+      import * as yup from "yup";
+
+      const idSchema = yup
+        .string()
+        .required()
+        .test(
+          "no-space",
+          "공백은 쓸 수 없습니다",
+          (value) => !/\s/.test(value),
+        );
   - id: language-yup-p01-part-9
     title: validate · abortEarly
     display: |-

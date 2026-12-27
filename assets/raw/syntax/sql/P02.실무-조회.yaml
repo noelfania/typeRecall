@@ -26,6 +26,13 @@ sampleData: |
   INSERT INTO profiles VALUES (1, '{"city": "Seoul", "vip": true}');
   INSERT INTO profiles VALUES (2, '{"city": "Busan"}');
   INSERT INTO profiles VALUES (4, '{"vip": false}');
+  -- 결제 기록 — 두 달에 걸쳐 있어 월별·최근·누적 결과가 달라진다
+  CREATE TABLE payments (payment_id INTEGER PRIMARY KEY, user_id INTEGER, amount INTEGER, paid_at DATE);
+  INSERT INTO payments VALUES (1, 1, 3000, '2026-02-10');
+  INSERT INTO payments VALUES (2, 2, 5000, '2026-02-25');
+  INSERT INTO payments VALUES (3, 1, 7000, '2026-03-20');
+  INSERT INTO payments VALUES (4, 1, 1200, '2026-03-28');
+  INSERT INTO payments VALUES (5, 2, 4000, '2026-03-31');
 parts:
   - id: language-sql-p02-part-1
     title: 조건 묶기[condition grouping]
@@ -75,20 +82,6 @@ parts:
     typing: |-
       SELECT user_name, COALESCE(user_age, 0) AS safe_age
       FROM users;
-  - id: language-sql-p02-part-5
-    title: 왼쪽 조인[left join]
-    display: |-
-      -- 왼쪽 조인[left join]
-      SELECT u.user_name, o.total_price -- 주문이 없으면 total_price는 NULL
-      FROM users u -- 왼쪽 테이블 = 기준
-      LEFT JOIN orders o -- 오른쪽은 있으면 붙임
-        ON u.user_id = o.user_id;
-      -- 결과: 주문 없는 사용자도 포함
-    typing: |-
-      SELECT u.user_name, o.total_price
-      FROM users u
-      LEFT JOIN orders o
-        ON u.user_id = o.user_id;
   - id: language-sql-p02-part-6
     title: 그룹 조건[having]
     display: |-
@@ -121,6 +114,47 @@ parts:
                  ELSE 'junior'
              END AS age_group
       FROM users;
+  - id: language-sql-p02-part-12
+    title: 조건별 개수를 한 줄에[COUNT FILTER]
+    display: |-
+      -- 조건별 개수를 한 줄에[COUNT FILTER]
+      SELECT COUNT(*) AS total, -- 전체 행
+             COUNT(user_age) AS with_age, -- 컬럼을 세면 NULL은 빠짐
+             COUNT(*) FILTER (WHERE user_age >= 30) AS over_30 -- 조건에 맞는 행만. 다른 DB는 SUM(CASE WHEN …)
+      FROM users;
+    typing: |-
+      SELECT COUNT(*) AS total,
+             COUNT(user_age) AS with_age,
+             COUNT(*) FILTER (WHERE user_age >= 30) AS over_30
+      FROM users;
+  - id: language-sql-p02-part-13
+    title: 월별 집계[date_trunc]
+    display: |-
+      -- 월별 집계[date_trunc]
+      SELECT date_trunc('month', paid_at)::date AS month, -- 그 달 1일로 자름. ::date = 날짜로 변환
+             SUM(amount) AS total -- 그 달의 합계
+      FROM payments -- 결제 기록
+      GROUP BY month -- PostgreSQL은 SELECT의 별칭으로 묶을 수 있음
+      ORDER BY month; -- 오래된 달부터
+    typing: |-
+      SELECT date_trunc('month', paid_at)::date AS month,
+             SUM(amount) AS total
+      FROM payments
+      GROUP BY month
+      ORDER BY month;
+  - id: language-sql-p02-part-14
+    title: 최근 며칠[interval]
+    display: |-
+      -- 최근 며칠[interval]
+      SELECT payment_id, paid_at -- 최근 결제만
+      FROM payments -- 결제 기록
+      WHERE paid_at >= DATE '2026-03-31' - INTERVAL '7 days' -- 실무에서는 기준일 자리에 NOW()
+        AND paid_at < DATE '2026-04-01'; -- 끝은 '다음 날 미만'으로. BETWEEN은 마지막 날의 시각을 놓치기 쉬움
+    typing: |-
+      SELECT payment_id, paid_at
+      FROM payments
+      WHERE paid_at >= DATE '2026-03-31' - INTERVAL '7 days'
+        AND paid_at < DATE '2026-04-01';
   - id: language-sql-p02-part-10
     title: JSON 값 꺼내기[jsonb]
     display: |-
@@ -149,19 +183,29 @@ parts:
       VALUES (1, 'kim', 31)
       ON CONFLICT (user_id)
       DO UPDATE SET user_age = EXCLUDED.user_age;
-  - id: language-sql-p02-part-8
-    title: 커밋[commit]
+  - id: language-sql-p02-part-15
+    title: 다른 표를 보고 수정[UPDATE FROM]
     display: |-
-      -- 커밋[commit]
-      -- 트랜잭션 변경을 DB에 확정한다
-      COMMIT;
+      -- 다른 표를 보고 수정[UPDATE FROM]
+      UPDATE orders o -- 바꿀 표
+      SET total_price = o.total_price - 500 -- SET 왼쪽에는 별칭을 붙이지 않음
+      FROM users u -- 조건에 쓸 표
+      WHERE o.user_id = u.user_id -- 연결 조건. 빠뜨리면 모든 행이 바뀜
+        AND u.user_name = 'kim'; -- kim의 주문만
     typing: |-
-      COMMIT;
+      UPDATE orders o
+      SET total_price = o.total_price - 500
+      FROM users u
+      WHERE o.user_id = u.user_id
+        AND u.user_name = 'kim';
   - id: language-sql-p02-part-9
     title: 롤백[rollback]
     display: |-
       -- 롤백[rollback]
-      -- 트랜잭션 변경을 전부 취소한다
-      ROLLBACK;
+      BEGIN; -- 되돌릴 수 있는 구간 시작
+      DELETE FROM users WHERE user_id = 1; -- 이 시점엔 내 세션에서만 지워짐
+      ROLLBACK; -- BEGIN 이후 변경을 전부 취소 → 표가 그대로
     typing: |-
+      BEGIN;
+      DELETE FROM users WHERE user_id = 1;
       ROLLBACK;

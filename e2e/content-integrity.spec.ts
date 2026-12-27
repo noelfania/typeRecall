@@ -19,11 +19,12 @@ const TRIVIAL_LINE =
 
 /**
  * 여러 줄 문자열 안이라 줄 끝에 주석을 달 수 없는 줄 번호.
- * 템플릿 리터럴(`), heredoc(<<'EOF' … EOF), YAML 블록 문자열(key: | 아래 들여쓴 줄)
+ * 템플릿 리터럴(`), 자바 텍스트 블록("""), heredoc(<<'EOF' … EOF), YAML 블록 문자열(key: | 아래 들여쓴 줄)
  */
 function multilineStringLines(texts: string[]) {
   const inside = new Set<number>();
   let backticks = 0;
+  let textBlock = false;
   let heredocEnd: string | null = null;
   let blockIndent: number | null = null;
 
@@ -46,6 +47,11 @@ function multilineStringLines(texts: string[]) {
     backticks += (text.replace(/\[[^\]]*\]/g, "").match(/`/g) ?? []).length;
     // 문자열이 열린 채 끝나거나 이전 줄에서 이어진 줄
     if (before % 2 === 1 || backticks % 2 === 1) inside.add(index);
+
+    // 여는 줄에는 주석을 달 수 없고, 닫는 줄까지 문자열이다
+    const togglesTextBlock = (text.match(/"""/g) ?? []).length % 2 === 1;
+    if (textBlock || togglesTextBlock) inside.add(index);
+    if (togglesTextBlock) textBlock = !textBlock;
 
     const heredoc = text.match(/<<-?\s*['"]?(\w+)['"]?/);
     if (heredoc) {

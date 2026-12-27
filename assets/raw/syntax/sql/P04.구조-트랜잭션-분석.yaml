@@ -27,6 +27,13 @@ sampleData: |
   CREATE TABLE accounts (id INTEGER PRIMARY KEY, balance INTEGER);
   INSERT INTO accounts VALUES (1, 500);
   INSERT INTO accounts VALUES (2, 300);
+  -- 결제 기록 — 두 달에 걸쳐 있어 월별·최근·누적 결과가 달라진다
+  CREATE TABLE payments (payment_id INTEGER PRIMARY KEY, user_id INTEGER, amount INTEGER, paid_at DATE);
+  INSERT INTO payments VALUES (1, 1, 3000, '2026-02-10');
+  INSERT INTO payments VALUES (2, 2, 5000, '2026-02-25');
+  INSERT INTO payments VALUES (3, 1, 7000, '2026-03-20');
+  INSERT INTO payments VALUES (4, 1, 1200, '2026-03-28');
+  INSERT INTO payments VALUES (5, 2, 4000, '2026-03-31');
 parts:
   - id: language-sql-p04-part-1
     title: 중복 제거[DISTINCT]
@@ -76,6 +83,40 @@ parts:
       SELECT user_id, total_price,
         ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY total_price DESC) AS row_num
       FROM orders;
+  - id: language-sql-p04-part-10
+    title: 누적 합과 이전 값[SUM OVER / LAG]
+    display: |-
+      -- 누적 합과 이전 값[SUM OVER / LAG]
+      SELECT paid_at, amount, -- 행은 줄지 않고 계산 컬럼만 붙음
+        SUM(amount) OVER (ORDER BY paid_at) AS running_total, -- 처음부터 이 행까지의 합
+        LAG(amount) OVER (ORDER BY paid_at) AS prev_amount -- 바로 앞 행의 값, 첫 행은 NULL
+      FROM payments -- 결제 기록
+      WHERE user_id = 1; -- 한 사용자만
+    typing: |-
+      SELECT paid_at, amount,
+        SUM(amount) OVER (ORDER BY paid_at) AS running_total,
+        LAG(amount) OVER (ORDER BY paid_at) AS prev_amount
+      FROM payments
+      WHERE user_id = 1;
+  - id: language-sql-p04-part-11
+    title: 그룹마다 최신 한 건[latest per group]
+    display: |-
+      -- 그룹마다 최신 한 건[latest per group]
+      SELECT user_id, paid_at, amount -- 사용자별 마지막 결제
+      FROM ( -- 순번을 먼저 매겨 표처럼 씀. 윈도 함수는 WHERE에 바로 못 씀
+        SELECT user_id, paid_at, amount, -- 바깥에서 쓸 컬럼
+          ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY paid_at DESC) AS row_num -- 사용자별 최신순 번호
+        FROM payments -- 결제 기록
+      ) ranked -- 서브쿼리에는 별칭을 붙임
+      WHERE row_num = 1; -- 사용자마다 한 행
+    typing: |-
+      SELECT user_id, paid_at, amount
+      FROM (
+        SELECT user_id, paid_at, amount,
+          ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY paid_at DESC) AS row_num
+        FROM payments
+      ) ranked
+      WHERE row_num = 1;
   - id: language-sql-p04-part-5
     title: 인덱스 생성[CREATE INDEX]
     display: |-
@@ -106,6 +147,23 @@ parts:
         user_id INT NOT NULL,
         FOREIGN KEY (user_id) REFERENCES users (user_id)
       );
+  - id: language-sql-p04-part-12
+    title: 중복 금지와 함께 삭제[UNIQUE / ON DELETE CASCADE]
+    display: |-
+      -- 중복 금지와 함께 삭제[UNIQUE / ON DELETE CASCADE]
+      CREATE TABLE cart_items (
+        cart_id INT NOT NULL REFERENCES carts (cart_id) ON DELETE CASCADE, -- 장바구니를 지우면 항목도 함께 삭제
+        product_id INT NOT NULL REFERENCES products (product_id), -- 기본값은 참조 중이면 삭제 거부
+        quantity INT NOT NULL CHECK (quantity > 0), -- 0 이하는 저장 거부
+        UNIQUE (cart_id, product_id) -- 같은 상품을 두 줄로 담지 못함. ON CONFLICT의 기준이 됨
+      );
+    typing: |-
+      CREATE TABLE cart_items (
+        cart_id INT NOT NULL REFERENCES carts (cart_id) ON DELETE CASCADE,
+        product_id INT NOT NULL REFERENCES products (product_id),
+        quantity INT NOT NULL CHECK (quantity > 0),
+        UNIQUE (cart_id, product_id)
+      );
   - id: language-sql-p04-part-8
     title: 트랜잭션[BEGIN]
     display: |-
@@ -127,4 +185,13 @@ parts:
       SELECT * FROM orders WHERE user_id = 1; -- Seq Scan이면 인덱스 미사용
     typing: |-
       EXPLAIN
+      SELECT * FROM orders WHERE user_id = 1;
+  - id: language-sql-p04-part-13
+    title: 실제로 재 보기[EXPLAIN ANALYZE]
+    display: |-
+      -- 실제로 재 보기[EXPLAIN ANALYZE]
+      EXPLAIN ANALYZE -- 진짜 실행하고 걸린 시간을 보여 줌. UPDATE·DELETE는 BEGIN … ROLLBACK 안에서
+      SELECT * FROM orders WHERE user_id = 1; -- 큰 표에서 Seq Scan이면 인덱스를 의심
+    typing: |-
+      EXPLAIN ANALYZE
       SELECT * FROM orders WHERE user_id = 1;

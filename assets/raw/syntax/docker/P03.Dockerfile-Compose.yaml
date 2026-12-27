@@ -125,6 +125,39 @@ parts:
 
       volumes:
         db-data:
+  - id: language-docker-p03-part-7
+    title: 준비될 때까지 기다리기[healthcheck]
+    display: |-
+      # 준비될 때까지 기다리기[healthcheck]
+      services: # 실행할 컨테이너 목록
+        web: # DB가 필요한 앱
+          build: . # 현재 폴더로 빌드
+          depends_on: # 시작 조건
+            db: # 이 서비스가
+              condition: service_healthy # 정상 판정을 받은 뒤 시작. 순서만 적으면 DB가 뜨는 중에 접속해 실패
+        db: # DB 서비스
+          image: postgres:16 # 공식 이미지
+          environment: # 컨테이너 환경 변수
+            POSTGRES_PASSWORD: example # 필수 값
+          healthcheck: # 상태를 스스로 검사
+            test: ["CMD-SHELL", "pg_isready -U postgres"] # 접속을 받을 수 있는지 확인하는 명령
+            interval: 5s # 5초마다
+            retries: 10 # 10번 실패하면 unhealthy
+    typing: |-
+      services:
+        web:
+          build: .
+          depends_on:
+            db:
+              condition: service_healthy
+        db:
+          image: postgres:16
+          environment:
+            POSTGRES_PASSWORD: example
+          healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U postgres"]
+            interval: 5s
+            retries: 10
   - id: language-docker-p03-part-5
     title: 이미지 태그[docker tag]
     sketch: |2

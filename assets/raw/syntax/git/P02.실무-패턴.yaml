@@ -9,33 +9,6 @@ title: P02.실무-패턴
 source:
   origin: assets/typingSource/Language-git/P02.실무-패턴.sh
 parts:
-  - id: language-git-p02-part-7
-    title: 기능 브랜치[feature branch]
-    display: |-
-      # 기능 브랜치[feature branch]
-      git switch -c feature/profile-page
-      # 결과: 기능 개발용 브랜치 생성
-    typing: git switch -c feature/profile-page
-  - id: language-git-p02-part-8
-    title: 핫픽스 브랜치[hotfix branch]
-    display: |-
-      # 핫픽스 브랜치[hotfix branch]
-      git switch -c hotfix/login-error
-      # 결과: 긴급 수정용 브랜치 생성
-    typing: git switch -c hotfix/login-error
-  - id: language-git-p02-part-10
-    title: 페치[git fetch]
-    sketch: |2
-      GitHub       A---B---C---D
-      origin/main  A---B---C---D   <- fetch로 갱신
-      main         A---B           <- 그대로
-
-      fetch = 받아만 온다. 내 브랜치는 바뀌지 않는다
-    display: |-
-      # 페치[git fetch]
-      git fetch origin
-      # 결과: 원격 저장소 최신 이력을 가져옴
-    typing: git fetch origin
   - id: language-git-p02-part-12
     title: 원격 삭제 브랜치 정리[git fetch --prune]
     sketch: |2
@@ -74,6 +47,15 @@ parts:
       git blame src/app.ts
       # 결과: 각 줄의 마지막 수정 커밋과 작성자 확인
     typing: git blame src/app.ts
+  - id: language-git-p02-part-20
+    title: 언제 바뀌었나 찾기[log -p / -S]
+    display: |-
+      # 언제 바뀌었나 찾기[log -p / -S]
+      git log -p -- src/app.ts # 이 파일의 커밋과 변경 내용만
+      git log -S "handleLogin" --oneline # 이 글자가 추가되거나 사라진 커밋. 지워진 코드를 찾을 때
+    typing: |-
+      git log -p -- src/app.ts
+      git log -S "handleLogin" --oneline
   - id: language-git-p02-part-16
     title: 커밋 보기[git show]
     display: |-
@@ -96,6 +78,16 @@ parts:
       git stash
       # 결과: 현재 변경을 임시로 치움
     typing: git stash
+  - id: language-git-p02-part-21
+    title: 새 파일까지 스태시[git stash -u]
+    display: |-
+      # 새 파일까지 스태시[git stash -u]
+      # 기본 stash는 아직 add한 적 없는 새 파일을 남겨 둔다
+      git stash push -u -m "wip: login form" # -u 새 파일 포함, -m 목록에서 알아볼 이름
+      git stash apply stash@{0} # 꺼내되 목록에는 남김
+    typing: |-
+      git stash push -u -m "wip: login form"
+      git stash apply stash@{0}
   - id: language-git-p02-part-18
     title: 스태시 목록[git stash list]
     display: |-

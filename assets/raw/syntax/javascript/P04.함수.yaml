@@ -144,6 +144,10 @@ parts:
       var add5 = add(5); // a=5를 기억한 함수
       add5(10)     // 15
       add5(20)     // 25
+
+      var base = 4; // 바깥 변수
+      var sum3 = a => b => c => a + b + c + base; // 앞의 인자와 바깥 변수까지 모두 기억
+      sum3(1)(2)(3)  // 10
     typing: |-
       var add = a => b => a + b;
       add(3)(4)
@@ -151,17 +155,10 @@ parts:
       var add5 = add(5);
       add5(10)
       add5(20)
-  - id: language-javascript-p04-part-10
-    title: 클로저 스코프 체인[closure scope chain]
-    display: |-
-      /* 클로저 스코프 체인[closure scope chain] */
-      var closureD = 4; // 바깥 변수
-      var closureFn = a => b => c => a + b + c + closureD; // a, b, c와 바깥 closureD를 모두 기억
-      closureFn(1)(2)(3)  // 10
-    typing: |-
-      var closureD = 4;
-      var closureFn = a => b => c => a + b + c + closureD;
-      closureFn(1)(2)(3)
+
+      var base = 4;
+      var sum3 = a => b => c => a + b + c + base;
+      sum3(1)(2)(3)
   - id: language-javascript-p04-part-11
     title: 재귀[recursion]
     display: |-
@@ -278,27 +275,21 @@ parts:
       dogA.speak()
       dogA instanceof Animal
   - id: language-javascript-p04-part-16
-    title: 객체 내부 메서드 패턴[method definition pattern]
+    title: 메서드 안의 this[method vs arrow]
     display: |-
-      /* 객체 내부 메서드 패턴[method definition pattern] */
+      // 메서드 안의 this[method vs arrow]
       var methodObj = { // 두 방식의 메서드 비교
         value: 10, // 읽을 값
+        getMethod() { return this.value; }, // 단축 메서드: this = 점 앞의 객체
+        getArrow: () => methodObj.value, // 화살표엔 자기 this가 없어 객체 이름으로 접근
+      };
+      methodObj.getMethod()  // 10
+      methodObj.getArrow()   // 10
     typing: |-
       var methodObj = {
         value: 10,
-  - id: language-javascript-p04-part-17
-    title: "화살표 함수[arrow function]: this 없음 (렉시컬 this[lexical this] 캡처)"
-    display: |2-
-        // 화살표 함수[arrow function]: this 없음 (렉시컬 this[lexical this] 캡처)
-        getArrow: () => methodObj.value, // 화살표엔 this가 없어 객체 이름으로 접근
-        // 메서드 단축 표기[method shorthand]: this = 호출 객체[calling object]
         getMethod() { return this.value; },
-      };
-      methodObj.getArrow()   // 10
-      methodObj.getMethod()  // 10
-    typing: |2-
         getArrow: () => methodObj.value,
-        getMethod() { return this.value; },
       };
-      methodObj.getArrow()
       methodObj.getMethod()
+      methodObj.getArrow()

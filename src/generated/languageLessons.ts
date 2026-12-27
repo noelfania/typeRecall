@@ -44,6 +44,12 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "# 복사·이동·삭제[cp mv rm]\ncp -r src/ dest/ # -r 폴더를 통째로 복사[recursive]\nmv file.txt docs/ # docs 폴더로 이동 (이름 바꾸기에도 사용)\nrm -rf folder/ # 확인 없이 영구 삭제. 경로를 꼭 다시 확인"
           },
           {
+            "id": "language-bash-shell-p01-part-13",
+            "title": "바로가기 링크[ln -s]",
+            "content": "ln -s /srv/app/releases/v2 /srv/app/current\nln -sfn /srv/app/releases/v3 /srv/app/current\nls -l /srv/app/current",
+            "displayContent": "# 바로가기 링크[ln -s]\nln -s /srv/app/releases/v2 /srv/app/current # 원본, 링크 순서\nln -sfn /srv/app/releases/v3 /srv/app/current # -f 덮어쓰기, -n 폴더 링크 자체를 교체. 배포 버전을 바꿀 때\nls -l /srv/app/current # -> 뒤가 실제 위치"
+          },
+          {
             "id": "language-bash-shell-p01-part-6",
             "title": "내용 보기[cat head tail]",
             "content": "cat app.log\nhead -n 20 app.log\ntail -n 50 app.log\ntail -f app.log",
@@ -68,6 +74,12 @@ export const languageTracks: LanguageTrack[] = [
             }
           },
           {
+            "id": "language-bash-shell-p01-part-11",
+            "title": "검색 옵션[grep -i -v -E]",
+            "content": "grep -i \"error\" app.log\ngrep -v \"DEBUG\" app.log\ngrep -E \"ERROR|WARN\" app.log\ngrep -C 3 \"ERROR\" app.log",
+            "displayContent": "# 검색 옵션[grep -i -v -E]\ngrep -i \"error\" app.log # -i 대소문자 무시\ngrep -v \"DEBUG\" app.log # -v 이 글자가 없는 줄만\ngrep -E \"ERROR|WARN\" app.log # -E 여러 패턴 중 하나\ngrep -C 3 \"ERROR\" app.log # -C 3 앞뒤 3줄도 함께"
+          },
+          {
             "id": "language-bash-shell-p01-part-8",
             "title": "파일 찾기[find]",
             "content": "find . -name \"*.sh\"\nfind . -type d -name \"node_modules\"",
@@ -78,6 +90,12 @@ export const languageTracks: LanguageTrack[] = [
             "title": "리다이렉션[> >>]",
             "content": "echo \"first\" > app.log\necho \"log\" >> app.log",
             "displayContent": "# 리다이렉션[> >>]\n# > 덮어쓰기, >> 이어쓰기\necho \"first\" > app.log\necho \"log\" >> app.log # >> = 끝에 추가 (> 는 덮어씀)"
+          },
+          {
+            "id": "language-bash-shell-p01-part-12",
+            "title": "오류까지 파일로[2>&1]",
+            "content": "npm run build > build.log 2>&1\nnpm run build 2>&1 | tee build.log\ncommand -v docker > /dev/null 2>&1",
+            "displayContent": "# 오류까지 파일로[2>&1]\nnpm run build > build.log 2>&1 # 1 정상 출력, 2 오류. 오류도 정상 출력과 같은 곳으로. 순서를 바꾸면 안 됨\nnpm run build 2>&1 | tee build.log # 화면에도 보면서 파일에도 저장\ncommand -v docker > /dev/null 2>&1 # 출력을 모두 버리고 성공 여부만 볼 때"
           },
           {
             "id": "language-bash-shell-p01-part-10",
@@ -145,10 +163,22 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "# 백그라운드[jobs fg bg]\nsleep 60 & # &를 붙이면 백그라운드 실행\njobs # 이 터미널의 백그라운드 작업 목록\nfg %1 # 1번 작업을 앞으로 가져옴\nbg %1 # 멈춘 1번 작업을 백그라운드에서 재개"
           },
           {
+            "id": "language-bash-shell-p02-part-11",
+            "title": "접속을 끊어도 계속 실행[nohup]",
+            "content": "nohup ./server.sh > server.log 2>&1 &\ntail -f server.log",
+            "displayContent": "# 접속을 끊어도 계속 실행[nohup]\nnohup ./server.sh > server.log 2>&1 & # 로그아웃해도 유지, 출력은 파일로, & 뒤에서 실행\ntail -f server.log # 잘 떴는지 로그로 확인"
+          },
+          {
             "id": "language-bash-shell-p02-part-5",
             "title": "네트워크[curl ping]",
             "content": "ping -c 3 example.com\ncurl -I https://example.com\ncurl -s https://example.com/api/health",
             "displayContent": "# 네트워크[curl ping]\nping -c 3 example.com # -c 3 세 번만 보내고 끝냄\ncurl -I https://example.com # -I 본문 없이 응답 헤더만\ncurl -s https://example.com/api/health # -s 진행 표시 없이 조용히"
+          },
+          {
+            "id": "language-bash-shell-p02-part-12",
+            "title": "API 호출[curl POST]",
+            "content": "curl -X POST https://example.com/api/users -H \"Content-Type: application/json\" -d '{\"name\":\"kim\"}'\ncurl -H \"Authorization: Bearer $TOKEN\" https://example.com/api/me\ncurl -sS -o /dev/null -w \"%{http_code}\" https://example.com",
+            "displayContent": "# API 호출[curl POST]\ncurl -X POST https://example.com/api/users -H \"Content-Type: application/json\" -d '{\"name\":\"kim\"}' # -H 헤더, -d 본문. JSON은 작은따옴표로 감쌈\ncurl -H \"Authorization: Bearer $TOKEN\" https://example.com/api/me # 변수를 쓰려면 큰따옴표\ncurl -sS -o /dev/null -w \"%{http_code}\" https://example.com # 본문은 버리고 상태 코드만 출력"
           },
           {
             "id": "language-bash-shell-p02-part-6",
@@ -168,6 +198,18 @@ export const languageTracks: LanguageTrack[] = [
                 }
               ]
             }
+          },
+          {
+            "id": "language-bash-shell-p02-part-13",
+            "title": "서비스 관리와 로그[systemctl / journalctl]",
+            "content": "sudo systemctl restart nginx\nsystemctl status nginx\nsudo systemctl enable --now nginx\njournalctl -u nginx -f",
+            "displayContent": "# 서비스 관리와 로그[systemctl / journalctl]\nsudo systemctl restart nginx # 설정을 바꾼 뒤 재시작\nsystemctl status nginx # 실행 상태와 최근 로그\nsudo systemctl enable --now nginx # 부팅 때 자동 시작 + 지금 바로 시작\njournalctl -u nginx -f # -u 이 서비스 로그만, -f 계속 따라보기"
+          },
+          {
+            "id": "language-bash-shell-p02-part-14",
+            "title": "정해진 시각에 실행[crontab]",
+            "content": "crontab -l\ncrontab -e\n0 3 * * * /srv/app/backup.sh >> /var/log/backup.log 2>&1",
+            "displayContent": "# 정해진 시각에 실행[crontab]\ncrontab -l # 등록된 작업 보기\ncrontab -e # 편집기로 열어 아래 같은 줄을 추가\n0 3 * * * /srv/app/backup.sh >> /var/log/backup.log 2>&1 # 분 시 일 월 요일 → 매일 03:00. PATH가 짧으니 절대 경로로"
           },
           {
             "id": "language-bash-shell-p02-part-7",
@@ -228,6 +270,18 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "# 변수[variable]\nNAME=\"kim\" # = 양옆에 공백을 넣으면 오류\necho \"hello $NAME\" # 결과: hello kim\necho \"home=$HOME\" # 큰따옴표 안의 $변수는 값으로 바뀜"
           },
           {
+            "id": "language-bash-shell-p03-part-11",
+            "title": "인자와 종료 코드[$1 / $?]",
+            "content": "TARGET=\"${1:-staging}\"\necho \"count=$# all=$@\"\n./deploy.sh \"$TARGET\"\necho $?",
+            "displayContent": "# 인자와 종료 코드[$1 / $?]\nTARGET=\"${1:-staging}\" # 첫 번째 인자. 없으면 staging\necho \"count=$# all=$@\" # $# 인자 개수, $@ 인자 전부\n./deploy.sh \"$TARGET\" # 공백이 들어가도 깨지지 않게 따옴표\necho $? # 바로 앞 명령의 결과. 0 성공, 나머지 실패"
+          },
+          {
+            "id": "language-bash-shell-p03-part-12",
+            "title": "명령 결과를 변수에[command substitution]",
+            "content": "TODAY=$(date +%Y-%m-%d)\nCOMMIT=$(git rev-parse --short HEAD)\ntar -czf \"backup-$TODAY-$COMMIT.tar.gz\" data/",
+            "displayContent": "# 명령 결과를 변수에[command substitution]\nTODAY=$(date +%Y-%m-%d) # $( ) 안을 실행한 출력이 값이 됨\nCOMMIT=$(git rev-parse --short HEAD) # 현재 커밋의 짧은 해시\ntar -czf \"backup-$TODAY-$COMMIT.tar.gz\" data/ # 파일 이름에 사용"
+          },
+          {
             "id": "language-bash-shell-p03-part-3",
             "title": "조건문[if]",
             "content": "if [ -f app.log ]; then\n  echo \"log exists\"\nelse\n  echo \"no log\"\nfi",
@@ -241,9 +295,9 @@ export const languageTracks: LanguageTrack[] = [
           },
           {
             "id": "language-bash-shell-p03-part-5",
-            "title": "/ || 연결",
+            "title": "성공·실패 연결[&& ||]",
             "content": "mkdir -p temp_dir && echo \"created\"\nls not_found.txt || echo \"fallback\"",
-            "displayContent": "# && / || 연결\nmkdir -p temp_dir && echo \"created\"\nls not_found.txt || echo \"fallback\" # || = 앞이 실패하면 뒤 실행"
+            "displayContent": "# 성공·실패 연결[&& ||]\nmkdir -p temp_dir && echo \"created\" # && = 앞이 성공하면 뒤 실행\nls not_found.txt || echo \"fallback\" # || = 앞이 실패하면 뒤 실행"
           },
           {
             "id": "language-bash-shell-p03-part-6",
@@ -348,6 +402,12 @@ export const languageTracks: LanguageTrack[] = [
                 }
               ]
             }
+          },
+          {
+            "id": "language-bash-shell-p04-part-5",
+            "title": "열 뽑기[awk]",
+            "content": "awk '{print $1}' access.log\nawk -F',' '{print $2}' users.csv\nawk '$9 == 500 {print $7}' access.log",
+            "displayContent": "# 열 뽑기[awk]\nawk '{print $1}' access.log # 공백으로 나눈 첫 번째 열\nawk -F',' '{print $2}' users.csv # -F 구분자를 쉼표로\nawk '$9 == 500 {print $7}' access.log # 9번째 열이 500인 줄의 7번째 열 → 오류가 난 주소"
           }
         ]
       }
@@ -526,7 +586,7 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-css-p01-part-4",
             "title": "화면 중앙 배치[place-items]",
             "content": ".page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}",
-            "displayContent": "/* 화면 중앙 배치[place-items] — grid 한 줄 중앙 정렬 */\n.page-wrapper {\n  min-height: 100vh; /* 최소 화면 높이만큼 — 세로 가운데의 기준 공간 */\n  display: grid; /* grid 컨테이너로 */\n  place-items: center; /* 자식을 가로·세로 가운데로 */\n}",
+            "displayContent": "/* 화면 중앙 배치[place-items] — grid 한 줄 중앙 정렬 */\n.page-wrapper {\n  min-height: 100vh; /* 최소 화면 높이만큼 — 세로 가운데의 기준 공간 */\n  display: grid; /* grid 컨테이너로 */\n  place-items: center; /* align-items + justify-items 를 한 번에 → 가로·세로 가운데 */\n}",
             "preview": {
               "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
               "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}",
@@ -538,7 +598,7 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-css-p01-part-5",
             "title": "카드 그리드[card grid]",
             "content": ".card-grid {\n  width: min(900px, 100%);\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: var(--gap-size);\n}",
-            "displayContent": "/* 카드 그리드[card grid] — min()으로 최대폭 제한 */\n.card-grid {\n  width: min(900px, 100%); /* 둘 중 작은 값 → 넓은 화면에선 900px, 좁으면 꽉 참 */\n  display: grid; /* grid 컨테이너로 */\n  grid-template-columns: repeat(3, 1fr); /* 같은 폭 3열 */\n  gap: var(--gap-size); /* 칸 사이 간격을 토큰으로 */\n}",
+            "displayContent": "/* 카드 그리드[card grid] — min()으로 최대폭 제한 */\n.card-grid {\n  width: min(900px, 100%); /* 둘 중 작은 값 → 넓은 화면에선 900px, 좁으면 꽉 참 */\n  display: grid; /* grid 컨테이너로 */\n  grid-template-columns: repeat(3, 1fr); /* 같은 폭 3열 → 4번째부터 다음 줄 */\n  gap: var(--gap-size); /* 칸 사이 간격을 토큰으로 */\n}",
             "preview": {
               "html": "<div class=\"page-wrapper\">\n  <div class=\"card-grid\">\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 1</h1>\n      <p class=\"badge-text\">new</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item is-active\">\n      <h1 class=\"title-text\">카드 2</h1>\n      <p class=\"badge-text\">active</p>\n      <button class=\"primary-button\">확인</button>\n    </article>\n    <article class=\"card-item\">\n      <h1 class=\"title-text\">카드 3</h1>\n      <p class=\"badge-text\">wait</p>\n      <button class=\"primary-button\" disabled>대기</button>\n    </article>\n  </div>\n</div>\n",
               "baseCss": ":root { --bg-color: #f5f7fb; --accent-color: #2563eb; --gap-size: 16px; }\nbody { color: #9ca3af; }\n.title-text { margin: 0 0 4px; font-size: 16px; }\n.badge-text { margin: 0 0 8px; font-size: 12px; }\n.title-text, .primary-button { white-space: nowrap; }\n\nbody {\n  background: var(--bg-color);\n  color: var(--text-color, #1f2937);\n}\n.page-wrapper {\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n}",
@@ -640,6 +700,30 @@ export const languageTracks: LanguageTrack[] = [
             }
           },
           {
+            "id": "language-css-p02-part-7",
+            "title": "남은 폭 채우기[flex: 1 / min-width: 0]",
+            "content": ".main {\n  flex: 1;\n  min-width: 0;\n}",
+            "displayContent": "/* 남은 폭 채우기[flex: 1 / min-width: 0] */\n.main { /* 고정 폭 메뉴 옆의 본문 칸 */\n  flex: 1; /* 형제가 쓰고 남은 폭을 모두 차지 */\n  min-width: 0; /* 기본값 auto는 글자 폭 밑으로 줄지 않음 → 0으로 풀어야 말줄임이 됨 */\n}",
+            "preview": {
+              "html": "<div class=\"row\">\n  <div class=\"side\">메뉴</div>\n  <div class=\"main\"><p class=\"title\">짧은 글</p></div>\n</div>\n<div class=\"row\">\n  <div class=\"side\">메뉴</div>\n  <div class=\"main\"><p class=\"title\">아주 긴 제목이 들어와도 옆 칸을 밀어내지 않고 말줄임이 되어야 합니다</p></div>\n</div>\n",
+              "baseCss": ".row { display: flex; align-items: flex-start; gap: 12px; min-height: 60px; max-width: 320px; margin-bottom: 8px; padding: 6px; border: 1px dashed #94a3b8; }\n.side { flex-shrink: 0; padding: 8px 14px; border-radius: 6px; background: #bfdbfe; }\n.main { padding: 8px; border-radius: 6px; background: #fde68a; }\n.title { margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }\n",
+              "wrap": "",
+              "resizable": true
+            }
+          },
+          {
+            "id": "language-css-p02-part-8",
+            "title": "줄바꿈 나열[flex-wrap]",
+            "content": ".tags {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}",
+            "displayContent": "/* 줄바꿈 나열[flex-wrap] — 태그·버튼 목록 */\n.tags {\n  display: flex; /* 가로로 나열. 기본은 한 줄이라 넘침 */\n  flex-wrap: wrap; /* 자리가 모자라면 다음 줄로 */\n  gap: 8px; /* 가로·세로 간격을 한 번에 */\n}",
+            "preview": {
+              "html": "<div class=\"tags\">\n  <span class=\"tag\">JavaScript</span><span class=\"tag\">TypeScript</span><span class=\"tag\">React</span>\n  <span class=\"tag\">Spring Boot</span><span class=\"tag\">PostgreSQL</span><span class=\"tag\">Docker</span>\n</div>\n",
+              "baseCss": ".tags { max-width: 300px; padding: 6px; border: 1px dashed #94a3b8; }\n.tag { padding: 4px 10px; border-radius: 999px; background: #bfdbfe; white-space: nowrap; }\n",
+              "wrap": "",
+              "resizable": true
+            }
+          },
+          {
             "id": "language-css-p02-part-3",
             "title": "flex 중앙 정렬[center]",
             "content": ".center-parent {\n  display: flex;\n  min-height: 160px;\n  justify-content: center;\n  align-items: center;\n}",
@@ -664,25 +748,25 @@ export const languageTracks: LanguageTrack[] = [
             }
           },
           {
-            "id": "language-css-p02-part-5",
-            "title": "grid 칸 나누기[grid layout]",
-            "content": ".grid-parent {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 12px;\n}",
-            "displayContent": "/* grid 칸 나누기[grid layout] — 부모가 칸을 만들고 자식을 배치 */\n.grid-parent {\n  display: grid; /* grid 컨테이너로 */\n  grid-template-columns: repeat(3, 1fr); /* 같은 폭 3열 → 4번째부터 다음 줄 */\n  gap: 12px; /* 칸 사이 간격 */\n}",
+            "id": "language-css-p02-part-9",
+            "title": "자동 열 개수[auto-fit / minmax]",
+            "content": ".cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));\n  gap: 12px;\n}",
+            "displayContent": "/* 자동 열 개수[auto-fit / minmax] — 미디어 쿼리 없이 반응형 */\n.cards {\n  display: grid; /* grid 컨테이너로 */\n  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); /* 한 칸 최소 120px, 들어가는 만큼 열을 만들고 남는 폭은 나눔 */\n  gap: 12px; /* 칸 사이 간격 */\n}",
             "preview": {
-              "html": "<div class=\"grid-parent\">\n  <div class=\"box\">1</div><div class=\"box\">2</div><div class=\"box\">3</div>\n  <div class=\"box\">4</div><div class=\"box\">5</div>\n</div>\n",
-              "baseCss": ".grid-parent { border: 1px dashed #94a3b8; padding: 6px; }\n.box { padding: 8px 14px; border-radius: 6px; background: #bfdbfe; text-align: center; }\n",
+              "html": "<div class=\"cards\">\n  <div class=\"box\">1</div><div class=\"box\">2</div><div class=\"box\">3</div>\n  <div class=\"box\">4</div><div class=\"box\">5</div>\n</div>\n",
+              "baseCss": ".cards { padding: 6px; border: 1px dashed #94a3b8; }\n.box { padding: 12px; border-radius: 6px; background: #bfdbfe; text-align: center; }\n",
               "wrap": "",
-              "resizable": false
+              "resizable": true
             }
           },
           {
-            "id": "language-css-p02-part-6",
-            "title": "grid 중앙 정렬[place-items]",
-            "content": ".grid-center {\n  display: grid;\n  place-items: center;\n  min-height: 180px;\n}",
-            "displayContent": "/* grid 중앙 정렬[place-items] — 가로+세로 한 번에 */\n.grid-center {\n  display: grid; /* grid 컨테이너로 */\n  place-items: center; /* align-items + justify-items 를 한 번에 */\n  min-height: 180px; /* 세로 가운데가 보이도록 높이 확보 */\n}",
+            "id": "language-css-p02-part-10",
+            "title": "가운데 두기·밀어내기[margin auto]",
+            "content": ".page {\n  max-width: 180px;\n  margin: 0 auto;\n}\n\n.login {\n  margin-left: auto;\n}",
+            "displayContent": "/* 가운데 두기·밀어내기[margin auto] */\n.page { /* 화면 가운데에 둘 본문 */\n  max-width: 180px; /* 폭이 정해져야 좌우 여백이 생김 */\n  margin: 0 auto; /* 좌우 여백을 똑같이 나눔 → 가운데 */\n}\n\n.login { /* flex 안의 마지막 항목 */\n  margin-left: auto; /* 남는 공간을 왼쪽 여백으로 → 오른쪽 끝에 붙음 */\n}",
             "preview": {
-              "html": "<div class=\"grid-center\">\n  <div class=\"box\">가운데</div>\n</div>\n",
-              "baseCss": ".grid-center { border: 1px dashed #94a3b8; }\n.box { padding: 8px 14px; border-radius: 6px; background: #bfdbfe; }\n",
+              "html": "<div class=\"page\">\n  <div class=\"nav\">\n    <span class=\"logo\">로고</span>\n    <span class=\"login\">로그인</span>\n  </div>\n</div>\n",
+              "baseCss": ".page { padding: 8px; background: #bfdbfe; }\n.nav { display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 8px; background: #fff; }\n",
               "wrap": "",
               "resizable": false
             }
@@ -721,6 +805,18 @@ export const languageTracks: LanguageTrack[] = [
             }
           },
           {
+            "id": "language-css-p03-part-6",
+            "title": "화면 덮기[fixed / inset]",
+            "content": ".backdrop {\n  position: fixed;\n  inset: 0;\n  display: grid;\n  place-items: center;\n  background: rgba(0, 0, 0, 0.5);\n}",
+            "displayContent": "/* 화면 덮기[fixed / inset] — 모달 배경 */\n.backdrop {\n  position: fixed; /* 스크롤과 무관하게 화면 기준 */\n  inset: 0; /* top·right·bottom·left 를 모두 0 → 화면 전체 */\n  display: grid; /* 안쪽 대화상자 정렬용 */\n  place-items: center; /* 대화상자를 가운데로 */\n  background: rgba(0, 0, 0, 0.5); /* 뒤를 반투명하게 어둡게 */\n}",
+            "preview": {
+              "html": "<p>뒤쪽 본문</p>\n<div class=\"backdrop\">\n  <div class=\"dialog\">삭제할까요?</div>\n</div>\n",
+              "baseCss": "body { min-height: 180px; }\n.dialog { padding: 16px 24px; border-radius: 8px; background: #fff; border: 1px solid #cbd5e1; }\n",
+              "wrap": "",
+              "resizable": false
+            }
+          },
+          {
             "id": "language-css-p03-part-3",
             "title": "전환 효과[transition]",
             "content": ".button {\n  transition: background-color 0.2s ease;\n}\n\n.button:hover {\n  background-color: #111827;\n}",
@@ -728,6 +824,30 @@ export const languageTracks: LanguageTrack[] = [
             "preview": {
               "html": "<button class=\"button\">마우스를 올려 보세요</button>\n",
               "baseCss": ".button { padding: 8px 16px; border: 0; border-radius: 6px; background-color: #2563eb; color: #fff; }\n",
+              "wrap": "",
+              "resizable": false
+            }
+          },
+          {
+            "id": "language-css-p03-part-10",
+            "title": "반복 애니메이션[@keyframes]",
+            "content": "@keyframes spin {\n  to { transform: rotate(360deg); }\n}\n\n.spinner {\n  animation: spin 1s linear infinite;\n}",
+            "displayContent": "/* 반복 애니메이션[@keyframes] — 로딩 표시 */\n@keyframes spin { /* 움직임에 이름을 붙임 */\n  to { transform: rotate(360deg); } /* 끝 상태만 적으면 현재 상태에서 시작 */\n}\n\n.spinner { /* 돌릴 요소 */\n  animation: spin 1s linear infinite; /* 이름 시간 곡선 반복. infinite = 계속 */\n}",
+            "preview": {
+              "html": "<div class=\"spinner\"></div>\n",
+              "baseCss": ".spinner { width: 36px; height: 36px; border: 4px solid #bfdbfe; border-top-color: #2563eb; border-radius: 50%; }\n",
+              "wrap": "",
+              "resizable": false
+            }
+          },
+          {
+            "id": "language-css-p03-part-9",
+            "title": "키보드 포커스 표시[focus-visible]",
+            "content": ".button:focus-visible {\n  outline: 3px solid #f59e0b;\n  outline-offset: 2px;\n}",
+            "displayContent": "/* 키보드 포커스 표시[focus-visible] */\n.button:focus-visible { /* 키보드로 이동했을 때만. 마우스 클릭에는 안 나옴 */\n  outline: 3px solid #f59e0b; /* outline: none만 쓰면 키보드 사용자가 위치를 잃는다 */\n  outline-offset: 2px; /* 버튼과 테두리 사이 간격 */\n}",
+            "preview": {
+              "html": "<button class=\"button\">Tab 키로 이동해 보세요</button>\n",
+              "baseCss": ".button { padding: 8px 16px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; }\n",
               "wrap": "",
               "resizable": false
             }
@@ -755,6 +875,30 @@ export const languageTracks: LanguageTrack[] = [
               "wrap": "",
               "resizable": true
             }
+          },
+          {
+            "id": "language-css-p03-part-7",
+            "title": "여러 줄 말줄임[line-clamp]",
+            "content": ".desc {\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n  overflow: hidden;\n}",
+            "displayContent": "/* 여러 줄 말줄임[line-clamp] */\n.desc { /* 길이가 제각각인 설명 글 */\n  display: -webkit-box; /* 아래 두 줄과 함께 써야 동작. 최신 브라우저 모두 지원 */\n  -webkit-box-orient: vertical; /* 줄을 세로로 쌓음 */\n  -webkit-line-clamp: 2; /* 두 줄까지만 */\n  overflow: hidden; /* 셋째 줄부터 숨김 */\n}",
+            "preview": {
+              "html": "<p class=\"desc\">상품 설명이 길어서 여러 줄이 되면 두 줄까지만 보여 주고 나머지는 말줄임표로 자릅니다. 카드 높이를 맞출 때 자주 씁니다.</p>\n",
+              "baseCss": ".desc { max-width: 220px; margin: 0; border: 1px dashed #94a3b8; }\n",
+              "wrap": "",
+              "resizable": false
+            }
+          },
+          {
+            "id": "language-css-p03-part-8",
+            "title": "이미지 비율 맞추기[aspect-ratio / object-fit]",
+            "content": ".thumb {\n  width: 240px;\n  aspect-ratio: 16 / 9;\n  object-fit: cover;\n}",
+            "displayContent": "/* 이미지 비율 맞추기[aspect-ratio / object-fit] */\n.thumb { /* 원본 비율이 제각각인 썸네일 */\n  width: 240px; /* 카드 폭에 맞춤 */\n  aspect-ratio: 16 / 9; /* 폭에 따라 높이가 정해짐. 이것만 쓰면 이미지가 찌그러짐 */\n  object-fit: cover; /* 비율을 지키며 꽉 채우고 넘치면 자름. contain은 여백을 남김 */\n}",
+            "preview": {
+              "html": "<img class=\"thumb\" alt=\"세로로 긴 사진\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='200'%3E%3Crect width='100' height='200' fill='%23bfdbfe'/%3E%3Ccircle cx='50' cy='100' r='45' fill='%232563eb'/%3E%3C/svg%3E\" />\n",
+              "baseCss": ".thumb { border: 1px solid #94a3b8; }\n",
+              "wrap": "",
+              "resizable": false
+            }
           }
         ]
       }
@@ -778,6 +922,18 @@ export const languageTracks: LanguageTrack[] = [
             "content": "docker run -d -p 8080:80 --name web nginx",
             "displayContent": "# 실행[docker run]\n# -d 백그라운드, -p 호스트:컨테이너 포트\ndocker run -d -p 8080:80 --name web nginx",
             "sketch": "   my PC (host)              container: web\n  +-------------+           +------------------+\n  | :8080       |---------->| :80   nginx      |\n  +-------------+           +------------------+\n\n-p 8080:80 = 내 PC 8080번 → 컨테이너 80번\n브라우저에서 localhost:8080 으로 접속한다\n-d = 뒤에서 실행, --name web = 이름 붙이기"
+          },
+          {
+            "id": "language-docker-p01-part-9",
+            "title": "환경 변수 넘기기[-e / --env-file]",
+            "content": "docker run -d -e POSTGRES_PASSWORD=secret -p 5432:5432 --name db postgres:16\ndocker run -d --env-file .env --name api my-app:1.0",
+            "displayContent": "# 환경 변수 넘기기[-e / --env-file]\ndocker run -d -e POSTGRES_PASSWORD=secret -p 5432:5432 --name db postgres:16 # -e 이름=값, 여러 번 쓸 수 있음\ndocker run -d --env-file .env --name api my-app:1.0 # 파일에 적은 값을 한꺼번에"
+          },
+          {
+            "id": "language-docker-p01-part-10",
+            "title": "쓰고 버리기[--rm]",
+            "content": "docker run --rm -it node:22-alpine sh\ndocker run --rm -v \"$PWD\":/app -w /app node:22-alpine npm test",
+            "displayContent": "# 쓰고 버리기[--rm]\ndocker run --rm -it node:22-alpine sh # 나가면 컨테이너가 자동 삭제. 버전 시험이나 일회성 명령에\ndocker run --rm -v \"$PWD\":/app -w /app node:22-alpine npm test # 현재 폴더를 연결해 그 안에서 실행, -w 작업 폴더"
           },
           {
             "id": "language-docker-p01-part-2",
@@ -843,10 +999,22 @@ export const languageTracks: LanguageTrack[] = [
             "sketch": "  my terminal                        container: web\n  $ docker exec -it web bash  -----> root@web:/# ls\n\n이미 돌고 있는 컨테이너 안에서 명령을 실행한다\n-it = 키보드 입력을 받는 터미널로 붙기, 나갈 땐 exit"
           },
           {
+            "id": "language-docker-p02-part-12",
+            "title": "bash가 없을 때[sh]",
+            "content": "docker exec -it web sh\ndocker exec web env",
+            "displayContent": "# bash가 없을 때[sh]\n# alpine 이미지에서 \"bash\": executable file not found 오류가 나면\ndocker exec -it web sh # 작은 이미지에는 sh만 있음\ndocker exec web env # 접속하지 않고 명령 하나만. 환경 변수 확인"
+          },
+          {
             "id": "language-docker-p02-part-2",
             "title": "로그 따라보기[docker logs]",
             "content": "docker logs -f web",
             "displayContent": "# 로그 따라보기[docker logs]\ndocker logs -f web # -f 새 로그를 계속 출력"
+          },
+          {
+            "id": "language-docker-p02-part-13",
+            "title": "최근 로그만[--tail / --since]",
+            "content": "docker logs --tail 100 -f web\ndocker logs --since 10m web",
+            "displayContent": "# 최근 로그만[--tail / --since]\ndocker logs --tail 100 -f web # 마지막 100줄부터 따라보기\ndocker logs --since 10m web # 최근 10분만"
           },
           {
             "id": "language-docker-p02-part-3",
@@ -884,10 +1052,22 @@ export const languageTracks: LanguageTrack[] = [
             "sketch": "  compose.yaml           docker compose up -d\n  services:            --------------------->\n    web                     [web]   [db]\n    db                      network, volume 자동 생성\n\n파일 하나로 여러 컨테이너를 한 번에 띄운다\ndown = 한 번에 내린다 (볼륨은 남김)"
           },
           {
+            "id": "language-docker-p02-part-14",
+            "title": "코드 변경 반영[compose up --build]",
+            "content": "docker compose up -d --build\ndocker compose build --no-cache web",
+            "displayContent": "# 코드 변경 반영[compose up --build]\n# up -d만 하면 예전 이미지를 그대로 쓴다\ndocker compose up -d --build # 이미지를 다시 만들고 바뀐 서비스만 교체\ndocker compose build --no-cache web # 캐시 때문에 안 바뀔 때 처음부터"
+          },
+          {
             "id": "language-docker-p02-part-8",
             "title": "Compose 종료·로그[compose down logs]",
             "content": "docker compose down\ndocker compose logs -f",
             "displayContent": "# Compose 종료·로그[compose down logs]\ndocker compose down # 컨테이너·네트워크 제거. 볼륨은 남음(-v면 삭제)\ndocker compose logs -f # 모든 서비스 로그를 계속 출력"
+          },
+          {
+            "id": "language-docker-p02-part-15",
+            "title": "서비스 상태·접속[compose ps / exec]",
+            "content": "docker compose ps\ndocker compose exec db psql -U postgres\ndocker compose restart web",
+            "displayContent": "# 서비스 상태·접속[compose ps / exec]\ndocker compose ps # 이 프로젝트의 서비스와 상태\ndocker compose exec db psql -U postgres # 컨테이너 이름 대신 서비스 이름으로 접속\ndocker compose restart web # 한 서비스만 재시작. 환경 변수 변경은 up -d로 반영"
           },
           {
             "id": "language-docker-p02-part-9",
@@ -943,6 +1123,12 @@ export const languageTracks: LanguageTrack[] = [
             "content": "services:\n  web:\n    build: .\n    ports:\n      - \"3000:3000\"\n    depends_on:\n      - db\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: example\n    volumes:\n      - db-data:/var/lib/postgresql/data\n\nvolumes:\n  db-data:",
             "displayContent": "# Compose 파일[compose.yaml]\nservices: # 실행할 컨테이너 목록\n  web: # 서비스 이름 = 다른 서비스가 부를 호스트명\n    build: . # 현재 폴더 Dockerfile로 이미지 빌드\n    ports: # 호스트:컨테이너 포트 연결\n      - \"3000:3000\" # 호스트:컨테이너 포트\n    depends_on: # db를 먼저 시작 (준비 완료까지는 아님)\n      - db # 시작 순서만 보장. 준비 완료까지 기다리지는 않음\n  db: # DB 서비스, web에서 db:5432로 접속\n    image: postgres:16 # 빌드 없이 이미지 사용\n    environment: # 컨테이너 환경 변수\n      POSTGRES_PASSWORD: example # postgres 이미지 필수 값\n    volumes: # 데이터 보관 위치 연결\n      - db-data:/var/lib/postgresql/data # 이름 있는 볼륨으로 DB 데이터 보존\n\nvolumes:\n  db-data: # 이름 있는 볼륨 선언",
             "sketch": "  [web] --build .     :3000 ----> 내 PC :3000\n    |\n    | depends_on (db를 먼저 띄움)\n    v\n  [db] postgres:16  <====>  volume db-data\n\nweb 안에서는 db라는 이름으로 접속한다"
+          },
+          {
+            "id": "language-docker-p03-part-7",
+            "title": "준비될 때까지 기다리기[healthcheck]",
+            "content": "services:\n  web:\n    build: .\n    depends_on:\n      db:\n        condition: service_healthy\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: example\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"]\n      interval: 5s\n      retries: 10",
+            "displayContent": "# 준비될 때까지 기다리기[healthcheck]\nservices: # 실행할 컨테이너 목록\n  web: # DB가 필요한 앱\n    build: . # 현재 폴더로 빌드\n    depends_on: # 시작 조건\n      db: # 이 서비스가\n        condition: service_healthy # 정상 판정을 받은 뒤 시작. 순서만 적으면 DB가 뜨는 중에 접속해 실패\n  db: # DB 서비스\n    image: postgres:16 # 공식 이미지\n    environment: # 컨테이너 환경 변수\n      POSTGRES_PASSWORD: example # 필수 값\n    healthcheck: # 상태를 스스로 검사\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"] # 접속을 받을 수 있는지 확인하는 명령\n      interval: 5s # 5초마다\n      retries: 10 # 10번 실패하면 unhealthy"
           },
           {
             "id": "language-docker-p03-part-5",
@@ -1228,10 +1414,10 @@ export const languageTracks: LanguageTrack[] = [
             }
           },
           {
-            "id": "language-excel-p01-part-7",
-            "title": "IF+COUNTIF 두 기호[● 또는 ※]",
-            "content": "=IF(COUNTIF(D4:F4, \"●\") + COUNTIF(D4:F4, \"※\") > 0, \"●\", \"\")",
-            "displayContent": "# IF+COUNTIF 두 기호[● 또는 ※]\n# ● 또는 ※가 하나라도 있으면 ● 표시\n=IF(COUNTIF(D4:F4, \"●\") + COUNTIF(D4:F4, \"※\") > 0, \"●\", \"\")",
+            "id": "language-excel-p01-part-8",
+            "title": "COUNTIF 배열 - 기호 추가 쉽게[array]",
+            "content": "=IF(SUM(COUNTIF(D4:F4, {\"●\", \"※\"})) > 0, \"●\", \"\")",
+            "displayContent": "# COUNTIF 배열 - 기호 추가 쉽게[array]\n# ● 또는 ※가 하나라도 있으면 ●. COUNTIF를 기호마다 +로 더하는 것과 같다\n# {} 안에 기호만 더하면 유지보수가 쉽다\n=IF(SUM(COUNTIF(D4:F4, {\"●\", \"※\"})) > 0, \"●\", \"\")",
             "sheet": {
               "sheets": [
                 {
@@ -1268,42 +1454,85 @@ export const languageTracks: LanguageTrack[] = [
             }
           },
           {
-            "id": "language-excel-p01-part-8",
-            "title": "COUNTIF 배열 - 기호 추가 쉽게[array]",
-            "content": "=IF(SUM(COUNTIF(D4:F4, {\"●\", \"※\"})) > 0, \"●\", \"\")",
-            "displayContent": "# COUNTIF 배열 - 기호 추가 쉽게[array]\n# {} 안에 기호만 더하면 유지보수가 쉽다\n=IF(SUM(COUNTIF(D4:F4, {\"●\", \"※\"})) > 0, \"●\", \"\")",
+            "id": "language-excel-p01-part-9",
+            "title": "아래로 채워도 고정[$ 절대 참조]",
+            "content": "=B2*$E$2",
+            "displayContent": "# 아래로 채워도 고정[$ 절대 참조]\n# 채우기를 하면 B2는 B3, B4로 내려가고 $E$2는 그대로 남는다. F4로 전환\n=B2*$E$2",
             "sheet": {
               "sheets": [
                 {
-                  "name": "출석",
+                  "name": "단가",
                   "rows": [
                     [
-                      "출석표"
-                    ],
-                    [],
-                    [
-                      "이름",
-                      "팀",
-                      "메모",
-                      "월",
-                      "화",
-                      "수",
-                      "결과"
+                      "상품",
+                      "공급가",
+                      "판매가",
+                      null,
+                      "배율"
                     ],
                     [
-                      "kim",
-                      "dev",
+                      "pen",
+                      1000,
                       null,
                       null,
-                      "※",
-                      null
+                      1.1
+                    ],
+                    [
+                      "cup",
+                      2000
+                    ],
+                    [
+                      "ink",
+                      500
                     ]
                   ]
                 }
               ],
-              "formulaCell": "G4",
+              "formulaCell": "C2",
+              "fill": "C2:C4",
               "expect": [
-                "●"
+                1100,
+                2200,
+                550
+              ]
+            }
+          },
+          {
+            "id": "language-excel-p01-part-10",
+            "title": "조건에 따라 다른 값[IF]",
+            "content": "=IF(B2>=60, \"합격\", \"불합격\")",
+            "displayContent": "# 조건에 따라 다른 값[IF]\n# =IF(조건, 참일 때, 거짓일 때)\n=IF(B2>=60, \"합격\", \"불합격\")",
+            "sheet": {
+              "sheets": [
+                {
+                  "name": "점수",
+                  "rows": [
+                    [
+                      "이름",
+                      "점수",
+                      "결과"
+                    ],
+                    [
+                      "kim",
+                      90
+                    ],
+                    [
+                      "lee",
+                      55
+                    ],
+                    [
+                      "park",
+                      60
+                    ]
+                  ]
+                }
+              ],
+              "formulaCell": "C2",
+              "fill": "C2:C4",
+              "expect": [
+                "합격",
+                "불합격",
+                "합격"
               ]
             }
           }
@@ -1532,11 +1761,24 @@ export const languageTracks: LanguageTrack[] = [
             "sketch": "[전]\nlocal   A---B---C   feature/login\norigin  A---B\n[후]\norigin  A---B---C   origin/feature/login\n\n내 커밋 C를 원격(origin)에 올린다"
           },
           {
+            "id": "language-git-p01-part-19",
+            "title": "첫 푸시와 연결[git push -u]",
+            "content": "git push -u origin HEAD\ngit branch -vv",
+            "displayContent": "# 첫 푸시와 연결[git push -u]\n# \"has no upstream branch\" 오류가 날 때\ngit push -u origin HEAD # 현재 브랜치를 같은 이름으로 올리고 연결. 다음부터는 git push만\ngit branch -vv # 브랜치마다 연결된 원격과 앞섬·뒤처짐 확인"
+          },
+          {
             "id": "language-git-p01-part-6",
             "title": "풀[git pull]",
             "content": "git pull origin main",
             "displayContent": "# 풀[git pull]\ngit pull origin main\n# 결과: 원격 main 최신 이력을 가져와 현재 브랜치에 반영",
             "sketch": "[전]\norigin  A---B---C---D   main\nlocal   A---B           main\n[후]\nlocal   A---B---C---D   main\n\npull = fetch(받기) + merge(합치기)"
+          },
+          {
+            "id": "language-git-p01-part-20",
+            "title": "푸시가 거부될 때[git pull --rebase]",
+            "content": "git pull --rebase origin main\ngit push origin main",
+            "displayContent": "# 푸시가 거부될 때[git pull --rebase]\ngit pull --rebase origin main # 원격 커밋을 먼저 받고 내 커밋을 그 뒤에 다시 쌓음\ngit push origin main",
+            "sketch": "[전]\norigin/main  A---B---C\nmain         A---B---D      <- 푸시 거부 (rejected)\n[후]\nmain         A---B---C---D' <- 푸시 가능\n\n내 커밋 D를 원격 커밋 C 뒤로 옮긴다. 머지 커밋이 생기지 않는다"
           },
           {
             "id": "language-git-p01-part-7",
@@ -1548,20 +1790,14 @@ export const languageTracks: LanguageTrack[] = [
           {
             "id": "language-git-p01-part-8",
             "title": "체크아웃[git checkout]",
-            "content": "git checkout main",
-            "displayContent": "# 체크아웃[git checkout]\ngit checkout main\n# 결과: main 브랜치로 이동"
-          },
-          {
-            "id": "language-git-p01-part-9",
-            "title": "스위치 생성[git checkout -b]",
-            "content": "git checkout -b feature/cart",
-            "displayContent": "# 스위치 생성[git checkout -b]\ngit checkout -b feature/cart\n# 결과: 새 브랜치를 만들고 즉시 이동"
+            "content": "git checkout main\ngit checkout -b feature/cart",
+            "displayContent": "# 체크아웃[git checkout]\ngit checkout main # main 브랜치로 이동 (switch 이전 방식)\ngit checkout -b feature/cart # -b = 새 브랜치를 만들고 즉시 이동"
           },
           {
             "id": "language-git-p01-part-10",
             "title": "스위치[git switch]",
             "content": "git switch main\ngit switch -c feature/search",
-            "displayContent": "# 스위치[git switch]\ngit switch main # main 브랜치로 이동\ngit switch -c feature/search\n# 결과: 브랜치 이동 또는 생성 후 이동",
+            "displayContent": "# 스위치[git switch]\ngit switch main # main 브랜치로 이동\ngit switch -c feature/search # -c = 만들면서 이동. 기능은 feature/, 긴급 수정은 hotfix/ 로 이름 붙임",
             "sketch": "A---B---C        main\n         \\\n          D      feature/search   <- HEAD\n\nswitch = HEAD(지금 위치)를 옮긴다\n-c = 브랜치를 만들면서 옮긴다"
           },
           {
@@ -1572,11 +1808,23 @@ export const languageTracks: LanguageTrack[] = [
             "sketch": "[전]\nA---B---C           main   <- HEAD\n     \\\n      D---E         feature/cart\n[후]\nA---B---C-------M   main   <- HEAD\n     \\         /\n      D-------E     feature/cart\n\nM = 두 갈래를 합친 머지 커밋"
           },
           {
+            "id": "language-git-p01-part-21",
+            "title": "머지 취소[git merge --abort]",
+            "content": "git merge --abort",
+            "displayContent": "# 머지 취소[git merge --abort]\ngit merge --abort # 충돌이 커서 다시 생각하고 싶을 때. 머지 시작 전으로 돌아감"
+          },
+          {
             "id": "language-git-p01-part-12",
             "title": "리베이스[git rebase]",
             "content": "git rebase main",
             "displayContent": "# 리베이스[git rebase]\ngit rebase main\n# 결과: 현재 커밋을 최신 main 위로 다시 정렬",
             "sketch": "[전]\nA---B---C            main\n     \\\n      D---E          feature   <- HEAD\n[후]\nA---B---C            main\n         \\\n          D'---E'    feature   <- HEAD\n\nD', E' = 같은 변경을 C 위에 다시 쌓은 새 커밋 (해시가 바뀐다)"
+          },
+          {
+            "id": "language-git-p01-part-22",
+            "title": "리베이스 충돌[--continue / --abort]",
+            "content": "git status\ngit add src/app.ts\ngit rebase --continue\ngit rebase --abort",
+            "displayContent": "# 리베이스 충돌[--continue / --abort]\ngit status # 충돌 난 파일 확인 후 직접 고침\ngit add src/app.ts # 고쳤다고 표시. commit은 하지 않는다\ngit rebase --continue # 다음 커밋으로 진행. 충돌이 또 나면 반복\n# 포기하고 처음으로 돌아갈 때\ngit rebase --abort"
           },
           {
             "id": "language-git-p01-part-13",
@@ -1606,12 +1854,6 @@ export const languageTracks: LanguageTrack[] = [
             "sketch": "A---B---C---D'   main      <- HEAD\n     \\\n      D---E      feature\n\nD' = feature의 커밋 D 하나만 복사해 main에 얹은 것"
           },
           {
-            "id": "language-git-p01-part-17",
-            "title": "작업 시작 흐름[status -> pull -> switch]",
-            "content": "git status\ngit pull origin main\ngit switch -c feature/x",
-            "displayContent": "# 작업 시작 흐름[status -> pull -> switch]\ngit status # 로컬 변경이 없는지 확인\ngit pull origin main # 원격 main을 받아 합침\ngit switch -c feature/x\n# 결과: 작업 시작 전에 최신 상태를 맞추고 새 브랜치로 이동"
-          },
-          {
             "id": "language-git-p01-part-18",
             "title": "작업 저장 흐름[diff -> add -> commit]",
             "content": "git diff\ngit add .\ngit commit -m \"feat: update dashboard widgets\"",
@@ -1626,25 +1868,6 @@ export const languageTracks: LanguageTrack[] = [
         "sourcePath": "assets/raw/syntax/git/P02.실무-패턴.yaml",
         "language": "shell",
         "parts": [
-          {
-            "id": "language-git-p02-part-7",
-            "title": "기능 브랜치[feature branch]",
-            "content": "git switch -c feature/profile-page",
-            "displayContent": "# 기능 브랜치[feature branch]\ngit switch -c feature/profile-page\n# 결과: 기능 개발용 브랜치 생성"
-          },
-          {
-            "id": "language-git-p02-part-8",
-            "title": "핫픽스 브랜치[hotfix branch]",
-            "content": "git switch -c hotfix/login-error",
-            "displayContent": "# 핫픽스 브랜치[hotfix branch]\ngit switch -c hotfix/login-error\n# 결과: 긴급 수정용 브랜치 생성"
-          },
-          {
-            "id": "language-git-p02-part-10",
-            "title": "페치[git fetch]",
-            "content": "git fetch origin",
-            "displayContent": "# 페치[git fetch]\ngit fetch origin\n# 결과: 원격 저장소 최신 이력을 가져옴",
-            "sketch": "GitHub       A---B---C---D\norigin/main  A---B---C---D   <- fetch로 갱신\nmain         A---B           <- 그대로\n\nfetch = 받아만 온다. 내 브랜치는 바뀌지 않는다"
-          },
           {
             "id": "language-git-p02-part-12",
             "title": "원격 삭제 브랜치 정리[git fetch --prune]",
@@ -1666,6 +1889,12 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "# 이력 추적[git blame]\ngit blame src/app.ts\n# 결과: 각 줄의 마지막 수정 커밋과 작성자 확인"
           },
           {
+            "id": "language-git-p02-part-20",
+            "title": "언제 바뀌었나 찾기[log -p / -S]",
+            "content": "git log -p -- src/app.ts\ngit log -S \"handleLogin\" --oneline",
+            "displayContent": "# 언제 바뀌었나 찾기[log -p / -S]\ngit log -p -- src/app.ts # 이 파일의 커밋과 변경 내용만\ngit log -S \"handleLogin\" --oneline # 이 글자가 추가되거나 사라진 커밋. 지워진 코드를 찾을 때"
+          },
+          {
             "id": "language-git-p02-part-16",
             "title": "커밋 보기[git show]",
             "content": "git show HEAD~1",
@@ -1677,6 +1906,12 @@ export const languageTracks: LanguageTrack[] = [
             "content": "git stash",
             "displayContent": "# 스태시[git stash]\ngit stash\n# 결과: 현재 변경을 임시로 치움",
             "sketch": "[전]\nworking    app.ts*   <- 고치는 중\n[후]\nworking    (깨끗함)\nstash@{0}  app.ts*   <- 서랍에 보관\n\n급한 일로 브랜치를 옮기기 전에 하던 걸 잠시 치운다"
+          },
+          {
+            "id": "language-git-p02-part-21",
+            "title": "새 파일까지 스태시[git stash -u]",
+            "content": "git stash push -u -m \"wip: login form\"\ngit stash apply stash@{0}",
+            "displayContent": "# 새 파일까지 스태시[git stash -u]\n# 기본 stash는 아직 add한 적 없는 새 파일을 남겨 둔다\ngit stash push -u -m \"wip: login form\" # -u 새 파일 포함, -m 목록에서 알아볼 이름\ngit stash apply stash@{0} # 꺼내되 목록에는 남김"
           },
           {
             "id": "language-git-p02-part-18",
@@ -1720,15 +1955,9 @@ export const languageTracks: LanguageTrack[] = [
           },
           {
             "id": "language-git-temp-part-4",
-            "title": "docs - 문서[docs]",
-            "content": "git commit -m \"docs(readme): add setup guide for devs\"",
-            "displayContent": "# docs - 문서[docs]\ngit commit -m \"docs(readme): add setup guide for devs\" # docs = 문서만 변경"
-          },
-          {
-            "id": "language-git-temp-part-5",
-            "title": "style - 포맷만[style]",
-            "content": "git commit -m \"style: apply prettier formatting\"",
-            "displayContent": "# style - 포맷만[style] — 동작 변화 없음\ngit commit -m \"style: apply prettier formatting\""
+            "title": "docs · style · test[동작이 그대로인 변경]",
+            "content": "git commit -m \"docs(readme): add setup guide for devs\"\ngit commit -m \"style: apply prettier formatting\"\ngit commit -m \"test: add unit tests for utils\"",
+            "displayContent": "# docs · style · test[동작이 그대로인 변경]\ngit commit -m \"docs(readme): add setup guide for devs\" # docs = 문서만 변경\ngit commit -m \"style: apply prettier formatting\" # style = 포맷만 변경\ngit commit -m \"test: add unit tests for utils\" # test = 테스트 추가·수정, 범위 생략 가능"
           },
           {
             "id": "language-git-temp-part-6",
@@ -1737,28 +1966,10 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "# refactor - 구조 개선[refactor] — 동작 변화 없음\ngit commit -m \"refactor(auth): extract token logic into utils\""
           },
           {
-            "id": "language-git-temp-part-7",
-            "title": "perf - 성능[perf]",
-            "content": "git commit -m \"perf(db): optimize query speed\"",
-            "displayContent": "# perf - 성능[perf]\ngit commit -m \"perf(db): optimize query speed\" # perf = 성능 개선"
-          },
-          {
-            "id": "language-git-temp-part-8",
-            "title": "test - 테스트[test]",
-            "content": "git commit -m \"test: add unit tests for utils\"",
-            "displayContent": "# test - 테스트[test]\ngit commit -m \"test: add unit tests for utils\" # test = 테스트 추가·수정, 범위 생략 가능"
-          },
-          {
             "id": "language-git-temp-part-9",
-            "title": "chore - 잡무[chore]",
-            "content": "git commit -m \"chore(deps): bump react to v18.2.0\"",
-            "displayContent": "# chore - 잡무[chore] — 빌드·설정·의존성\ngit commit -m \"chore(deps): bump react to v18.2.0\""
-          },
-          {
-            "id": "language-git-temp-part-11",
-            "title": "ci - CI/CD[ci]",
-            "content": "git commit -m \"ci: add build cache to github actions\"",
-            "displayContent": "# ci - CI/CD[ci]\ngit commit -m \"ci: add build cache to github actions\" # ci = CI 설정 변경"
+            "title": "perf · chore · ci[성능·잡무·자동화]",
+            "content": "git commit -m \"perf(db): optimize query speed\"\ngit commit -m \"chore(deps): bump react to v18.2.0\"\ngit commit -m \"ci: add build cache to github actions\"",
+            "displayContent": "# perf · chore · ci[성능·잡무·자동화]\ngit commit -m \"perf(db): optimize query speed\" # perf = 성능 개선\ngit commit -m \"chore(deps): bump react to v18.2.0\" # chore = 빌드·설정·의존성\ngit commit -m \"ci: add build cache to github actions\" # ci = CI 설정 변경"
           },
           {
             "id": "language-git-temp-part-13",
@@ -1858,14 +2069,14 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-git-p05-part-1",
             "title": "페치로 최신 맞추기[fetch]",
             "content": "git fetch origin\ngit log --oneline HEAD..origin/main",
-            "displayContent": "# 페치로 최신 맞추기[fetch]\n# 원격 이력만 가져오고 작업 트리는 건드리지 않는다\ngit fetch origin\ngit log --oneline HEAD..origin/main # 원격에만 있는 커밋 목록",
+            "displayContent": "# 페치로 최신 맞추기[fetch]\n# 원격 이력만 가져오고 내 브랜치와 작업 트리는 건드리지 않는다\ngit fetch origin\ngit log --oneline HEAD..origin/main # 원격에만 있는 커밋 목록",
             "sketch": "main         A---B           <- HEAD\norigin/main  A---B---C---D\n                     +---+\n\nHEAD..origin/main = 원격엔 있고 내겐 없는 커밋 (C, D)"
           },
           {
             "id": "language-git-p05-part-2",
             "title": "브랜치 만들고 main에 머지[branch + merge]",
-            "content": "git switch main\ngit pull origin main\ngit switch -c feature/login\ngit switch main\ngit merge feature/login\ngit push origin main",
-            "displayContent": "# 브랜치 만들고 main에 머지[branch + merge]\ngit switch main # 기준 브랜치로\ngit pull origin main # 최신 상태로\ngit switch -c feature/login # -c = 만들면서 이동\n# ... 작업 후 ...\ngit switch main\ngit merge feature/login # 현재 브랜치(main)에 합침\ngit push origin main # 원격에 올림"
+            "content": "git status\ngit switch main\ngit pull origin main\ngit switch -c feature/login\ngit switch main\ngit merge feature/login\ngit push origin main",
+            "displayContent": "# 브랜치 만들고 main에 머지[branch + merge]\ngit status # 남은 변경이 없는지 확인\ngit switch main # 기준 브랜치로\ngit pull origin main # 최신 상태로\ngit switch -c feature/login # -c = 만들면서 이동\n# ... 작업 후 ...\ngit switch main\ngit merge feature/login # 현재 브랜치(main)에 합침\ngit push origin main # 원격에 올림"
           },
           {
             "id": "language-git-p05-part-6",
@@ -1908,6 +2119,12 @@ export const languageTracks: LanguageTrack[] = [
             "content": "git restore src/app.ts\ngit restore --staged src/app.ts",
             "displayContent": "# 변경 되돌리기[git restore]\ngit restore src/app.ts # 작업 중 변경을 버림. 되돌릴 수 없음\ngit restore --staged src/app.ts # 스테이징만 취소. 파일 내용은 유지",
             "sketch": " working         staging         HEAD\n app.ts* <-----  app.ts  <-----  app.ts\n     restore         restore --staged\n\nrestore          = 고친 내용을 버린다\nrestore --staged = add만 취소한다 (고친 내용은 남음)"
+          },
+          {
+            "id": "language-git-p06-part-8",
+            "title": "추적 안 된 파일 지우기[git clean]",
+            "content": "git clean -nd\ngit clean -fd",
+            "displayContent": "# 추적 안 된 파일 지우기[git clean]\n# restore는 새로 만든 파일을 지우지 않는다\ngit clean -nd # -n 지울 목록만 미리 보기, -d 폴더 포함\ngit clean -fd # 실제로 삭제. 커밋한 적이 없어 되살릴 수 없음"
           },
           {
             "id": "language-git-p06-part-3",
@@ -2264,6 +2481,24 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "<!-- 폼[form] -->\n<form action=\"/login\" method=\"post\"> <!-- 제출 시 POST /login 으로 전송 -->\n  <label for=\"email\">이메일</label> <!-- for는 input의 id와 연결. 글자를 눌러도 포커스 -->\n  <input id=\"email\" name=\"email\" type=\"email\" required /> <!-- name이 전송 데이터의 키. required는 빈 값 제출 차단 -->\n  <button type=\"submit\">로그인</button> <!-- 폼 안 버튼의 기본값이지만 명시한다 -->\n</form>"
           },
           {
+            "id": "language-html-p01-part-11",
+            "title": "자주 쓰는 입력 타입[input type]",
+            "content": "<input name=\"tel\" type=\"tel\" autocomplete=\"tel\" />\n<input name=\"password\" type=\"password\" minlength=\"8\" />\n<input name=\"qty\" type=\"number\" min=\"1\" max=\"99\" step=\"1\" />\n<input name=\"birth\" type=\"date\" />\n<input name=\"photo\" type=\"file\" accept=\"image",
+            "displayContent": "<!-- 자주 쓰는 입력 타입[input type] -->\n<input name=\"tel\" type=\"tel\" autocomplete=\"tel\" /> <!-- 휴대폰에서 숫자 키패드, 저장된 번호 자동 완성 -->\n<input name=\"password\" type=\"password\" minlength=\"8\" /> <!-- 글자를 가리고 8자 미만은 제출 차단 -->\n<input name=\"qty\" type=\"number\" min=\"1\" max=\"99\" step=\"1\" /> <!-- 범위와 증가 단위. JS에서 읽으면 문자열 -->\n<input name=\"birth\" type=\"date\" /> <!-- 날짜 선택기, 값은 2026-01-31 형식 -->\n<input name=\"photo\" type=\"file\" accept=\"image/*\" multiple /> <!-- 이미지만, 여러 장. 폼에 enctype=\"multipart/form-data\" 필요 -->"
+          },
+          {
+            "id": "language-html-p01-part-12",
+            "title": "하나만 고르기[radio / fieldset]",
+            "content": "<fieldset>\n  <legend>배송 방법</legend>\n  <label><input type=\"radio\" name=\"ship\" value=\"normal\" checked /> 일반</label>\n  <label><input type=\"radio\" name=\"ship\" value=\"fast\" /> 빠른 배송</label>\n</fieldset>",
+            "displayContent": "<!-- 하나만 고르기[radio / fieldset] -->\n<fieldset> <!-- 관련 입력을 한 묶음으로 -->\n  <legend>배송 방법</legend> <!-- 묶음의 제목. 화면 낭독기가 함께 읽음 -->\n  <label><input type=\"radio\" name=\"ship\" value=\"normal\" checked /> 일반</label> <!-- name이 같으면 그중 하나만 선택됨 -->\n  <label><input type=\"radio\" name=\"ship\" value=\"fast\" /> 빠른 배송</label> <!-- label로 감싸면 for 없이도 연결 -->\n</fieldset>"
+          },
+          {
+            "id": "language-html-p01-part-13",
+            "title": "폼 안 버튼 함정[button type]",
+            "content": "<form>\n  <button>저장</button>\n  <button type=\"button\">주소 찾기</button>\n</form>",
+            "displayContent": "<!-- 폼 안 버튼 함정[button type] -->\n<form> <!-- 안에 있는 버튼은 기본이 제출 버튼 -->\n  <button>저장</button> <!-- type이 없으면 submit → 누르면 폼이 제출됨 -->\n  <button type=\"button\">주소 찾기</button> <!-- 제출하지 않을 버튼은 반드시 type=\"button\" -->\n</form>"
+          },
+          {
             "id": "language-html-p01-part-9",
             "title": "선택 입력[select / textarea]",
             "content": "<select name=\"role\">\n  <option value=\"admin\">관리자</option>\n</select>\n<textarea name=\"memo\" rows=\"3\"></textarea>\n<input type=\"checkbox\" name=\"agree\" />",
@@ -2274,6 +2509,12 @@ export const languageTracks: LanguageTrack[] = [
             "title": "데이터·접근성 속성[data / aria]",
             "content": "<button data-id=\"42\" aria-label=\"닫기\" aria-expanded=\"false\">X</button>",
             "displayContent": "<!-- 데이터·접근성 속성[data / aria] -->\n<button data-id=\"42\" aria-label=\"닫기\" aria-expanded=\"false\">X</button> <!-- data-* 자유 데이터(JS의 dataset.id). aria-* 보조 기술용 정보 -->"
+          },
+          {
+            "id": "language-html-p01-part-14",
+            "title": "열고 닫기[details / dialog]",
+            "content": "<details>\n  <summary>배송 안내</summary>\n  <p>오후 2시 전 주문은 당일 출고</p>\n</details>\n<dialog id=\"confirm\">\n  <form method=\"dialog\">\n    <button value=\"ok\">확인</button>\n  </form>\n</dialog>",
+            "displayContent": "<!-- 열고 닫기[details / dialog] -->\n<details> <!-- JS 없이 펼치고 접는 영역 -->\n  <summary>배송 안내</summary> <!-- 늘 보이는 제목, 누르면 열림 -->\n  <p>오후 2시 전 주문은 당일 출고</p> <!-- 펼쳤을 때 보이는 내용 -->\n</details>\n<dialog id=\"confirm\"> <!-- JS에서 confirm.showModal()로 열기. Esc로 닫힘 -->\n  <form method=\"dialog\"> <!-- 제출하면 전송 대신 대화상자가 닫힘 -->\n    <button value=\"ok\">확인</button> <!-- 누른 값이 dialog.returnValue에 담김 -->\n  </form>\n</dialog>"
           }
         ]
       }
@@ -2415,6 +2656,82 @@ export const languageTracks: LanguageTrack[] = [
             }
           },
           {
+            "id": "language-http-p01-part-11",
+            "title": "multipart/form-data[파일 올리기]",
+            "content": "POST /uploads HTTP/1.1\nHost: api.shop.test\nContent-Type: multipart/form-data; boundary=cut\n\n--cut\nContent-Disposition: form-data; name=\"file\"; filename=\"memo.txt\"\n\nhello\n--cut--",
+            "displayContent": "# multipart/form-data[파일 올리기] — 파일은 JSON이 아니라 구분선으로 나눠 보낸다\nPOST /uploads HTTP/1.1 # 파일 올리기\nHost: api.shop.test # 어느 사이트로\nContent-Type: multipart/form-data; boundary=cut # 구분선을 cut으로 정함. fetch에서는 브라우저가 붙인다\n\n--cut # 항목 시작\nContent-Disposition: form-data; name=\"file\"; filename=\"memo.txt\" # 폼의 name과 파일 이름\n\nhello # 파일 내용\n--cut-- # 뒤에 --가 더 붙으면 끝",
+            "exchange": {
+              "server": "POST /uploads — 파일 받기\nboundary = 본문에서 항목을 나누는 구분선",
+              "responses": [
+                {
+                  "when": [
+                    "Content-Type",
+                    "body"
+                  ],
+                  "status": "201 Created",
+                  "headers": [
+                    [
+                      "Location",
+                      "/uploads/memo.txt"
+                    ],
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "{\"file\":\"memo.txt\",\"size\":5}"
+                },
+                {
+                  "when": [],
+                  "status": "400 Bad Request",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "{\"error\":\"boundary missing\"}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-http-p01-part-9",
+            "title": "PATCH[일부만 수정]",
+            "content": "PATCH /me HTTP/1.1\nHost: api.shop.test\nContent-Type: application/json\n\n{\"name\":\"kim lee\"}",
+            "displayContent": "# PATCH[일부만 수정] — 바꿀 필드만 보낸다\nPATCH /me HTTP/1.1 # 내 정보 일부 수정\nHost: api.shop.test # 어느 사이트로\nContent-Type: application/json # 본문은 JSON\n\n{\"name\":\"kim lee\"} # 본문: 이름만. email은 그대로 남는다",
+            "exchange": {
+              "server": "PATCH /me — 보낸 필드만 바꾸고 나머지는 그대로\n지금 값: name=kim, email=kim@shop.test\nPUT은 전체 교체, PATCH는 일부 수정",
+              "responses": [
+                {
+                  "when": [
+                    "Content-Type",
+                    "body"
+                  ],
+                  "status": "200 OK",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "{\"name\":\"kim lee\",\"email\":\"kim@shop.test\"}"
+                },
+                {
+                  "when": [],
+                  "status": "415 Unsupported Media Type",
+                  "headers": [
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "{\"error\":\"send application/json\"}"
+                }
+              ]
+            }
+          },
+          {
             "id": "language-http-p01-part-4",
             "title": "Authorization[누구인지 증명]",
             "content": "GET /me/orders HTTP/1.1\nHost: api.shop.test\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9.user42",
@@ -2482,6 +2799,40 @@ export const languageTracks: LanguageTrack[] = [
                       "WWW-Authenticate",
                       "Bearer"
                     ],
+                    [
+                      "Content-Type",
+                      "application/json"
+                    ]
+                  ],
+                  "body": "{\"error\":\"login required\"}"
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-http-p01-part-10",
+            "title": "DELETE와 204[본문 없는 성공]",
+            "content": "DELETE /me/cart/7 HTTP/1.1\nHost: api.shop.test\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9.user42",
+            "displayContent": "# DELETE와 204[본문 없는 성공] — 204에는 본문이 없어 res.json()을 부르면 오류\nDELETE /me/cart/7 HTTP/1.1 # 장바구니 7번 삭제\nHost: api.shop.test # 어느 사이트로\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9.user42 # 로그인 토큰 (user42)",
+            "exchange": {
+              "server": "DELETE /me/cart/7 — 내 장바구니에서 7번 빼기\n로그인한 본인만. 지우고 나면 돌려줄 내용이 없다",
+              "responses": [
+                {
+                  "when": [
+                    "Authorization"
+                  ],
+                  "status": "204 No Content",
+                  "headers": [
+                    [
+                      "X-Request-Id",
+                      "req-7f3a"
+                    ]
+                  ]
+                },
+                {
+                  "when": [],
+                  "status": "401 Unauthorized",
+                  "headers": [
                     [
                       "Content-Type",
                       "application/json"
@@ -3065,6 +3416,18 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// 기본 타입[primitive / String]\nint userAge = 30; // 정수 기본 타입\ndouble scoreValue = 95.5; // 소수 기본 타입\nboolean isAdmin = true; // 참/거짓만 가능\nString userName = \"kim\"; // 문자열은 기본 타입이 아닌 클래스(대문자 S)\nSystem.out.println(userAge + \" \" + scoreValue + \" \" + isAdmin + \" \" + userName);\n// 결과: 30 95.5 true kim"
           },
           {
+            "id": "language-java-p01-part-13",
+            "title": "문자열 비교 함정[equals]",
+            "content": "String input = new String(\"admin\");\nSystem.out.println(input == \"admin\");\nSystem.out.println(input.equals(\"admin\"));\nSystem.out.println(\"admin\".equals(null));\nSystem.out.println(\"ADMIN\".equalsIgnoreCase(input));",
+            "displayContent": "// 문자열 비교 함정[equals]\nString input = new String(\"admin\"); // DB·요청에서 온 문자열처럼 새로 만든 객체\nSystem.out.println(input == \"admin\"); // false. ==는 같은 객체인지 비교\nSystem.out.println(input.equals(\"admin\")); // true. 내용 비교는 equals\nSystem.out.println(\"admin\".equals(null)); // false. 상수를 앞에 두면 null이어도 안전\nSystem.out.println(\"ADMIN\".equalsIgnoreCase(input)); // true. 대소문자 무시"
+          },
+          {
+            "id": "language-java-p01-part-14",
+            "title": "문자열 다루기[String methods]",
+            "content": "String line = \" kim,lee,park \";\nString[] names = line.trim().split(\",\");\nString joined = String.join(\"/\", names);\nboolean blank = \"  \".isBlank();\nString text = String.format(\"%s 외 %d명\", names[0], names.length - 1);\nSystem.out.println(joined + \" \" + blank + \" \" + text);",
+            "displayContent": "// 문자열 다루기[String methods]\nString line = \" kim,lee,park \"; // 앞뒤 공백이 있는 원본\nString[] names = line.trim().split(\",\"); // 공백 제거 후 쉼표로 나눔 → 3개\nString joined = String.join(\"/\", names); // kim/lee/park\nboolean blank = \"  \".isBlank(); // true. isEmpty()는 공백이 있으면 false\nString text = String.format(\"%s 외 %d명\", names[0], names.length - 1); // %s 문자열, %d 정수\nSystem.out.println(joined + \" \" + blank + \" \" + text);\n// 결과: kim/lee/park true kim 외 2명"
+          },
+          {
             "id": "language-java-p01-part-2",
             "title": "조건문[if / else]",
             "content": "int userAge = 30;\nif (userAge >= 20) {\n    System.out.println(\"adult\");\n} else {\n    System.out.println(\"minor\");\n}",
@@ -3075,6 +3438,12 @@ export const languageTracks: LanguageTrack[] = [
             "title": "분기[switch]",
             "content": "String roleName = \"admin\";\nswitch (roleName) {\n    case \"user\":\n        System.out.println(\"user\");\n        break;\n    case \"admin\":\n        System.out.println(\"admin\");\n        break;\n    default:\n        System.out.println(\"unknown\");\n        break;\n}",
             "displayContent": "// 분기[switch]\nString roleName = \"admin\"; // 분기 기준 값\nswitch (roleName) { // 값에 맞는 case로 바로 점프 (문자열도 가능)\n    case \"user\": // roleName이 \"user\"일 때\n        System.out.println(\"user\"); // 이번엔 실행 안 됨\n        break; // switch 탈출 — 빼먹으면 아래 case까지 이어 실행\n    case \"admin\": // 일치 → 여기부터 실행\n        System.out.println(\"admin\"); // 출력 후 break로 탈출\n        break;\n    default: // 어느 case에도 안 맞을 때\n        System.out.println(\"unknown\"); // 기본 처리\n        break;\n}\n// 결과: admin"
+          },
+          {
+            "id": "language-java-p01-part-15",
+            "title": "값을 돌려주는 switch[switch expression]",
+            "content": "String role = \"admin\";\nString label = switch (role) {\n    case \"admin\", \"owner\" -> \"관리자\";\n    case \"user\" -> \"회원\";\n    default -> \"손님\";\n};\nSystem.out.println(label);",
+            "displayContent": "// 값을 돌려주는 switch[switch expression] — Java 14부터\nString role = \"admin\"; // 분기 기준\nString label = switch (role) { // 결과를 바로 변수에 담음\n    case \"admin\", \"owner\" -> \"관리자\"; // 여러 값을 쉼표로. ->는 break가 필요 없음\n    case \"user\" -> \"회원\"; // 하나만 실행됨\n    default -> \"손님\"; // 값을 돌려주려면 모든 경우를 다뤄야 함\n};\nSystem.out.println(label);\n// 결과: 관리자"
           },
           {
             "id": "language-java-p01-part-4",
@@ -3092,7 +3461,7 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-java-p01-part-6",
             "title": "향상된 for[for-each]",
             "content": "String[] colorList = { \"red\", \"green\", \"blue\" };\nfor (String colorItem : colorList) {\n    System.out.println(colorItem);\n}",
-            "displayContent": "// 향상된 for[for-each]\nString[] colorList = { \"red\", \"green\", \"blue\" }; // 문자열 배열 선언과 초기화\nfor (String colorItem : colorList) { // \"colorList의 각 colorItem에 대해\"로 읽는다 (인덱스 불필요)\n    System.out.println(colorItem); // 요소를 하나씩 출력\n}\n// 결과: red green blue"
+            "displayContent": "// 향상된 for[for-each]\nString[] colorList = { \"red\", \"green\", \"blue\" }; // 문자열 배열 선언과 초기화\nfor (String colorItem : colorList) { // \"colorList의 각 colorItem에 대해\" — List·Set도 같은 문법\n    System.out.println(colorItem); // 요소를 하나씩 출력\n}\n// 결과: red green blue"
           },
           {
             "id": "language-java-p01-part-7",
@@ -3109,8 +3478,8 @@ export const languageTracks: LanguageTrack[] = [
           {
             "id": "language-java-p01-part-9",
             "title": "리스트[ArrayList]",
-            "content": "import java.util.ArrayList;\nimport java.util.List;\n\nList<String> nameList = new ArrayList<>();\nnameList.add(\"kim\");\nnameList.add(\"lee\");\nSystem.out.println(nameList);",
-            "displayContent": "// 리스트[ArrayList]\nimport java.util.ArrayList;\nimport java.util.List;\n\nList<String> nameList = new ArrayList<>(); // 변수는 인터페이스(List)로, 구현은 ArrayList — <>는 타입 생략\nnameList.add(\"kim\"); // 맨 뒤에 추가\nnameList.add(\"lee\"); // 순서 유지, 중복 허용\nSystem.out.println(nameList);\n// 결과: [kim, lee]"
+            "content": "import java.util.ArrayList;\nimport java.util.List;\n\nList<String> nameList = new ArrayList<>();\nnameList.add(\"kim\");\nnameList.add(\"lee\");\nString firstName = nameList.get(0);\nSystem.out.println(firstName + \" \" + nameList.size());",
+            "displayContent": "// 리스트[ArrayList]\nimport java.util.ArrayList;\nimport java.util.List;\n\nList<String> nameList = new ArrayList<>(); // <String> → String만 담음. 변수는 List, 구현은 ArrayList\nnameList.add(\"kim\"); // 맨 뒤에 추가\nnameList.add(\"lee\"); // 순서 유지, 중복 허용\nString firstName = nameList.get(0); // 타입이 정해져 캐스팅 불필요\nSystem.out.println(firstName + \" \" + nameList.size());\n// 결과: kim 2"
           },
           {
             "id": "language-java-p01-part-10",
@@ -3119,16 +3488,16 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// 맵[HashMap]\nimport java.util.HashMap;\nimport java.util.Map;\n\nMap<String, Integer> ageMap = new HashMap<>(); // 키 String → 값 Integer 짝 저장 (int 대신 래퍼 Integer)\nageMap.put(\"kim\", 30); // 키 kim에 30 저장\nageMap.put(\"lee\", 25); // 같은 키로 다시 put하면 값이 덮어써짐\nSystem.out.println(ageMap.get(\"kim\"));\n// 결과: 30"
           },
           {
+            "id": "language-java-p01-part-16",
+            "title": "없을 때 기본값·만들기[getOrDefault / computeIfAbsent]",
+            "content": "Map<String, Integer> countMap = new HashMap<>();\ncountMap.put(\"a\", countMap.getOrDefault(\"a\", 0) + 1);\ncountMap.merge(\"a\", 1, Integer::sum);\n\nMap<String, List<String>> groupMap = new HashMap<>();\ngroupMap.computeIfAbsent(\"dev\", key -> new ArrayList<>()).add(\"kim\");\nSystem.out.println(countMap + \" \" + groupMap);",
+            "displayContent": "// 없을 때 기본값·만들기[getOrDefault / computeIfAbsent]\nMap<String, Integer> countMap = new HashMap<>(); // 개수 세기\ncountMap.put(\"a\", countMap.getOrDefault(\"a\", 0) + 1); // 없으면 0부터 시작\ncountMap.merge(\"a\", 1, Integer::sum); // 같은 일을 한 줄로: 있으면 더하고 없으면 1\n\nMap<String, List<String>> groupMap = new HashMap<>(); // 키마다 목록\ngroupMap.computeIfAbsent(\"dev\", key -> new ArrayList<>()).add(\"kim\"); // 목록이 없으면 만들고 바로 추가\nSystem.out.println(countMap + \" \" + groupMap);\n// 결과: {a=2} {dev=[kim]}"
+          },
+          {
             "id": "language-java-p01-part-11",
             "title": "집합[HashSet]",
             "content": "import java.util.HashSet;\nimport java.util.Set;\n\nSet<String> tagSet = new HashSet<>();\ntagSet.add(\"java\");\ntagSet.add(\"java\");\ntagSet.add(\"sql\");\nSystem.out.println(tagSet);",
             "displayContent": "// 집합[HashSet]\n// 중복을 자동으로 제거한다\nimport java.util.HashSet;\nimport java.util.Set;\n\nSet<String> tagSet = new HashSet<>(); // 중복 없는 집합\ntagSet.add(\"java\"); // 추가\ntagSet.add(\"java\");\ntagSet.add(\"sql\"); // 결과: java, sql 두 개만 남음\nSystem.out.println(tagSet);\n// 결과: [java, sql] (순서는 보장되지 않음)"
-          },
-          {
-            "id": "language-java-p01-part-12",
-            "title": "컬렉션 순회[for-each]",
-            "content": "import java.util.ArrayList;\nimport java.util.List;\n\nList<String> nameList = new ArrayList<>();\nnameList.add(\"kim\");\nnameList.add(\"lee\");\nfor (String nameItem : nameList) {\n    System.out.println(nameItem);\n}",
-            "displayContent": "// 컬렉션 순회[for-each]\nimport java.util.ArrayList;\nimport java.util.List;\n\nList<String> nameList = new ArrayList<>(); // 순회할 리스트\nnameList.add(\"kim\"); // 첫 요소\nnameList.add(\"lee\"); // 둘째 요소\nfor (String nameItem : nameList) { // 리스트도 배열처럼 for-each 가능\n    System.out.println(nameItem); // 추가한 순서대로 출력\n}\n// 결과: kim lee"
           }
         ]
       },
@@ -3194,22 +3563,40 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// 예외 던지기[throw / throws]\n// Checked: 호출부가 반드시 처리(또는 throws 선언)\n// Unchecked(RuntimeException): 선언 없이도 던질 수 있음\nclass AgeGuard {\n    static void checkAge(int age) throws Exception { // throws → 이 메서드가 예외를 던질 수 있다고 선언\n        if (age < 0) { // 잘못된 값 검사\n            throw new Exception(\"invalid age\"); // 예외 객체를 만들어 던짐 → 메서드 즉시 종료\n        }\n    }\n\n    public static void main(String[] args) { // 호출하는 쪽\n        try { // 던져진 예외를 받을 준비\n            checkAge(-1); // -1이라 예외 발생\n        } catch (Exception err) { // 던져진 예외를 잡음\n            System.out.println(err.getMessage()); // 생성할 때 넣은 메시지 출력\n        }\n    }\n}\n// 결과: invalid age"
           },
           {
-            "id": "language-java-p02-part-10",
-            "title": "제네릭[List of String]",
-            "content": "import java.util.ArrayList;\nimport java.util.List;\n\nList<String> nameList = new ArrayList<>();\nnameList.add(\"kim\");\nString firstName = nameList.get(0);\nSystem.out.println(firstName);",
-            "displayContent": "// 제네릭[List of String]\n// 타입을 <>로 고정해 캐스팅을 줄인다\nimport java.util.ArrayList;\nimport java.util.List;\n\nList<String> nameList = new ArrayList<>(); // <String> → String만 넣을 수 있는 리스트\nnameList.add(\"kim\"); // String이 아닌 값은 컴파일 에러\nString firstName = nameList.get(0); // 꺼낼 때 (String) 캐스팅 불필요\nSystem.out.println(firstName);\n// 결과: kim"
-          },
-          {
             "id": "language-java-p02-part-11",
             "title": "람다[forEach]",
             "content": "import java.util.Arrays;\nimport java.util.List;\n\nList<String> nameList = Arrays.asList(\"kim\", \"lee\");\nnameList.forEach(item -> System.out.println(item.toUpperCase()));",
             "displayContent": "// 람다[forEach]\nimport java.util.Arrays;\nimport java.util.List;\n\nList<String> nameList = Arrays.asList(\"kim\", \"lee\"); // 값을 나열해 바로 리스트 생성 (크기 고정)\nnameList.forEach(item -> System.out.println(item.toUpperCase()));\n// 결과: KIM / LEE"
           },
           {
+            "id": "language-java-p02-part-18",
+            "title": "메서드 참조[method reference]",
+            "content": "List<String> names = List.of(\"kim\", \"lee\");\nnames.forEach(System.out::println);\nnames.stream().map(String::toUpperCase).toList();\nnames.stream().map(StringBuilder::new).toList();",
+            "displayContent": "// 메서드 참조[method reference] — 람다가 메서드 하나만 부를 때\nList<String> names = List.of(\"kim\", \"lee\"); // 원본\nnames.forEach(System.out::println); // item -> System.out.println(item)\nnames.stream().map(String::toUpperCase).toList(); // item -> item.toUpperCase()\nnames.stream().map(StringBuilder::new).toList(); // item -> new StringBuilder(item)"
+          },
+          {
             "id": "language-java-p02-part-12",
             "title": "스트림[filter / map / collect]",
             "content": "import java.util.Arrays;\nimport java.util.List;\nimport java.util.stream.Collectors;\n\nList<Integer> numList = Arrays.asList(1, 2, 3, 4);\nList<Integer> resultList = numList.stream()\n        .filter(num -> num % 2 == 0)\n        .map(num -> num * 10)\n        .collect(Collectors.toList());\nSystem.out.println(resultList);",
             "displayContent": "// 스트림[filter / map / collect]\nimport java.util.Arrays;\nimport java.util.List;\nimport java.util.stream.Collectors;\n\nList<Integer> numList = Arrays.asList(1, 2, 3, 4); // 원본 [1, 2, 3, 4]\nList<Integer> resultList = numList.stream() // 스트림 시작 — 원본은 바뀌지 않음\n        .filter(num -> num % 2 == 0) // 조건이 true인 것만 남김 → [2, 4]\n        .map(num -> num * 10) // 각 값을 변환 → [20, 40]\n        .collect(Collectors.toList()); // 스트림을 다시 List로 모음 (최종 연산)\nSystem.out.println(resultList);\n// 결과: [20, 40]"
+          },
+          {
+            "id": "language-java-p02-part-15",
+            "title": "정렬하고 목록으로[sorted / toList]",
+            "content": "record User(String name, int age) {}\nList<User> users = List.of(new User(\"kim\", 30), new User(\"lee\", 25), new User(\"park\", 30));\n\nList<String> names = users.stream()\n        .sorted(Comparator.comparing(User::age).reversed().thenComparing(User::name))\n        .map(User::name)\n        .toList();\nSystem.out.println(names);",
+            "displayContent": "// 정렬하고 목록으로[sorted / toList]\nrecord User(String name, int age) {} // 예제 데이터 타입\nList<User> users = List.of(new User(\"kim\", 30), new User(\"lee\", 25), new User(\"park\", 30)); // 원본\n\nList<String> names = users.stream() // 스트림 시작\n        .sorted(Comparator.comparing(User::age).reversed().thenComparing(User::name)) // 나이 내림차순, 같으면 이름순\n        .map(User::name) // 이름만 → kim, park, lee\n        .toList(); // Java 16부터. 수정할 수 없는 목록\nSystem.out.println(names);\n// 결과: [kim, park, lee]"
+          },
+          {
+            "id": "language-java-p02-part-16",
+            "title": "묶어서 집계[groupingBy]",
+            "content": "record Order(String city, int price) {}\nList<Order> orders = List.of(new Order(\"Seoul\", 100), new Order(\"Busan\", 50), new Order(\"Seoul\", 200));\n\nMap<String, List<Order>> byCity = orders.stream()\n        .collect(Collectors.groupingBy(Order::city));\nMap<String, Integer> totalByCity = orders.stream()\n        .collect(Collectors.groupingBy(Order::city, Collectors.summingInt(Order::price)));\nSystem.out.println(byCity.get(\"Seoul\").size() + \" \" + totalByCity.get(\"Seoul\"));",
+            "displayContent": "// 묶어서 집계[groupingBy]\nrecord Order(String city, int price) {} // 예제 데이터 타입\nList<Order> orders = List.of(new Order(\"Seoul\", 100), new Order(\"Busan\", 50), new Order(\"Seoul\", 200)); // 주문 3건\n\nMap<String, List<Order>> byCity = orders.stream() // 도시별 목록\n        .collect(Collectors.groupingBy(Order::city)); // 키 = 도시, 값 = 주문 목록\nMap<String, Integer> totalByCity = orders.stream() // 도시별 합계\n        .collect(Collectors.groupingBy(Order::city, Collectors.summingInt(Order::price))); // 두 번째 인자 = 묶음마다 할 계산\nSystem.out.println(byCity.get(\"Seoul\").size() + \" \" + totalByCity.get(\"Seoul\"));\n// 결과: 2 300"
+          },
+          {
+            "id": "language-java-p02-part-17",
+            "title": "맵·문자열로 모으기[toMap / joining]",
+            "content": "record User(Long id, String name) {}\nList<User> users = List.of(new User(1L, \"kim\"), new User(2L, \"lee\"));\n\nMap<Long, User> userMap = users.stream()\n        .collect(Collectors.toMap(User::id, Function.identity()));\nString names = users.stream()\n        .map(User::name)\n        .collect(Collectors.joining(\", \"));\nSystem.out.println(userMap.get(2L).name() + \" / \" + names);",
+            "displayContent": "// 맵·문자열로 모으기[toMap / joining]\nrecord User(Long id, String name) {} // 예제 데이터 타입\nList<User> users = List.of(new User(1L, \"kim\"), new User(2L, \"lee\")); // 원본\n\nMap<Long, User> userMap = users.stream() // id로 바로 찾을 조회표\n        .collect(Collectors.toMap(User::id, Function.identity())); // 키, 값 순서. 키가 겹치면 예외 → 세 번째 인자로 (a, b) -> a\nString names = users.stream() // 이름을 한 줄로\n        .map(User::name) // 이름만\n        .collect(Collectors.joining(\", \")); // 구분자로 이어 붙임\nSystem.out.println(userMap.get(2L).name() + \" / \" + names);\n// 결과: lee / kim, lee"
           },
           {
             "id": "language-java-p02-part-13",
@@ -3257,6 +3644,12 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// 문자열 조립[StringBuilder]\nStringBuilder builder = new StringBuilder(); // 내용을 바꿀 수 있는 문자열 버퍼\nbuilder.append(\"id=\").append(1); // 반복해서 이어 붙일 때 +보다 효율적\nString text = builder.toString(); // 완성된 String으로 변환 → \"id=1\""
           },
           {
+            "id": "language-java-p03-part-7",
+            "title": "여러 줄 문자열[text block]",
+            "content": "String sql = \"\"\"\n        SELECT name\n        FROM users\n        WHERE id = %d\n        \"\"\";\nString query = sql.formatted(1);\nSystem.out.println(query);",
+            "displayContent": "// 여러 줄 문자열[text block] — Java 15부터. SQL·JSON을 그대로 적을 때\n// 공통 들여쓰기는 빠지고 줄바꿈은 그대로 남는다\nString sql = \"\"\"\n        SELECT name\n        FROM users\n        WHERE id = %d\n        \"\"\";\nString query = sql.formatted(1); // %d 자리에 값을 채움. 실제 DB 조회 값은 바인딩으로 넘긴다\nSystem.out.println(query); // 3줄 문자열, 끝에 줄바꿈 포함"
+          },
+          {
             "id": "language-java-p03-part-5",
             "title": "불변 컬렉션[List.of / Map.of]",
             "content": "List<String> names = List.of(\"kim\", \"lee\");\nMap<String, Integer> scores = Map.of(\"kim\", 90);",
@@ -3267,6 +3660,18 @@ export const languageTracks: LanguageTrack[] = [
             "title": "날짜[LocalDate]",
             "content": "LocalDate today = LocalDate.now();\nLocalDate nextWeek = today.plusDays(7);\nLocalDate parsed = LocalDate.parse(\"2026-01-31\");",
             "displayContent": "// 날짜[LocalDate]\nLocalDate today = LocalDate.now(); // 오늘 날짜 (시간 없음)\nLocalDate nextWeek = today.plusDays(7); // 불변 객체라 새 날짜를 반환\nLocalDate parsed = LocalDate.parse(\"2026-01-31\"); // yyyy-MM-dd 문자열 → 날짜"
+          },
+          {
+            "id": "language-java-p03-part-8",
+            "title": "날짜·시간 형식[LocalDateTime]",
+            "content": "DateTimeFormatter formatter = DateTimeFormatter.ofPattern(\"yyyy-MM-dd HH:mm\");\nLocalDateTime start = LocalDateTime.parse(\"2026-01-31 09:30\", formatter);\nString text = start.plusHours(2).format(formatter);\nlong days = ChronoUnit.DAYS.between(LocalDate.of(2026, 1, 1), start.toLocalDate());\nSystem.out.println(text + \" \" + days);",
+            "displayContent": "// 날짜·시간 형식[LocalDateTime]\nDateTimeFormatter formatter = DateTimeFormatter.ofPattern(\"yyyy-MM-dd HH:mm\"); // MM 월, mm 분. 대소문자 주의\nLocalDateTime start = LocalDateTime.parse(\"2026-01-31 09:30\", formatter); // 문자열 → 날짜·시간\nString text = start.plusHours(2).format(formatter); // 날짜·시간 → 문자열. 원본은 그대로\nlong days = ChronoUnit.DAYS.between(LocalDate.of(2026, 1, 1), start.toLocalDate()); // 두 날짜 사이 일수\nSystem.out.println(text + \" \" + days);\n// 결과: 2026-01-31 11:30 30"
+          },
+          {
+            "id": "language-java-p03-part-9",
+            "title": "돈 계산[BigDecimal]",
+            "content": "System.out.println(0.1 + 0.2);\nBigDecimal price = new BigDecimal(\"10.50\");\nBigDecimal total = price.multiply(BigDecimal.valueOf(3));\nBigDecimal share = total.divide(BigDecimal.valueOf(4), 2, RoundingMode.HALF_UP);\nSystem.out.println(share + \" \" + (total.compareTo(new BigDecimal(\"31.5\")) == 0));",
+            "displayContent": "// 돈 계산[BigDecimal]\nSystem.out.println(0.1 + 0.2); // 0.30000000000000004. double은 오차가 남\nBigDecimal price = new BigDecimal(\"10.50\"); // 반드시 문자열로 생성. 숫자로 만들면 오차까지 담김\nBigDecimal total = price.multiply(BigDecimal.valueOf(3)); // 원본은 그대로, 새 값 반환 → 31.50\nBigDecimal share = total.divide(BigDecimal.valueOf(4), 2, RoundingMode.HALF_UP); // 자릿수와 반올림을 정하지 않으면 예외가 날 수 있음\nSystem.out.println(share + \" \" + (total.compareTo(new BigDecimal(\"31.5\")) == 0)); // equals는 31.50과 31.5를 다르게 봄 → compareTo\n// 결과: 7.88 true"
           }
         ]
       },
@@ -3315,6 +3720,12 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// 응답 제어[ResponseEntity]\n@PostMapping // POST 생성\npublic ResponseEntity<UserResponse> create(@RequestBody CreateUserRequest request) { // 상태 코드와 헤더를 직접 정할 때\n    UserResponse user = userService.create(request); // 먼저 생성\n    URI location = URI.create(\"/api/users/\" + user.id()); // 새 자원 주소 → /api/users/1\n    return ResponseEntity.created(location).body(user); // 상태 코드 201 Created와 Location 헤더\n}"
           },
           {
+            "id": "language-spring-boot-p01-part-9",
+            "title": "수정[@PutMapping / @PatchMapping]",
+            "content": "@PutMapping(\"/{id}\")\npublic UserResponse replace(@PathVariable Long id, @RequestBody ReplaceUserRequest request) {\n    return userService.replace(id, request);\n}\n\n@PatchMapping(\"/{id}\")\npublic UserResponse update(@PathVariable Long id, @RequestBody UpdateUserRequest request) {\n    return userService.update(id, request);\n}",
+            "displayContent": "// 수정[@PutMapping / @PatchMapping]\n@PutMapping(\"/{id}\") // 전체 교체. 모든 필드를 받음\npublic UserResponse replace(@PathVariable Long id, @RequestBody ReplaceUserRequest request) { // 경로의 id + 본문\n    return userService.replace(id, request); // 빠진 필드는 비워짐\n}\n\n@PatchMapping(\"/{id}\") // 일부만 수정\npublic UserResponse update(@PathVariable Long id, @RequestBody UpdateUserRequest request) { // 보낸 필드만 값이 있음\n    return userService.update(id, request); // null인 필드는 건너뛰도록 서비스에서 처리\n}"
+          },
+          {
             "id": "language-spring-boot-p01-part-7",
             "title": "삭제 응답[204 No Content]",
             "content": "@DeleteMapping(\"/{id}\")\npublic ResponseEntity<Void> delete(@PathVariable Long id) {\n    userService.delete(id);\n    return ResponseEntity.noContent().build();\n}",
@@ -3343,6 +3754,18 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// 생성자 주입[constructor injection]\n@Service // 업무 로직 계층. 스프링이 빈으로 등록\npublic class UserService { // 컨트롤러가 이 클래스를 주입받음\n    private final UserRepository userRepository; // final이면 주입 누락을 컴파일 때 잡음\n\n    public UserService(UserRepository userRepository) { // 생성자가 하나면 @Autowired 생략 가능\n        this.userRepository = userRepository; // 스프링이 만든 리포지토리를 보관\n    }\n}"
           },
           {
+            "id": "language-spring-boot-p02-part-7",
+            "title": "생성자 줄이기[@RequiredArgsConstructor]",
+            "content": "@Service\n@RequiredArgsConstructor\npublic class UserService {\n    private final UserRepository userRepository;\n    private final PasswordEncoder passwordEncoder;\n}",
+            "displayContent": "// 생성자 줄이기[@RequiredArgsConstructor] — Lombok\n@Service // 서비스 빈으로 등록\n@RequiredArgsConstructor // final 필드를 받는 생성자를 만들어 줌 → 생성자 주입\npublic class UserService {\n    private final UserRepository userRepository; // final이 빠지면 주입되지 않아 null\n    private final PasswordEncoder passwordEncoder; // 의존성을 더할 때 필드만 추가\n}"
+          },
+          {
+            "id": "language-spring-boot-p02-part-8",
+            "title": "로그 남기기[@Slf4j]",
+            "content": "@Slf4j\n@Service\npublic class OrderService {\n    public void pay(Long orderId) {\n        log.info(\"결제 시작 orderId={}\", orderId);\n        try {\n            paymentClient.pay(orderId);\n        } catch (PaymentException e) {\n            log.error(\"결제 실패 orderId={}\", orderId, e);\n            throw e;\n        }\n    }\n}",
+            "displayContent": "// 로그 남기기[@Slf4j] — Lombok\n@Slf4j // log 필드를 만들어 줌\n@Service // 서비스 빈으로 등록\npublic class OrderService {\n    public void pay(Long orderId) { // 결제 처리\n        log.info(\"결제 시작 orderId={}\", orderId); // {} 자리에 값이 들어감. +로 잇지 않는다\n        try { // 실패할 수 있는 외부 호출\n            paymentClient.pay(orderId); // 결제 요청\n        } catch (PaymentException e) { // 결제 실패\n            log.error(\"결제 실패 orderId={}\", orderId, e); // 예외를 마지막에 넘기면 스택 트레이스까지 남음\n            throw e; // 삼키지 않고 다시 던짐\n        }\n    }\n}"
+          },
+          {
             "id": "language-spring-boot-p02-part-2",
             "title": "쓰기 트랜잭션[@Transactional]",
             "content": "@Transactional\npublic UserResponse create(CreateUserRequest request) {\n    User user = userRepository.save(new User(request.name(), request.email()));\n    return UserResponse.from(user);\n}",
@@ -3355,6 +3778,12 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// 읽기 트랜잭션[readOnly]\n@Transactional(readOnly = true) // 조회 전용 표시. 변경 감지를 줄여 부담을 낮춤\npublic UserResponse getUser(Long id) { // 한 명 조회\n    User user = userRepository.findById(id) // Optional<User> 반환\n            .orElseThrow(() -> new UserNotFoundException(id)); // 없으면 예외. null을 넘기지 않음\n    return UserResponse.from(user); // DTO로 변환\n}"
           },
           {
+            "id": "language-spring-boot-p02-part-9",
+            "title": "같은 클래스 호출 함정[self-invocation]",
+            "content": "@Service\n@RequiredArgsConstructor\npublic class OrderFacade {\n    private final OrderWriter orderWriter;\n\n    public void importAll(List<OrderRow> rows) {\n        rows.forEach(orderWriter::saveOne);\n    }\n}\n\n@Service\nclass OrderWriter {\n    @Transactional(rollbackFor = Exception.class)\n    public void saveOne(OrderRow row) {\n    }\n}",
+            "displayContent": "// 같은 클래스 호출 함정[self-invocation]\n@Service // 스프링은 이 객체를 감싼 프록시로 트랜잭션을 건다\n@RequiredArgsConstructor // final 필드 주입\npublic class OrderFacade {\n    private final OrderWriter orderWriter; // 트랜잭션 메서드를 다른 빈으로 분리 → 해결\n\n    public void importAll(List<OrderRow> rows) { // 트랜잭션 없는 바깥 메서드\n        // this.saveOne(row); // 같은 클래스 안에서 부르면 프록시를 거치지 않아 @Transactional이 무시됨\n        rows.forEach(orderWriter::saveOne); // 다른 빈을 거치므로 건마다 트랜잭션이 걸림\n    }\n}\n\n@Service // 별도 빈\nclass OrderWriter {\n    @Transactional(rollbackFor = Exception.class) // 기본은 RuntimeException만 롤백 → 체크 예외도 포함\n    public void saveOne(OrderRow row) { // 한 건 저장\n    }\n}"
+          },
+          {
             "id": "language-spring-boot-p02-part-4",
             "title": "입력 검증[@Valid]",
             "content": "public record CreateUserRequest(\n        @NotBlank String name,\n        @Email String email,\n        @Min(0) int age) {}\n\n@PostMapping\npublic UserResponse create(@Valid @RequestBody CreateUserRequest request) {\n    return userService.create(request);\n}",
@@ -3365,6 +3794,12 @@ export const languageTracks: LanguageTrack[] = [
             "title": "전역 예외 처리[@RestControllerAdvice]",
             "content": "@RestControllerAdvice\npublic class ApiExceptionHandler {\n    @ExceptionHandler(UserNotFoundException.class)\n    public ResponseEntity<ErrorResponse> handleNotFound(UserNotFoundException e) {\n        return ResponseEntity.status(HttpStatus.NOT_FOUND)\n                .body(new ErrorResponse(e.getMessage()));\n    }\n}",
             "displayContent": "// 전역 예외 처리[@RestControllerAdvice]\n@RestControllerAdvice // 모든 컨트롤러의 예외를 한곳에서 응답으로 변환\npublic class ApiExceptionHandler { // 예외 → HTTP 응답 변환기\n    @ExceptionHandler(UserNotFoundException.class) // 처리할 예외 타입 지정\n    public ResponseEntity<ErrorResponse> handleNotFound(UserNotFoundException e) { // 던져진 예외를 인자로 받음\n        return ResponseEntity.status(HttpStatus.NOT_FOUND) // 상태 404 설정\n                .body(new ErrorResponse(e.getMessage())); // 본문 = 에러 메시지 JSON\n    }\n}"
+          },
+          {
+            "id": "language-spring-boot-p02-part-10",
+            "title": "검증 오류 응답[MethodArgumentNotValidException]",
+            "content": "@ExceptionHandler(MethodArgumentNotValidException.class)\npublic ResponseEntity<Map<String, String>> handleInvalid(MethodArgumentNotValidException e) {\n    Map<String, String> errors = new LinkedHashMap<>();\n    e.getBindingResult().getFieldErrors()\n            .forEach(error -> errors.putIfAbsent(error.getField(), error.getDefaultMessage()));\n    return ResponseEntity.badRequest().body(errors);\n}",
+            "displayContent": "// 검증 오류 응답[MethodArgumentNotValidException]\n@ExceptionHandler(MethodArgumentNotValidException.class) // @Valid가 실패하면 나는 예외. @RestControllerAdvice 안에 둔다\npublic ResponseEntity<Map<String, String>> handleInvalid(MethodArgumentNotValidException e) { // 필드 → 메시지로 응답\n    Map<String, String> errors = new LinkedHashMap<>(); // 넣은 순서 유지\n    e.getBindingResult().getFieldErrors() // 실패한 필드 목록\n            .forEach(error -> errors.putIfAbsent(error.getField(), error.getDefaultMessage())); // 필드마다 첫 메시지만\n    return ResponseEntity.badRequest().body(errors); // 400 + {\"email\": \"...\"}\n}"
           },
           {
             "id": "language-spring-boot-p02-part-6",
@@ -3389,10 +3824,22 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// 엔티티[@Entity]\n@Entity // 테이블과 연결되는 객체\n@Table(name = \"users\") // 연결할 테이블 이름\npublic class User { // 행 하나 = 객체 하나\n    @Id // 기본 키 필드\n    @GeneratedValue(strategy = GenerationType.IDENTITY) // DB의 자동 증가 값을 id로 사용\n    private Long id; // PK 값\n\n    @Column(nullable = false, length = 50) // NOT NULL, VARCHAR(50)\n    private String name; // name 컬럼\n\n    protected User() {} // JPA가 객체를 만들 때 쓰는 기본 생성자. 필수\n}"
           },
           {
+            "id": "language-spring-boot-p03-part-9",
+            "title": "열거형 저장[@Enumerated]",
+            "content": "@Enumerated(EnumType.STRING)\n@Column(nullable = false, length = 20)\nprivate OrderStatus status = OrderStatus.READY;",
+            "displayContent": "// 열거형 저장[@Enumerated]\n@Enumerated(EnumType.STRING) // 이름 그대로 저장. 기본값은 순번이라 중간에 항목을 넣으면 기존 데이터의 뜻이 바뀜\n@Column(nullable = false, length = 20) // NOT NULL, 20자\nprivate OrderStatus status = OrderStatus.READY; // DB에는 'READY'"
+          },
+          {
             "id": "language-spring-boot-p03-part-2",
             "title": "연관 관계[@ManyToOne]",
             "content": "@Entity\npublic class Order {\n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n\n    @ManyToOne(fetch = FetchType.LAZY)\n    @JoinColumn(name = \"user_id\")\n    private User user;\n}",
             "displayContent": "// 연관 관계[@ManyToOne]\n@Entity // orders 테이블과 연결\npublic class Order { // 주문 엔티티\n    @Id // 기본 키\n    @GeneratedValue(strategy = GenerationType.IDENTITY) // 자동 증가\n    private Long id; // PK 값\n\n    @ManyToOne(fetch = FetchType.LAZY) // 실제로 쓸 때 조회. @ManyToOne 기본은 EAGER라 명시\n    @JoinColumn(name = \"user_id\") // 외래 키 컬럼 지정\n    private User user; // id 대신 User 객체로 참조\n}"
+          },
+          {
+            "id": "language-spring-boot-p03-part-10",
+            "title": "일대다 관계[@OneToMany]",
+            "content": "@OneToMany(mappedBy = \"order\", cascade = CascadeType.ALL, orphanRemoval = true)\nprivate List<OrderItem> items = new ArrayList<>();\n\npublic void addItem(OrderItem item) {\n    items.add(item);\n    item.setOrder(this);\n}",
+            "displayContent": "// 일대다 관계[@OneToMany]\n@OneToMany(mappedBy = \"order\", cascade = CascadeType.ALL, orphanRemoval = true) // 외래 키는 OrderItem.order가 가짐. 주문을 저장·삭제하면 항목도 함께\nprivate List<OrderItem> items = new ArrayList<>(); // null이 아니라 빈 목록으로 시작\n\npublic void addItem(OrderItem item) { // 양쪽을 한 번에 연결하는 편의 메서드\n    items.add(item); // 주문 → 항목\n    item.setOrder(this); // 항목 → 주문. 빠뜨리면 외래 키가 비어 저장됨\n}"
           },
           {
             "id": "language-spring-boot-p03-part-3",
@@ -3411,6 +3858,12 @@ export const languageTracks: LanguageTrack[] = [
             "title": "직접 쿼리[@Query]",
             "content": "@Query(\"select o from Order o join fetch o.user where o.id = :id\")\nOptional<Order> findWithUser(@Param(\"id\") Long id);",
             "displayContent": "// 직접 쿼리[@Query]\n@Query(\"select o from Order o join fetch o.user where o.id = :id\") // 연관 객체를 한 번에 조회. N+1 문제의 대표 해결책\nOptional<Order> findWithUser(@Param(\"id\") Long id); // :id와 메서드 인자를 연결"
+          },
+          {
+            "id": "language-spring-boot-p03-part-11",
+            "title": "N+1 해결[@EntityGraph]",
+            "content": "@EntityGraph(attributePaths = \"user\")\nList<Order> findByStatus(OrderStatus status);",
+            "displayContent": "// N+1 해결[@EntityGraph]\n// 주문 100건을 조회하고 order.getUser().getName()을 읽으면 사용자 조회가 100번 더 나갈 수 있다\n@EntityGraph(attributePaths = \"user\") // user를 조인해 한 번에 가져옴. JPQL 없이 쓰는 fetch join\nList<Order> findByStatus(OrderStatus status); // 쿼리 메서드 위에 붙이면 끝"
           },
           {
             "id": "language-spring-boot-p03-part-6",
@@ -3481,10 +3934,22 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// 빈 등록[@Bean]\n@Configuration // 빈 정의 모음 클래스\npublic class ClockConfig { // 시계 빈 설정\n    @Bean // 직접 만든 객체를 빈으로 등록. 외부 라이브러리 객체에 주로 사용\n    public Clock clock() { // 메서드 이름 = 빈 이름\n        return Clock.systemUTC(); // 테스트에선 고정 시계로 교체 가능\n    }\n}"
           },
           {
+            "id": "language-spring-boot-p05-part-7",
+            "title": "보안 설정[SecurityFilterChain]",
+            "content": "@Configuration\n@EnableWebSecurity\npublic class SecurityConfig {\n    @Bean\n    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {\n        return http\n                .csrf(csrf -> csrf.disable())\n                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))\n                .authorizeHttpRequests(auth -> auth\n                        .requestMatchers(\"/api/auth/**\").permitAll()\n                        .requestMatchers(\"/api/admin/**\").hasRole(\"ADMIN\")\n                        .anyRequest().authenticated())\n                .build();\n    }\n}",
+            "displayContent": "// 보안 설정[SecurityFilterChain] — 토큰을 쓰는 API 서버\n@Configuration // 설정 클래스\n@EnableWebSecurity // 스프링 시큐리티 설정 활성화\npublic class SecurityConfig {\n    @Bean // 필터 체인을 빈으로 등록\n    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception { // 요청마다 거치는 보안 규칙\n        return http // 규칙을 이어서 적음\n                .csrf(csrf -> csrf.disable()) // 쿠키 세션을 쓰지 않는 API일 때만 끈다\n                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // 세션을 만들지 않음\n                .authorizeHttpRequests(auth -> auth // 위에서부터 먼저 맞는 규칙 적용\n                        .requestMatchers(\"/api/auth/**\").permitAll() // 로그인은 누구나\n                        .requestMatchers(\"/api/admin/**\").hasRole(\"ADMIN\") // ROLE_ADMIN 권한 필요\n                        .anyRequest().authenticated()) // 나머지는 로그인 필요. 맨 마지막에 둔다\n                .build(); // 완성된 체인\n    }\n}"
+          },
+          {
             "id": "language-spring-boot-p05-part-4",
             "title": "통합 테스트[@SpringBootTest]",
             "content": "@SpringBootTest\nclass UserServiceTest {\n    @Autowired\n    private UserService userService;\n\n    @Test\n    void createsUser() {\n        UserResponse user = userService.create(new CreateUserRequest(\"kim\", \"kim@example.com\"));\n        assertThat(user.name()).isEqualTo(\"kim\");\n    }\n}",
             "displayContent": "// 통합 테스트[@SpringBootTest]\n@SpringBootTest // 전체 설정을 올림. 확실하지만 느리다\nclass UserServiceTest { // 테스트 클래스\n    @Autowired // 컨테이너의 빈을 주입\n    private UserService userService; // 진짜 서비스\n\n    @Test // 테스트 메서드 표시\n    void createsUser() { // 테스트 이름 = 기대 동작\n        UserResponse user = userService.create(new CreateUserRequest(\"kim\", \"kim@example.com\")); // 실제로 생성 실행\n        assertThat(user.name()).isEqualTo(\"kim\"); // 결과 이름이 kim인지 확인\n    }\n}"
+          },
+          {
+            "id": "language-spring-boot-p05-part-6",
+            "title": "서비스 단위 테스트[Mockito]",
+            "content": "@ExtendWith(MockitoExtension.class)\nclass UserServiceUnitTest {\n    @Mock\n    private UserRepository userRepository;\n\n    @InjectMocks\n    private UserService userService;\n\n    @Test\n    void throwsWhenMissing() {\n        when(userRepository.findById(1L)).thenReturn(Optional.empty());\n\n        assertThatThrownBy(() -> userService.getUser(1L))\n                .isInstanceOf(UserNotFoundException.class);\n        verify(userRepository, never()).save(any());\n    }\n}",
+            "displayContent": "// 서비스 단위 테스트[Mockito]\n@ExtendWith(MockitoExtension.class) // 스프링을 띄우지 않아 빠름\nclass UserServiceUnitTest {\n    @Mock // 가짜 리포지토리\n    private UserRepository userRepository;\n\n    @InjectMocks // 가짜를 생성자로 넣어 진짜 서비스를 만듦\n    private UserService userService;\n\n    @Test // 테스트\n    void throwsWhenMissing() { // 없는 사용자 조회\n        when(userRepository.findById(1L)).thenReturn(Optional.empty()); // 호출 결과를 정해 둠\n\n        assertThatThrownBy(() -> userService.getUser(1L)) // 실행하면 예외가 나는지\n                .isInstanceOf(UserNotFoundException.class); // 예외 종류 확인\n        verify(userRepository, never()).save(any()); // 저장은 부르지 않았는지 확인\n    }\n}"
           },
           {
             "id": "language-spring-boot-p05-part-5",
@@ -3639,6 +4104,18 @@ export const languageTracks: LanguageTrack[] = [
             "title": "의존성 확인[dependencies]",
             "content": "./gradlew dependencies --configuration runtimeClasspath\n./gradlew tasks",
             "displayContent": "# 의존성 확인[dependencies]\n./gradlew dependencies --configuration runtimeClasspath # 라이브러리 버전 충돌을 트리로 확인\n./gradlew tasks # 실행할 수 있는 태스크 목록"
+          },
+          {
+            "id": "language-gradle-p02-part-5",
+            "title": "버전이 정해진 이유[dependencyInsight]",
+            "content": "./gradlew dependencyInsight --dependency jackson-databind --configuration runtimeClasspath",
+            "displayContent": "# 버전이 정해진 이유[dependencyInsight]\n./gradlew dependencyInsight --dependency jackson-databind --configuration runtimeClasspath # 이 라이브러리를 누가 끌어왔고 왜 이 버전인지"
+          },
+          {
+            "id": "language-gradle-p02-part-6",
+            "title": "의존성 다시 받기[--refresh-dependencies]",
+            "content": "./gradlew build --refresh-dependencies\n./gradlew --stop",
+            "displayContent": "# 의존성 다시 받기[--refresh-dependencies]\n./gradlew build --refresh-dependencies # 캐시를 무시하고 다시 확인. SNAPSHOT이 갱신되지 않을 때\n./gradlew --stop # 떠 있는 Gradle 데몬 종료. 빌드가 이상하게 멈출 때"
           }
         ]
       }
@@ -3675,6 +4152,12 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "/* Nullish 병합[nullish coalescing] (??) */\nnull      ?? 'default'   // 'default'\nundefined ?? 'default'   // 'default'\n0         ?? 'default'   // 0   (falsy지만 null이 아님)\n''        ?? 'default'   // ''  (falsy지만 null이 아님)"
           },
           {
+            "id": "language-javascript-p01-part-14",
+            "title": "비교와 거짓 값[=== / falsy]",
+            "content": "0 == ''\n0 === ''\nnull == undefined\nBoolean('')\nBoolean([])\n[1, 0, null, 2].filter(Boolean)",
+            "displayContent": "// 비교와 거짓 값[=== / falsy]\n0 == ''            // true (==는 형변환 후 비교 → 피한다)\n0 === ''           // false (타입까지 같아야 참)\nnull == undefined  // true (value == null은 둘 다 거를 때만 씀)\nBoolean('')        // false (falsy: false 0 '' null undefined NaN)\nBoolean([])        // true (빈 배열·빈 객체는 참 → length로 확인)\n[1, 0, null, 2].filter(Boolean)  // [1, 2]"
+          },
+          {
             "id": "language-javascript-p01-part-4",
             "title": "옵셔널 체이닝[optional chaining] (?.)",
             "content": "var safeObj = { inner: { val: 42 } };\nsafeObj?.inner?.val\nsafeObj?.missing?.val\nsafeObj?.method?.()",
@@ -3683,8 +4166,8 @@ export const languageTracks: LanguageTrack[] = [
           {
             "id": "language-javascript-p01-part-5",
             "title": "스프레드 연산자[spread operator]",
-            "content": "var mergedObj = { x: 1, ...{ y: 2, z: 3 } };\nvar mergedArr = [1, ...[2, 3]];",
-            "displayContent": "/* 스프레드 연산자[spread operator] */\nvar mergedObj = { x: 1, ...{ y: 2, z: 3 } };   // { x: 1, y: 2, z: 3 }\nvar mergedArr = [1, ...[2, 3]];                 // [1, 2, 3]"
+            "content": "var mergedObj = { x: 1, ...{ y: 2, z: 3 } };\nvar mergedArr = [1, ...[2, 3]];\n[1].concat([2, 3], 4);",
+            "displayContent": "/* 스프레드 연산자[spread operator] */\nvar mergedObj = { x: 1, ...{ y: 2, z: 3 } };   // { x: 1, y: 2, z: 3 }\nvar mergedArr = [1, ...[2, 3]];                 // [1, 2, 3]\n[1].concat([2, 3], 4);  // [1, 2, 3, 4] (concat도 원본을 바꾸지 않음)"
           },
           {
             "id": "language-javascript-p01-part-6",
@@ -3826,12 +4309,6 @@ export const languageTracks: LanguageTrack[] = [
             "title": "이터레이터[iterator] (entries / keys / values)",
             "content": "var iterSrc = ['X', 'Y', 'Z'];\nfor (var [idx, val] of iterSrc.entries()) {\n  console.log(idx, val);\n}\n\n[...iterSrc.keys()];\n[...iterSrc.values()];",
             "displayContent": "/* 이터레이터[iterator] (entries / keys / values) */\nvar iterSrc = ['X', 'Y', 'Z']; // 원본\nfor (var [idx, val] of iterSrc.entries()) { // entries → [인덱스, 값] 쌍\n  console.log(idx, val); // 0 'X' ...\n}\n// 0 'X'\n// 1 'Y'\n// 2 'Z'\n\n[...iterSrc.keys()];    // [0, 1, 2]\n[...iterSrc.values()];  // ['X', 'Y', 'Z']"
-          },
-          {
-            "id": "language-javascript-p02-part-16",
-            "title": "concat / 스프레드[spread] 비교",
-            "content": "[1, 2].concat([3, 4], 5);\n[...[1, 2], ...[3, 4], 5];",
-            "displayContent": "/* concat / 스프레드[spread] 비교 */\n[1, 2].concat([3, 4], 5);   // [1, 2, 3, 4, 5]\n[...[1, 2], ...[3, 4], 5];  // [1, 2, 3, 4, 5]"
           }
         ]
       },
@@ -3998,14 +4475,8 @@ export const languageTracks: LanguageTrack[] = [
           {
             "id": "language-javascript-p04-part-9",
             "title": "커링[currying]",
-            "content": "var add = a => b => a + b;\nadd(3)(4)\n\nvar add5 = add(5);\nadd5(10)\nadd5(20)",
-            "displayContent": "/* 커링[currying] */\nvar add = a => b => a + b; // a를 받아 'b를 받는 함수'를 반환\nadd(3)(4)    // 7\n\nvar add5 = add(5); // a=5를 기억한 함수\nadd5(10)     // 15\nadd5(20)     // 25"
-          },
-          {
-            "id": "language-javascript-p04-part-10",
-            "title": "클로저 스코프 체인[closure scope chain]",
-            "content": "var closureD = 4;\nvar closureFn = a => b => c => a + b + c + closureD;\nclosureFn(1)(2)(3)",
-            "displayContent": "/* 클로저 스코프 체인[closure scope chain] */\nvar closureD = 4; // 바깥 변수\nvar closureFn = a => b => c => a + b + c + closureD; // a, b, c와 바깥 closureD를 모두 기억\nclosureFn(1)(2)(3)  // 10"
+            "content": "var add = a => b => a + b;\nadd(3)(4)\n\nvar add5 = add(5);\nadd5(10)\nadd5(20)\n\nvar base = 4;\nvar sum3 = a => b => c => a + b + c + base;\nsum3(1)(2)(3)",
+            "displayContent": "/* 커링[currying] */\nvar add = a => b => a + b; // a를 받아 'b를 받는 함수'를 반환\nadd(3)(4)    // 7\n\nvar add5 = add(5); // a=5를 기억한 함수\nadd5(10)     // 15\nadd5(20)     // 25\n\nvar base = 4; // 바깥 변수\nvar sum3 = a => b => c => a + b + c + base; // 앞의 인자와 바깥 변수까지 모두 기억\nsum3(1)(2)(3)  // 10"
           },
           {
             "id": "language-javascript-p04-part-11",
@@ -4039,15 +4510,9 @@ export const languageTracks: LanguageTrack[] = [
           },
           {
             "id": "language-javascript-p04-part-16",
-            "title": "객체 내부 메서드 패턴[method definition pattern]",
-            "content": "var methodObj = {\n  value: 10,",
-            "displayContent": "/* 객체 내부 메서드 패턴[method definition pattern] */\nvar methodObj = { // 두 방식의 메서드 비교\n  value: 10, // 읽을 값"
-          },
-          {
-            "id": "language-javascript-p04-part-17",
-            "title": "화살표 함수[arrow function]: this 없음 (렉시컬 this[lexical this] 캡처)",
-            "content": "  getArrow: () => methodObj.value,\n  getMethod() { return this.value; },\n};\nmethodObj.getArrow()\nmethodObj.getMethod()",
-            "displayContent": "  // 화살표 함수[arrow function]: this 없음 (렉시컬 this[lexical this] 캡처)\n  getArrow: () => methodObj.value, // 화살표엔 this가 없어 객체 이름으로 접근\n  // 메서드 단축 표기[method shorthand]: this = 호출 객체[calling object]\n  getMethod() { return this.value; },\n};\nmethodObj.getArrow()   // 10\nmethodObj.getMethod()  // 10"
+            "title": "메서드 안의 this[method vs arrow]",
+            "content": "var methodObj = {\n  value: 10,\n  getMethod() { return this.value; },\n  getArrow: () => methodObj.value,\n};\nmethodObj.getMethod()\nmethodObj.getArrow()",
+            "displayContent": "// 메서드 안의 this[method vs arrow]\nvar methodObj = { // 두 방식의 메서드 비교\n  value: 10, // 읽을 값\n  getMethod() { return this.value; }, // 단축 메서드: this = 점 앞의 객체\n  getArrow: () => methodObj.value, // 화살표엔 자기 this가 없어 객체 이름으로 접근\n};\nmethodObj.getMethod()  // 10\nmethodObj.getArrow()   // 10"
           }
         ]
       },
@@ -4080,7 +4545,7 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-javascript-p05-part-4",
             "title": "추출[extraction]",
             "content": "'Mozilla'.substring(2, 5)\n'Mozilla'.slice(2, 5)\n'Mozilla'.slice(-5)\n'Mozilla'.slice(-5, -2)",
-            "displayContent": "/* 추출[extraction] */\n'Mozilla'.substring(2, 5)  // 'zil' (startIndex, endIndex)\n'Mozilla'.slice(2, 5)      // 'zil'\n'Mozilla'.slice(-5)        // 'ozilla' (음수 인덱스[negative index])\n'Mozilla'.slice(-5, -2)    // 'ozil'"
+            "displayContent": "/* 추출[extraction] */\n'Mozilla'.substring(2, 5)  // 'zil' (startIndex, endIndex)\n'Mozilla'.slice(2, 5)      // 'zil'\n'Mozilla'.slice(-5)        // 'zilla' (음수 인덱스[negative index])\n'Mozilla'.slice(-5, -2)    // 'zil'"
           },
           {
             "id": "language-javascript-p05-part-5",
@@ -4098,13 +4563,7 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-javascript-p05-part-7",
             "title": "치환[replace]",
             "content": "'aabbcc'.replace('b', 'X')\n'aabbcc'.replaceAll('b', 'X')\n'aabbcc'.replace(/b/g, 'X')",
-            "displayContent": "/* 치환[replace] */\n'aabbcc'.replace('b', 'X')      // 'aXbcc'  (첫 번째만)\n'aabbcc'.replaceAll('b', 'X')   // 'aaXXcc' (전체)\n'aabbcc'.replace(/b/g, 'X')     // 'aaXXcc' (정규식[regex] 플래그 g)"
-          },
-          {
-            "id": "language-javascript-p05-part-8",
-            "title": "캡처 그룹[capture group] 참조 ($1, $2, ...)",
-            "content": "'2024-03-18'.replace(/(\\d{4})-(\\d{2})-(\\d{2})/, '$3/$2/$1')",
-            "displayContent": "// 캡처 그룹[capture group] 참조 ($1, $2, ...)\n'2024-03-18'.replace(/(\\d{4})-(\\d{2})-(\\d{2})/, '$3/$2/$1')  // '18/03/2024'"
+            "displayContent": "/* 치환[replace] */\n'aabbcc'.replace('b', 'X')      // 'aaXbcc' (첫 번째만)\n'aabbcc'.replaceAll('b', 'X')   // 'aaXXcc' (전체)\n'aabbcc'.replace(/b/g, 'X')     // 'aaXXcc' (정규식[regex] 플래그 g)"
           },
           {
             "id": "language-javascript-p05-part-9",
@@ -4113,10 +4572,10 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "/* 정규식 매치[regex match] */\nvar str2 = 'cat bat sat'; // [bcs]at = b·c·s 중 하나 + at\nstr2.match(/[bcs]at/g)           // ['cat', 'bat', 'sat']\nstr2.replace(/[bcs]at/g, 'hat')  // 'hat hat hat'"
           },
           {
-            "id": "language-javascript-p05-part-10",
-            "title": "matchAll - 이터레이터[iterator] 반환",
-            "content": "var regexAll = /(\\d+)/g;\nvar str3 = 'abc 123 def 456';\n[...str3.matchAll(regexAll)].map(m => m[0])",
-            "displayContent": "// matchAll - 이터레이터[iterator] 반환\nvar regexAll = /(\\d+)/g; // 숫자 1개 이상을 그룹으로, g 필수\nvar str3 = 'abc 123 def 456'; // 숫자 묶음 2개\n[...str3.matchAll(regexAll)].map(m => m[0])  // ['123', '456']"
+            "id": "language-javascript-p05-part-19",
+            "title": "g 플래그와 test 함정[lastIndex]",
+            "content": "var reGlobal = /cat/g;\nreGlobal.test('cat')\nreGlobal.test('cat')\n\nvar reOnce = /cat/;\nreOnce.test('cat')\nreOnce.test('cat')",
+            "displayContent": "// g 플래그와 test 함정[lastIndex]\nvar reGlobal = /cat/g; // g가 있으면 다음 검색 위치를 기억함\nreGlobal.test('cat')  // true\nreGlobal.test('cat')  // false (lastIndex 3부터 찾아서 실패)\n\nvar reOnce = /cat/; // 있는지만 볼 때는 g를 빼면 해결\nreOnce.test('cat')  // true\nreOnce.test('cat')  // true"
           },
           {
             "id": "language-javascript-p05-part-11",
@@ -4159,6 +4618,12 @@ export const languageTracks: LanguageTrack[] = [
             "title": "숫자→문자열 변환[number-to-string conversion]",
             "content": "(255).toString(16)\n(255).toString(2)\n(3.14159).toFixed(2)",
             "displayContent": "/* 숫자→문자열 변환[number-to-string conversion] */\n(255).toString(16)   // 'ff'  (16진수[hexadecimal])\n(255).toString(2)    // '11111111' (2진수[binary])\n(3.14159).toFixed(2) // '3.14'"
+          },
+          {
+            "id": "language-javascript-p05-part-18",
+            "title": "문자열→숫자 변환[Number / parseInt]",
+            "content": "Number('42')\nNumber('')\nNumber('12px')\nparseInt('12px', 10)\nNumber.isNaN(Number('abc'))\n(1234567).toLocaleString('ko-KR')",
+            "displayContent": "// 문자열→숫자 변환[Number / parseInt]\nNumber('42')         // 42\nNumber('')           // 0 (빈 입력이 0이 되는 함정)\nNumber('12px')       // NaN (숫자가 아닌 글자가 섞이면 실패)\nparseInt('12px', 10) // 12 (앞의 숫자만, 10 = 10진수)\nNumber.isNaN(Number('abc'))  // true (NaN === NaN은 false라 전용 함수로 확인)\n(1234567).toLocaleString('ko-KR')  // '1,234,567'"
           }
         ]
       },
@@ -4396,12 +4861,6 @@ export const languageTracks: LanguageTrack[] = [
             "title": "Symbol을 객체 키[object key]로 사용",
             "content": "var symId = Symbol('id');\nvar symRole = Symbol('role');\nvar symObj = {\n  [symId]: 42,\n  [symRole]: 'admin',\n  name: 'kim',\n};\nsymObj[symId]\nsymObj[symRole]\nObject.keys(symObj)\nObject.getOwnPropertySymbols(symObj)",
             "displayContent": "/* Symbol을 객체 키[object key]로 사용 */\nvar symId = Symbol('id'); // 충돌 없는 키\nvar symRole = Symbol('role'); // 또 하나의 고유 키\nvar symObj = { // 심볼 키 + 일반 키\n  [symId]: 42, // [] 안에 심볼 변수\n  [symRole]: 'admin', // 숨은 키\n  name: 'kim', // 일반 문자열 키\n};\nsymObj[symId]           // 42\nsymObj[symRole]         // 'admin'\nObject.keys(symObj)     // ['name']  (Symbol은 열거[enumeration] 안됨)\nObject.getOwnPropertySymbols(symObj)  // [Symbol(id), Symbol(role)]"
-          },
-          {
-            "id": "language-javascript-p08-part-14",
-            "title": "Well-known Symbol - Symbol.iterator (이터레이터 프로토콜[iterator protocol])",
-            "content": "var rangeObj = {\n  from: 1, to: 3,\n  [Symbol.iterator]() {\n    var cur = this.from, last = this.to;\n    return {\n      next() {\n        return cur <= last\n          ? { value: cur++, done: false }\n          : { value: undefined, done: true };\n      }\n    };\n  }\n};\n[...rangeObj]",
-            "displayContent": "/* Well-known Symbol - Symbol.iterator (이터레이터 프로토콜[iterator protocol]) */\nvar rangeObj = { // for...of가 가능한 객체\n  from: 1, to: 3, // 범위\n  [Symbol.iterator]() { // 이터레이터를 만드는 약속된 메서드\n    var cur = this.from, last = this.to; // 현재·끝 위치\n    return { // next를 가진 객체 반환\n      next() { // 호출마다 다음 값\n        return cur <= last // 남았나?\n          ? { value: cur++, done: false } // 값 주고 1 증가\n          : { value: undefined, done: true }; // 끝\n      }\n    };\n  }\n};\n[...rangeObj]  // [1, 2, 3]"
           }
         ]
       },
@@ -4420,9 +4879,9 @@ export const languageTracks: LanguageTrack[] = [
           },
           {
             "id": "language-javascript-p09-part-2",
-            "title": "d  → 인덱스[indices]          - 매치 시작/끝 인덱스 제공",
+            "title": "플래그[flag] (g / i / m / s)",
             "content": "'aBcDeF'.match(/[a-z]/g)\n'aBcDeF'.match(/[a-z]/gi)\n\n'line1\\nline2'.match(/^\\w+/m)\n'line1\\nline2'.match(/^\\w+/gm)\n\n'hello\\nworld'.match(/hello.world/s)",
-            "displayContent": "// d  → 인덱스[indices]          - 매치 시작/끝 인덱스 제공\n\n'aBcDeF'.match(/[a-z]/g)   // ['a', 'c', 'e']       (g: 전체)\n'aBcDeF'.match(/[a-z]/gi)  // ['a', 'B', 'c', 'D', 'e', 'F'] (i: 대소문자 무시)\n\n'line1\\nline2'.match(/^\\w+/m)    // ['line1'] (m 없으면 첫 줄만)\n'line1\\nline2'.match(/^\\w+/gm)   // ['line1', 'line2'] (m: 각 줄의 ^)\n\n'hello\\nworld'.match(/hello.world/s)  // ['hello\\nworld'] (s: . 이 \\n 매치)"
+            "displayContent": "// 플래그[flag] (g / i / m / s)\n\n'aBcDeF'.match(/[a-z]/g)   // ['a', 'c', 'e']       (g: 전체)\n'aBcDeF'.match(/[a-z]/gi)  // ['a', 'B', 'c', 'D', 'e', 'F'] (i: 대소문자 무시)\n\n'line1\\nline2'.match(/^\\w+/m)    // ['line1'] (m 없으면 첫 줄만)\n'line1\\nline2'.match(/^\\w+/gm)   // ['line1', 'line2'] (m: 각 줄의 ^)\n\n'hello\\nworld'.match(/hello.world/s)  // ['hello\\nworld'] (s: . 이 \\n 매치)"
           },
           {
             "id": "language-javascript-p09-part-7",
@@ -4435,12 +4894,6 @@ export const languageTracks: LanguageTrack[] = [
             "title": "역참조[backreference]",
             "content": "'aabbcc'.match(/(.)\\1/)\n'abab'.match(/(ab)\\1/)",
             "displayContent": "/* 역참조[backreference] */\n'aabbcc'.match(/(.)\\1/)   // ['aa', 'a']  (\\1 = 첫 번째 캡처 그룹 재참조)\n'abab'.match(/(ab)\\1/)    // ['abab', 'ab']"
-          },
-          {
-            "id": "language-javascript-p09-part-11",
-            "title": "전방탐색[lookahead] / 후방탐색[lookbehind]",
-            "content": "'100px 200em 50px'.match(/\\d+(?=px)/g)\n'100px 200em 50px'.match(/\\d+(?!px)/g)\n\n'$100 £200 $50'.match(/(?<=\\$)\\d+/g)\n'$100 £200 $50'.match(/(?<!\\$)\\d+/g)",
-            "displayContent": "/* 전방탐색[lookahead] / 후방탐색[lookbehind] */\n// (?=x)  긍정 전방탐색[positive lookahead]  - x 앞에 있는 것\n// (?!x)  부정 전방탐색[negative lookahead]  - x 앞에 없는 것\n// (?<=x) 긍정 후방탐색[positive lookbehind] - x 뒤에 있는 것\n// (?<!x) 부정 후방탐색[negative lookbehind] - x 뒤에 없는 것\n\n'100px 200em 50px'.match(/\\d+(?=px)/g)    // ['100', '50']   (px 앞의 숫자만)\n'100px 200em 50px'.match(/\\d+(?!px)/g)    // ['200', ...] (px 아닌 것 앞의 숫자)\n\n'$100 £200 $50'.match(/(?<=\\$)\\d+/g)      // ['100', '50']   ($ 뒤의 숫자만)\n'$100 £200 $50'.match(/(?<!\\$)\\d+/g)      // ['200']         ($ 아닌 것 뒤의 숫자)"
           },
           {
             "id": "language-javascript-p09-part-12",
@@ -4495,21 +4948,21 @@ export const languageTracks: LanguageTrack[] = [
           },
           {
             "id": "language-javascript-p10-proxy-reflect-part-14",
-            "title": "활용 패턴 1 - 읽기 전용[read-only] 객체",
+            "title": "읽기 전용 객체[read-only]",
             "content": "function readOnly(obj) {\n  return new Proxy(obj, {\n    set(target, prop) {\n      throw new Error(`읽기 전용[read-only]: '${prop}' 수정 불가`);\n    },\n    deleteProperty(target, prop) {\n      throw new Error(`읽기 전용[read-only]: '${prop}' 삭제 불가`);\n    }\n  });\n}\nvar frozenConfig = readOnly({ host: 'localhost', port: 3000 });\nfrozenConfig.host",
-            "displayContent": "/* 활용 패턴 1 - 읽기 전용[read-only] 객체 */\nfunction readOnly(obj) { // 원본을 감싼 읽기 전용 버전\n  return new Proxy(obj, { // 쓰기 동작만 가로챔\n    set(target, prop) { // 대입 시도 → 막음\n      throw new Error(`읽기 전용[read-only]: '${prop}' 수정 불가`); // 에러로 거부\n    },\n    deleteProperty(target, prop) { // delete 시도 → 막음\n      throw new Error(`읽기 전용[read-only]: '${prop}' 삭제 불가`); // 에러로 거부\n    }\n  });\n}\nvar frozenConfig = readOnly({ host: 'localhost', port: 3000 }); // 읽기는 그대로 가능\nfrozenConfig.host        // 'localhost'\n// frozenConfig.host = 'x'; // ❌ Error 발생"
+            "displayContent": "// 읽기 전용 객체[read-only]\nfunction readOnly(obj) { // 원본을 감싼 읽기 전용 버전\n  return new Proxy(obj, { // 쓰기 동작만 가로챔\n    set(target, prop) { // 대입 시도 → 막음\n      throw new Error(`읽기 전용[read-only]: '${prop}' 수정 불가`); // 에러로 거부\n    },\n    deleteProperty(target, prop) { // delete 시도 → 막음\n      throw new Error(`읽기 전용[read-only]: '${prop}' 삭제 불가`); // 에러로 거부\n    }\n  });\n}\nvar frozenConfig = readOnly({ host: 'localhost', port: 3000 }); // 읽기는 그대로 가능\nfrozenConfig.host        // 'localhost'\n// frozenConfig.host = 'x'; // ❌ Error 발생"
           },
           {
             "id": "language-javascript-p10-proxy-reflect-part-16",
-            "title": "활용 패턴 3 - 관찰자[observable] / 반응형[reactive]",
+            "title": "값 변경 감지[observable]",
             "content": "function observable(obj, onChange) {\n  return new Proxy(obj, {\n    set(target, prop, value, receiver) {\n      var oldValue = target[prop];\n      var result = Reflect.set(target, prop, value, receiver);\n      if (oldValue !== value) onChange(prop, oldValue, value);\n      return result;\n    }\n  });\n}\nvar state = observable({ count: 0 }, (prop, oldVal, newVal) => {\n  console.log(`${prop}: ${oldVal} → ${newVal}`);\n});\nstate.count = 1;\nstate.count = 5;",
-            "displayContent": "/* 활용 패턴 3 - 관찰자[observable] / 반응형[reactive] */\nfunction observable(obj, onChange) { // 값이 바뀌면 알려 주는 객체\n  return new Proxy(obj, { // set만 가로챔\n    set(target, prop, value, receiver) { // 대입될 때마다\n      var oldValue = target[prop]; // 바꾸기 전 값 보관\n      var result = Reflect.set(target, prop, value, receiver); // 실제 저장은 기본 동작으로\n      if (oldValue !== value) onChange(prop, oldValue, value);  // 변경 알림[notify change]\n      return result; // 성공 여부 반환\n    }\n  });\n}\nvar state = observable({ count: 0 }, (prop, oldVal, newVal) => { // 바뀔 때 실행할 콜백 등록\n  console.log(`${prop}: ${oldVal} → ${newVal}`); // 변경 내용 출력\n});\nstate.count = 1;   // 'count: 0 → 1'\nstate.count = 5;   // 'count: 1 → 5'"
+            "displayContent": "// 값 변경 감지[observable]\nfunction observable(obj, onChange) { // 값이 바뀌면 알려 주는 객체\n  return new Proxy(obj, { // set만 가로챔\n    set(target, prop, value, receiver) { // 대입될 때마다\n      var oldValue = target[prop]; // 바꾸기 전 값 보관\n      var result = Reflect.set(target, prop, value, receiver); // 실제 저장은 기본 동작으로\n      if (oldValue !== value) onChange(prop, oldValue, value);  // 변경 알림[notify change]\n      return result; // 성공 여부 반환\n    }\n  });\n}\nvar state = observable({ count: 0 }, (prop, oldVal, newVal) => { // 바뀔 때 실행할 콜백 등록\n  console.log(`${prop}: ${oldVal} → ${newVal}`); // 변경 내용 출력\n});\nstate.count = 1;   // 'count: 0 → 1'\nstate.count = 5;   // 'count: 1 → 5'"
           },
           {
             "id": "language-javascript-p10-proxy-reflect-part-17",
-            "title": "Proxy 트랩 안에서 target에 대한 기본 동작을 안전하게 수행할 때 사용",
+            "title": "기본 동작 수행[Reflect]",
             "content": "var refObj = { x: 1 };\n\nReflect.get(refObj, 'x')\nReflect.set(refObj, 'y', 2)\nReflect.has(refObj, 'x')\nReflect.deleteProperty(refObj, 'x')\nReflect.ownKeys(refObj)",
-            "displayContent": "// Proxy 트랩 안에서 target에 대한 기본 동작을 안전하게 수행할 때 사용\n\nvar refObj = { x: 1 }; // 연산자 대신 함수로 다룰 대상\n\nReflect.get(refObj, 'x')             // 1     (refObj.x 와 동일)\nReflect.set(refObj, 'y', 2)          // true  (refObj.y = 2 와 동일)\nReflect.has(refObj, 'x')             // true  ('x' in refObj 와 동일)\nReflect.deleteProperty(refObj, 'x')  // true  (delete refObj.x 와 동일)\nReflect.ownKeys(refObj)              // ['y']"
+            "displayContent": "// 기본 동작 수행[Reflect] — 트랩 안에서 원래 동작을 그대로 부를 때\n\nvar refObj = { x: 1 }; // 연산자 대신 함수로 다룰 대상\n\nReflect.get(refObj, 'x')             // 1     (refObj.x 와 동일)\nReflect.set(refObj, 'y', 2)          // true  (refObj.y = 2 와 동일)\nReflect.has(refObj, 'x')             // true  ('x' in refObj 와 동일)\nReflect.deleteProperty(refObj, 'x')  // true  (delete refObj.x 와 동일)\nReflect.ownKeys(refObj)              // ['y']"
           }
         ]
       },
@@ -4539,10 +4992,40 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// 이벤트 등록[addEventListener]\nbutton.addEventListener(\"click\", (event) => { // 클릭될 때마다 콜백 실행\n  event.preventDefault(); // 링크 이동, 폼 제출 같은 기본 동작 막기\n  console.log(event.target); // 실제로 클릭된 요소\n});"
           },
           {
+            "id": "language-javascript-p11-part-11",
+            "title": "이벤트 위임[event delegation]",
+            "content": "const list = document.querySelector(\"#todo-list\");\nlist.addEventListener(\"click\", (event) => {\n  const item = event.target.closest(\"[data-id]\");\n  if (!item) return;\n  console.log(item.dataset.id);\n});",
+            "displayContent": "// 이벤트 위임[event delegation] — 나중에 추가된 항목도 부모 하나로 처리\nconst list = document.querySelector(\"#todo-list\"); // 항목들의 부모\nlist.addEventListener(\"click\", (event) => { // 자식 클릭이 부모까지 올라옴\n  const item = event.target.closest(\"[data-id]\"); // 클릭한 곳에서 가장 가까운 항목\n  if (!item) return; // 항목 바깥을 누른 경우\n  console.log(item.dataset.id); // data-id 값, 항상 문자열\n});"
+          },
+          {
             "id": "language-javascript-p11-part-4",
             "title": "브라우저 저장소[localStorage]",
             "content": "localStorage.setItem(\"theme\", \"dark\");\nconst theme = localStorage.getItem(\"theme\");\nlocalStorage.removeItem(\"theme\");",
             "displayContent": "// 브라우저 저장소[localStorage]\nlocalStorage.setItem(\"theme\", \"dark\"); // 문자열만 저장. 객체는 JSON.stringify\nconst theme = localStorage.getItem(\"theme\"); // 없으면 null\nlocalStorage.removeItem(\"theme\"); // 키 삭제"
+          },
+          {
+            "id": "language-javascript-p11-part-12",
+            "title": "조회 요청[fetch GET / res.ok]",
+            "content": "async function getUser(id) {\n  const res = await fetch(`/api/users/${id}`);\n  if (!res.ok) {\n    throw new Error(`HTTP ${res.status}`);\n  }\n  return res.json();\n}",
+            "displayContent": "// 조회 요청[fetch GET / res.ok]\nasync function getUser(id) { // 사용자 한 명 조회\n  const res = await fetch(`/api/users/${id}`); // 응답 헤더가 오면 이행\n  if (!res.ok) { // 404·500도 예외가 아니라서 직접 확인해야 함\n    throw new Error(`HTTP ${res.status}`); // 호출한 쪽 catch로 넘김\n  }\n  return res.json(); // 본문을 JSON으로 읽은 Promise\n}"
+          },
+          {
+            "id": "language-javascript-p11-part-13",
+            "title": "저장 요청[fetch POST]",
+            "content": "const res = await fetch(\"/api/users\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  credentials: \"include\",\n  body: JSON.stringify({ name: \"kim\" }),\n});",
+            "displayContent": "// 저장 요청[fetch POST]\nconst res = await fetch(\"/api/users\", { // 두 번째 인자 = 요청 옵션\n  method: \"POST\", // 생략하면 GET\n  headers: { \"Content-Type\": \"application/json\" }, // 본문 형식을 서버에 알림\n  credentials: \"include\", // 다른 출처에도 쿠키를 함께 보냄\n  body: JSON.stringify({ name: \"kim\" }), // 객체를 그대로 넣으면 \"[object Object]\"가 됨\n});"
+          },
+          {
+            "id": "language-javascript-p11-part-14",
+            "title": "쿼리 문자열[URLSearchParams]",
+            "content": "const params = new URLSearchParams({ q: \"a&b\", page: \"2\" });\nparams.set(\"size\", \"20\");\nparams.toString();\n\nconst query = new URLSearchParams(\"?tab=info&page=3\");\nquery.get(\"tab\");\nNumber(query.get(\"page\"));",
+            "displayContent": "// 쿼리 문자열[URLSearchParams]\nconst params = new URLSearchParams({ q: \"a&b\", page: \"2\" }); // 특수 문자를 알아서 인코딩\nparams.set(\"size\", \"20\"); // 추가하거나 덮어씀\nparams.toString(); // 'q=a%26b&page=2&size=20'\n\nconst query = new URLSearchParams(\"?tab=info&page=3\"); // 브라우저에서는 location.search를 넣음\nquery.get(\"tab\"); // 'info'\nNumber(query.get(\"page\")); // 3"
+          },
+          {
+            "id": "language-javascript-p11-part-15",
+            "title": "폼·파일 전송[FormData]",
+            "content": "const form = document.querySelector(\"#profile-form\");\nform.addEventListener(\"submit\", async (event) => {\n  event.preventDefault();\n  const formData = new FormData(form);\n  console.log(formData.get(\"nickname\"));\n  await fetch(\"/api/profile\", { method: \"POST\", body: formData });\n});",
+            "displayContent": "// 폼·파일 전송[FormData]\nconst form = document.querySelector(\"#profile-form\"); // name이 붙은 입력들을 담은 폼\nform.addEventListener(\"submit\", async (event) => { // 버튼 클릭과 Enter 모두 잡힘\n  event.preventDefault(); // 페이지 새로고침 막기\n  const formData = new FormData(form); // name → 값, 파일도 포함\n  console.log(formData.get(\"nickname\")); // name=\"nickname\" 입력값\n  await fetch(\"/api/profile\", { method: \"POST\", body: formData }); // Content-Type은 쓰지 않는다. 브라우저가 boundary까지 붙임\n});"
           },
           {
             "id": "language-javascript-p11-part-5",
@@ -4555,6 +5038,18 @@ export const languageTracks: LanguageTrack[] = [
             "title": "깊은 복사[structuredClone]",
             "content": "const original = { user: { name: \"kim\" } };\nconst copy = structuredClone(original);",
             "displayContent": "// 깊은 복사[structuredClone]\nconst original = { user: { name: \"kim\" } }; // 중첩 객체\nconst copy = structuredClone(original); // 중첩 객체까지 복사. 함수는 복사 불가"
+          },
+          {
+            "id": "language-javascript-p11-part-16",
+            "title": "날짜[Date / Intl]",
+            "content": "const date = new Date(2026, 0, 31);\ndate.getMonth() + 1;\ndate.setDate(date.getDate() + 1);\ndate.toLocaleDateString(\"ko-KR\");\n\nconst format = new Intl.DateTimeFormat(\"ko-KR\", { dateStyle: \"long\" });\nformat.format(date);",
+            "displayContent": "// 날짜[Date / Intl]\nconst date = new Date(2026, 0, 31); // 월은 0부터 → 0 = 1월\ndate.getMonth() + 1; // 1\ndate.setDate(date.getDate() + 1); // 하루 뒤. 월이 넘어가면 알아서 2월 1일\ndate.toLocaleDateString(\"ko-KR\"); // '2026. 2. 1.'\n\nconst format = new Intl.DateTimeFormat(\"ko-KR\", { dateStyle: \"long\" }); // 여러 번 쓸 포맷터\nformat.format(date); // '2026년 2월 1일'\n// toISOString()은 UTC라 한국 자정이 전날로 나온다"
+          },
+          {
+            "id": "language-javascript-p11-part-17",
+            "title": "타이머와 정리[setTimeout / setInterval]",
+            "content": "const timeoutId = setTimeout(() => console.log(\"한 번\"), 1000);\nclearTimeout(timeoutId);\n\nconst intervalId = setInterval(() => console.log(\"반복\"), 1000);\nclearInterval(intervalId);\n\nconst sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\nawait sleep(300);",
+            "displayContent": "// 타이머와 정리[setTimeout / setInterval]\nconst timeoutId = setTimeout(() => console.log(\"한 번\"), 1000); // 1초 뒤 한 번\nclearTimeout(timeoutId); // 실행 전이면 취소\n\nconst intervalId = setInterval(() => console.log(\"반복\"), 1000); // 1초마다. 멈추지 않으면 계속 돈다\nclearInterval(intervalId); // 화면을 떠날 때 반드시 정리\n\nconst sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)); // await로 기다릴 수 있게 감쌈\nawait sleep(300); // 0.3초 대기"
           },
           {
             "id": "language-javascript-p11-part-7",
@@ -4599,14 +5094,8 @@ export const languageTracks: LanguageTrack[] = [
           {
             "id": "language-typescript-p01-part-2",
             "title": "타입 별칭[type User]",
-            "content": "type UserId = number;\ntype UserRole = \"admin\" | \"member\";\n\ntype User = {\n  id: UserId;\n  name: string;\n  role: UserRole;\n  email?: string;\n};",
-            "displayContent": "// 타입 별칭[type User]\ntype UserId = number; // 기존 타입에 의미 있는 이름 붙이기\ntype UserRole = \"admin\" | \"member\"; // 문자열 리터럴 유니온. 이 값만 허용\n\ntype User = { // 객체 모양(속성과 타입)을 정의\n  id: UserId; // 위에서 만든 별칭 재사용\n  name: string; // 필수 속성\n  role: UserRole; // \"admin\" 또는 \"member\"만 가능\n  email?: string; // ?는 없어도 되는 속성\n};"
-          },
-          {
-            "id": "language-typescript-p01-part-3",
-            "title": "객체 사용[object]",
-            "content": "type User = {\n  id: number;\n  name: string;\n  role: \"admin\" | \"member\";\n  email?: string;\n};\n\nconst u1: User = { id: 1, name: \"A\", role: \"admin\" };\nconst u2: User = { id: 2, name: \"B\", role: \"member\", email: \"b@x.com\" };\nconsole.log(u1.name, u2.email);",
-            "displayContent": "// 객체 사용[object]\ntype User = { // 객체 타입 정의\n  id: number; // 필수 숫자\n  name: string; // 필수 문자열\n  role: \"admin\" | \"member\"; // 두 값 중 하나만\n  email?: string; // 선택 속성\n};\n\nconst u1: User = { id: 1, name: \"A\", role: \"admin\" }; // email은 선택이라 생략 가능\nconst u2: User = { id: 2, name: \"B\", role: \"member\", email: \"b@x.com\" }; // 선택 속성까지 모두 채운 객체\nconsole.log(u1.name, u2.email); // u2.email의 타입은 string | undefined"
+            "content": "type UserId = number;\ntype UserRole = \"admin\" | \"member\";\n\ntype User = {\n  id: UserId;\n  name: string;\n  role: UserRole;\n  email?: string;\n};\n\nconst user: User = { id: 1, name: \"kim\", role: \"admin\" };\nconsole.log(user.email);",
+            "displayContent": "// 타입 별칭[type User]\ntype UserId = number; // 기존 타입에 의미 있는 이름 붙이기\ntype UserRole = \"admin\" | \"member\"; // 문자열 리터럴 유니온. 이 값만 허용\n\ntype User = { // 객체 모양(속성과 타입)을 정의\n  id: UserId; // 위에서 만든 별칭 재사용\n  name: string; // 필수 속성\n  role: UserRole; // \"admin\" 또는 \"member\"만 가능\n  email?: string; // ?는 없어도 되는 속성\n};\n\nconst user: User = { id: 1, name: \"kim\", role: \"admin\" }; // email은 선택이라 생략 가능\nconsole.log(user.email); // 타입은 string | undefined"
           },
           {
             "id": "language-typescript-p01-part-4",
@@ -4679,6 +5168,12 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// 제네릭 함수[wrapArray]\nfunction wrapArray<T>(value: T): T[] { // T는 호출할 때 결정되는 타입\n  return [value]; // 받은 값을 배열에 담아 반환\n}\n\nconst a1 = wrapArray(123); // a1의 타입은 number[]로 추론\nconst a2 = wrapArray({ x: 1 }); // T = { x: number } → { x: number }[]\nconsole.log(a1, a2); // [123] [{ x: 1 }]"
           },
           {
+            "id": "language-typescript-p02-part-12",
+            "title": "제네릭 제약[T extends]",
+            "content": "type HasId = { id: number };\n\nfunction findById<T extends HasId>(items: T[], id: number): T | undefined {\n  return items.find((item) => item.id === id);\n}\n\nconst found = findById([{ id: 1, name: \"kim\" }], 1);\nconsole.log(found?.name);",
+            "displayContent": "// 제네릭 제약[T extends]\ntype HasId = { id: number }; // 최소한 갖춰야 할 모양\n\nfunction findById<T extends HasId>(items: T[], id: number): T | undefined { // T는 id가 있는 타입만\n  return items.find((item) => item.id === id); // 제약이 있어 item.id를 쓸 수 있음\n}\n\nconst found = findById([{ id: 1, name: \"kim\" }], 1); // T = { id: number; name: string }\nconsole.log(found?.name); // kim"
+          },
+          {
             "id": "language-typescript-p02-part-4",
             "title": "제네릭 + keyof[getProp]",
             "content": "function getProp<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key];\n}\n\nconst user = { id: 1, name: \"Lee\", role: \"member\" as const };\nconsole.log(getProp(user, \"name\"));",
@@ -4689,6 +5184,12 @@ export const languageTracks: LanguageTrack[] = [
             "title": "타입 가드[is string]",
             "content": "function isString(x: unknown): x is string {\n  return typeof x === \"string\";\n}\n\nfunction printLen(x: unknown) {\n  if (isString(x)) {\n    console.log(\"length:\", x.length);\n  } else if (typeof x === \"number\") {\n    console.log(\"double:\", x * 2);\n  }\n}\n\nprintLen(\"abc\");\nprintLen(10);",
             "displayContent": "// 타입 가드[is string]\nfunction isString(x: unknown): x is string { // 타입 가드. true면 이 블록에서 string으로 좁혀짐\n  return typeof x === \"string\"; // 실제 검사는 typeof로\n}\n\nfunction printLen(x: unknown) { // unknown은 확인 전에는 사용할 수 없음\n  if (isString(x)) { // 여기서 x는 string\n    console.log(\"length:\", x.length); // string이라 .length 사용 가능\n  } else if (typeof x === \"number\") { // typeof로도 직접 좁힐 수 있음\n    console.log(\"double:\", x * 2); // 여기서 x는 number\n  }\n}\n\nprintLen(\"abc\"); // length: 3\nprintLen(10); // double: 20"
+          },
+          {
+            "id": "language-typescript-p02-part-11",
+            "title": "in으로 좁히기[in narrowing]",
+            "content": "type Admin = { name: string; permissions: string[] };\ntype Guest = { name: string; visitedAt: string };\n\nfunction describe(user: Admin | Guest) {\n  if (\"permissions\" in user) {\n    return user.permissions.join(\", \");\n  }\n  return user.visitedAt;\n}",
+            "displayContent": "// in으로 좁히기[in narrowing]\ntype Admin = { name: string; permissions: string[] }; // 관리자만 permissions를 가짐\ntype Guest = { name: string; visitedAt: string }; // 손님만 visitedAt을 가짐\n\nfunction describe(user: Admin | Guest) { // 두 모양 중 하나\n  if (\"permissions\" in user) { // 이 속성이 있으면 Admin으로 좁혀짐\n    return user.permissions.join(\", \"); // Admin 전용 속성 사용 가능\n  }\n  return user.visitedAt; // 남은 쪽은 Guest\n}"
           },
           {
             "id": "language-typescript-p02-part-6",
@@ -4709,16 +5210,16 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// Record / keyof[Record]\ntype Locale = \"en\" | \"ko\" | \"ja\"; // 지원 언어 목록\nconst messages: Record<Locale, string> = { // 모든 Locale 키가 있어야 함. 빠지면 오류\n  en: \"Hello\", // Locale 키마다 값 하나\n  ko: \"안녕하세요\", // ko 키\n  ja: \"こんにちは\", // ja 키\n};\n\ntype MsgKeys = keyof typeof messages; // 값의 타입을 뽑은 뒤 키 유니온으로\nfunction t(key: MsgKeys) { // 있는 키만 받는 번역 함수\n  return messages[key]; // 해당 언어 문자열\n}\n\nconsole.log(t(\"ko\")); // 안녕하세요"
           },
           {
+            "id": "language-typescript-p02-part-13",
+            "title": "모양을 모르는 객체[Record<string, unknown>]",
+            "content": "const payload: Record<string, unknown> = { id: 1, name: \"kim\" };\n\nconst name = payload.name;\nif (typeof name === \"string\") {\n  console.log(name.toUpperCase());\n}",
+            "displayContent": "// 모양을 모르는 객체[Record<string, unknown>]\nconst payload: Record<string, unknown> = { id: 1, name: \"kim\" }; // 키는 문자열, 값은 아직 모름\n\nconst name = payload.name; // 타입은 unknown → 바로 쓸 수 없음\nif (typeof name === \"string\") { // 확인하고 나서 사용\n  console.log(name.toUpperCase()); // KIM\n}\n// any로 두면 검사가 꺼져 오타도 통과한다"
+          },
+          {
             "id": "language-typescript-p02-part-9",
             "title": "typeof로 타입 뽑기[typeof]",
             "content": "const CONFIG = {\n  apiBase: \"/api\",\n  timeoutMs: 3000,\n  features: { metrics: true, beta: false },\n} as const;\n\ntype Config = typeof CONFIG;\ntype FeatureFlags = keyof Config[\"features\"];\n\nfunction isFeatureOn(flag: FeatureFlags) {\n  return CONFIG.features[flag];\n}\n\nconsole.log(isFeatureOn(\"metrics\"));",
             "displayContent": "// typeof로 타입 뽑기[typeof]\nconst CONFIG = { // 설정 값을 먼저 쓰고 타입은 뽑아 쓴다\n  apiBase: \"/api\", // as const → 타입이 \"/api\" 리터럴\n  timeoutMs: 3000, // 타입이 3000 리터럴\n  features: { metrics: true, beta: false }, // 중첩 객체도 읽기 전용\n} as const; // 전체를 읽기 전용 + 리터럴 타입으로 고정\n\ntype Config = typeof CONFIG; // typeof 값에서 타입을 뽑아 정의를 한 곳에 유지\ntype FeatureFlags = keyof Config[\"features\"]; // 결과: \"metrics\" | \"beta\"\n\nfunction isFeatureOn(flag: FeatureFlags) { // \"metrics\" 또는 \"beta\"만\n  return CONFIG.features[flag]; // 해당 플래그 값\n}\n\nconsole.log(isFeatureOn(\"metrics\")); // true"
-          },
-          {
-            "id": "language-typescript-p02-part-10",
-            "title": "상태 객체[State]",
-            "content": "type User = { id: number; name: string };\n\ntype State = {\n  loading: boolean;\n  data: User | null;\n};\n\nconst state: State = { loading: false, data: null };\nconsole.log(state.loading);",
-            "displayContent": "// 상태 객체[State]\ntype User = { id: number; name: string }; // 불러올 데이터 타입\n\ntype State = { // 화면 상태 묶음\n  loading: boolean; // 요청 중 여부\n  data: User | null; // 로딩 전에는 null. 사용 전에 확인 필요\n};\n\nconst state: State = { loading: false, data: null }; // 초기 상태\nconsole.log(state.loading); // false"
           }
         ]
       },
@@ -4745,8 +5246,8 @@ export const languageTracks: LanguageTrack[] = [
           {
             "id": "language-typescript-p03-part-3",
             "title": "Partial+Pick 조합[PatchUser]",
-            "content": "type User = {\n  id: number;\n  name: string;\n  email: string;\n  role: \"admin\" | \"member\";\n};\n\ntype PatchUser = Partial<Pick<User, \"name\" | \"email\" | \"role\">>;\n\nconst body: PatchUser = { email: \"new@x.com\" };\nconsole.log(body);",
-            "displayContent": "// Partial+Pick 조합[PatchUser]\n// 수정 가능한 필드만 고르고, 각각 optional로 만든다\ntype User = {\n  id: number; // id는 수정 대상이 아님\n  name: string; // 수정 가능\n  email: string; // 수정 가능\n  role: \"admin\" | \"member\"; // 수정 가능\n};\n\ntype PatchUser = Partial<Pick<User, \"name\" | \"email\" | \"role\">>; // 안쪽부터: Pick으로 세 필드 고르고 → Partial로 모두 선택\n\nconst body: PatchUser = { email: \"new@x.com\" }; // id를 넣으면 컴파일 오류\nconsole.log(body); // { email: \"new@x.com\" }"
+            "content": "type User = {\n  id: number;\n  name: string;\n  email: string;\n};\n\ntype PatchUser = Partial<Pick<User, \"name\" | \"email\">>;\n\nfunction mergeUser(user: User, patch: PatchUser): User {\n  return { ...user, ...patch };\n}\n\nconst user: User = { id: 1, name: \"Jane\", email: \"j@x.com\" };\nconsole.log(mergeUser(user, { name: \"Jane Park\" }).name);",
+            "displayContent": "// Partial+Pick 조합[PatchUser]\n// 수정 가능한 필드만 고르고, 각각 optional로 만든다\ntype User = {\n  id: number; // id는 수정 대상이 아님\n  name: string; // 수정 가능\n  email: string; // 수정 가능\n};\n\ntype PatchUser = Partial<Pick<User, \"name\" | \"email\">>; // 안쪽부터: Pick으로 고르고 → Partial로 모두 선택\n\nfunction mergeUser(user: User, patch: PatchUser): User { // patch에 id를 넣으면 컴파일 오류\n  return { ...user, ...patch }; // 뒤쪽 값이 앞을 덮어쓴 새 객체\n}\n\nconst user: User = { id: 1, name: \"Jane\", email: \"j@x.com\" }; // 원본은 바뀌지 않음\nconsole.log(mergeUser(user, { name: \"Jane Park\" }).name); // Jane Park"
           },
           {
             "id": "language-typescript-p03-part-4",
@@ -4779,16 +5280,16 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// 목록 응답[ListResponse]\ntype ApiEnvelope<T> = { status: number; data: T }; // 공통 껍데기\ntype ListResponse<T> = ApiEnvelope<{ items: T[]; total: number }>; // 제네릭 안에 제네릭을 넣어 목록 응답 표현\ntype UserDTO = { id: number; name: string }; // 목록 요소 타입\n\nconst list: ListResponse<UserDTO> = { // data = { items: UserDTO[]; total: number }\n  status: 200, // 성공\n  data: { items: [{ id: 1, name: \"AA\" }], total: 1 }, // items 배열 + 전체 개수\n};\nconsole.log(list.data.total); // 1"
           },
           {
-            "id": "language-typescript-p03-part-9",
-            "title": "얕은 머지[spread patch]",
-            "content": "type UserDTO = {\n  id: number;\n  name: string;\n  email: string;\n};\ntype PatchUser = Partial<Pick<UserDTO, \"name\" | \"email\">>;\n\nfunction mergeUser(u: UserDTO, patch: PatchUser): UserDTO {\n  return { ...u, ...patch };\n}\n\nconst merged = mergeUser(\n  { id: 1, name: \"Jane\", email: \"j@x.com\" },\n  { name: \"Jane Park\" },\n);\nconsole.log(merged.name);",
-            "displayContent": "// 얕은 머지[spread patch]\ntype UserDTO = { // 원본\n  id: number; // 머지해도 유지\n  name: string; // patch로 바뀔 수 있음\n  email: string; // patch로 바뀔 수 있음\n};\ntype PatchUser = Partial<Pick<UserDTO, \"name\" | \"email\">>; // 고칠 수 있는 필드만 골라 전부 선택 사항으로\n\nfunction mergeUser(u: UserDTO, patch: PatchUser): UserDTO { // 원본 + 일부 수정 → 새 객체\n  return { ...u, ...patch }; // 뒤쪽 값이 앞을 덮어씀\n}\n\nconst merged = mergeUser( // 원본은 바뀌지 않음\n  { id: 1, name: \"Jane\", email: \"j@x.com\" }, // 원본\n  { name: \"Jane Park\" }, // 덮어쓸 값\n);\nconsole.log(merged.name); // Jane Park"
-          },
-          {
             "id": "language-typescript-p03-part-10",
             "title": "React Props 명시[Props]",
             "content": "type ButtonProps = {\n  label: string;\n  onClick: () => void;\n  disabled?: boolean;\n};\n\nfunction Button({ label, onClick, disabled = false }: ButtonProps) {\n  console.log(label, disabled);\n  onClick();\n}\n\nButton({ label: \"Save\", onClick: () => console.log(\"click\") });",
             "displayContent": "// React Props 명시[Props]\n// FC<Props> 대신 props 타입을 직접 적는 패턴\ntype ButtonProps = {\n  label: string; // 버튼 글자\n  onClick: () => void; // 인자 없고 반환 없는 함수\n  disabled?: boolean; // 선택\n};\n\nfunction Button({ label, onClick, disabled = false }: ButtonProps) { // 매개변수에서 바로 구조분해 + 기본값\n  console.log(label, disabled); // Save false\n  onClick(); // 받은 함수 실행\n}\n\nButton({ label: \"Save\", onClick: () => console.log(\"click\") }); // disabled 생략 → false"
+          },
+          {
+            "id": "language-typescript-p03-part-11",
+            "title": "React 이벤트 타입[ChangeEvent]",
+            "content": "import type { ChangeEvent, KeyboardEvent } from \"react\";\n\nconst handleChange = (event: ChangeEvent<HTMLInputElement>) => {\n  console.log(event.target.value);\n};\nconst handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {\n  if (event.key === \"Enter\") console.log(\"submit\");\n};",
+            "displayContent": "// React 이벤트 타입[ChangeEvent]\nimport type { ChangeEvent, KeyboardEvent } from \"react\";\n\nconst handleChange = (event: ChangeEvent<HTMLInputElement>) => { // <> 안에 이벤트가 난 요소 타입\n  console.log(event.target.value); // 입력값, 항상 string\n};\nconst handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => { // 키 입력 이벤트\n  if (event.key === \"Enter\") console.log(\"submit\"); // 누른 키 이름으로 비교\n};"
           }
         ]
       },
@@ -4805,6 +5306,12 @@ export const languageTracks: LanguageTrack[] = [
             "title": "도달 불가 검사[never]",
             "content": "function assertNever(value: never): never {\n  throw new Error(String(value));\n}",
             "displayContent": "// 도달 불가 검사[never]\nfunction assertNever(value: never): never { // 모든 case를 처리했는지 컴파일 때 확인. 빠지면 오류\n  throw new Error(String(value)); // 실행 중 도달하면 에러 (원래는 오면 안 되는 곳)\n}"
+          },
+          {
+            "id": "language-typescript-p04-part-9",
+            "title": "catch의 err는 unknown[instanceof Error]",
+            "content": "function toMessage(err: unknown): string {\n  return err instanceof Error ? err.message : String(err);\n}\n\ntry {\n  JSON.parse(\"{\");\n} catch (err) {\n  console.error(toMessage(err));\n}",
+            "displayContent": "// catch의 err는 unknown[instanceof Error]\nfunction toMessage(err: unknown): string { // 무엇이든 throw될 수 있어 unknown으로 받음\n  return err instanceof Error ? err.message : String(err); // Error일 때만 message가 있음\n}\n\ntry { // 실패할 수 있는 코드\n  JSON.parse(\"{\"); // 잘못된 JSON → SyntaxError\n} catch (err) { // strict 모드에서 err의 타입은 unknown\n  console.error(toMessage(err)); // err.message를 바로 쓰면 컴파일 오류\n}"
           },
           {
             "id": "language-typescript-p04-part-2",
@@ -4837,6 +5344,12 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// null 제거[NonNullable]\ntype MaybeName = string | null | undefined; // 없을 수도 있는 값\ntype Name = NonNullable<MaybeName>; // 결과: string"
           },
           {
+            "id": "language-typescript-p04-part-10",
+            "title": "유니온에서 빼고 고르기[Exclude / Extract]",
+            "content": "type Status = \"idle\" | \"loading\" | \"success\" | \"error\";\ntype Settled = Exclude<Status, \"idle\" | \"loading\">;\ntype Busy = Extract<Status, \"loading\" | \"saving\">;\n\nconst result: Settled = \"success\";",
+            "displayContent": "// 유니온에서 빼고 고르기[Exclude / Extract]\ntype Status = \"idle\" | \"loading\" | \"success\" | \"error\"; // 전체 상태\ntype Settled = Exclude<Status, \"idle\" | \"loading\">; // 빼기 → \"success\" | \"error\"\ntype Busy = Extract<Status, \"loading\" | \"saving\">; // 겹치는 것만 → \"loading\"\n\nconst result: Settled = \"success\"; // \"loading\"을 넣으면 컴파일 오류\n// Omit은 객체의 속성을, Exclude는 유니온의 항목을 뺀다"
+          },
+          {
             "id": "language-typescript-p04-part-7",
             "title": "인터페이스 구현[implements]",
             "content": "interface Logger {\n  log(message: string): void;\n}\n\nclass ConsoleLogger implements Logger {\n  log(message: string) {\n    console.log(message);\n  }\n}",
@@ -4860,15 +5373,9 @@ export const languageTracks: LanguageTrack[] = [
         "parts": [
           {
             "id": "language-react-p01-part-1",
-            "title": "produce + find 토글[toggle]",
-            "content": "type Task = { id: number; title: string; done: boolean };\ntype Member = { id: number; name: string; tasks: Task[] };\ntype Org = { teams: { members: Member[] }[] };\n\nconst toggleTask = (taskId: number) => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      const task = _.find(\n        _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)),\n        { id: taskId },\n      );\n      if (task) task.done = !task.done;\n    }),\n  );\n};",
-            "displayContent": "// produce + find 토글[toggle] — 깊은 노드를 찾아 done 반전\ntype Task = { id: number; title: string; done: boolean };\ntype Member = { id: number; name: string; tasks: Task[] }; // 멤버는 할 일 배열을 가짐\ntype Org = { teams: { members: Member[] }[] }; // 조직 → 팀 배열 → 멤버 배열 (3단 중첩)\n\nconst toggleTask = (taskId: number) => { // 토글할 할 일 id를 받음\n  setOrg((prev) => // 이전 상태를 받아 다음 상태를 돌려줌\n    produce(prev, (draft) => { // draft = 마음껏 고쳐도 되는 복사본\n      const task = _.find( // 조건에 맞는 첫 요소 → 없으면 undefined\n        _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)), // 팀→멤버→할 일을 한 줄 배열로 펼침\n        { id: taskId }, // id가 같은 객체를 찾는 조건\n      );\n      if (task) task.done = !task.done; // 찾았으면 완료 여부 반전\n    }),\n  );\n};"
-          },
-          {
-            "id": "language-react-p01-part-2",
-            "title": "assign 부분 패치[Partial]",
-            "content": "type Task = { id: number; title: string; done: boolean };\n\nconst patchTask = (taskId: number, patch: Partial<Task>) => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      const task = _.find(\n        _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)),\n        { id: taskId },\n      );\n      if (task) _.assign(task, patch);\n    }),\n  );\n};",
-            "displayContent": "// assign 부분 패치[Partial] — 찾은 객체에 필드만 덮어씀\ntype Task = { id: number; title: string; done: boolean };\n\nconst patchTask = (taskId: number, patch: Partial<Task>) => { // Partial = 모든 필드가 선택 → 일부만 넘김\n  setOrg((prev) => // 이전 상태 기준으로 갱신\n    produce(prev, (draft) => { // draft를 고치면 새 상태가 나옴\n      const task = _.find( // 대상 할 일 찾기\n        _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)), // 모든 할 일을 평평하게\n        { id: taskId }, // id 일치 조건\n      );\n      if (task) _.assign(task, patch); // patch에 있는 필드만 덮어씀\n    }),\n  );\n};"
+            "title": "찾아서 일부만 수정[produce + find]",
+            "content": "type Task = { id: number; title: string; done: boolean };\n\nconst patchTask = (taskId: number, patch: Partial<Task>) => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      const tasks = _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks));\n      const task = _.find(tasks, { id: taskId });\n      if (task) _.assign(task, patch);\n    }),\n  );\n};\n\npatchTask(3, { done: true });",
+            "displayContent": "// 찾아서 일부만 수정[produce + find]\ntype Task = { id: number; title: string; done: boolean }; // 할 일 하나\n\nconst patchTask = (taskId: number, patch: Partial<Task>) => { // Partial = 일부 필드만 넘겨도 됨\n  setOrg((prev) => // 이전 상태를 받아 다음 상태를 돌려줌\n    produce(prev, (draft) => { // draft = 마음껏 고쳐도 되는 복사본\n      const tasks = _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)); // 팀→멤버→할 일을 한 줄 배열로\n      const task = _.find(tasks, { id: taskId }); // 없으면 undefined\n      if (task) _.assign(task, patch); // patch에 있는 필드만 덮어씀\n    }),\n  );\n};\n\npatchTask(3, { done: true }); // 여러 건은 produce 한 번 안에서 반복 → 리렌더도 한 번"
           },
           {
             "id": "language-react-p01-part-3",
@@ -4878,33 +5385,15 @@ export const languageTracks: LanguageTrack[] = [
           },
           {
             "id": "language-react-p01-part-4",
-            "title": "변경 없음[same reference]",
-            "content": "const noopUpdate = () => {\n  setOrg((prev) =>\n    produce(prev, (_draft) => {\n    }),\n  );\n};",
-            "displayContent": "// 변경 없음[same reference]\n// draft를 건드리지 않으면 Immer가 원본[original]을 그대로 반환 → React 리렌더[re-render] 없음\nconst noopUpdate = () => {\n  setOrg((prev) => // 같은 참조를 돌려받음\n    produce(prev, (_draft) => { // _ 접두사 = 일부러 안 쓰는 인자\n      // 의도적으로 수정하지 않음\n    }),\n  );\n};\n// 결과: prev === next (참조 동일)"
-          },
-          {
-            "id": "language-react-p01-part-5",
-            "title": "변경 있음[new reference]",
-            "content": "const bumpName = () => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      draft.name = draft.name + \"!\";\n    }),\n  );\n};",
-            "displayContent": "// 변경 있음[new reference]\n// draft를 수정하면 Immer가 새 객체[new object]를 반환 → 리렌더[re-render] 발생\nconst bumpName = () => {\n  setOrg((prev) => // 새 참조를 돌려받음\n    produce(prev, (draft) => { // draft 수정 시작\n      draft.name = draft.name + \"!\"; // 직접 수정처럼 보여도 원본은 불변\n    }),\n  );\n};\n// 결과: prev !== next (새 참조)"
+            "title": "참조 비교[same / new reference]",
+            "content": "const same = produce(org, () => {});\nconst next = produce(org, (draft) => {\n  draft.name = \"platform\";\n});\n\nsame === org;\nnext === org;",
+            "displayContent": "// 참조 비교[same / new reference] — React는 참조가 바뀌어야 다시 그린다\nconst same = produce(org, () => {}); // draft를 안 고침 → 원본을 그대로 반환\nconst next = produce(org, (draft) => { // 한 곳이라도 고치면 새 객체\n  draft.name = \"platform\"; // 직접 수정처럼 보여도 원본은 그대로\n});\n\nsame === org; // true\nnext === org; // false"
           },
           {
             "id": "language-react-p01-part-6",
             "title": "업데이터 팩토리[makeTaskUpdater]",
             "content": "type Task = { id: number; title: string; done: boolean };\n\nconst makeTaskUpdater = (fn: (task: Task) => void) => (taskId: number) => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      const task = _.find(\n        _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)),\n        { id: taskId },\n      );\n      if (task) fn(task);\n    }),\n  );\n};\n\nconst markDone = makeTaskUpdater((task) => {\n  task.done = true;\n});",
             "displayContent": "// 업데이터 팩토리[makeTaskUpdater] — 같은 produce 뼈대를 재사용\ntype Task = { id: number; title: string; done: boolean };\n\nconst makeTaskUpdater = (fn: (task: Task) => void) => (taskId: number) => { // 화살표 2번 = 함수를 돌려주는 함수 (fn을 기억)\n  setOrg((prev) => // 이전 상태 기준\n    produce(prev, (draft) => { // draft 수정\n      const task = _.find( // 대상 찾기\n        _.flatMap(draft.teams, (t) => _.flatMap(t.members, (m) => m.tasks)), // 모든 할 일을 평평하게\n        { id: taskId }, // id 일치\n      );\n      if (task) fn(task); // 바꾸는 방법만 바깥에서 주입\n    }),\n  );\n};\n\nconst markDone = makeTaskUpdater((task) => { // markDone(3) 처럼 id만 넘겨 호출\n  task.done = true; // 주입한 수정 내용\n});"
-          },
-          {
-            "id": "language-react-p01-part-7",
-            "title": "배치 패치[batch assign]",
-            "content": "type Task = { id: number; title: string; done: boolean };\n\nconst patchMany = (items: { id: number; patch: Partial<Task> }[]) => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      const all = _.flatMap(draft.teams, (t) =>\n        _.flatMap(t.members, (m) => m.tasks),\n      );\n      for (const item of items) {\n        const task = _.find(all, { id: item.id });\n        if (task) _.assign(task, item.patch);\n      }\n    }),\n  );\n};",
-            "displayContent": "// 배치 패치[batch assign] — 한 번의 produce 안에서 여러 건 갱신\ntype Task = { id: number; title: string; done: boolean };\n\nconst patchMany = (items: { id: number; patch: Partial<Task> }[]) => { // id + 바꿀 필드 묶음의 배열\n  setOrg((prev) => // 이전 상태 기준\n    produce(prev, (draft) => { // 여러 건을 한 번에 → 리렌더도 한 번\n      const all = _.flatMap(draft.teams, (t) => // 할 일 전체를 한 번만 펼쳐 둠\n        _.flatMap(t.members, (m) => m.tasks), // 멤버의 할 일들\n      );\n      for (const item of items) { // 패치를 하나씩\n        const task = _.find(all, { id: item.id }); // 펼친 배열에서 찾기\n        if (task) _.assign(task, item.patch); // 필드 덮어쓰기\n      }\n    }),\n  );\n};"
-          },
-          {
-            "id": "language-react-p01-part-8",
-            "title": "get + 키 재할당[path update]",
-            "content": "type Member = { id: number; name: string };\n\nconst renameMember = (memberId: number, name: string) => {\n  setOrg((prev) =>\n    produce(prev, (draft) => {\n      const members = _.get(draft, \"teams[0].members\") as Member[] | undefined;\n      if (!members) return;\n      const idx = _.findIndex(members, { id: memberId });\n      if (idx < 0) return;\n      members[idx] = { ...members[idx], name };\n    }),\n  );\n};",
-            "displayContent": "// get + 키 재할당[path update]\n// _.get으로 부모를 찾고, 부모[key]에 새 값을 넣으면 Immer가 경로를 추적한다\ntype Member = { id: number; name: string };\n\nconst renameMember = (memberId: number, name: string) => { // 멤버 이름 바꾸기\n  setOrg((prev) => // 이전 상태 기준\n    produce(prev, (draft) => { // draft 수정\n      const members = _.get(draft, \"teams[0].members\") as Member[] | undefined; // 문자열 경로로 안전 조회, 없으면 undefined\n      if (!members) return; // 경로가 없으면 종료\n      const idx = _.findIndex(members, { id: memberId }); // 위치 번호, 없으면 -1\n      if (idx < 0) return; // 못 찾으면 종료\n      members[idx] = { ...members[idx], name }; // 기존 필드 복사 + name만 교체\n    }),\n  );\n};"
           }
         ]
       },
@@ -4929,6 +5418,12 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// children[children]\nfunction Card({ children }: { children: React.ReactNode }) { // 태그 사이에 넣은 내용이 children으로 전달됨\n  return <div className=\"card\">{children}</div>; // HTML class 대신 className\n}"
           },
           {
+            "id": "language-react-p02-part-24",
+            "title": "상태 끌어올리기[lifting state up]",
+            "content": "function SearchPage() {\n  const [keyword, setKeyword] = useState(\"\");\n  return (\n    <>\n      <SearchBox value={keyword} onChange={setKeyword} />\n      <ResultList keyword={keyword} />\n    </>\n  );\n}",
+            "displayContent": "// 상태 끌어올리기[lifting state up] — 형제끼리 같은 값을 쓸 때\nfunction SearchPage() { // 두 자식의 공통 부모\n  const [keyword, setKeyword] = useState(\"\"); // 상태는 부모가 가짐\n  return ( // 값은 아래로, 변경은 콜백으로 위로\n    <> // 감싸는 태그를 남기지 않는 Fragment\n      <SearchBox value={keyword} onChange={setKeyword} /> // 바꾸는 쪽\n      <ResultList keyword={keyword} /> // 읽는 쪽\n    </> // Fragment 끝\n  );\n}"
+          },
+          {
             "id": "language-react-p02-part-3",
             "title": "상태[useState]",
             "content": "const [count, setCount] = useState(0);\n\n<button onClick={() => setCount((prev) => prev + 1)}>{count}</button>;",
@@ -4941,10 +5436,22 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// 객체 상태 갱신[immutable update]\nconst [user, setUser] = useState({ name: \"kim\", age: 30 }); // [현재 값, 바꾸는 함수] 구조분해\n\nsetUser((prev) => ({ ...prev, age: 31 })); // 객체를 직접 고치지 않고 새 객체로 교체해야 변경이 감지됨"
           },
           {
+            "id": "language-react-p02-part-19",
+            "title": "배열 상태 추가·수정·삭제[array state]",
+            "content": "const [todos, setTodos] = useState<Todo[]>([]);\n\nsetTodos((prev) => [...prev, newTodo]);\nsetTodos((prev) => prev.map((todo) => (todo.id === id ? { ...todo, done: true } : todo)));\nsetTodos((prev) => prev.filter((todo) => todo.id !== id));",
+            "displayContent": "// 배열 상태 추가·수정·삭제[array state]\nconst [todos, setTodos] = useState<Todo[]>([]); // 빈 배열은 요소 타입을 적어 줌\n\nsetTodos((prev) => [...prev, newTodo]); // 추가. push는 참조가 그대로라 다시 그리지 않음\nsetTodos((prev) => prev.map((todo) => (todo.id === id ? { ...todo, done: true } : todo))); // 수정. 해당 항목만 새 객체\nsetTodos((prev) => prev.filter((todo) => todo.id !== id)); // 삭제. 남길 것만 고름"
+          },
+          {
             "id": "language-react-p02-part-5",
             "title": "효과[useEffect]",
             "content": "useEffect(() => {\n  document.title = title;\n}, [title]);",
             "displayContent": "// 효과[useEffect]\nuseEffect(() => { // 렌더링 후 실행되는 부수 효과\n  document.title = title; // 브라우저 탭 제목 변경 (렌더링 밖의 일)\n}, [title]); // 의존성 배열. title이 바뀔 때만 다시 실행"
+          },
+          {
+            "id": "language-react-p02-part-20",
+            "title": "의존성 배열 함정[dependency array]",
+            "content": "const options = { page, size: 20 };\n\nuseEffect(() => {\n  load({ page, size: 20 });\n}, [page]);",
+            "displayContent": "// 의존성 배열 함정[dependency array]\nconst options = { page, size: 20 }; // 렌더할 때마다 새 객체\n\n// useEffect(() => { load(options); }, [options]); // 매번 달라 보여 렌더마다 실행됨\n\nuseEffect(() => { // 객체는 effect 안에서 만든다\n  load({ page, size: 20 }); // page가 바뀔 때만 조회\n}, [page]); // 문자열·숫자 같은 원시 값을 넣는다. 배열을 빼면 매 렌더마다 실행"
           },
           {
             "id": "language-react-p02-part-6",
@@ -4977,10 +5484,22 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// 함수 기억[useCallback]\nconst handleSave = useCallback(() => { // 함수 참조를 유지. memo 자식에 넘길 때 효과가 있음\n  onSave(form); // form, onSave를 사용 → 의존성에 넣음\n}, [form, onSave]); // 안에서 쓰는 값은 빠짐없이 넣기"
           },
           {
+            "id": "language-react-p02-part-25",
+            "title": "자식 다시 그리기 줄이기[memo]",
+            "content": "const Row = memo(function Row({ item, onSelect }: RowProps) {\n  return <li onClick={() => onSelect(item.id)}>{item.name}</li>;\n});\n\nconst handleSelect = useCallback((id: number) => setSelectedId(id), []);\n<Row item={item} onSelect={handleSelect} />;",
+            "displayContent": "// 자식 다시 그리기 줄이기[memo]\nconst Row = memo(function Row({ item, onSelect }: RowProps) { // props가 같으면 다시 그리지 않음\n  return <li onClick={() => onSelect(item.id)}>{item.name}</li>; // 목록의 한 줄\n});\n\nconst handleSelect = useCallback((id: number) => setSelectedId(id), []); // 함수 참조를 유지해야 memo가 효과 있음\n<Row item={item} onSelect={handleSelect} />; // onSelect에 화살표 함수를 바로 쓰면 매번 새 props"
+          },
+          {
             "id": "language-react-p02-part-11",
             "title": "컨텍스트[useContext]",
             "content": "const ThemeContext = createContext(\"light\");\n\nconst theme = useContext(ThemeContext);\n\n<ThemeContext.Provider value=\"dark\">{children}</ThemeContext.Provider>;",
             "displayContent": "// 컨텍스트[useContext]\nconst ThemeContext = createContext(\"light\"); // 인자는 Provider가 없을 때의 기본값\n\nconst theme = useContext(ThemeContext); // 가장 가까운 Provider 값 → \"dark\"\n\n<ThemeContext.Provider value=\"dark\">{children}</ThemeContext.Provider>; // 아래 모든 컴포넌트에 props 없이 값을 전달. 값이 바뀌면 구독자가 다시 렌더링"
+          },
+          {
+            "id": "language-react-p02-part-21",
+            "title": "Provider와 전용 훅[context hook]",
+            "content": "const AuthContext = createContext<Auth | null>(null);\n\nfunction AuthProvider({ children }: { children: React.ReactNode }) {\n  const [user, setUser] = useState<User | null>(null);\n  const value = useMemo(() => ({ user, setUser }), [user]);\n  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;\n}\n\nfunction useAuth() {\n  const auth = useContext(AuthContext);\n  if (!auth) throw new Error(\"AuthProvider 안에서 사용하세요\");\n  return auth;\n}",
+            "displayContent": "// Provider와 전용 훅[context hook]\nconst AuthContext = createContext<Auth | null>(null); // Provider 밖에서는 null\n\nfunction AuthProvider({ children }: { children: React.ReactNode }) { // 앱을 감싸는 컴포넌트\n  const [user, setUser] = useState<User | null>(null); // 공유할 상태\n  const value = useMemo(() => ({ user, setUser }), [user]); // user가 같으면 같은 객체 → 불필요한 렌더 방지\n  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>; // 아래 어디서든 읽을 수 있음\n}\n\nfunction useAuth() { // 쓰는 쪽은 이 훅만 부른다\n  const auth = useContext(AuthContext); // 가장 가까운 Provider의 값\n  if (!auth) throw new Error(\"AuthProvider 안에서 사용하세요\"); // 감싸는 걸 잊으면 바로 알려 줌\n  return auth; // null이 빠진 타입\n}"
           },
           {
             "id": "language-react-p02-part-12",
@@ -5011,6 +5530,18 @@ export const languageTracks: LanguageTrack[] = [
             "title": "제어 컴포넌트[controlled input]",
             "content": "const [email, setEmail] = useState(\"\");\n\n<input value={email} onChange={(event) => setEmail(event.target.value)} />;",
             "displayContent": "// 제어 컴포넌트[controlled input]\nconst [email, setEmail] = useState(\"\"); // 입력값을 담을 state, 처음엔 빈 문자열\n\n<input value={email} onChange={(event) => setEmail(event.target.value)} />; // 입력값의 기준이 state. onChange가 없으면 입력되지 않음"
+          },
+          {
+            "id": "language-react-p02-part-22",
+            "title": "여러 입력을 한 상태로[name]",
+            "content": "const [form, setForm] = useState({ email: \"\", password: \"\" });\n\nconst handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {\n  const { name, value } = event.target;\n  setForm((prev) => ({ ...prev, [name]: value }));\n};\n\n<input name=\"email\" value={form.email} onChange={handleChange} />;\n<input name=\"password\" type=\"password\" value={form.password} onChange={handleChange} />;",
+            "displayContent": "// 여러 입력을 한 상태로[name]\nconst [form, setForm] = useState({ email: \"\", password: \"\" }); // 필드 이름 = input의 name\n\nconst handleChange = (event: React.ChangeEvent<HTMLInputElement>) => { // 핸들러 하나를 같이 씀\n  const { name, value } = event.target; // 어느 입력의 무슨 값인지\n  setForm((prev) => ({ ...prev, [name]: value })); // 대괄호 = 변수 값을 키로 사용\n};\n\n<input name=\"email\" value={form.email} onChange={handleChange} />; // name이 상태의 키와 같아야 함\n<input name=\"password\" type=\"password\" value={form.password} onChange={handleChange} />; // 같은 핸들러 재사용"
+          },
+          {
+            "id": "language-react-p02-part-23",
+            "title": "폼 제출[onSubmit]",
+            "content": "const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {\n  event.preventDefault();\n  setSaving(true);\n  try {\n    await saveUser(form);\n  } finally {\n    setSaving(false);\n  }\n};\n\n<form onSubmit={handleSubmit}>\n  <button type=\"submit\" disabled={saving}>저장</button>\n</form>;",
+            "displayContent": "// 폼 제출[onSubmit]\nconst handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => { // 버튼 클릭과 Enter 모두 처리\n  event.preventDefault(); // 페이지 새로고침 막기\n  setSaving(true); // 중복 제출 막기 시작\n  try { // 실패해도 버튼을 되살리려고 감쌈\n    await saveUser(form); // 저장 요청\n  } finally { // 성공·실패 모두\n    setSaving(false); // 버튼 다시 활성화\n  }\n};\n\n<form onSubmit={handleSubmit}> // onClick이 아니라 폼의 onSubmit에 연결\n  <button type=\"submit\" disabled={saving}>저장</button> // 저장 중에는 누를 수 없음\n</form>; // 폼 끝"
           },
           {
             "id": "language-react-p02-part-17",
@@ -5077,6 +5608,24 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// 깊은 병합[merge] — 중첩 객체를 재귀적으로 합침\nimport _ from \"lodash\";\n\nconst base = { a: 1, nested: { x: 1, y: 2 } };\r // 기본값\nconst patch = { nested: { y: 9, z: 3 } };\r // y는 덮고 z는 추가\nconst merged = _.merge({}, base, patch);\n// 결과: { a: 1, nested: { x: 1, y: 9, z: 3 } }"
           },
           {
+            "id": "language-lodash-p01-part-16",
+            "title": "깊은 복사[cloneDeep]",
+            "content": "import _ from \"lodash\";\n\nconst original = { user: { name: \"kim\" } };\nconst copy = _.cloneDeep(original);\ncopy.user.name = \"lee\";\nconsole.log(original.user.name);",
+            "displayContent": "// 깊은 복사[cloneDeep]\nimport _ from \"lodash\";\n\nconst original = { user: { name: \"kim\" } }; // 안쪽에 객체가 있음\nconst copy = _.cloneDeep(original); // 안쪽 객체까지 새로 만듦. 스프레드는 겉만 복사\ncopy.user.name = \"lee\"; // 복사본만 바뀜\nconsole.log(original.user.name); // kim"
+          },
+          {
+            "id": "language-lodash-p01-part-17",
+            "title": "비었는지 확인[isEmpty]",
+            "content": "import _ from \"lodash\";\n\n_.isEmpty([]);\n_.isEmpty({});\n_.isEmpty(null);\n_.isEmpty({ id: 1 });\n_.isEmpty(5);",
+            "displayContent": "// 비었는지 확인[isEmpty]\nimport _ from \"lodash\";\n\n_.isEmpty([]); // true\n_.isEmpty({}); // true\n_.isEmpty(null); // true (null·undefined도 안전)\n_.isEmpty({ id: 1 }); // false\n_.isEmpty(5); // true (숫자는 항상 true → 숫자 검사에 쓰지 않는다)"
+          },
+          {
+            "id": "language-lodash-p01-part-18",
+            "title": "내용 비교[isEqual]",
+            "content": "import _ from \"lodash\";\n\nconst before = { id: 1, tags: [\"a\", \"b\"] };\nconst after = { id: 1, tags: [\"a\", \"b\"] };\nbefore === after;\n_.isEqual(before, after);",
+            "displayContent": "// 내용 비교[isEqual]\nimport _ from \"lodash\";\n\nconst before = { id: 1, tags: [\"a\", \"b\"] }; // 저장된 값\nconst after = { id: 1, tags: [\"a\", \"b\"] }; // 폼의 현재 값\nbefore === after; // false (참조 비교라 내용이 같아도 다름)\n_.isEqual(before, after); // true (안쪽까지 내용 비교 → 폼이 바뀌었는지 확인할 때)"
+          },
+          {
             "id": "language-lodash-p01-part-8",
             "title": "변환[map] 필터[filter]",
             "content": "import _ from \"lodash\";\n\nconst users = [\n  { id: 1, name: \"kim\", active: true },\n  { id: 2, name: \"lee\", active: false },\n];\nconst names = _.map(users, \"name\");\nconst active = _.filter(users, { active: true });",
@@ -5098,13 +5647,31 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-lodash-p01-part-11",
             "title": "키 맵[keyBy]",
             "content": "import _ from \"lodash\";\n\nconst users = [\n  { id: 1, name: \"kim\" },\n  { id: 2, name: \"lee\" },\n];\nconst byId = _.keyBy(users, \"id\");",
-            "displayContent": "// 키 맵[keyBy] — id로 바로 찾을 조회표[lookup]를 만들 때\nimport _ from \"lodash\";\n\nconst users = [\r // 배열 → 조회표로\n  { id: 1, name: \"kim\" },\r // 키 1\n  { id: 2, name: \"lee\" },\r // 키 2\n];\nconst byId = _.keyBy(users, \"id\");\n// 결과: { 1: {id:1,...}, 2: {id:2,...} }"
+            "displayContent": "// 키 맵[keyBy] — id로 바로 찾을 조회표[lookup]를 만들 때\nimport _ from \"lodash\";\n\nconst users = [ // 배열 → 조회표로\n  { id: 1, name: \"kim\" }, // 키 1\n  { id: 2, name: \"lee\" }, // 키 2\n];\nconst byId = _.keyBy(users, \"id\"); // 키마다 객체 하나. 키가 겹치면 마지막만 남음 → 여러 개면 groupBy\n// 결과: { 1: {id:1,...}, 2: {id:2,...} }"
           },
           {
             "id": "language-lodash-p01-part-12",
             "title": "정렬[sortBy] 중복제거[uniq]",
             "content": "import _ from \"lodash\";\n\nconst scores = [\n  { name: \"lee\", score: 90 },\n  { name: \"kim\", score: 70 },\n];\nconst ranked = _.sortBy(scores, \"score\");\nconst tags = _.uniq([\"js\", \"ts\", \"js\", \"go\"]);",
             "displayContent": "// 정렬[sortBy] · 중복 제거[uniq]\nimport _ from \"lodash\";\n\nconst scores = [\r // 정렬 전 순서 lee, kim\n  { name: \"lee\", score: 90 },\r // 90점\n  { name: \"kim\", score: 70 },\r // 70점\n];\nconst ranked = _.sortBy(scores, \"score\");\r // 오름차순, 원본은 그대로\nconst tags = _.uniq([\"js\", \"ts\", \"js\", \"go\"]);\n// 결과: ranked=kim→lee, tags=[\"js\",\"ts\",\"go\"]"
+          },
+          {
+            "id": "language-lodash-p01-part-19",
+            "title": "여러 기준 정렬[orderBy]",
+            "content": "import _ from \"lodash\";\n\nconst users = [\n  { name: \"lee\", score: 90 },\n  { name: \"kim\", score: 95 },\n  { name: \"park\", score: 90 },\n];\nconst ranked = _.orderBy(users, [\"score\", \"name\"], [\"desc\", \"asc\"]);\n_.map(ranked, \"name\");",
+            "displayContent": "// 여러 기준 정렬[orderBy]\nimport _ from \"lodash\";\n\nconst users = [ // 점수 내림차순, 같으면 이름순으로\n  { name: \"lee\", score: 90 }, // 점수가 park과 같음\n  { name: \"kim\", score: 95 }, // 최고점\n  { name: \"park\", score: 90 }, // 이름순으로 lee 다음\n];\nconst ranked = _.orderBy(users, [\"score\", \"name\"], [\"desc\", \"asc\"]); // 기준과 방향을 순서대로. sortBy는 오름차순만\n_.map(ranked, \"name\"); // ['kim', 'lee', 'park']"
+          },
+          {
+            "id": "language-lodash-p01-part-20",
+            "title": "객체 중복 제거[uniqBy]",
+            "content": "import _ from \"lodash\";\n\nconst items = [\n  { id: 1, name: \"kim\" },\n  { id: 2, name: \"lee\" },\n  { id: 1, name: \"kim2\" },\n];\nconst unique = _.uniqBy(items, \"id\");\n_.map(unique, \"name\");",
+            "displayContent": "// 객체 중복 제거[uniqBy]\nimport _ from \"lodash\";\n\nconst items = [ // id 1이 두 번\n  { id: 1, name: \"kim\" }, // 먼저 나온 것이 남음\n  { id: 2, name: \"lee\" }, // 그대로\n  { id: 1, name: \"kim2\" }, // 버려짐\n];\nconst unique = _.uniqBy(items, \"id\"); // 객체는 참조가 달라 uniq로는 안 지워짐\n_.map(unique, \"name\"); // ['kim', 'lee']"
+          },
+          {
+            "id": "language-lodash-p01-part-21",
+            "title": "합계[sumBy]",
+            "content": "import _ from \"lodash\";\n\nconst cart = [\n  { price: 1000, qty: 2 },\n  { price: 500, qty: 3 },\n];\n_.sumBy(cart, \"qty\");\n_.sumBy(cart, (item) => item.price * item.qty);",
+            "displayContent": "// 합계[sumBy]\nimport _ from \"lodash\";\n\nconst cart = [ // 장바구니\n  { price: 1000, qty: 2 }, // 2000\n  { price: 500, qty: 3 }, // 1500\n];\n_.sumBy(cart, \"qty\"); // 5\n_.sumBy(cart, (item) => item.price * item.qty); // 3500"
           },
           {
             "id": "language-lodash-p01-part-13",
@@ -5163,24 +5730,6 @@ export const languageTracks: LanguageTrack[] = [
             "title": "배열→객체[transform]",
             "content": "import _ from \"lodash\";\n\nconst pairs = [\n  [\"a\", 1],\n  [\"b\", 2],\n];\nconst obj = _.transform(\n  pairs,\n  (acc, [k, v]) => {\n    acc[k] = v;\n  },\n  {},\n);",
             "displayContent": "// 배열→객체[transform] — reduce 대신 누적 객체 만들기\nimport _ from \"lodash\";\n\nconst pairs = [\r // [키, 값] 쌍\n  [\"a\", 1],\r // a → 1\n  [\"b\", 2],\r // b → 2\n];\nconst obj = _.transform(\r // 누적 객체를 직접 고쳐 가며 만듦\n  pairs,\r // 순회 대상\n  (acc, [k, v]) => {\r // acc = 누적 객체, 쌍을 k, v로 구조분해\n    acc[k] = v;\r // 반환할 필요 없이 acc만 수정\n  },\n  {},\r // 누적 시작값\n);\n// 결과: { a: 1, b: 2 }"
-          },
-          {
-            "id": "language-lodash-p02-part-6",
-            "title": "조건 누적[transform]",
-            "content": "import _ from \"lodash\";\n\nconst rows = [\n  { pass: true, score: 80 },\n  { pass: false, score: 40 },\n  { pass: true, score: 90 },\n];\nconst total = _.transform(\n  rows,\n  (acc, row) => {\n    if (row.pass) acc.sum += row.score;\n  },\n  { sum: 0 },\n);",
-            "displayContent": "// 조건 누적[transform] — 합격만 합산\nimport _ from \"lodash\";\n\nconst rows = [\r // 합격 2건\n  { pass: true, score: 80 },\r // 더함\n  { pass: false, score: 40 },\r // 건너뜀\n  { pass: true, score: 90 },\r // 더함\n];\nconst total = _.transform(\r // 조건부 누적\n  rows,\r // 순회 대상\n  (acc, row) => {\r // acc = { sum }\n    if (row.pass) acc.sum += row.score;\r // 합격만 더함 → 80 + 90\n  },\n  { sum: 0 },\r // 시작값\n);\n// 결과: { sum: 170 }"
-          },
-          {
-            "id": "language-lodash-p02-part-7",
-            "title": "커스텀 그룹[transform]",
-            "content": "import _ from \"lodash\";\n\nconst users = [\n  { role: \"admin\", name: \"kim\" },\n  { role: \"member\", name: \"lee\" },\n  { role: \"admin\", name: \"park\" },\n];\nconst namesByRole = _.transform(\n  users,\n  (acc, u) => {\n    (acc[u.role] || (acc[u.role] = [])).push(u.name);\n  },\n  {},\n);",
-            "displayContent": "// 커스텀 그룹[transform] — groupBy와 비슷하되 값을 직접 가공\nimport _ from \"lodash\";\n\nconst users = [\r // 역할별로 이름 모으기\n  { role: \"admin\", name: \"kim\" },\r // admin\n  { role: \"member\", name: \"lee\" },\r // member\n  { role: \"admin\", name: \"park\" },\r // admin\n];\nconst namesByRole = _.transform(\r // 역할 → 이름 배열\n  users,\r // 순회 대상\n  (acc, u) => {\r // acc = 결과 객체\n    (acc[u.role] || (acc[u.role] = [])).push(u.name);\r // 배열이 없으면 만들고, 이름 추가\n  },\n  {},\r // 시작값\n);\n// 결과: { admin: [\"kim\",\"park\"], member: [\"lee\"] }"
-          },
-          {
-            "id": "language-lodash-p02-part-8",
-            "title": "keyBy vs groupBy 비교",
-            "content": "import _ from \"lodash\";\n\nconst users = [\n  { id: 1, dept: \"dev\", name: \"kim\" },\n  { id: 2, dept: \"dev\", name: \"lee\" },\n];\nconst byId = _.keyBy(users, \"id\");\nconst byDept = _.groupBy(users, \"dept\");",
-            "displayContent": "// keyBy vs groupBy 비교\n// keyBy: 키 → 단일 객체 (조회표[lookup])\n// groupBy: 키 → 배열 (묶음[bucket])\nimport _ from \"lodash\";\n\nconst users = [\r // 같은 dept 2명\n  { id: 1, dept: \"dev\", name: \"kim\" },\r // id 1\n  { id: 2, dept: \"dev\", name: \"lee\" },\r // id 2\n];\nconst byId = _.keyBy(users, \"id\");\r // 키가 겹치면 마지막 것만 남음\nconst byDept = _.groupBy(users, \"dept\");\n// byId[1] → 객체 하나 / byDept.dev → 배열"
           }
         ]
       },
@@ -5199,6 +5748,12 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// 문자열 필수[required] · 최소 길이[min]\nimport * as yup from \"yup\";\n\nconst nameSchema = yup.string().required().min(2);\n// 결과: \"ki\" 이상이어야 통과"
           },
           {
+            "id": "language-yup-p01-part-12",
+            "title": "오류 메시지[message]",
+            "content": "import * as yup from \"yup\";\n\nconst nameSchema = yup\n  .string()\n  .trim()\n  .required(\"이름을 입력하세요\")\n  .min(2, \"2자 이상 입력하세요\")\n  .max(20, ({ max }) => `${max}자까지 가능합니다`);",
+            "displayContent": "// 오류 메시지[message]\nimport * as yup from \"yup\";\n\nconst nameSchema = yup // 규칙마다 마지막 인자로 메시지를 준다\n  .string() // 문자열\n  .trim() // 앞뒤 공백 제거 후 검사 → \"  \"도 빈 값\n  .required(\"이름을 입력하세요\") // 비었을 때\n  .min(2, \"2자 이상 입력하세요\") // 2자보다 짧을 때\n  .max(20, ({ max }) => `${max}자까지 가능합니다`); // 함수로 쓰면 기준값을 받음"
+          },
+          {
             "id": "language-yup-p01-part-2",
             "title": "객체 스키마[object]",
             "content": "import * as yup from \"yup\";\n\nconst userSchema = yup.object({\n  name: yup.string().required(),\n  age: yup.number().required().positive().integer(),\n  email: yup.string().email().required(),\n});",
@@ -5207,8 +5762,8 @@ export const languageTracks: LanguageTrack[] = [
           {
             "id": "language-yup-p01-part-3",
             "title": "배열 of[array of]",
-            "content": "import * as yup from \"yup\";\n\nconst tagsSchema = yup.array().of(yup.string().required());",
-            "displayContent": "// 배열[array] · 요소 스키마[of]\nimport * as yup from \"yup\";\n\nconst tagsSchema = yup.array().of(yup.string().required());\r // 배열 → 각 요소는 필수 문자열"
+            "content": "import * as yup from \"yup\";\n\nconst tagsSchema = yup\n  .array()\n  .of(yup.string().required())\n  .min(1)\n  .required();",
+            "displayContent": "// 배열 of[array of]\nimport * as yup from \"yup\";\n\nconst tagsSchema = yup // 태그 배열 스키마\n  .array() // 배열 타입\n  .of(yup.string().required()) // 각 요소 = 필수 문자열\n  .min(1) // 배열에서는 최소 개수 → 1개 이상\n  .required(); // 배열 자체도 필수"
           },
           {
             "id": "language-yup-p01-part-4",
@@ -5229,16 +5784,34 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// 숫자[number] — min / max / integer / positive\nimport * as yup from \"yup\";\n\nconst ageSchema = yup\r // 메서드마다 규칙을 하나씩 추가\n  .number()\r // 숫자 타입\n  .required()\r // 값 필수\n  .integer()\r // 소수 불가 → 1.5 실패\n  .positive()\r // 0보다 큼\n  .min(1)\r // 1 이상\n  .max(120);\r // 120 이하"
           },
           {
-            "id": "language-yup-p01-part-7",
-            "title": "배열 of + min",
-            "content": "import * as yup from \"yup\";\n\nconst idsSchema = yup\n  .array()\n  .of(yup.number().integer().positive())\n  .min(1)\n  .required();",
-            "displayContent": "// 배열[array] of + 최소 개수[min]\nimport * as yup from \"yup\";\n\nconst idsSchema = yup\r // id 배열 스키마\n  .array()\r // 배열 타입\n  .of(yup.number().integer().positive())\r // 각 요소 = 양의 정수\n  .min(1)\r // 배열에서는 최소 개수 → 1개 이상\n  .required();\r // 배열 자체도 필수"
+            "id": "language-yup-p01-part-13",
+            "title": "빈 숫자 입력[transform / typeError]",
+            "content": "import * as yup from \"yup\";\n\nconst priceSchema = yup\n  .number()\n  .transform((value, original) => (original === \"\" ? undefined : value))\n  .typeError(\"숫자를 입력하세요\")\n  .required(\"가격을 입력하세요\");",
+            "displayContent": "// 빈 숫자 입력[transform / typeError] — \"\"이 NaN이 되어 알 수 없는 오류가 뜰 때\nimport * as yup from \"yup\";\n\nconst priceSchema = yup // 가격 입력칸\n  .number() // \"\"은 NaN으로 바뀜\n  .transform((value, original) => (original === \"\" ? undefined : value)) // 원래 입력이 비었으면 값 없음으로\n  .typeError(\"숫자를 입력하세요\") // \"abc\"처럼 숫자가 아닐 때\n  .required(\"가격을 입력하세요\"); // 빈 칸일 때 이 메시지가 나옴"
           },
           {
             "id": "language-yup-p01-part-8",
             "title": "폼 스키마[agree boolean]",
             "content": "import * as yup from \"yup\";\n\nconst formSchema = yup.object({\n  email: yup.string().email().required(),\n  agree: yup.boolean().oneOf([true]).required(),\n});",
             "displayContent": "// 폼 스키마[form] — 동의[agree]는 true만 허용\nimport * as yup from \"yup\";\n\nconst formSchema = yup.object({\r // 폼 전체\n  email: yup.string().email().required(),\r // 이메일 필수\n  agree: yup.boolean().oneOf([true]).required(),\r // false면 실패 → 체크해야 통과\n});"
+          },
+          {
+            "id": "language-yup-p01-part-14",
+            "title": "조건부 필수[when]",
+            "content": "import * as yup from \"yup\";\n\nconst schema = yup.object({\n  isCompany: yup.boolean(),\n  bizNo: yup.string().when(\"isCompany\", {\n    is: true,\n    then: (base) => base.required(\"사업자번호를 입력하세요\"),\n    otherwise: (base) => base.optional(),\n  }),\n});",
+            "displayContent": "// 조건부 필수[when]\nimport * as yup from \"yup\";\n\nconst schema = yup.object({ // 사업자일 때만 번호를 요구\n  isCompany: yup.boolean(), // 조건이 되는 필드\n  bizNo: yup.string().when(\"isCompany\", { // isCompany 값을 보고 규칙을 고름\n    is: true, // 이 값이면\n    then: (base) => base.required(\"사업자번호를 입력하세요\"), // 필수. v1부터 함수로 쓴다\n    otherwise: (base) => base.optional(), // 아니면 생략 가능\n  }),\n});"
+          },
+          {
+            "id": "language-yup-p01-part-15",
+            "title": "비밀번호 확인[ref]",
+            "content": "import * as yup from \"yup\";\n\nconst schema = yup.object({\n  password: yup.string().required().min(8),\n  confirm: yup\n    .string()\n    .required(\"한 번 더 입력하세요\")\n    .oneOf([yup.ref(\"password\")], \"비밀번호가 다릅니다\"),\n});",
+            "displayContent": "// 비밀번호 확인[ref]\nimport * as yup from \"yup\";\n\nconst schema = yup.object({ // 두 입력이 같아야 통과\n  password: yup.string().required().min(8), // 기준 필드\n  confirm: yup // 확인 필드\n    .string() // 문자열\n    .required(\"한 번 더 입력하세요\") // 빈 값 거부\n    .oneOf([yup.ref(\"password\")], \"비밀번호가 다릅니다\"), // ref = 다른 필드의 값\n});"
+          },
+          {
+            "id": "language-yup-p01-part-16",
+            "title": "직접 만든 규칙[test]",
+            "content": "import * as yup from \"yup\";\n\nconst idSchema = yup\n  .string()\n  .required()\n  .test(\n    \"no-space\",\n    \"공백은 쓸 수 없습니다\",\n    (value) => !/\\s/.test(value),\n  );",
+            "displayContent": "// 직접 만든 규칙[test]\nimport * as yup from \"yup\";\n\nconst idSchema = yup // 내장 규칙으로 안 되는 검사\n  .string() // 문자열\n  .required() // 필수\n  .test( // 이름, 메시지, 검사 함수 순서\n    \"no-space\", // 규칙 이름\n    \"공백은 쓸 수 없습니다\", // 실패 메시지\n    (value) => !/\\s/.test(value), // true면 통과. async 함수도 가능\n  );"
           },
           {
             "id": "language-yup-p01-part-9",
@@ -5299,6 +5872,12 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "// 문자셋[character set]\n'grey gray'.match(/gr[ae]y/g);   // ['grey', 'gray']\n'hello123'.match(/[^a-z]+/g);    // ['123']"
           },
           {
+            "id": "language-regex-for-javascript-p01-part-14",
+            "title": "특수 문자 이스케이프[\\. \\( \\?]",
+            "content": "'cat cut ct'.match(/c.t/g);\n'b.js bxjs'.match(/b.js/g);\n'b.js bxjs'.match(/b\\.js/g);\n'sum(1)'.match(/sum\\(\\d\\)/);",
+            "displayContent": "// 특수 문자 이스케이프[\\. \\( \\?]\n'cat cut ct'.match(/c.t/g);  // ['cat', 'cut'] (. = 아무 글자 하나)\n'b.js bxjs'.match(/b.js/g);  // ['b.js', 'bxjs'] (점을 그대로 쓰면 bxjs도 걸림)\n'b.js bxjs'.match(/b\\.js/g);  // ['b.js'] (\\. = 진짜 점)\n'sum(1)'.match(/sum\\(\\d\\)/);  // ['sum(1)'] (괄호도 \\( \\) 로)"
+          },
+          {
             "id": "language-regex-for-javascript-p01-part-6",
             "title": "수량자[quantifier]",
             "content": "'gry'.match(/gra*y/);\n'gray'.match(/gra?y/);\n'graaay'.match(/gra+y/);\n'graay'.match(/gra{2}y/);",
@@ -5319,32 +5898,20 @@ export const languageTracks: LanguageTrack[] = [
           {
             "id": "language-regex-for-javascript-p01-part-9",
             "title": "전방탐색[lookahead]",
-            "content": "'100px 200em 50px'.match(/\\d+(?=px)/g);",
-            "displayContent": "// 전방탐색[lookahead]\n'100px 200em 50px'.match(/\\d+(?=px)/g);  // ['100', '50']"
+            "content": "'100px 200em 50px'.match(/\\d+(?=px)/g);\n'100px 200em 50px'.match(/\\d+(?!px|\\d)/g);",
+            "displayContent": "// 전방탐색[lookahead] — 뒤에 오는 것을 검사만 하고 결과에는 넣지 않음\n'100px 200em 50px'.match(/\\d+(?=px)/g);  // ['100', '50']\n// (?!…)는 부정. \\d도 함께 막아야 100이 10으로 잘려 걸리지 않는다\n'100px 200em 50px'.match(/\\d+(?!px|\\d)/g);  // ['200']"
           },
           {
             "id": "language-regex-for-javascript-p01-part-10",
             "title": "후방탐색[lookbehind]",
-            "content": "'$100 £200 $50'.match(/(?<=\\$)\\d+/g);\n\n'2026-03-18'.replace(/(\\d{4})-(\\d{2})-(\\d{2})/, '$3/$2/$1');",
-            "displayContent": "// 후방탐색[lookbehind]\n'$100 £200 $50'.match(/(?<=\\$)\\d+/g);    // ['100', '50']\n\n// replace\n'2026-03-18'.replace(/(\\d{4})-(\\d{2})-(\\d{2})/, '$3/$2/$1');\n// '18/03/2026'"
-          },
-          {
-            "id": "language-regex-for-javascript-p01-part-11",
-            "title": "실용 패턴[practical pattern] - 이메일[email]",
-            "content": "var emailRe = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9-]+\\.[a-zA-Z]{2,}$/;\nemailRe.test('user@example.com');\nemailRe.test('invalid@');",
-            "displayContent": "// 실용 패턴[practical pattern] - 이메일[email]\nvar emailRe = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9-]+\\.[a-zA-Z]{2,}$/; // 아이디 @ 도메인 . 2글자 이상 끝\nemailRe.test('user@example.com');  // true\nemailRe.test('invalid@');          // false"
+            "content": "'$100 £200 $50'.match(/(?<=\\$)\\d+/g);\n'$100 £200 $50'.match(/(?<![$\\d])\\d+/g);",
+            "displayContent": "// 후방탐색[lookbehind] — 앞에 있는 것을 검사만 함\n'$100 £200 $50'.match(/(?<=\\$)\\d+/g);  // ['100', '50']\n// (?<!…)는 부정. $ 뒤도, 숫자 중간도 아닌 곳에서 시작\n'$100 £200 $50'.match(/(?<![$\\d])\\d+/g);  // ['200']"
           },
           {
             "id": "language-regex-for-javascript-p01-part-12",
             "title": "실용 패턴[practical pattern] - 전화번호[phone number]",
             "content": "var phoneRe = /\\d{2,3}[-.\\s]\\d{3,4}[-.\\s]\\d{4}/;\nphoneRe.test('010-1234-5678');",
             "displayContent": "// 실용 패턴[practical pattern] - 전화번호[phone number]\nvar phoneRe = /\\d{2,3}[-.\\s]\\d{3,4}[-.\\s]\\d{4}/; // 2~3자리 구분자 3~4자리 구분자 4자리\nphoneRe.test('010-1234-5678'); // true"
-          },
-          {
-            "id": "language-regex-for-javascript-p01-part-13",
-            "title": "실용 패턴[practical pattern] - VS Code 여러 줄 함수 찾기",
-            "content": "var multiLineSource = `functionAAAAA(asdf,\n  qwer,\n  zxcv)`;\nmultiLineSource.match(/functionAAAAA\\([\\s\\S]*?\\)/);",
-            "displayContent": "// 실용 패턴[practical pattern] - VS Code 여러 줄 함수 찾기\nvar multiLineSource = `functionAAAAA(asdf,\n  qwer,\n  zxcv)`;\nmultiLineSource.match(/functionAAAAA\\([\\s\\S]*?\\)/);\n// ['functionAAAAA(asdf,\\n  qwer,\\n  zxcv)']"
           }
         ]
       },
@@ -5357,12 +5924,6 @@ export const languageTracks: LanguageTrack[] = [
         "section": "RegEx",
         "parts": [
           {
-            "id": "language-regex-for-javascript-p02-part-1",
-            "title": "파일 확장자[extension] 앞까지",
-            "content": "'abc/def/video.mp4'.match(/.*?(?=mp4)/)[0];",
-            "displayContent": "// 파일 확장자[extension] 앞까지 — 게으른 수량자 + 전방 탐색\n'abc/def/video.mp4'.match(/.*?(?=mp4)/)[0];\n// 결과: abc/def/video."
-          },
-          {
             "id": "language-regex-for-javascript-p02-part-2",
             "title": "숫자와 확장자 사이 텍스트[capture group]",
             "content": "'123테스트.mp4'.match(/\\d+(.*?)\\.mp4/)[1];",
@@ -5372,7 +5933,7 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-regex-for-javascript-p02-part-3",
             "title": "여러 줄 함수 호출 찾기[multiline match]",
             "content": "var fnSource = `functionAAAAA(a,\n  b,\n  c)`;\nfnSource.match(/functionAAAAA\\([\\s\\S]*?\\)/)[0];",
-            "displayContent": "// 여러 줄 함수 호출 찾기[multiline match] — [\\s\\S]는 줄바꿈 포함 아무 문자\nvar fnSource = `functionAAAAA(a,\n  b,\n  c)`;\nfnSource.match(/functionAAAAA\\([\\s\\S]*?\\)/)[0];\n// 결과: functionAAAAA(a, ... c) 전체"
+            "displayContent": "// 여러 줄 함수 호출 찾기[multiline match] — [\\s\\S]는 줄바꿈 포함 아무 문자\nvar fnSource = `functionAAAAA(a,\n  b,\n  c)`;\nfnSource.match(/functionAAAAA\\([\\s\\S]*?\\)/)[0]; // *? = 가장 짧게 → 첫 ) 에서 멈춤\n// 결과: functionAAAAA(a, ... c) 전체"
           },
           {
             "id": "language-regex-for-javascript-p02-part-4",
@@ -5385,12 +5946,6 @@ export const languageTracks: LanguageTrack[] = [
             "title": "태그 안 내용 추출[lookbehind + lookahead]",
             "content": "'<title>Hello</title>'.match(/(?<=<title>).*?(?=<\\/title>)/)[0];",
             "displayContent": "// 태그 안 내용 추출[lookbehind + lookahead]\n'<title>Hello</title>'.match(/(?<=<title>).*?(?=<\\/title>)/)[0];\n// 결과: Hello"
-          },
-          {
-            "id": "language-regex-for-javascript-p02-part-6",
-            "title": "주석 줄 제외하고 호출만[negative lookahead]",
-            "content": "var codeText = '// AAA()\\nAAA()';\ncodeText.match(/^(?!\\s*\\/\\/).*AAA\\(\\)/m)[0];",
-            "displayContent": "// 주석 줄 제외하고 호출만[negative lookahead] — m 플래그로 줄 단위 검사\nvar codeText = '// AAA()\\nAAA()';\ncodeText.match(/^(?!\\s*\\/\\/).*AAA\\(\\)/m)[0];\n// 결과: AAA()  (주석 처리된 첫 줄은 제외)"
           }
         ]
       },
@@ -5404,7 +5959,7 @@ export const languageTracks: LanguageTrack[] = [
         "parts": [
           {
             "id": "language-regex-for-javascript-p03-part-1",
-            "title": "함수 호출만[\\\\bAAA\\\\s*\\\\(]",
+            "title": "함수 호출만[\\bAAA\\s*\\(]",
             "content": "var code = \"AAA(); const x = AAA(1);\";\ncode.match(/\\bAAA\\s*\\(/g);",
             "displayContent": "// 함수 호출만[\\bAAA\\s*\\(]\n// VS Code: Ctrl+Shift+F → Regex ON\n// 정의·주석도 같이 잡힐 수 있음\nvar code = \"AAA(); const x = AAA(1);\";\ncode.match(/\\bAAA\\s*\\(/g);\n// 결과: ['AAA(', 'AAA(']"
           },
@@ -5422,45 +5977,33 @@ export const languageTracks: LanguageTrack[] = [
           },
           {
             "id": "language-regex-for-javascript-p03-part-4",
-            "title": "Day1 - 확장자 앞 글자[lookaround]",
+            "title": "확장자 앞 글자[lookaround]",
             "content": "\"123abc.mp4\".match(/(?<=\\d+)[A-Za-z]+(?=\\.)/)[0];",
-            "displayContent": "// Day1 - 확장자 앞 글자[lookaround]\n// 123abc.mp4 → abc\n\"123abc.mp4\".match(/(?<=\\d+)[A-Za-z]+(?=\\.)/)[0];\n// 결과: abc"
-          },
-          {
-            "id": "language-regex-for-javascript-p03-part-5",
-            "title": "Day2 - 여러 줄 함수[\\\\s\\\\S]",
-            "content": "var fn = `func(\n  a,\n  b,\n  c\n)`;\nfn.match(/func\\([\\s\\S]*?\\)/)[0];",
-            "displayContent": "// Day2 - 여러 줄 함수[\\s\\S]\nvar fn = `func(\n  a,\n  b,\n  c\n)`;\nfn.match(/func\\([\\s\\S]*?\\)/)[0];\r // *? = 가장 짧게 → 첫 ) 에서 멈춤"
+            "displayContent": "// 확장자 앞 글자[lookaround]\n// 123abc.mp4 → abc\n\"123abc.mp4\".match(/(?<=\\d+)[A-Za-z]+(?=\\.)/)[0];\n// 결과: abc"
           },
           {
             "id": "language-regex-for-javascript-p03-part-6",
-            "title": "Day3 - error 줄만",
+            "title": "error 줄만[^ $ m]",
             "content": "var log = \"error: xxx\\ninfo: yyy\\nerror: zzz\";\nlog.match(/^error:.*$/gm);",
-            "displayContent": "// Day3 - error 줄만\nvar log = \"error: xxx\\ninfo: yyy\\nerror: zzz\";\r // 줄바꿈으로 나뉜 3줄\nlog.match(/^error:.*$/gm);\n// 결과: ['error: xxx', 'error: zzz']"
+            "displayContent": "// error 줄만[^ $ m]\nvar log = \"error: xxx\\ninfo: yyy\\nerror: zzz\";\r // 줄바꿈으로 나뉜 3줄\nlog.match(/^error:.*$/gm);\n// 결과: ['error: xxx', 'error: zzz']"
           },
           {
             "id": "language-regex-for-javascript-p03-part-7",
-            "title": "Day5 - 파일명 숫자만",
+            "title": "파일명 숫자만[\\d+]",
             "content": "\"img_001.png\".match(/\\d+/)[0];\n\"img_002.png\".match(/\\d+/)[0];",
-            "displayContent": "// Day5 - 파일명 숫자만\n\"img_001.png\".match(/\\d+/)[0];\r // 첫 숫자 묶음 → '001'\n\"img_002.png\".match(/\\d+/)[0];\n// 결과: 001 / 002"
+            "displayContent": "// 파일명 숫자만[\\d+]\n\"img_001.png\".match(/\\d+/)[0];\r // 첫 숫자 묶음 → '001'\n\"img_002.png\".match(/\\d+/)[0];\n// 결과: 001 / 002"
           },
           {
             "id": "language-regex-for-javascript-p03-part-8",
-            "title": "Day6 - 실무용 이메일",
+            "title": "실무용 이메일[email]",
             "content": "var emailRe = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\nemailRe.test(\"user@email.com\");",
-            "displayContent": "// Day6 - 실무용 이메일 (완벽 검증 X, 실무용 O)\nvar emailRe = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\nemailRe.test(\"user@email.com\");\n// 결과: true"
+            "displayContent": "// 실무용 이메일[email] — 완벽 검증이 아니라 오타 거르기\nvar emailRe = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\nemailRe.test(\"user@email.com\");\n// 결과: true"
           },
           {
             "id": "language-regex-for-javascript-p03-part-9",
-            "title": "Day7 - 문자열 안 호출 제외",
+            "title": "문자열 안 호출 제외[lookbehind]",
             "content": "var src = 'const a = \"AAA()\";\\nAAA();';\nsrc.match(/(?<![\"'`])\\bAAA\\s*\\(/g);",
-            "displayContent": "// Day7 - 문자열 안 호출 제외 (단순 버전)\n// 따옴표 안 AAA()는 빼고, 코드의 AAA()만\nvar src = 'const a = \"AAA()\";\\nAAA();';\nsrc.match(/(?<![\"'`])\\bAAA\\s*\\(/g);\n// 결과: ['AAA(']  (문자열 쪽은 제외 시도)"
-          },
-          {
-            "id": "language-regex-for-javascript-p03-part-10",
-            "title": "치환 - 날짜 포맷[replace]",
-            "content": "\"2026-03-18\".replace(/(\\d{4})-(\\d{2})-(\\d{2})/, \"$3/$2/$1\");",
-            "displayContent": "// 치환 - 날짜 포맷[replace]\n\"2026-03-18\".replace(/(\\d{4})-(\\d{2})-(\\d{2})/, \"$3/$2/$1\");\n// 결과: 18/03/2026"
+            "displayContent": "// 문자열 안 호출 제외[lookbehind] — 단순 버전\n// 따옴표 안 AAA()는 빼고, 코드의 AAA()만\nvar src = 'const a = \"AAA()\";\\nAAA();';\nsrc.match(/(?<![\"'`])\\bAAA\\s*\\(/g);\n// 결과: ['AAA(']  (문자열 쪽은 제외 시도)"
           }
         ]
       }
@@ -5491,6 +6034,12 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "# 리스트[list]\nskills = [\"python\", \"sql\"] # 순서 있는 목록, 0번부터\nprint(skills[0])\n# 결과: python"
           },
           {
+            "id": "language-python-p01-part-11",
+            "title": "자르기[slicing]",
+            "content": "nums = [10, 20, 30, 40]\nprint(nums[1:3])\nprint(nums[:2], nums[-1])\nprint(nums[::-1])",
+            "displayContent": "# 자르기[slicing]\nnums = [10, 20, 30, 40] # 원본은 바뀌지 않음\nprint(nums[1:3]) # [20, 30] (끝 번호는 포함 안 함)\nprint(nums[:2], nums[-1]) # 앞 2개, 마지막 하나 → [10, 20] 40\nprint(nums[::-1]) # 뒤집기 → [40, 30, 20, 10]"
+          },
+          {
             "id": "language-python-p01-part-3",
             "title": "딕셔너리[dict = JSON]",
             "content": "user = {\n    \"name\": \"kim\",\n    \"age\": 30,\n    \"skills\": [\"python\", \"sql\"],\n}\nprint(user[\"name\"])",
@@ -5507,6 +6056,12 @@ export const languageTracks: LanguageTrack[] = [
             "title": "조건문[if]",
             "content": "if user[\"age\"] > 20:\n    print(\"성인\")",
             "displayContent": "# 조건문[if]\nif user[\"age\"] > 20: # 중괄호 대신 콜론과 들여쓰기로 블록을 나눔\n    print(\"성인\") # 들여쓴 줄만 if 블록"
+          },
+          {
+            "id": "language-python-p01-part-12",
+            "title": "여러 갈래[elif]",
+            "content": "score = 85\nif score >= 90:\n    grade = \"A\"\nelif score >= 80:\n    grade = \"B\"\nelse:\n    grade = \"C\"\nlabel = \"통과\" if score >= 60 else \"재시험\"\nprint(grade, label)",
+            "displayContent": "# 여러 갈래[elif]\nscore = 85 # 검사할 값\nif score >= 90: # 위에서부터 차례로 검사\n    grade = \"A\" # 90 이상\nelif score >= 80: # 앞이 거짓일 때만 검사\n    grade = \"B\" # 80 이상 90 미만\nelse: # 모두 거짓\n    grade = \"C\" # 80 미만\nlabel = \"통과\" if score >= 60 else \"재시험\" # 한 줄 조건식: 참일 때 if 조건 else 거짓일 때\nprint(grade, label)\n# 결과: B 통과"
           },
           {
             "id": "language-python-p01-part-6",
@@ -5533,10 +6088,22 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "# 함수[def] - 한 역할\ndef get_user_name(user): # def 이름(인자): 로 함수 정의\n    return user[\"name\"] # return이 없으면 None 반환\n\nprint(get_user_name(user)) # kim"
           },
           {
+            "id": "language-python-p01-part-13",
+            "title": "기본값 함정[mutable default]",
+            "content": "def add_item(item, items=None):\n    if items is None:\n        items = []\n    items.append(item)\n    return items\n\nprint(add_item(\"a\"), add_item(\"b\"))",
+            "displayContent": "# 기본값 함정[mutable default]\n# def add_item(item, items=[]): 처럼 쓰면 목록 하나를 모든 호출이 같이 쓴다\ndef add_item(item, items=None): # 기본값은 None으로 두고\n    if items is None: # None 비교는 == 대신 is\n        items = [] # 호출할 때마다 새 목록\n    items.append(item) # 끝에 추가\n    return items # 만든 목록을 돌려줌\n\nprint(add_item(\"a\"), add_item(\"b\"))\n# 결과: ['a'] ['b']"
+          },
+          {
+            "id": "language-python-p01-part-14",
+            "title": "타입 힌트[type hints]",
+            "content": "def find_user(users: list[dict], name: str) -> dict | None:\n    for user in users:\n        if user[\"name\"] == name:\n            return user\n    return None\n\nprint(find_user([{\"name\": \"kim\"}], \"lee\"))",
+            "displayContent": "# 타입 힌트[type hints]\ndef find_user(users: list[dict], name: str) -> dict | None: # 인자와 반환 타입. 실행할 때 강제되지는 않음\n    for user in users: # 하나씩 확인\n        if user[\"name\"] == name: # 이름이 같으면\n            return user # 바로 반환\n    return None # 못 찾음\n\nprint(find_user([{\"name\": \"kim\"}], \"lee\"))\n# 결과: None"
+          },
+          {
             "id": "language-python-p01-part-10",
             "title": "get 안전 접근[get]",
-            "content": "print(user.get(\"name\"))\nprint(user.get(\"email\"))",
-            "displayContent": "# get 안전 접근[get]\n# user[\"name\"] = 키가 확실할 때\n# user.get(\"name\") = 없을 수도 있을 때\nprint(user.get(\"name\"))\nprint(user.get(\"email\"))\n# 결과: kim / None"
+            "content": "print(user.get(\"name\"))\nprint(user.get(\"email\"))\nprint(user.get(\"email\", \"없음\"))",
+            "displayContent": "# get 안전 접근[get]\n# user[\"name\"] = 키가 확실할 때\n# user.get(\"name\") = 없을 수도 있을 때\nprint(user.get(\"name\"))\nprint(user.get(\"email\")) # 키가 없으면 None\nprint(user.get(\"email\", \"없음\")) # 두 번째 인자 = 없을 때 쓸 기본값\n# 결과: kim / None / 없음"
           }
         ]
       },
@@ -5556,8 +6123,8 @@ export const languageTracks: LanguageTrack[] = [
           {
             "id": "language-python-p02-part-2",
             "title": "필터[list comprehension]",
-            "content": "adults = [u for u in users if u[\"age\"] >= 25]\nprint(adults)",
-            "displayContent": "# 필터[list comprehension]\n# 나이 25 이상만 뽑기\nadults = [u for u in users if u[\"age\"] >= 25]\nprint(adults) # [kim(30), park(25)]"
+            "content": "adults = [u for u in users if u[\"age\"] >= 25]\nadult_names = [u[\"name\"] for u in users if u[\"age\"] >= 25]\nprint(len(adults), adult_names)",
+            "displayContent": "# 필터[list comprehension]\nadults = [u for u in users if u[\"age\"] >= 25] # users의 u 중 25세 이상인 u 모음\nadult_names = [u[\"name\"] for u in users if u[\"age\"] >= 25] # 거르면서 이름만 꺼냄\nprint(len(adults), adult_names)\n# 결과: 2 ['kim', 'park']"
           },
           {
             "id": "language-python-p02-part-3",
@@ -5566,22 +6133,16 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "# 변환[list comprehension]\n# 이름만 리스트로 만들기\nnames = [u[\"name\"] for u in users]\nprint(names)\n# 결과: ['kim', 'lee', 'park']"
           },
           {
-            "id": "language-python-p02-part-4",
-            "title": "숫자 필터·변환[even double]",
-            "content": "nums = [1, 2, 3, 4]\neven = [n for n in nums if n % 2 == 0]\ndouble = [n * 2 for n in nums]\nprint(even, double)",
-            "displayContent": "# 숫자 필터·변환[even double]\nnums = [1, 2, 3, 4] # 원본\neven = [n for n in nums if n % 2 == 0] # 읽는 법: nums의 n 중 짝수인 n 모음\ndouble = [n * 2 for n in nums] # 각 n을 2배로 바꾼 새 리스트\nprint(even, double)\n# 결과: [2, 4] [2, 4, 6, 8]"
-          },
-          {
-            "id": "language-python-p02-part-5",
-            "title": "기본값[get default]",
-            "content": "user = {\"name\": \"kim\"}\nage = user.get(\"age\", 0)\nprint(age)",
-            "displayContent": "# 기본값[get default]\nuser = {\"name\": \"kim\"} # age 키가 없음\nage = user.get(\"age\", 0) # 키가 없으면 두 번째 인자 반환\nprint(age)\n# 결과: 0"
+            "id": "language-python-p02-part-13",
+            "title": "딕셔너리로 만들기[dict comprehension]",
+            "content": "age_by_name = {u[\"name\"]: u[\"age\"] for u in users}\nprint(age_by_name[\"kim\"])",
+            "displayContent": "# 딕셔너리로 만들기[dict comprehension]\nage_by_name = {u[\"name\"]: u[\"age\"] for u in users} # 키: 값 for … → 이름으로 바로 찾는 조회표\nprint(age_by_name[\"kim\"])\n# 결과: 30"
           },
           {
             "id": "language-python-p02-part-6",
             "title": "값 추가[dict assign]",
-            "content": "user[\"email\"] = \"a@a.com\"\nprint(user[\"email\"])",
-            "displayContent": "# 값 추가[dict assign]\nuser[\"email\"] = \"a@a.com\" # 키가 없으면 추가, 있으면 덮어씀\nprint(user[\"email\"]) # a@a.com"
+            "content": "user = {\"name\": \"kim\"}\nuser[\"email\"] = \"a@a.com\"\nprint(user[\"email\"])",
+            "displayContent": "# 값 추가[dict assign]\nuser = {\"name\": \"kim\"} # email 키가 없음\nuser[\"email\"] = \"a@a.com\" # 없는 키에 넣으면 추가, 있으면 덮어씀\nprint(user[\"email\"])\n# 결과: a@a.com"
           },
           {
             "id": "language-python-p02-part-7",
@@ -5594,6 +6155,12 @@ export const languageTracks: LanguageTrack[] = [
             "title": "예외 처리[try except]",
             "content": "try:\n    age = int(\"abc\")\nexcept ValueError:\n    age = 0\nprint(age)",
             "displayContent": "# 예외 처리[try except]\n# 프로그램이 죽지 않게 막는 장치\ntry:\n    age = int(\"abc\") # 숫자가 아니라 ValueError 발생\nexcept ValueError: # 그 에러가 나면 여기로\n    age = 0 # 기본값으로 대체\nprint(age)\n# 결과: 0"
+          },
+          {
+            "id": "language-python-p02-part-14",
+            "title": "예외 던지기[raise]",
+            "content": "def parse_age(text):\n    try:\n        age = int(text)\n    except ValueError as err:\n        raise ValueError(f\"나이가 숫자가 아님: {text}\") from err\n    if age < 0:\n        raise ValueError(\"나이는 0 이상\")\n    return age\n\nprint(parse_age(\"30\"))",
+            "displayContent": "# 예외 던지기[raise]\ndef parse_age(text): # 잘못된 입력을 알려 주는 함수\n    try: # 실패할 수 있는 변환\n        age = int(text) # 숫자가 아니면 ValueError\n    except ValueError as err: # 원래 예외를 err로 받음\n        raise ValueError(f\"나이가 숫자가 아님: {text}\") from err # from = 원인도 함께 남김\n    if age < 0: # 숫자지만 말이 안 되는 값\n        raise ValueError(\"나이는 0 이상\") # 호출한 쪽에서 except로 처리\n    return age # 정상 값\n\nprint(parse_age(\"30\"))\n# 결과: 30"
           },
           {
             "id": "language-python-p02-part-9",
@@ -5612,12 +6179,6 @@ export const languageTracks: LanguageTrack[] = [
             "title": "클래스 최소[class]",
             "content": "class User:\n    def __init__(self, name):\n        self.name = name\n\nu = User(\"kim\")\nprint(u.name)",
             "displayContent": "# 클래스 최소[class]\n# 실무에서는 데이터 묶음 정도로만 먼저 쓴다\nclass User:\n    def __init__(self, name): # 생성자, self = 만들어지는 객체\n        self.name = name # 객체에 name 속성 저장\n\nu = User(\"kim\") # new 없이 클래스 호출로 생성\nprint(u.name) # kim"
-          },
-          {
-            "id": "language-python-p02-part-12",
-            "title": "미션 한 줄[filter + names]",
-            "content": "result = [u[\"name\"] for u in users if u[\"age\"] >= 25]\nprint(result)",
-            "displayContent": "# 미션 한 줄[filter + names]\n# 25세 이상 이름만\nresult = [u[\"name\"] for u in users if u[\"age\"] >= 25]\nprint(result)\n# 결과: ['kim', 'park']"
           }
         ]
       },
@@ -5635,10 +6196,28 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "# 포맷 문자열[f-string]\nname = \"kim\" # f-string에 넣을 값\nage = 30 # 숫자도 그대로 넣을 수 있음\nprint(f\"{name} is {age}\") # 결과: kim is 30"
           },
           {
+            "id": "language-python-p03-part-9",
+            "title": "나누고 합치고 다듬기[split / join / strip]",
+            "content": "line = \" kim, lee ,park \\n\"\nnames = [name.strip() for name in line.split(\",\")]\nprint(names)\nprint(\"/\".join(names))\nprint(\"a-b-a\".replace(\"a\", \"x\"))",
+            "displayContent": "# 나누고 합치고 다듬기[split / join / strip]\nline = \" kim, lee ,park \\n\" # 파일에서 읽은 한 줄\nnames = [name.strip() for name in line.split(\",\")] # 쉼표로 나누고 각각 앞뒤 공백·줄바꿈 제거\nprint(names) # ['kim', 'lee', 'park']\nprint(\"/\".join(names)) # 구분자.join(목록) → kim/lee/park\nprint(\"a-b-a\".replace(\"a\", \"x\")) # 전부 바뀜 → x-b-x"
+          },
+          {
             "id": "language-python-p03-part-2",
             "title": "파일 읽기[with open]",
             "content": "with open(\"data.txt\", encoding=\"utf-8\") as file:\n    text = file.read()",
             "displayContent": "# 파일 읽기[with open]\nwith open(\"data.txt\", encoding=\"utf-8\") as file: # with 블록이 끝나면 파일이 자동으로 닫힘\n    text = file.read() # 파일 전체를 문자열 하나로"
+          },
+          {
+            "id": "language-python-p03-part-10",
+            "title": "파일 쓰기[write]",
+            "content": "import json\n\ndata = [{\"name\": \"김\"}]\nwith open(\"users.json\", \"w\", encoding=\"utf-8\") as file:\n    json.dump(data, file, ensure_ascii=False, indent=2)",
+            "displayContent": "# 파일 쓰기[write]\nimport json\n\ndata = [{\"name\": \"김\"}] # 저장할 데이터\nwith open(\"users.json\", \"w\", encoding=\"utf-8\") as file: # \"w\"는 기존 내용을 지움. 이어 쓰기는 \"a\"\n    json.dump(data, file, ensure_ascii=False, indent=2) # ensure_ascii=False라야 한글이 그대로 저장됨"
+          },
+          {
+            "id": "language-python-p03-part-11",
+            "title": "경로 다루기[pathlib]",
+            "content": "from pathlib import Path\n\nbase = Path(\"output\")\nbase.mkdir(parents=True, exist_ok=True)\ntarget = base / \"report.txt\"\ntarget.write_text(\"ok\", encoding=\"utf-8\")\nfor path in base.glob(\"*.txt\"):\n    print(path.name, path.stem, path.suffix)",
+            "displayContent": "# 경로 다루기[pathlib]\nfrom pathlib import Path\n\nbase = Path(\"output\") # 문자열 대신 경로 객체\nbase.mkdir(parents=True, exist_ok=True) # 중간 폴더까지 만들고, 이미 있어도 오류 없음\ntarget = base / \"report.txt\" # / 로 경로를 이음. 운영체제마다 다른 구분자를 알아서 처리\ntarget.write_text(\"ok\", encoding=\"utf-8\") # 열고 쓰고 닫기를 한 번에\nfor path in base.glob(\"*.txt\"): # 패턴에 맞는 파일\n    print(path.name, path.stem, path.suffix) # 이름, 확장자 뺀 이름, 확장자\n# 결과: report.txt report .txt"
           },
           {
             "id": "language-python-p03-part-3",
@@ -5665,6 +6244,18 @@ export const languageTracks: LanguageTrack[] = [
             "displayContent": "# 데이터 클래스[dataclass]\nfrom dataclasses import dataclass\n\n@dataclass # __init__, __repr__ 등을 자동 생성\nclass User: # 필드만 적으면 생성자가 생김\n    name: str # 타입 힌트가 있는 필드 → User(\"kim\")\n    age: int = 0 # 기본값이 있는 필드는 뒤쪽에 둔다"
           },
           {
+            "id": "language-python-p03-part-12",
+            "title": "날짜[datetime]",
+            "content": "from datetime import datetime, timedelta\n\nstart = datetime.strptime(\"2026-01-31 09:30\", \"%Y-%m-%d %H:%M\")\nend = start + timedelta(days=1, hours=2)\nprint(end.strftime(\"%Y-%m-%d %H:%M\"))\nprint((end - start).days)",
+            "displayContent": "# 날짜[datetime]\nfrom datetime import datetime, timedelta\n\nstart = datetime.strptime(\"2026-01-31 09:30\", \"%Y-%m-%d %H:%M\") # 문자열 → 날짜. %m 월, %M 분\nend = start + timedelta(days=1, hours=2) # 더하고 빼기\nprint(end.strftime(\"%Y-%m-%d %H:%M\")) # 날짜 → 문자열\nprint((end - start).days) # 차이의 일수\n# 결과: 2026-02-01 11:30 / 1"
+          },
+          {
+            "id": "language-python-p03-part-13",
+            "title": "환경 변수[os.environ]",
+            "content": "import os\n\ndebug = os.environ.get(\"DEBUG\", \"false\") == \"true\"\nport = int(os.environ.get(\"PORT\", \"8000\"))\nprint(debug, port)",
+            "displayContent": "# 환경 변수[os.environ]\nimport os\n\ndebug = os.environ.get(\"DEBUG\", \"false\") == \"true\" # 값은 항상 문자열이라 직접 비교\nport = int(os.environ.get(\"PORT\", \"8000\")) # 없으면 기본값, 숫자로 변환\nprint(debug, port) # 꼭 있어야 하는 값은 os.environ[\"API_KEY\"] → 없으면 바로 KeyError\n# 결과: False 8000"
+          },
+          {
             "id": "language-python-p03-part-7",
             "title": "비동기 함수[async def]",
             "content": "import asyncio\n\nasync def main():\n    await asyncio.sleep(1)\n\nasyncio.run(main())",
@@ -5675,6 +6266,12 @@ export const languageTracks: LanguageTrack[] = [
             "title": "집합[set]",
             "content": "tags = {\"py\", \"js\", \"py\"}\ntags.add(\"go\")\nunique = set([\"a\", \"a\", \"b\"])",
             "displayContent": "# 집합[set]\ntags = {\"py\", \"js\", \"py\"} # 중복이 사라짐. 순서 보장 안 됨\ntags.add(\"go\") # 집합에 하나 추가 (이미 있으면 무시)\nunique = set([\"a\", \"a\", \"b\"]) # 빈 집합은 {}가 아니라 set()"
+          },
+          {
+            "id": "language-python-p03-part-14",
+            "title": "직접 실행할 때만[if __name__]",
+            "content": "def main():\n    print(\"run\")\n\nif __name__ == \"__main__\":\n    main()",
+            "displayContent": "# 직접 실행할 때만[if __name__]\ndef main(): # 프로그램의 시작 함수\n    print(\"run\")\n\nif __name__ == \"__main__\": # python app.py로 실행하면 참, 다른 파일이 import하면 거짓\n    main() # import만 했을 때 실행되는 사고를 막음\n# 결과: run"
           }
         ]
       }
@@ -6236,6 +6833,71 @@ export const languageTracks: LanguageTrack[] = [
             }
           },
           {
+            "id": "language-sql-p01-part-16",
+            "title": "비어 있는 값 찾기[IS NULL]",
+            "content": "SELECT user_name, user_age\nFROM users\nWHERE user_age IS NULL;",
+            "displayContent": "-- 비어 있는 값 찾기[IS NULL]\nSELECT user_name, user_age -- 나이를 안 적은 사용자\nFROM users -- 전체 사용자 중에서\nWHERE user_age IS NULL; -- = NULL 은 한 행도 안 나온다. 값이 있는 행은 IS NOT NULL",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ],
+                  "marked": [
+                    2
+                  ],
+                  "tone": "picked"
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_name",
+                    "user_age"
+                  ],
+                  "rows": [
+                    [
+                      "park",
+                      null
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
             "id": "language-sql-p01-part-15",
             "title": "대소문자 무시 검색[ilike]",
             "content": "SELECT user_name\nFROM users\nWHERE user_name ILIKE 'K%';",
@@ -6434,6 +7096,71 @@ export const languageTracks: LanguageTrack[] = [
                       "kim",
                       30,
                       "2026-03-18"
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-sql-p01-part-17",
+            "title": "페이지 나누기[OFFSET]",
+            "content": "SELECT user_id, user_name\nFROM users\nORDER BY user_id\nLIMIT 2 OFFSET 2;",
+            "displayContent": "-- 페이지 나누기[OFFSET]\nSELECT user_id, user_name -- 목록에 보여 줄 컬럼\nFROM users -- 전체 사용자\nORDER BY user_id -- 순서를 고정해야 페이지끼리 겹치지 않음\nLIMIT 2 OFFSET 2; -- 2개씩 볼 때 2페이지. OFFSET = (페이지 - 1) * 크기",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_id",
+                    "user_name"
+                  ],
+                  "rows": [
+                    [
+                      3,
+                      "park"
+                    ],
+                    [
+                      4,
+                      "kang"
                     ]
                   ]
                 }
@@ -6728,109 +7455,6 @@ export const languageTracks: LanguageTrack[] = [
                     [
                       "2026-03-18",
                       2
-                    ]
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "id": "language-sql-p01-part-11",
-            "title": "내부 조인[inner join]",
-            "content": "SELECT u.user_name, o.total_price\nFROM users u\nINNER JOIN orders o\n  ON u.user_id = o.user_id;",
-            "displayContent": "-- 내부 조인[inner join]\n-- 조인 조건이 맞는 행만 합친다\nSELECT u.user_name, o.total_price\nFROM users u -- u = users의 별칭\nINNER JOIN orders o -- o = orders의 별칭\n  ON u.user_id = o.user_id;\n-- 결과: 주문이 있는 사용자만",
-            "sqlView": {
-              "kind": "query",
-              "inputs": [
-                {
-                  "title": "users",
-                  "columns": [
-                    "user_id",
-                    "user_name",
-                    "user_age",
-                    "created_at"
-                  ],
-                  "rows": [
-                    [
-                      1,
-                      "kim",
-                      30,
-                      "2026-03-18"
-                    ],
-                    [
-                      2,
-                      "lee",
-                      25,
-                      "2026-03-18"
-                    ],
-                    [
-                      3,
-                      "park",
-                      null,
-                      "2026-03-19"
-                    ],
-                    [
-                      4,
-                      "kang",
-                      41,
-                      "2026-03-19"
-                    ]
-                  ]
-                },
-                {
-                  "title": "orders",
-                  "columns": [
-                    "order_id",
-                    "user_id",
-                    "total_price"
-                  ],
-                  "rows": [
-                    [
-                      101,
-                      1,
-                      3000
-                    ],
-                    [
-                      102,
-                      1,
-                      7000
-                    ],
-                    [
-                      103,
-                      2,
-                      5000
-                    ],
-                    [
-                      104,
-                      4,
-                      1200
-                    ]
-                  ]
-                }
-              ],
-              "outputs": [
-                {
-                  "title": "결과",
-                  "columns": [
-                    "user_name",
-                    "total_price"
-                  ],
-                  "rows": [
-                    [
-                      "kim",
-                      3000
-                    ],
-                    [
-                      "kim",
-                      7000
-                    ],
-                    [
-                      "lee",
-                      5000
-                    ],
-                    [
-                      "kang",
-                      1200
                     ]
                   ]
                 }
@@ -7312,113 +7936,6 @@ export const languageTracks: LanguageTrack[] = [
             }
           },
           {
-            "id": "language-sql-p02-part-5",
-            "title": "왼쪽 조인[left join]",
-            "content": "SELECT u.user_name, o.total_price\nFROM users u\nLEFT JOIN orders o\n  ON u.user_id = o.user_id;",
-            "displayContent": "-- 왼쪽 조인[left join]\nSELECT u.user_name, o.total_price -- 주문이 없으면 total_price는 NULL\nFROM users u -- 왼쪽 테이블 = 기준\nLEFT JOIN orders o -- 오른쪽은 있으면 붙임\n  ON u.user_id = o.user_id;\n-- 결과: 주문 없는 사용자도 포함",
-            "sqlView": {
-              "kind": "query",
-              "inputs": [
-                {
-                  "title": "users",
-                  "columns": [
-                    "user_id",
-                    "user_name",
-                    "user_age",
-                    "created_at"
-                  ],
-                  "rows": [
-                    [
-                      1,
-                      "kim",
-                      30,
-                      "2026-03-18"
-                    ],
-                    [
-                      2,
-                      "lee",
-                      25,
-                      "2026-03-18"
-                    ],
-                    [
-                      3,
-                      "park",
-                      null,
-                      "2026-03-19"
-                    ],
-                    [
-                      4,
-                      "kang",
-                      41,
-                      "2026-03-19"
-                    ]
-                  ]
-                },
-                {
-                  "title": "orders",
-                  "columns": [
-                    "order_id",
-                    "user_id",
-                    "total_price"
-                  ],
-                  "rows": [
-                    [
-                      101,
-                      1,
-                      3000
-                    ],
-                    [
-                      102,
-                      1,
-                      7000
-                    ],
-                    [
-                      103,
-                      2,
-                      5000
-                    ],
-                    [
-                      104,
-                      4,
-                      1200
-                    ]
-                  ]
-                }
-              ],
-              "outputs": [
-                {
-                  "title": "결과",
-                  "columns": [
-                    "user_name",
-                    "total_price"
-                  ],
-                  "rows": [
-                    [
-                      "kim",
-                      3000
-                    ],
-                    [
-                      "kim",
-                      7000
-                    ],
-                    [
-                      "lee",
-                      5000
-                    ],
-                    [
-                      "kang",
-                      1200
-                    ],
-                    [
-                      "park",
-                      null
-                    ]
-                  ]
-                }
-              ]
-            }
-          },
-          {
             "id": "language-sql-p02-part-6",
             "title": "그룹 조건[having]",
             "content": "SELECT user_id, COUNT(*) AS order_count\nFROM orders\nGROUP BY user_id\nHAVING COUNT(*) >= 1;",
@@ -7549,6 +8066,216 @@ export const languageTracks: LanguageTrack[] = [
                     [
                       "kang",
                       "senior"
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-sql-p02-part-12",
+            "title": "조건별 개수를 한 줄에[COUNT FILTER]",
+            "content": "SELECT COUNT(*) AS total,\n       COUNT(user_age) AS with_age,\n       COUNT(*) FILTER (WHERE user_age >= 30) AS over_30\nFROM users;",
+            "displayContent": "-- 조건별 개수를 한 줄에[COUNT FILTER]\nSELECT COUNT(*) AS total, -- 전체 행\n       COUNT(user_age) AS with_age, -- 컬럼을 세면 NULL은 빠짐\n       COUNT(*) FILTER (WHERE user_age >= 30) AS over_30 -- 조건에 맞는 행만. 다른 DB는 SUM(CASE WHEN …)\nFROM users;",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "users",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "total",
+                    "with_age",
+                    "over_30"
+                  ],
+                  "rows": [
+                    [
+                      4,
+                      3,
+                      2
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-sql-p02-part-13",
+            "title": "월별 집계[date_trunc]",
+            "content": "SELECT date_trunc('month', paid_at)::date AS month,\n       SUM(amount) AS total\nFROM payments\nGROUP BY month\nORDER BY month;",
+            "displayContent": "-- 월별 집계[date_trunc]\nSELECT date_trunc('month', paid_at)::date AS month, -- 그 달 1일로 자름. ::date = 날짜로 변환\n       SUM(amount) AS total -- 그 달의 합계\nFROM payments -- 결제 기록\nGROUP BY month -- PostgreSQL은 SELECT의 별칭으로 묶을 수 있음\nORDER BY month; -- 오래된 달부터",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "payments",
+                  "columns": [
+                    "payment_id",
+                    "user_id",
+                    "amount",
+                    "paid_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      1,
+                      3000,
+                      "2026-02-10"
+                    ],
+                    [
+                      2,
+                      2,
+                      5000,
+                      "2026-02-25"
+                    ],
+                    [
+                      3,
+                      1,
+                      7000,
+                      "2026-03-20"
+                    ],
+                    [
+                      4,
+                      1,
+                      1200,
+                      "2026-03-28"
+                    ],
+                    [
+                      5,
+                      2,
+                      4000,
+                      "2026-03-31"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "month",
+                    "total"
+                  ],
+                  "rows": [
+                    [
+                      "2026-02-01",
+                      8000
+                    ],
+                    [
+                      "2026-03-01",
+                      12200
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-sql-p02-part-14",
+            "title": "최근 며칠[interval]",
+            "content": "SELECT payment_id, paid_at\nFROM payments\nWHERE paid_at >= DATE '2026-03-31' - INTERVAL '7 days'\n  AND paid_at < DATE '2026-04-01';",
+            "displayContent": "-- 최근 며칠[interval]\nSELECT payment_id, paid_at -- 최근 결제만\nFROM payments -- 결제 기록\nWHERE paid_at >= DATE '2026-03-31' - INTERVAL '7 days' -- 실무에서는 기준일 자리에 NOW()\n  AND paid_at < DATE '2026-04-01'; -- 끝은 '다음 날 미만'으로. BETWEEN은 마지막 날의 시각을 놓치기 쉬움",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "payments",
+                  "columns": [
+                    "payment_id",
+                    "user_id",
+                    "amount",
+                    "paid_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      1,
+                      3000,
+                      "2026-02-10"
+                    ],
+                    [
+                      2,
+                      2,
+                      5000,
+                      "2026-02-25"
+                    ],
+                    [
+                      3,
+                      1,
+                      7000,
+                      "2026-03-20"
+                    ],
+                    [
+                      4,
+                      1,
+                      1200,
+                      "2026-03-28"
+                    ],
+                    [
+                      5,
+                      2,
+                      4000,
+                      "2026-03-31"
+                    ]
+                  ],
+                  "marked": [
+                    3,
+                    4
+                  ],
+                  "tone": "picked"
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "payment_id",
+                    "paid_at"
+                  ],
+                  "rows": [
+                    [
+                      4,
+                      "2026-03-28"
+                    ],
+                    [
+                      5,
+                      "2026-03-31"
                     ]
                   ]
                 }
@@ -7702,16 +8429,235 @@ export const languageTracks: LanguageTrack[] = [
             }
           },
           {
-            "id": "language-sql-p02-part-8",
-            "title": "커밋[commit]",
-            "content": "COMMIT;",
-            "displayContent": "-- 커밋[commit]\n-- 트랜잭션 변경을 DB에 확정한다\nCOMMIT;"
+            "id": "language-sql-p02-part-15",
+            "title": "다른 표를 보고 수정[UPDATE FROM]",
+            "content": "UPDATE orders o\nSET total_price = o.total_price - 500\nFROM users u\nWHERE o.user_id = u.user_id\n  AND u.user_name = 'kim';",
+            "displayContent": "-- 다른 표를 보고 수정[UPDATE FROM]\nUPDATE orders o -- 바꿀 표\nSET total_price = o.total_price - 500 -- SET 왼쪽에는 별칭을 붙이지 않음\nFROM users u -- 조건에 쓸 표\nWHERE o.user_id = u.user_id -- 연결 조건. 빠뜨리면 모든 행이 바뀜\n  AND u.user_name = 'kim'; -- kim의 주문만",
+            "sqlView": {
+              "kind": "mutation",
+              "inputs": [
+                {
+                  "title": "orders (전)",
+                  "columns": [
+                    "order_id",
+                    "user_id",
+                    "total_price"
+                  ],
+                  "rows": [
+                    [
+                      101,
+                      1,
+                      3000
+                    ],
+                    [
+                      102,
+                      1,
+                      7000
+                    ],
+                    [
+                      103,
+                      2,
+                      5000
+                    ],
+                    [
+                      104,
+                      4,
+                      1200
+                    ]
+                  ]
+                },
+                {
+                  "title": "users (전)",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "orders (후)",
+                  "columns": [
+                    "order_id",
+                    "user_id",
+                    "total_price"
+                  ],
+                  "rows": [
+                    [
+                      101,
+                      1,
+                      2500
+                    ],
+                    [
+                      102,
+                      1,
+                      6500
+                    ],
+                    [
+                      103,
+                      2,
+                      5000
+                    ],
+                    [
+                      104,
+                      4,
+                      1200
+                    ]
+                  ],
+                  "marked": [
+                    0,
+                    1
+                  ],
+                  "tone": "changed"
+                },
+                {
+                  "title": "users (후)",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ]
+            }
           },
           {
             "id": "language-sql-p02-part-9",
             "title": "롤백[rollback]",
-            "content": "ROLLBACK;",
-            "displayContent": "-- 롤백[rollback]\n-- 트랜잭션 변경을 전부 취소한다\nROLLBACK;"
+            "content": "BEGIN;\nDELETE FROM users WHERE user_id = 1;\nROLLBACK;",
+            "displayContent": "-- 롤백[rollback]\nBEGIN; -- 되돌릴 수 있는 구간 시작\nDELETE FROM users WHERE user_id = 1; -- 이 시점엔 내 세션에서만 지워짐\nROLLBACK; -- BEGIN 이후 변경을 전부 취소 → 표가 그대로",
+            "sqlView": {
+              "kind": "mutation",
+              "inputs": [
+                {
+                  "title": "users (전)",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "users (후)",
+                  "columns": [
+                    "user_id",
+                    "user_name",
+                    "user_age",
+                    "created_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      30,
+                      "2026-03-18"
+                    ],
+                    [
+                      2,
+                      "lee",
+                      25,
+                      "2026-03-18"
+                    ],
+                    [
+                      3,
+                      "park",
+                      null,
+                      "2026-03-19"
+                    ],
+                    [
+                      4,
+                      "kang",
+                      41,
+                      "2026-03-19"
+                    ]
+                  ]
+                }
+              ]
+            }
           }
         ]
       },
@@ -7726,7 +8672,7 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-sql-p03-part-1",
             "title": "내부 조인[inner join]",
             "content": "SELECT e.emp_name, d.dept_name\nFROM employees e\nINNER JOIN departments d\n  ON e.dept_id = d.dept_id;",
-            "displayContent": "-- 내부 조인[inner join]\n-- 양쪽에 매칭되는 행만 남긴다\nSELECT e.emp_name, d.dept_name\nFROM employees e\r -- 왼쪽 테이블\nINNER JOIN departments d\r -- 양쪽에 모두 있어야 결과에 남음\n  ON e.dept_id = d.dept_id;\r -- 연결 조건",
+            "displayContent": "-- 내부 조인[inner join]\n-- 양쪽에 매칭되는 행만 남긴다\nSELECT e.emp_name, d.dept_name\nFROM employees e -- 왼쪽 테이블. e = employees의 별칭\nINNER JOIN departments d -- 양쪽에 모두 있어야 결과에 남음 (INNER는 생략 가능)\n  ON e.dept_id = d.dept_id; -- 연결 조건",
             "sqlView": {
               "kind": "query",
               "inputs": [
@@ -8298,6 +9244,96 @@ export const languageTracks: LanguageTrack[] = [
             }
           },
           {
+            "id": "language-sql-p03-part-8",
+            "title": "WHERE로 거르면 생기는 일[LEFT JOIN 함정]",
+            "content": "SELECT e.emp_name, d.dept_name\nFROM employees e\nLEFT JOIN departments d\n  ON e.dept_id = d.dept_id\nWHERE d.is_active = 1;",
+            "displayContent": "-- WHERE로 거르면 생기는 일[LEFT JOIN 함정]\n-- 같은 조건을 WHERE에 두면 부서가 없는 choi와 비활성 부서의 park이 사라진다\nSELECT e.emp_name, d.dept_name\nFROM employees e -- 사원 전체를 보려던 의도\nLEFT JOIN departments d -- 여기까지는 choi도 남아 있음\n  ON e.dept_id = d.dept_id -- 연결 조건\nWHERE d.is_active = 1; -- NULL = 1은 참이 아니라서 빠짐 → 사원을 남기려면 조건을 ON으로",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "employees",
+                  "columns": [
+                    "emp_id",
+                    "emp_name",
+                    "dept_id"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      10
+                    ],
+                    [
+                      2,
+                      "lee",
+                      20
+                    ],
+                    [
+                      3,
+                      "park",
+                      30
+                    ],
+                    [
+                      4,
+                      "choi",
+                      null
+                    ]
+                  ]
+                },
+                {
+                  "title": "departments",
+                  "columns": [
+                    "dept_id",
+                    "dept_name",
+                    "is_active"
+                  ],
+                  "rows": [
+                    [
+                      10,
+                      "dev",
+                      1
+                    ],
+                    [
+                      20,
+                      "sales",
+                      1
+                    ],
+                    [
+                      30,
+                      "hr",
+                      0
+                    ],
+                    [
+                      40,
+                      "design",
+                      1
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "emp_name",
+                    "dept_name"
+                  ],
+                  "rows": [
+                    [
+                      "kim",
+                      "dev"
+                    ],
+                    [
+                      "lee",
+                      "sales"
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
             "id": "language-sql-p03-part-7",
             "title": "미매칭 행[left join is null]",
             "content": "SELECT e.emp_name\nFROM employees e\nLEFT JOIN departments d\n  ON e.dept_id = d.dept_id\nWHERE d.dept_id IS NULL;",
@@ -8375,6 +9411,90 @@ export const languageTracks: LanguageTrack[] = [
                   "rows": [
                     [
                       "choi"
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-sql-p03-part-9",
+            "title": "없는 것 찾기[NOT EXISTS]",
+            "content": "SELECT d.dept_name\nFROM departments d\nWHERE NOT EXISTS (\n  SELECT 1 FROM employees e WHERE e.dept_id = d.dept_id\n);",
+            "displayContent": "-- 없는 것 찾기[NOT EXISTS]\n-- NOT IN (SELECT dept_id FROM employees)는 목록에 NULL이 하나만 있어도 결과가 0행\nSELECT d.dept_name\nFROM departments d -- 부서 전체\nWHERE NOT EXISTS ( -- 아래 조회에 한 행도 없으면 참\n  SELECT 1 FROM employees e WHERE e.dept_id = d.dept_id -- 이 부서의 사원\n);",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "departments",
+                  "columns": [
+                    "dept_id",
+                    "dept_name",
+                    "is_active"
+                  ],
+                  "rows": [
+                    [
+                      10,
+                      "dev",
+                      1
+                    ],
+                    [
+                      20,
+                      "sales",
+                      1
+                    ],
+                    [
+                      30,
+                      "hr",
+                      0
+                    ],
+                    [
+                      40,
+                      "design",
+                      1
+                    ]
+                  ]
+                },
+                {
+                  "title": "employees",
+                  "columns": [
+                    "emp_id",
+                    "emp_name",
+                    "dept_id"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "kim",
+                      10
+                    ],
+                    [
+                      2,
+                      "lee",
+                      20
+                    ],
+                    [
+                      3,
+                      "park",
+                      30
+                    ],
+                    [
+                      4,
+                      "choi",
+                      null
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "dept_name"
+                  ],
+                  "rows": [
+                    [
+                      "design"
                     ]
                   ]
                 }
@@ -8675,6 +9795,169 @@ export const languageTracks: LanguageTrack[] = [
             }
           },
           {
+            "id": "language-sql-p04-part-10",
+            "title": "누적 합과 이전 값[SUM OVER / LAG]",
+            "content": "SELECT paid_at, amount,\n  SUM(amount) OVER (ORDER BY paid_at) AS running_total,\n  LAG(amount) OVER (ORDER BY paid_at) AS prev_amount\nFROM payments\nWHERE user_id = 1;",
+            "displayContent": "-- 누적 합과 이전 값[SUM OVER / LAG]\nSELECT paid_at, amount, -- 행은 줄지 않고 계산 컬럼만 붙음\n  SUM(amount) OVER (ORDER BY paid_at) AS running_total, -- 처음부터 이 행까지의 합\n  LAG(amount) OVER (ORDER BY paid_at) AS prev_amount -- 바로 앞 행의 값, 첫 행은 NULL\nFROM payments -- 결제 기록\nWHERE user_id = 1; -- 한 사용자만",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "payments",
+                  "columns": [
+                    "payment_id",
+                    "user_id",
+                    "amount",
+                    "paid_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      1,
+                      3000,
+                      "2026-02-10"
+                    ],
+                    [
+                      2,
+                      2,
+                      5000,
+                      "2026-02-25"
+                    ],
+                    [
+                      3,
+                      1,
+                      7000,
+                      "2026-03-20"
+                    ],
+                    [
+                      4,
+                      1,
+                      1200,
+                      "2026-03-28"
+                    ],
+                    [
+                      5,
+                      2,
+                      4000,
+                      "2026-03-31"
+                    ]
+                  ],
+                  "marked": [
+                    0,
+                    2,
+                    3
+                  ],
+                  "tone": "picked"
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "paid_at",
+                    "amount",
+                    "running_total",
+                    "prev_amount"
+                  ],
+                  "rows": [
+                    [
+                      "2026-02-10",
+                      3000,
+                      3000,
+                      null
+                    ],
+                    [
+                      "2026-03-20",
+                      7000,
+                      10000,
+                      3000
+                    ],
+                    [
+                      "2026-03-28",
+                      1200,
+                      11200,
+                      7000
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "language-sql-p04-part-11",
+            "title": "그룹마다 최신 한 건[latest per group]",
+            "content": "SELECT user_id, paid_at, amount\nFROM (\n  SELECT user_id, paid_at, amount,\n    ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY paid_at DESC) AS row_num\n  FROM payments\n) ranked\nWHERE row_num = 1;",
+            "displayContent": "-- 그룹마다 최신 한 건[latest per group]\nSELECT user_id, paid_at, amount -- 사용자별 마지막 결제\nFROM ( -- 순번을 먼저 매겨 표처럼 씀. 윈도 함수는 WHERE에 바로 못 씀\n  SELECT user_id, paid_at, amount, -- 바깥에서 쓸 컬럼\n    ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY paid_at DESC) AS row_num -- 사용자별 최신순 번호\n  FROM payments -- 결제 기록\n) ranked -- 서브쿼리에는 별칭을 붙임\nWHERE row_num = 1; -- 사용자마다 한 행",
+            "sqlView": {
+              "kind": "query",
+              "inputs": [
+                {
+                  "title": "payments",
+                  "columns": [
+                    "payment_id",
+                    "user_id",
+                    "amount",
+                    "paid_at"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      1,
+                      3000,
+                      "2026-02-10"
+                    ],
+                    [
+                      2,
+                      2,
+                      5000,
+                      "2026-02-25"
+                    ],
+                    [
+                      3,
+                      1,
+                      7000,
+                      "2026-03-20"
+                    ],
+                    [
+                      4,
+                      1,
+                      1200,
+                      "2026-03-28"
+                    ],
+                    [
+                      5,
+                      2,
+                      4000,
+                      "2026-03-31"
+                    ]
+                  ]
+                }
+              ],
+              "outputs": [
+                {
+                  "title": "결과",
+                  "columns": [
+                    "user_id",
+                    "paid_at",
+                    "amount"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "2026-03-28",
+                      1200
+                    ],
+                    [
+                      2,
+                      "2026-03-31",
+                      4000
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
             "id": "language-sql-p04-part-5",
             "title": "인덱스 생성[CREATE INDEX]",
             "content": "CREATE INDEX idx_orders_user_id ON orders (user_id);",
@@ -8691,6 +9974,12 @@ export const languageTracks: LanguageTrack[] = [
             "title": "외래 키[FOREIGN KEY]",
             "content": "CREATE TABLE orders (\n  order_id INT PRIMARY KEY,\n  user_id INT NOT NULL,\n  FOREIGN KEY (user_id) REFERENCES users (user_id)\n);",
             "displayContent": "-- 외래 키[FOREIGN KEY]\nCREATE TABLE orders ( -- users를 참조하는 테이블\n  order_id INT PRIMARY KEY, -- 주문 고유 id\n  user_id INT NOT NULL, -- 주문한 사용자, 필수\n  FOREIGN KEY (user_id) REFERENCES users (user_id) -- users에 없는 user_id는 넣을 수 없음\n);"
+          },
+          {
+            "id": "language-sql-p04-part-12",
+            "title": "중복 금지와 함께 삭제[UNIQUE / ON DELETE CASCADE]",
+            "content": "CREATE TABLE cart_items (\n  cart_id INT NOT NULL REFERENCES carts (cart_id) ON DELETE CASCADE,\n  product_id INT NOT NULL REFERENCES products (product_id),\n  quantity INT NOT NULL CHECK (quantity > 0),\n  UNIQUE (cart_id, product_id)\n);",
+            "displayContent": "-- 중복 금지와 함께 삭제[UNIQUE / ON DELETE CASCADE]\nCREATE TABLE cart_items (\n  cart_id INT NOT NULL REFERENCES carts (cart_id) ON DELETE CASCADE, -- 장바구니를 지우면 항목도 함께 삭제\n  product_id INT NOT NULL REFERENCES products (product_id), -- 기본값은 참조 중이면 삭제 거부\n  quantity INT NOT NULL CHECK (quantity > 0), -- 0 이하는 저장 거부\n  UNIQUE (cart_id, product_id) -- 같은 상품을 두 줄로 담지 못함. ON CONFLICT의 기준이 됨\n);"
           },
           {
             "id": "language-sql-p04-part-8",
@@ -8749,6 +10038,12 @@ export const languageTracks: LanguageTrack[] = [
             "title": "실행 계획[EXPLAIN]",
             "content": "EXPLAIN\nSELECT * FROM orders WHERE user_id = 1;",
             "displayContent": "-- 실행 계획[EXPLAIN]\nEXPLAIN -- 실행하지 않고 실행 계획만 봄. 인덱스 사용 여부 확인\nSELECT * FROM orders WHERE user_id = 1; -- Seq Scan이면 인덱스 미사용"
+          },
+          {
+            "id": "language-sql-p04-part-13",
+            "title": "실제로 재 보기[EXPLAIN ANALYZE]",
+            "content": "EXPLAIN ANALYZE\nSELECT * FROM orders WHERE user_id = 1;",
+            "displayContent": "-- 실제로 재 보기[EXPLAIN ANALYZE]\nEXPLAIN ANALYZE -- 진짜 실행하고 걸린 시간을 보여 줌. UPDATE·DELETE는 BEGIN … ROLLBACK 안에서\nSELECT * FROM orders WHERE user_id = 1; -- 큰 표에서 Seq Scan이면 인덱스를 의심"
           }
         ]
       }

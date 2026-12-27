@@ -98,6 +98,29 @@ parts:
           URI location = URI.create("/api/users/" + user.id());
           return ResponseEntity.created(location).body(user);
       }
+  - id: language-spring-boot-p01-part-9
+    title: 수정[@PutMapping / @PatchMapping]
+    display: |-
+      // 수정[@PutMapping / @PatchMapping]
+      @PutMapping("/{id}") // 전체 교체. 모든 필드를 받음
+      public UserResponse replace(@PathVariable Long id, @RequestBody ReplaceUserRequest request) { // 경로의 id + 본문
+          return userService.replace(id, request); // 빠진 필드는 비워짐
+      }
+
+      @PatchMapping("/{id}") // 일부만 수정
+      public UserResponse update(@PathVariable Long id, @RequestBody UpdateUserRequest request) { // 보낸 필드만 값이 있음
+          return userService.update(id, request); // null인 필드는 건너뛰도록 서비스에서 처리
+      }
+    typing: |-
+      @PutMapping("/{id}")
+      public UserResponse replace(@PathVariable Long id, @RequestBody ReplaceUserRequest request) {
+          return userService.replace(id, request);
+      }
+
+      @PatchMapping("/{id}")
+      public UserResponse update(@PathVariable Long id, @RequestBody UpdateUserRequest request) {
+          return userService.update(id, request);
+      }
   - id: language-spring-boot-p01-part-7
     title: 삭제 응답[204 No Content]
     display: |-

@@ -56,6 +56,60 @@ parts:
         .row-parent { border: 1px dashed #94a3b8; padding: 6px; }
         .box { padding: 8px 14px; border-radius: 6px; background: #bfdbfe; }
         .box.tall { padding-block: 24px; }
+  - id: language-css-p02-part-7
+    title: "남은 폭 채우기[flex: 1 / min-width: 0]"
+    preview:
+      html: |
+        <div class="row">
+          <div class="side">메뉴</div>
+          <div class="main"><p class="title">짧은 글</p></div>
+        </div>
+        <div class="row">
+          <div class="side">메뉴</div>
+          <div class="main"><p class="title">아주 긴 제목이 들어와도 옆 칸을 밀어내지 않고 말줄임이 되어야 합니다</p></div>
+        </div>
+      baseCss: |
+        .row { display: flex; align-items: flex-start; gap: 12px; min-height: 60px; max-width: 320px; margin-bottom: 8px; padding: 6px; border: 1px dashed #94a3b8; }
+        .side { flex-shrink: 0; padding: 8px 14px; border-radius: 6px; background: #bfdbfe; }
+        .main { padding: 8px; border-radius: 6px; background: #fde68a; }
+        .title { margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+      resizable: true
+    display: |-
+      /* 남은 폭 채우기[flex: 1 / min-width: 0] */
+      .main { /* 고정 폭 메뉴 옆의 본문 칸 */
+        flex: 1; /* 형제가 쓰고 남은 폭을 모두 차지 */
+        min-width: 0; /* 기본값 auto는 글자 폭 밑으로 줄지 않음 → 0으로 풀어야 말줄임이 됨 */
+      }
+    typing: |-
+      .main {
+        flex: 1;
+        min-width: 0;
+      }
+  - id: language-css-p02-part-8
+    title: 줄바꿈 나열[flex-wrap]
+    preview:
+      html: |
+        <div class="tags">
+          <span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">React</span>
+          <span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span>
+        </div>
+      baseCss: |
+        .tags { max-width: 300px; padding: 6px; border: 1px dashed #94a3b8; }
+        .tag { padding: 4px 10px; border-radius: 999px; background: #bfdbfe; white-space: nowrap; }
+      resizable: true
+    display: |-
+      /* 줄바꿈 나열[flex-wrap] — 태그·버튼 목록 */
+      .tags {
+        display: flex; /* 가로로 나열. 기본은 한 줄이라 넘침 */
+        flex-wrap: wrap; /* 자리가 모자라면 다음 줄로 */
+        gap: 8px; /* 가로·세로 간격을 한 번에 */
+      }
+    typing: |-
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
   - id: language-css-p02-part-3
     title: flex 중앙 정렬[center]
     display: |-
@@ -110,50 +164,60 @@ parts:
       baseCss: |
         .column-parent { border: 1px dashed #94a3b8; padding: 6px; min-height: 180px; }
         .box { padding: 8px 14px; border-radius: 6px; background: #bfdbfe; }
-  - id: language-css-p02-part-5
-    title: grid 칸 나누기[grid layout]
-    display: |-
-      /* grid 칸 나누기[grid layout] — 부모가 칸을 만들고 자식을 배치 */
-      .grid-parent {
-        display: grid; /* grid 컨테이너로 */
-        grid-template-columns: repeat(3, 1fr); /* 같은 폭 3열 → 4번째부터 다음 줄 */
-        gap: 12px; /* 칸 사이 간격 */
-      }
-    typing: |-
-      .grid-parent {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-      }
+  - id: language-css-p02-part-9
+    title: 자동 열 개수[auto-fit / minmax]
     preview:
       html: |
-        <div class="grid-parent">
+        <div class="cards">
           <div class="box">1</div><div class="box">2</div><div class="box">3</div>
           <div class="box">4</div><div class="box">5</div>
         </div>
       baseCss: |
-        .grid-parent { border: 1px dashed #94a3b8; padding: 6px; }
-        .box { padding: 8px 14px; border-radius: 6px; background: #bfdbfe; text-align: center; }
-  - id: language-css-p02-part-6
-    title: grid 중앙 정렬[place-items]
+        .cards { padding: 6px; border: 1px dashed #94a3b8; }
+        .box { padding: 12px; border-radius: 6px; background: #bfdbfe; text-align: center; }
+      resizable: true
     display: |-
-      /* grid 중앙 정렬[place-items] — 가로+세로 한 번에 */
-      .grid-center {
+      /* 자동 열 개수[auto-fit / minmax] — 미디어 쿼리 없이 반응형 */
+      .cards {
         display: grid; /* grid 컨테이너로 */
-        place-items: center; /* align-items + justify-items 를 한 번에 */
-        min-height: 180px; /* 세로 가운데가 보이도록 높이 확보 */
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); /* 한 칸 최소 120px, 들어가는 만큼 열을 만들고 남는 폭은 나눔 */
+        gap: 12px; /* 칸 사이 간격 */
       }
     typing: |-
-      .grid-center {
+      .cards {
         display: grid;
-        place-items: center;
-        min-height: 180px;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 12px;
       }
+  - id: language-css-p02-part-10
+    title: 가운데 두기·밀어내기[margin auto]
     preview:
       html: |
-        <div class="grid-center">
-          <div class="box">가운데</div>
+        <div class="page">
+          <div class="nav">
+            <span class="logo">로고</span>
+            <span class="login">로그인</span>
+          </div>
         </div>
       baseCss: |
-        .grid-center { border: 1px dashed #94a3b8; }
-        .box { padding: 8px 14px; border-radius: 6px; background: #bfdbfe; }
+        .page { padding: 8px; background: #bfdbfe; }
+        .nav { display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 8px; background: #fff; }
+    display: |-
+      /* 가운데 두기·밀어내기[margin auto] */
+      .page { /* 화면 가운데에 둘 본문 */
+        max-width: 180px; /* 폭이 정해져야 좌우 여백이 생김 */
+        margin: 0 auto; /* 좌우 여백을 똑같이 나눔 → 가운데 */
+      }
+
+      .login { /* flex 안의 마지막 항목 */
+        margin-left: auto; /* 남는 공간을 왼쪽 여백으로 → 오른쪽 끝에 붙음 */
+      }
+    typing: |-
+      .page {
+        max-width: 180px;
+        margin: 0 auto;
+      }
+
+      .login {
+        margin-left: auto;
+      }

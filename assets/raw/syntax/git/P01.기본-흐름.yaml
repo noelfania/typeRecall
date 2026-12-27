@@ -80,6 +80,16 @@ parts:
       git push origin feature/login
       # 결과: 현재 브랜치 변경을 원격 저장소에 반영
     typing: git push origin feature/login
+  - id: language-git-p01-part-19
+    title: 첫 푸시와 연결[git push -u]
+    display: |-
+      # 첫 푸시와 연결[git push -u]
+      # "has no upstream branch" 오류가 날 때
+      git push -u origin HEAD # 현재 브랜치를 같은 이름으로 올리고 연결. 다음부터는 git push만
+      git branch -vv # 브랜치마다 연결된 원격과 앞섬·뒤처짐 확인
+    typing: |-
+      git push -u origin HEAD
+      git branch -vv
   - id: language-git-p01-part-6
     title: 풀[git pull]
     sketch: |2
@@ -95,6 +105,23 @@ parts:
       git pull origin main
       # 결과: 원격 main 최신 이력을 가져와 현재 브랜치에 반영
     typing: git pull origin main
+  - id: language-git-p01-part-20
+    title: 푸시가 거부될 때[git pull --rebase]
+    sketch: |2
+      [전]
+      origin/main  A---B---C
+      main         A---B---D      <- 푸시 거부 (rejected)
+      [후]
+      main         A---B---C---D' <- 푸시 가능
+
+      내 커밋 D를 원격 커밋 C 뒤로 옮긴다. 머지 커밋이 생기지 않는다
+    display: |-
+      # 푸시가 거부될 때[git pull --rebase]
+      git pull --rebase origin main # 원격 커밋을 먼저 받고 내 커밋을 그 뒤에 다시 쌓음
+      git push origin main
+    typing: |-
+      git pull --rebase origin main
+      git push origin main
   - id: language-git-p01-part-7
     title: 브랜치 생성[git branch]
     sketch: |2
@@ -114,16 +141,11 @@ parts:
     title: 체크아웃[git checkout]
     display: |-
       # 체크아웃[git checkout]
+      git checkout main # main 브랜치로 이동 (switch 이전 방식)
+      git checkout -b feature/cart # -b = 새 브랜치를 만들고 즉시 이동
+    typing: |-
       git checkout main
-      # 결과: main 브랜치로 이동
-    typing: git checkout main
-  - id: language-git-p01-part-9
-    title: 스위치 생성[git checkout -b]
-    display: |-
-      # 스위치 생성[git checkout -b]
       git checkout -b feature/cart
-      # 결과: 새 브랜치를 만들고 즉시 이동
-    typing: git checkout -b feature/cart
   - id: language-git-p01-part-10
     title: 스위치[git switch]
     sketch: |2
@@ -136,8 +158,7 @@ parts:
     display: |-
       # 스위치[git switch]
       git switch main # main 브랜치로 이동
-      git switch -c feature/search
-      # 결과: 브랜치 이동 또는 생성 후 이동
+      git switch -c feature/search # -c = 만들면서 이동. 기능은 feature/, 긴급 수정은 hotfix/ 로 이름 붙임
     typing: |-
       git switch main
       git switch -c feature/search
@@ -159,6 +180,13 @@ parts:
       git merge feature/cart
       # 결과: feature/cart 내용을 현재 브랜치에 병합
     typing: git merge feature/cart
+  - id: language-git-p01-part-21
+    title: 머지 취소[git merge --abort]
+    display: |-
+      # 머지 취소[git merge --abort]
+      git merge --abort # 충돌이 커서 다시 생각하고 싶을 때. 머지 시작 전으로 돌아감
+    typing: |-
+      git merge --abort
   - id: language-git-p01-part-12
     title: 리베이스[git rebase]
     sketch: |2
@@ -177,6 +205,20 @@ parts:
       git rebase main
       # 결과: 현재 커밋을 최신 main 위로 다시 정렬
     typing: git rebase main
+  - id: language-git-p01-part-22
+    title: 리베이스 충돌[--continue / --abort]
+    display: |-
+      # 리베이스 충돌[--continue / --abort]
+      git status # 충돌 난 파일 확인 후 직접 고침
+      git add src/app.ts # 고쳤다고 표시. commit은 하지 않는다
+      git rebase --continue # 다음 커밋으로 진행. 충돌이 또 나면 반복
+      # 포기하고 처음으로 돌아갈 때
+      git rebase --abort
+    typing: |-
+      git status
+      git add src/app.ts
+      git rebase --continue
+      git rebase --abort
   - id: language-git-p01-part-13
     title: 충돌 해결[merge conflict resolution]
     display: |-
@@ -231,18 +273,6 @@ parts:
       git cherry-pick abc1234
       # 결과: 필요한 커밋 하나만 현재 브랜치에 가져옴
     typing: git cherry-pick abc1234
-  - id: language-git-p01-part-17
-    title: 작업 시작 흐름[status -> pull -> switch]
-    display: |-
-      # 작업 시작 흐름[status -> pull -> switch]
-      git status # 로컬 변경이 없는지 확인
-      git pull origin main # 원격 main을 받아 합침
-      git switch -c feature/x
-      # 결과: 작업 시작 전에 최신 상태를 맞추고 새 브랜치로 이동
-    typing: |-
-      git status
-      git pull origin main
-      git switch -c feature/x
   - id: language-git-p01-part-18
     title: 작업 저장 흐름[diff -> add -> commit]
     display: |-

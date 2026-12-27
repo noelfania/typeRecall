@@ -204,36 +204,3 @@ parts:
       symObj[symRole]
       Object.keys(symObj)
       Object.getOwnPropertySymbols(symObj)
-  - id: language-javascript-p08-part-14
-    title: Well-known Symbol - Symbol.iterator (이터레이터 프로토콜[iterator protocol])
-    display: |-
-      /* Well-known Symbol - Symbol.iterator (이터레이터 프로토콜[iterator protocol]) */
-      var rangeObj = { // for...of가 가능한 객체
-        from: 1, to: 3, // 범위
-        [Symbol.iterator]() { // 이터레이터를 만드는 약속된 메서드
-          var cur = this.from, last = this.to; // 현재·끝 위치
-          return { // next를 가진 객체 반환
-            next() { // 호출마다 다음 값
-              return cur <= last // 남았나?
-                ? { value: cur++, done: false } // 값 주고 1 증가
-                : { value: undefined, done: true }; // 끝
-            }
-          };
-        }
-      };
-      [...rangeObj]  // [1, 2, 3]
-    typing: |-
-      var rangeObj = {
-        from: 1, to: 3,
-        [Symbol.iterator]() {
-          var cur = this.from, last = this.to;
-          return {
-            next() {
-              return cur <= last
-                ? { value: cur++, done: false }
-                : { value: undefined, done: true };
-            }
-          };
-        }
-      };
-      [...rangeObj]

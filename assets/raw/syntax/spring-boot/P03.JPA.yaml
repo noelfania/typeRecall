@@ -39,6 +39,17 @@ parts:
 
           protected User() {}
       }
+  - id: language-spring-boot-p03-part-9
+    title: 열거형 저장[@Enumerated]
+    display: |-
+      // 열거형 저장[@Enumerated]
+      @Enumerated(EnumType.STRING) // 이름 그대로 저장. 기본값은 순번이라 중간에 항목을 넣으면 기존 데이터의 뜻이 바뀜
+      @Column(nullable = false, length = 20) // NOT NULL, 20자
+      private OrderStatus status = OrderStatus.READY; // DB에는 'READY'
+    typing: |-
+      @Enumerated(EnumType.STRING)
+      @Column(nullable = false, length = 20)
+      private OrderStatus status = OrderStatus.READY;
   - id: language-spring-boot-p03-part-2
     title: 연관 관계[@ManyToOne]
     display: |-
@@ -63,6 +74,25 @@ parts:
           @ManyToOne(fetch = FetchType.LAZY)
           @JoinColumn(name = "user_id")
           private User user;
+      }
+  - id: language-spring-boot-p03-part-10
+    title: 일대다 관계[@OneToMany]
+    display: |-
+      // 일대다 관계[@OneToMany]
+      @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true) // 외래 키는 OrderItem.order가 가짐. 주문을 저장·삭제하면 항목도 함께
+      private List<OrderItem> items = new ArrayList<>(); // null이 아니라 빈 목록으로 시작
+
+      public void addItem(OrderItem item) { // 양쪽을 한 번에 연결하는 편의 메서드
+          items.add(item); // 주문 → 항목
+          item.setOrder(this); // 항목 → 주문. 빠뜨리면 외래 키가 비어 저장됨
+      }
+    typing: |-
+      @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+      private List<OrderItem> items = new ArrayList<>();
+
+      public void addItem(OrderItem item) {
+          items.add(item);
+          item.setOrder(this);
       }
   - id: language-spring-boot-p03-part-3
     title: 리포지토리[JpaRepository]
@@ -93,6 +123,16 @@ parts:
     typing: |-
       @Query("select o from Order o join fetch o.user where o.id = :id")
       Optional<Order> findWithUser(@Param("id") Long id);
+  - id: language-spring-boot-p03-part-11
+    title: N+1 해결[@EntityGraph]
+    display: |-
+      // N+1 해결[@EntityGraph]
+      // 주문 100건을 조회하고 order.getUser().getName()을 읽으면 사용자 조회가 100번 더 나갈 수 있다
+      @EntityGraph(attributePaths = "user") // user를 조인해 한 번에 가져옴. JPQL 없이 쓰는 fetch join
+      List<Order> findByStatus(OrderStatus status); // 쿼리 메서드 위에 붙이면 끝
+    typing: |-
+      @EntityGraph(attributePaths = "user")
+      List<Order> findByStatus(OrderStatus status);
   - id: language-spring-boot-p03-part-6
     title: 페이징[Pageable]
     display: |-

@@ -232,12 +232,3 @@ parts:
 
       [...iterSrc.keys()];
       [...iterSrc.values()];
-  - id: language-javascript-p02-part-16
-    title: concat / 스프레드[spread] 비교
-    display: |-
-      /* concat / 스프레드[spread] 비교 */
-      [1, 2].concat([3, 4], 5);   // [1, 2, 3, 4, 5]
-      [...[1, 2], ...[3, 4], 5];  // [1, 2, 3, 4, 5]
-    typing: |-
-      [1, 2].concat([3, 4], 5);
-      [...[1, 2], ...[3, 4], 5];

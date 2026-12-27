@@ -132,6 +132,49 @@ parts:
         <input id="email" name="email" type="email" required />
         <button type="submit">로그인</button>
       </form>
+  - id: language-html-p01-part-11
+    title: 자주 쓰는 입력 타입[input type]
+    display: |-
+      <!-- 자주 쓰는 입력 타입[input type] -->
+      <input name="tel" type="tel" autocomplete="tel" /> <!-- 휴대폰에서 숫자 키패드, 저장된 번호 자동 완성 -->
+      <input name="password" type="password" minlength="8" /> <!-- 글자를 가리고 8자 미만은 제출 차단 -->
+      <input name="qty" type="number" min="1" max="99" step="1" /> <!-- 범위와 증가 단위. JS에서 읽으면 문자열 -->
+      <input name="birth" type="date" /> <!-- 날짜 선택기, 값은 2026-01-31 형식 -->
+      <input name="photo" type="file" accept="image/*" multiple /> <!-- 이미지만, 여러 장. 폼에 enctype="multipart/form-data" 필요 -->
+    typing: |-
+      <input name="tel" type="tel" autocomplete="tel" />
+      <input name="password" type="password" minlength="8" />
+      <input name="qty" type="number" min="1" max="99" step="1" />
+      <input name="birth" type="date" />
+      <input name="photo" type="file" accept="image
+  - id: language-html-p01-part-12
+    title: 하나만 고르기[radio / fieldset]
+    display: |-
+      <!-- 하나만 고르기[radio / fieldset] -->
+      <fieldset> <!-- 관련 입력을 한 묶음으로 -->
+        <legend>배송 방법</legend> <!-- 묶음의 제목. 화면 낭독기가 함께 읽음 -->
+        <label><input type="radio" name="ship" value="normal" checked /> 일반</label> <!-- name이 같으면 그중 하나만 선택됨 -->
+        <label><input type="radio" name="ship" value="fast" /> 빠른 배송</label> <!-- label로 감싸면 for 없이도 연결 -->
+      </fieldset>
+    typing: |-
+      <fieldset>
+        <legend>배송 방법</legend>
+        <label><input type="radio" name="ship" value="normal" checked /> 일반</label>
+        <label><input type="radio" name="ship" value="fast" /> 빠른 배송</label>
+      </fieldset>
+  - id: language-html-p01-part-13
+    title: 폼 안 버튼 함정[button type]
+    display: |-
+      <!-- 폼 안 버튼 함정[button type] -->
+      <form> <!-- 안에 있는 버튼은 기본이 제출 버튼 -->
+        <button>저장</button> <!-- type이 없으면 submit → 누르면 폼이 제출됨 -->
+        <button type="button">주소 찾기</button> <!-- 제출하지 않을 버튼은 반드시 type="button" -->
+      </form>
+    typing: |-
+      <form>
+        <button>저장</button>
+        <button type="button">주소 찾기</button>
+      </form>
   - id: language-html-p01-part-9
     title: 선택 입력[select / textarea]
     display: |-
@@ -153,3 +196,26 @@ parts:
       <!-- 데이터·접근성 속성[data / aria] -->
       <button data-id="42" aria-label="닫기" aria-expanded="false">X</button> <!-- data-* 자유 데이터(JS의 dataset.id). aria-* 보조 기술용 정보 -->
     typing: <button data-id="42" aria-label="닫기" aria-expanded="false">X</button>
+  - id: language-html-p01-part-14
+    title: 열고 닫기[details / dialog]
+    display: |-
+      <!-- 열고 닫기[details / dialog] -->
+      <details> <!-- JS 없이 펼치고 접는 영역 -->
+        <summary>배송 안내</summary> <!-- 늘 보이는 제목, 누르면 열림 -->
+        <p>오후 2시 전 주문은 당일 출고</p> <!-- 펼쳤을 때 보이는 내용 -->
+      </details>
+      <dialog id="confirm"> <!-- JS에서 confirm.showModal()로 열기. Esc로 닫힘 -->
+        <form method="dialog"> <!-- 제출하면 전송 대신 대화상자가 닫힘 -->
+          <button value="ok">확인</button> <!-- 누른 값이 dialog.returnValue에 담김 -->
+        </form>
+      </dialog>
+    typing: |-
+      <details>
+        <summary>배송 안내</summary>
+        <p>오후 2시 전 주문은 당일 출고</p>
+      </details>
+      <dialog id="confirm">
+        <form method="dialog">
+          <button value="ok">확인</button>
+        </form>
+      </dialog>

@@ -26,6 +26,24 @@ parts:
       # -d 백그라운드, -p 호스트:컨테이너 포트
       docker run -d -p 8080:80 --name web nginx
     typing: docker run -d -p 8080:80 --name web nginx
+  - id: language-docker-p01-part-9
+    title: 환경 변수 넘기기[-e / --env-file]
+    display: |-
+      # 환경 변수 넘기기[-e / --env-file]
+      docker run -d -e POSTGRES_PASSWORD=secret -p 5432:5432 --name db postgres:16 # -e 이름=값, 여러 번 쓸 수 있음
+      docker run -d --env-file .env --name api my-app:1.0 # 파일에 적은 값을 한꺼번에
+    typing: |-
+      docker run -d -e POSTGRES_PASSWORD=secret -p 5432:5432 --name db postgres:16
+      docker run -d --env-file .env --name api my-app:1.0
+  - id: language-docker-p01-part-10
+    title: 쓰고 버리기[--rm]
+    display: |-
+      # 쓰고 버리기[--rm]
+      docker run --rm -it node:22-alpine sh # 나가면 컨테이너가 자동 삭제. 버전 시험이나 일회성 명령에
+      docker run --rm -v "$PWD":/app -w /app node:22-alpine npm test # 현재 폴더를 연결해 그 안에서 실행, -w 작업 폴더
+    typing: |-
+      docker run --rm -it node:22-alpine sh
+      docker run --rm -v "$PWD":/app -w /app node:22-alpine npm test
   - id: language-docker-p01-part-2
     title: 목록[docker ps]
     display: |-

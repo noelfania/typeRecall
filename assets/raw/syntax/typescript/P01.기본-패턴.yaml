@@ -36,6 +36,9 @@ parts:
         role: UserRole; // "admin" 또는 "member"만 가능
         email?: string; // ?는 없어도 되는 속성
       };
+
+      const user: User = { id: 1, name: "kim", role: "admin" }; // email은 선택이라 생략 가능
+      console.log(user.email); // 타입은 string | undefined
     typing: |-
       type UserId = number;
       type UserRole = "admin" | "member";
@@ -46,31 +49,9 @@ parts:
         role: UserRole;
         email?: string;
       };
-  - id: language-typescript-p01-part-3
-    title: 객체 사용[object]
-    display: |-
-      // 객체 사용[object]
-      type User = { // 객체 타입 정의
-        id: number; // 필수 숫자
-        name: string; // 필수 문자열
-        role: "admin" | "member"; // 두 값 중 하나만
-        email?: string; // 선택 속성
-      };
 
-      const u1: User = { id: 1, name: "A", role: "admin" }; // email은 선택이라 생략 가능
-      const u2: User = { id: 2, name: "B", role: "member", email: "b@x.com" }; // 선택 속성까지 모두 채운 객체
-      console.log(u1.name, u2.email); // u2.email의 타입은 string | undefined
-    typing: |-
-      type User = {
-        id: number;
-        name: string;
-        role: "admin" | "member";
-        email?: string;
-      };
-
-      const u1: User = { id: 1, name: "A", role: "admin" };
-      const u2: User = { id: 2, name: "B", role: "member", email: "b@x.com" };
-      console.log(u1.name, u2.email);
+      const user: User = { id: 1, name: "kim", role: "admin" };
+      console.log(user.email);
   - id: language-typescript-p01-part-4
     title: 배열[User[]]
     display: |-

@@ -183,6 +183,8 @@ const WATCHED_PROPS = [
   "z-index",
   "accent-color",
   "transition-duration",
+  "animation-name",
+  "object-fit",
 ];
 const PSEUDO_PROPS: [string, string[]][] = [
   ["::before", ["content", "color", "margin-left", "margin-right"]],

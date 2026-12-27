@@ -101,6 +101,80 @@ parts:
           headers:
             Content-Type: application/json
           body: '{"error":"Content-Type required"}'
+  - id: language-http-p01-part-11
+    title: multipart/form-data[파일 올리기]
+    exchange:
+      server: |-
+        POST /uploads — 파일 받기
+        boundary = 본문에서 항목을 나누는 구분선
+      responses:
+        - when:
+            - Content-Type
+            - body
+          status: 201 Created
+          headers:
+            Location: /uploads/memo.txt
+            Content-Type: application/json
+          body: '{"file":"memo.txt","size":5}'
+        - when: []
+          status: 400 Bad Request
+          headers:
+            Content-Type: application/json
+          body: '{"error":"boundary missing"}'
+    display: |-
+      # multipart/form-data[파일 올리기] — 파일은 JSON이 아니라 구분선으로 나눠 보낸다
+      POST /uploads HTTP/1.1 # 파일 올리기
+      Host: api.shop.test # 어느 사이트로
+      Content-Type: multipart/form-data; boundary=cut # 구분선을 cut으로 정함. fetch에서는 브라우저가 붙인다
+
+      --cut # 항목 시작
+      Content-Disposition: form-data; name="file"; filename="memo.txt" # 폼의 name과 파일 이름
+
+      hello # 파일 내용
+      --cut-- # 뒤에 --가 더 붙으면 끝
+    typing: |-
+      POST /uploads HTTP/1.1
+      Host: api.shop.test
+      Content-Type: multipart/form-data; boundary=cut
+
+      --cut
+      Content-Disposition: form-data; name="file"; filename="memo.txt"
+
+      hello
+      --cut--
+  - id: language-http-p01-part-9
+    title: PATCH[일부만 수정]
+    exchange:
+      server: |-
+        PATCH /me — 보낸 필드만 바꾸고 나머지는 그대로
+        지금 값: name=kim, email=kim@shop.test
+        PUT은 전체 교체, PATCH는 일부 수정
+      responses:
+        - when:
+            - Content-Type
+            - body
+          status: 200 OK
+          headers:
+            Content-Type: application/json
+          body: '{"name":"kim lee","email":"kim@shop.test"}'
+        - when: []
+          status: 415 Unsupported Media Type
+          headers:
+            Content-Type: application/json
+          body: '{"error":"send application/json"}'
+    display: |-
+      # PATCH[일부만 수정] — 바꿀 필드만 보낸다
+      PATCH /me HTTP/1.1 # 내 정보 일부 수정
+      Host: api.shop.test # 어느 사이트로
+      Content-Type: application/json # 본문은 JSON
+
+      {"name":"kim lee"} # 본문: 이름만. email은 그대로 남는다
+    typing: |-
+      PATCH /me HTTP/1.1
+      Host: api.shop.test
+      Content-Type: application/json
+
+      {"name":"kim lee"}
   - id: language-http-p01-part-4
     title: Authorization[누구인지 증명]
     display: |-
@@ -157,6 +231,32 @@ parts:
             WWW-Authenticate: Bearer
             Content-Type: application/json
           body: '{"error":"login required"}'
+  - id: language-http-p01-part-10
+    title: DELETE와 204[본문 없는 성공]
+    exchange:
+      server: |-
+        DELETE /me/cart/7 — 내 장바구니에서 7번 빼기
+        로그인한 본인만. 지우고 나면 돌려줄 내용이 없다
+      responses:
+        - when:
+            - Authorization
+          status: 204 No Content
+          headers:
+            X-Request-Id: req-7f3a
+        - when: []
+          status: 401 Unauthorized
+          headers:
+            Content-Type: application/json
+          body: '{"error":"login required"}'
+    display: |-
+      # DELETE와 204[본문 없는 성공] — 204에는 본문이 없어 res.json()을 부르면 오류
+      DELETE /me/cart/7 HTTP/1.1 # 장바구니 7번 삭제
+      Host: api.shop.test # 어느 사이트로
+      Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.user42 # 로그인 토큰 (user42)
+    typing: |-
+      DELETE /me/cart/7 HTTP/1.1
+      Host: api.shop.test
+      Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.user42
   - id: language-http-p01-part-6
     title: Accept-Language[언어]
     display: |-

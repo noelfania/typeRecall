@@ -108,6 +108,59 @@ parts:
       const base = { a: 1, nested: { x: 1, y: 2 } };
       const patch = { nested: { y: 9, z: 3 } };
       const merged = _.merge({}, base, patch);
+  - id: language-lodash-p01-part-16
+    title: 깊은 복사[cloneDeep]
+    display: |-
+      // 깊은 복사[cloneDeep]
+      import _ from "lodash";
+
+      const original = { user: { name: "kim" } }; // 안쪽에 객체가 있음
+      const copy = _.cloneDeep(original); // 안쪽 객체까지 새로 만듦. 스프레드는 겉만 복사
+      copy.user.name = "lee"; // 복사본만 바뀜
+      console.log(original.user.name); // kim
+    typing: |-
+      import _ from "lodash";
+
+      const original = { user: { name: "kim" } };
+      const copy = _.cloneDeep(original);
+      copy.user.name = "lee";
+      console.log(original.user.name);
+  - id: language-lodash-p01-part-17
+    title: 비었는지 확인[isEmpty]
+    display: |-
+      // 비었는지 확인[isEmpty]
+      import _ from "lodash";
+
+      _.isEmpty([]); // true
+      _.isEmpty({}); // true
+      _.isEmpty(null); // true (null·undefined도 안전)
+      _.isEmpty({ id: 1 }); // false
+      _.isEmpty(5); // true (숫자는 항상 true → 숫자 검사에 쓰지 않는다)
+    typing: |-
+      import _ from "lodash";
+
+      _.isEmpty([]);
+      _.isEmpty({});
+      _.isEmpty(null);
+      _.isEmpty({ id: 1 });
+      _.isEmpty(5);
+  - id: language-lodash-p01-part-18
+    title: 내용 비교[isEqual]
+    display: |-
+      // 내용 비교[isEqual]
+      import _ from "lodash";
+
+      const before = { id: 1, tags: ["a", "b"] }; // 저장된 값
+      const after = { id: 1, tags: ["a", "b"] }; // 폼의 현재 값
+      before === after; // false (참조 비교라 내용이 같아도 다름)
+      _.isEqual(before, after); // true (안쪽까지 내용 비교 → 폼이 바뀌었는지 확인할 때)
+    typing: |-
+      import _ from "lodash";
+
+      const before = { id: 1, tags: ["a", "b"] };
+      const after = { id: 1, tags: ["a", "b"] };
+      before === after;
+      _.isEqual(before, after);
   - id: language-lodash-p01-part-8
     title: 변환[map] 필터[filter]
     display: |-
@@ -180,11 +233,11 @@ parts:
       // 키 맵[keyBy] — id로 바로 찾을 조회표[lookup]를 만들 때
       import _ from "lodash";
 
-      const users = [ // 배열 → 조회표로
-        { id: 1, name: "kim" }, // 키 1
-        { id: 2, name: "lee" }, // 키 2
+      const users = [ // 배열 → 조회표로
+        { id: 1, name: "kim" }, // 키 1
+        { id: 2, name: "lee" }, // 키 2
       ];
-      const byId = _.keyBy(users, "id");
+      const byId = _.keyBy(users, "id"); // 키마다 객체 하나. 키가 겹치면 마지막만 남음 → 여러 개면 groupBy
       // 결과: { 1: {id:1,...}, 2: {id:2,...} }
     typing: |-
       import _ from "lodash";
@@ -216,6 +269,73 @@ parts:
       ];
       const ranked = _.sortBy(scores, "score");
       const tags = _.uniq(["js", "ts", "js", "go"]);
+  - id: language-lodash-p01-part-19
+    title: 여러 기준 정렬[orderBy]
+    display: |-
+      // 여러 기준 정렬[orderBy]
+      import _ from "lodash";
+
+      const users = [ // 점수 내림차순, 같으면 이름순으로
+        { name: "lee", score: 90 }, // 점수가 park과 같음
+        { name: "kim", score: 95 }, // 최고점
+        { name: "park", score: 90 }, // 이름순으로 lee 다음
+      ];
+      const ranked = _.orderBy(users, ["score", "name"], ["desc", "asc"]); // 기준과 방향을 순서대로. sortBy는 오름차순만
+      _.map(ranked, "name"); // ['kim', 'lee', 'park']
+    typing: |-
+      import _ from "lodash";
+
+      const users = [
+        { name: "lee", score: 90 },
+        { name: "kim", score: 95 },
+        { name: "park", score: 90 },
+      ];
+      const ranked = _.orderBy(users, ["score", "name"], ["desc", "asc"]);
+      _.map(ranked, "name");
+  - id: language-lodash-p01-part-20
+    title: 객체 중복 제거[uniqBy]
+    display: |-
+      // 객체 중복 제거[uniqBy]
+      import _ from "lodash";
+
+      const items = [ // id 1이 두 번
+        { id: 1, name: "kim" }, // 먼저 나온 것이 남음
+        { id: 2, name: "lee" }, // 그대로
+        { id: 1, name: "kim2" }, // 버려짐
+      ];
+      const unique = _.uniqBy(items, "id"); // 객체는 참조가 달라 uniq로는 안 지워짐
+      _.map(unique, "name"); // ['kim', 'lee']
+    typing: |-
+      import _ from "lodash";
+
+      const items = [
+        { id: 1, name: "kim" },
+        { id: 2, name: "lee" },
+        { id: 1, name: "kim2" },
+      ];
+      const unique = _.uniqBy(items, "id");
+      _.map(unique, "name");
+  - id: language-lodash-p01-part-21
+    title: 합계[sumBy]
+    display: |-
+      // 합계[sumBy]
+      import _ from "lodash";
+
+      const cart = [ // 장바구니
+        { price: 1000, qty: 2 }, // 2000
+        { price: 500, qty: 3 }, // 1500
+      ];
+      _.sumBy(cart, "qty"); // 5
+      _.sumBy(cart, (item) => item.price * item.qty); // 3500
+    typing: |-
+      import _ from "lodash";
+
+      const cart = [
+        { price: 1000, qty: 2 },
+        { price: 500, qty: 3 },
+      ];
+      _.sumBy(cart, "qty");
+      _.sumBy(cart, (item) => item.price * item.qty);
   - id: language-lodash-p01-part-13
     title: 케이스 변환[camelCase kebabCase]
     display: |-

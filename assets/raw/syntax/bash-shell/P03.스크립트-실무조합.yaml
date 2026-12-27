@@ -31,6 +31,30 @@ parts:
       NAME="kim"
       echo "hello $NAME"
       echo "home=$HOME"
+  - id: language-bash-shell-p03-part-11
+    title: 인자와 종료 코드[$1 / $?]
+    display: |-
+      # 인자와 종료 코드[$1 / $?]
+      TARGET="${1:-staging}" # 첫 번째 인자. 없으면 staging
+      echo "count=$# all=$@" # $# 인자 개수, $@ 인자 전부
+      ./deploy.sh "$TARGET" # 공백이 들어가도 깨지지 않게 따옴표
+      echo $? # 바로 앞 명령의 결과. 0 성공, 나머지 실패
+    typing: |-
+      TARGET="${1:-staging}"
+      echo "count=$# all=$@"
+      ./deploy.sh "$TARGET"
+      echo $?
+  - id: language-bash-shell-p03-part-12
+    title: 명령 결과를 변수에[command substitution]
+    display: |-
+      # 명령 결과를 변수에[command substitution]
+      TODAY=$(date +%Y-%m-%d) # $( ) 안을 실행한 출력이 값이 됨
+      COMMIT=$(git rev-parse --short HEAD) # 현재 커밋의 짧은 해시
+      tar -czf "backup-$TODAY-$COMMIT.tar.gz" data/ # 파일 이름에 사용
+    typing: |-
+      TODAY=$(date +%Y-%m-%d)
+      COMMIT=$(git rev-parse --short HEAD)
+      tar -czf "backup-$TODAY-$COMMIT.tar.gz" data/
   - id: language-bash-shell-p03-part-3
     title: 조건문[if]
     display: |-
@@ -58,10 +82,10 @@ parts:
         echo "File: $f"
       done
   - id: language-bash-shell-p03-part-5
-    title: && / || 연결
+    title: 성공·실패 연결[&& ||]
     display: |-
-      # && / || 연결
-      mkdir -p temp_dir && echo "created"
+      # 성공·실패 연결[&& ||]
+      mkdir -p temp_dir && echo "created" # && = 앞이 성공하면 뒤 실행
       ls not_found.txt || echo "fallback" # || = 앞이 실패하면 뒤 실행
     typing: |-
       mkdir -p temp_dir && echo "created"

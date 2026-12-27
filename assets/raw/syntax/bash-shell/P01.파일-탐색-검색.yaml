@@ -58,6 +58,17 @@ parts:
       cp -r src/ dest/
       mv file.txt docs/
       rm -rf folder/
+  - id: language-bash-shell-p01-part-13
+    title: 바로가기 링크[ln -s]
+    display: |-
+      # 바로가기 링크[ln -s]
+      ln -s /srv/app/releases/v2 /srv/app/current # 원본, 링크 순서
+      ln -sfn /srv/app/releases/v3 /srv/app/current # -f 덮어쓰기, -n 폴더 링크 자체를 교체. 배포 버전을 바꿀 때
+      ls -l /srv/app/current # -> 뒤가 실제 위치
+    typing: |-
+      ln -s /srv/app/releases/v2 /srv/app/current
+      ln -sfn /srv/app/releases/v3 /srv/app/current
+      ls -l /srv/app/current
   - id: language-bash-shell-p01-part-6
     title: 내용 보기[cat head tail]
     display: |-
@@ -93,6 +104,19 @@ parts:
     typing: |-
       grep "keyword" file.txt
       grep -rn "keyword" src
+  - id: language-bash-shell-p01-part-11
+    title: 검색 옵션[grep -i -v -E]
+    display: |-
+      # 검색 옵션[grep -i -v -E]
+      grep -i "error" app.log # -i 대소문자 무시
+      grep -v "DEBUG" app.log # -v 이 글자가 없는 줄만
+      grep -E "ERROR|WARN" app.log # -E 여러 패턴 중 하나
+      grep -C 3 "ERROR" app.log # -C 3 앞뒤 3줄도 함께
+    typing: |-
+      grep -i "error" app.log
+      grep -v "DEBUG" app.log
+      grep -E "ERROR|WARN" app.log
+      grep -C 3 "ERROR" app.log
   - id: language-bash-shell-p01-part-8
     title: 파일 찾기[find]
     display: |-
@@ -112,6 +136,17 @@ parts:
     typing: |-
       echo "first" > app.log
       echo "log" >> app.log
+  - id: language-bash-shell-p01-part-12
+    title: 오류까지 파일로[2>&1]
+    display: |-
+      # 오류까지 파일로[2>&1]
+      npm run build > build.log 2>&1 # 1 정상 출력, 2 오류. 오류도 정상 출력과 같은 곳으로. 순서를 바꾸면 안 됨
+      npm run build 2>&1 | tee build.log # 화면에도 보면서 파일에도 저장
+      command -v docker > /dev/null 2>&1 # 출력을 모두 버리고 성공 여부만 볼 때
+    typing: |-
+      npm run build > build.log 2>&1
+      npm run build 2>&1 | tee build.log
+      command -v docker > /dev/null 2>&1
   - id: language-bash-shell-p01-part-10
     title: 파이프[|]
     io:
