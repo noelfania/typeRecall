@@ -20,7 +20,8 @@ description: >-
 ## 반드시 지킬 것
 
 1. **콘텐츠 골격 우선** — UI·기능은 스키마가 막힐 때만.
-2. **고빈도만** — 주 1회 회의·설계에서 안 나오면 넣지 않는다.
+2. **고빈도만** — 용어·노트는 주 1회 회의·설계에서 안 나오면 넣지 않는다.
+   이 기준은 문법에 쓰지 않는다. 문법은 실무 코드·명령에서 자주 쓰는지로 정하고, 자주 쓰는 문법이 빠진 것도 결함으로 본다.
 3. **정본 = raw** — `assets/raw/` 수정 → `npm run validate:raw` → `generate:lessons`.
 4. **시나리오는 정답 암기 금지** — `defaultPick` + `whenPreferred` / `whenAvoid`.
 5. **헷갈리는 묶음** → 시나리오 남발 전에 **비교 노트 한 장**.
@@ -38,7 +39,7 @@ description: >-
 |------|--------|
 | 용어 추가 | 시나리오/비교노트 연결 가능한지 먼저 확인. 고아 카드 금지에 가깝게. |
 | 시나리오 추가 | `context`/`symptom` = 화면 상세·OpenAPI·Figma Empty/Loading 톤. options 2~3. |
-| syntax 예문 | `.cursor/rules/syntax/authoring.mdc`. 중복 트랙·희귀 케이스 거부. |
+| syntax 예문 | `docs/rules/syntax-authoring.md`. 필수 문법 누락 확인, 중복 트랙·희귀 케이스 거부. |
 | UX/UI | 3탭·Docs 셸 유지. 카드는 상호작용 단위만. 첫 진입이 타이핑만 보이지 않게 할지 **사용자에게 확인** 후. |
 | 기능 제안 | “콘텐츠 스키마가 막혔는가?” → No면 raw 먼저. |
 | 전수 감사 | [audit-checklist.md](audit-checklist.md) 실행 후 P0~P2로 보고. |
@@ -64,4 +65,4 @@ npm run test:e2e
 - JS 문법은 `javascript` 트랙 하나로 유지한다 (`javascript-es6`는 2026-10-31 통합). 정규식 상세는 `regex-for-javascript`에 둔다.
 - validate가 `_inbox` YAML도 집계함 — inbox를 정본처럼 키우지 말 것.
 
-상세 규칙: `.cursor/rules/project-standards.mdc`, `knowledge/authoring.mdc`, `syntax/authoring.mdc`.
+상세 규칙: `AGENTS.md`, `docs/rules/knowledge-authoring.md`, `docs/rules/syntax-authoring.md`.

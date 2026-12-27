@@ -1920,7 +1920,28 @@ export const languageTracks: LanguageTrack[] = [
             "id": "language-git-p06-part-4",
             "title": "추적 제외[.gitignore]",
             "content": "node_modules/\ndist/\n.env\n*.log",
-            "displayContent": "# 추적 제외[.gitignore]\nnode_modules/ # /로 끝나면 폴더\ndist/ # /로 끝나면 폴더만 무시\n.env # 비밀값은 커밋 금지\n*.log # 이미 추적 중인 파일에는 적용되지 않음"
+            "displayContent": "# 추적 제외[.gitignore] — 실제 파일에서 #는 줄 맨 앞에 있을 때만 주석\nnode_modules/ # /로 끝나면 폴더\ndist/ # 빌드 결과물. 다시 만들 수 있어 올리지 않음\n.env # 비밀값은 커밋 금지\n*.log # 확장자가 .log인 파일 전부"
+          },
+          {
+            "id": "language-git-p06-part-5",
+            "title": "예외로 추적[.gitignore !]",
+            "content": ".env*\n!.env.example",
+            "displayContent": "# 예외로 추적[.gitignore !]\n.env* # .env로 시작하는 파일 모두 무시\n!.env.example # !는 예외. 무시 규칙보다 아래에 적음",
+            "sketch": ".env           무시\n.env.local     무시\n.env.example   추적   <- !로 되살림\n\n규칙이 겹치면 마지막에 맞는 줄이 이긴다\n! 줄을 위에 두면 아래 .env*가 다시 무시한다"
+          },
+          {
+            "id": "language-git-p06-part-6",
+            "title": "폴더 안 파일 하나만 추적[folder/*]",
+            "content": "config/*\n!config/settings.json",
+            "displayContent": "# 폴더 안 파일 하나만 추적[folder/*]\nconfig/* # 폴더 자체가 아니라 안의 내용을 무시\n!config/settings.json # 이 파일만 추적",
+            "sketch": "[안 됨]\nconfig/                 폴더째 무시. 안을 들여다보지 않는다\n!config/settings.json   그래서 이 줄이 안 먹는다\n\n[됨]\nconfig/*                안의 내용만 무시\n!config/settings.json   settings.json만 추적"
+          },
+          {
+            "id": "language-git-p06-part-7",
+            "title": "이미 추적 중인 파일 무시하기[git rm --cached]",
+            "content": "git rm -r --cached .\ngit add .\ngit commit -m \"chore: apply .gitignore rules\"",
+            "displayContent": "# 이미 추적 중인 파일 무시하기[git rm --cached]\ngit rm -r --cached . # 추적 목록에서만 뺌. 내 폴더의 파일은 남음\ngit add . # .gitignore를 적용해 다시 스테이징\ngit commit -m \"chore: apply .gitignore rules\" # 커밋해야 추적 제외가 반영됨",
+            "sketch": ".gitignore에 .env를 적었는데 계속 추적될 때\n\n       추적 목록      내 폴더\n[전]   app.ts .env    app.ts .env\n[후]   app.ts         app.ts .env   <- 파일은 남음\n\n파일 하나면 git rm --cached .env 로 충분하다\n하던 작업은 먼저 커밋해 둔다 (add . 에 섞이지 않게)\n이미 올린 비밀값은 이력에 남으니 키를 새로 발급한다"
           }
         ]
       }

@@ -2,7 +2,7 @@ import { Show } from "solid-js";
 import type { JSX } from "solid-js";
 
 /*
- * UI 대전제 (CLAUDE.md): 모든 연습 카드는
+ * UI 대전제 (AGENTS.md): 모든 연습 카드는
  *   대상(무엇에) | 목표(완성 결과)
  *   타이핑       | 지금 내 것(친 만큼의 결과)
  * 로 보여 준다. 치는 코드 바로 옆에 그 결과가 있어야 한다.

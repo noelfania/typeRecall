@@ -6,7 +6,7 @@ import { buildHighlightChars } from "../src/lib/codeHighlight";
 import { codeWithoutComments, extractRegexCases } from "../src/lib/regexCases";
 import { expectQuadLayout, openAtPart } from "./helpers";
 
-// UI 대전제(CLAUDE.md): 패널이 붙는 모든 파트는 대상 | 목표 / 타이핑 | 지금 내 것 2×2다.
+// UI 대전제(AGENTS.md): 패널이 붙는 모든 파트는 대상 | 목표 / 타이핑 | 지금 내 것 2×2다.
 // 새 패널을 만들면 여기 대상 목록에 들어가는지 확인한다.
 const REGEX_PANEL_LESSONS = new Set([
   "language-regex-for-javascript-p01",

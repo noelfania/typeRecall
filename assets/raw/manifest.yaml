@@ -21,7 +21,7 @@ syntax:
     - { id: html, label: HTML, kind: code-snippet, lessons: 1 }             # P01문서·시맨틱·폼
     - { id: css, label: CSS, kind: code-snippet, lessons: 3 }              # P01·P02·P03 (P02·P03은 실시간 미리보기, 시각 자료는 knowledge/visual)
     - { id: excel, label: Excel, kind: code-snippet, lessons: 2 }           # P01.조회-조건-함수 · P02.조인-조회 (XLOOKUP/VLOOKUP)
-    - { id: git, label: Git, kind: command, lessons: 6 }                   # P01~P06 (P03=Conventional Commits, P05=실무 시나리오, P06=태그·복구)
+    - { id: git, label: Git, kind: command, lessons: 6 }                   # P01~P06 (P03=Conventional Commits, P05=실무 시나리오, P06=태그·복구·.gitignore)
     - { id: go, label: Go, kind: code-snippet, lessons: 3 }             # P01기본·P02실무·P03동시성/에러/JSON (필수·고빈도만)
     - { id: java, label: Java, kind: code-snippet, lessons: 3 }         # P01기본·P02실무·P03모던 (필수 문법만)
     - { id: javascript, label: JavaScript, kind: code-snippet, lessons: 11 } # P11=모듈·브라우저 API (ES6 트랙 통합)

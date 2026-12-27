@@ -59,7 +59,7 @@ source:
 
 - **`code-snippet` / `command`** (`category: syntax`) — `language`, `track{id,label}`, `parts[]`
   - part: `id`, `title`, `display`(주석 포함 화면 표시용), `typing`(실제 타이핑 대상)
-  - 파트 분할 규칙은 `.cursor/rules/syntax/authoring.mdc` 기준
+  - 파트 분할 규칙은 `docs/rules/syntax-authoring.md` 기준
 - **`term`** — `topic`, `terms[]`
   - term: `id`, `section`, `title`, `prompt`(설명), `answer`(타이핑할 영어), `answerDisplay`(카드에 함께 보여 줄 표기), `aliases[]`(참고용 다른 이름, 판정에는 쓰지 않음), `example`
 - **`visual`** — 섹션 폴더마다 `meta.yaml` (`title.ko`, `caption.ko`, `explanation.ko`, `typingUnits[]`, `preview`)

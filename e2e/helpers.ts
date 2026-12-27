@@ -61,7 +61,7 @@ function findPosition(partId: string) {
 }
 
 /**
- * UI 대전제(CLAUDE.md) 검사 — 대상 | 목표 / 타이핑 | 지금 내 것.
+ * UI 대전제(AGENTS.md) 검사 — 대상 | 목표 / 타이핑 | 지금 내 것.
  * 대상은 목표 왼쪽 같은 줄, 코드와 지금 내 것은 같은 줄·같은 폭, 모든 칸은 카드 안, 접기 없음.
  */
 export async function expectQuadLayout(card: Locator) {

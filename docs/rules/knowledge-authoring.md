@@ -1,9 +1,3 @@
----
-description: knowledge(terms/notes/visual) 교육자료 작성·큐레이션 규칙
-globs: assets/raw/knowledge/**/*,assets/raw/manifest.yaml,assets/raw/README.md
-alwaysApply: false
----
-
 # 지식 자료 작성 규칙
 
 정본: `assets/raw/`. 스키마·인덱스는 `assets/raw/README.md`, `assets/raw/manifest.yaml`.

@@ -872,7 +872,7 @@ html.dark .themeToggle .moonIcon {
 
 /* —— UI 대전제: 2×2 (QuadLayout) ——
    대상(무엇에) | 목표(완성 결과) / 치는 코드 | 지금 내 것(친 만큼).
-   줄을 맞춘 4분할 — 아랫줄(코드·지금 내 것)은 양쪽이 같은 높이에서 시작한다. CLAUDE.md 참고 */
+   줄을 맞춘 4분할 — 아랫줄(코드·지금 내 것)은 양쪽이 같은 높이에서 시작한다. AGENTS.md 참고 */
 .quad {
   container-type: inline-size;
   display: grid;

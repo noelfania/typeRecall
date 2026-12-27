@@ -1,7 +1,6 @@
 # GitHub Pages 배포 가이드
 
-> Cursor 요약: `.cursor/rules/deploy.mdc`  
-> 제품 공통: `.cursor/rules/project-standards.mdc`
+> 제품 공통: `AGENTS.md`
 
 ## 목표
 
