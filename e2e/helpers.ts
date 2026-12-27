@@ -76,6 +76,10 @@ export async function expectQuadLayout(card: Locator) {
       const { x, y, width, height } = el.getBoundingClientRect();
       return { x, y, width, height };
     };
+    const line = (name: string, side: "Top" | "Left") =>
+      Number.parseFloat(
+        getComputedStyle(quadEl.querySelector(`:scope > .${name}`)!)[`border${side}Width`],
+      );
     const cell = (name: string) => rect(quadEl.querySelector(`:scope > .${name}`));
     return {
       card: rect(cardEl)!,
@@ -83,9 +87,21 @@ export async function expectQuadLayout(card: Locator) {
       target: cell("quadTarget")!,
       code: cell("quadCode")!,
       live: cell("quadLive")!,
+      lines: {
+        middle: [line("quadCode", "Top"), line("quadLive", "Top")],
+        center: [line("quadTarget", "Left"), line("quadLive", "Left")],
+      },
+      // 칸은 카드 바닥까지 차므로, 잘리는지는 칸 안 내용의 아래끝으로 본다
+      contentBottom: Math.max(
+        ...["quadCode", "quadLive"].flatMap((name) =>
+          [...quadEl.querySelectorAll(`:scope > .${name} > *`)].map(
+            (el) => el.getBoundingClientRect().bottom,
+          ),
+        ),
+      ),
     };
   });
-  const { card: cardBox, source, target, code, live } = boxes;
+  const { card: cardBox, source, target, code, live, lines, contentBottom } = boxes;
   const cells = [target, code, live];
   if (source) {
     expect(Math.abs(source.y - target.y)).toBeLessThan(2);
@@ -102,8 +118,14 @@ export async function expectQuadLayout(card: Locator) {
     expect(cell.x + cell.width).toBeLessThanOrEqual(
       cardBox.x + cardBox.width + 1,
     );
-    expect(cell.y + cell.height).toBeLessThanOrEqual(
-      cardBox.y + cardBox.height - 8,
-    );
+  }
+  expect(contentBottom).toBeLessThanOrEqual(cardBox.y + cardBox.height - 8);
+  // 네 칸 사이 십자 구분선 — 칸끼리 맞닿아야 선이 끊기지 않는다
+  expect(Math.min(...lines.middle)).toBeGreaterThan(0);
+  expect(lines.center[1]).toBeGreaterThan(0);
+  expect(Math.abs(target.y + target.height - live.y)).toBeLessThan(1);
+  if (source) {
+    expect(lines.center[0]).toBeGreaterThan(0);
+    expect(Math.abs(target.x - live.x)).toBeLessThan(1);
   }
 }

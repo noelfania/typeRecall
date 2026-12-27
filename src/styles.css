@@ -917,6 +917,8 @@ html.dark .themeToggle .moonIcon {
    대상(무엇에) | 목표(완성 결과) / 치는 코드 | 지금 내 것(친 만큼).
    줄을 맞춘 4분할 — 아랫줄(코드·지금 내 것)은 양쪽이 같은 높이에서 시작한다. AGENTS.md 참고 */
 .quad {
+  --quad-line: var(--border-strong);
+  --quad-pad: 1.25rem;
   container-type: inline-size;
   display: grid;
   /* 반반 — 미리보기 폭이 줄면 반응형 레슨(auto-fill 등)의 "넓을 때" 모습이 안 나온다 */
@@ -924,10 +926,10 @@ html.dark .themeToggle .moonIcon {
   grid-template-areas:
     "source target"
     "code live";
-  align-items: start;
-  gap: 1rem 0.75rem;
-  /* 아래 여백이 없으면 지금 내 것이 카드 둥근 모서리(overflow: hidden)에 잘린다 */
-  padding: 1rem 1.25rem 1.25rem;
+}
+
+.typingCard.isActive .quad {
+  --quad-line: rgba(255, 255, 255, 0.24);
 }
 
 /* 대상이 없는 트랙 — 목표가 윗줄 전체 */
@@ -949,6 +951,40 @@ html.dark .themeToggle .moonIcon {
   align-content: start;
   gap: 0.5rem;
   min-width: 0;
+  padding: 1rem 0.75rem 1.25rem;
+}
+
+/* 카드 안에서 격자 위 설명 글·아래 상자와 십자 선이 닿지 않게 가로선으로 막는다 */
+.visualCaption + .quad {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--quad-line);
+}
+
+.quad:has(+ .visualMore) {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--quad-line);
+}
+
+/* 네 칸을 십자 선으로 나눈다 — 칸이 줄 높이를 꽉 채워 선이 끊기지 않는다 */
+.quadSource,
+.quadCode,
+.noSource .quadTarget {
+  padding-left: var(--quad-pad);
+}
+
+.quadTarget,
+.quadLive {
+  padding-right: var(--quad-pad);
+}
+
+.quadCode,
+.quadLive {
+  border-top: 1px solid var(--quad-line);
+}
+
+.quad:not(.noSource) .quadTarget,
+.quadLive {
+  border-left: 1px solid var(--quad-line);
 }
 
 .quadFigure {
@@ -1562,15 +1598,22 @@ html.dark .themeToggle .moonIcon {
 
 @media (max-width: 639px) {
   .quad {
-    padding: 0.75rem 0.75rem 1rem;
+    --quad-pad: 0.75rem;
   }
 }
 
 /* 카드가 좁으면 한 줄로 — 읽는 순서 그대로, 치는 코드 바로 밑에 결과 */
 /* (컨테이너 자신은 못 바꾸니 칸을 직접 놓는다) */
-@container (max-width: 560px) {
-  .quadCell {
+@container (max-width: 600px) {
+  .quad > .quadCell {
     grid-column: 1 / -1;
+    padding-inline: var(--quad-pad);
+    border-left: 0;
+  }
+
+  .quad:not(.noSource) > .quadTarget {
+    border-top: 1px solid var(--quad-line);
+    border-left: 0;
   }
 
   .quadSource { grid-row: 1; }

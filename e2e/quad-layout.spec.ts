@@ -77,6 +77,9 @@ test.describe("좁은 화면은 대상 → 목표 → 코드 → 지금 내 것 
       await openAtPart(page, firstOf(kind).id);
       await page.setViewportSize({ width: 420, height: 900 });
       const quad = page.locator(".typingCard.isActive .quad").first();
+      for (const cell of await quad.locator(":scope > .quadCell").all()) {
+        await expect(cell).toHaveCSS("border-left-width", "0px");
+      }
       const ys: number[] = [];
       for (const area of [
         ".quadSource",
