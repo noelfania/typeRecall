@@ -255,41 +255,15 @@ export const noteTracks: NoteTrack[] = [
             "blocks": [
               {
                 "type": "prose",
-                "text": "HTTP 통신은 **편지 한 통을 보내고 답장 한 통을 받는 것**이다. 요청과 응답은 생김새가 같다."
+                "text": "화면은 필요한 것을 스스로 갖고 있지 않다. **서버에게 달라고 말하고, 답을 받는다.** 이때 쓰는 말의 형식이 HTTP다.\n카페에서 주문하는 것과 같다. 손님이 먼저 말하고, 점원이 답한다."
               },
               {
-                "type": "table",
-                "headers": [
-                  "부분",
-                  "요청(편지)",
-                  "응답(답장)"
-                ],
-                "rows": [
-                  [
-                    "시작줄",
-                    "받는 곳과 용건 `GET /orders HTTP/1.1`",
-                    "결과 `HTTP/1.1 200 OK`"
-                  ],
-                  [
-                    "헤더",
-                    "봉투 겉면 메모: 누가 · 무슨 형식으로 · 어떤 조건으로",
-                    "답장 겉면 메모: 본문 형식 · 보관 방법 · 다음에 할 일"
-                  ],
-                  [
-                    "빈 줄",
-                    "메모 끝",
-                    "메모 끝"
-                  ],
-                  [
-                    "본문",
-                    "내용물 (POST의 JSON 등)",
-                    "내용물 (데이터 · 화면)"
-                  ]
-                ]
+                "type": "mermaid",
+                "code": "sequenceDiagram\n  participant B as 브라우저 (손님)\n  participant S as 서버 (점원)\n  B->>S: 1024번 주문 보여 주세요\n  S-->>B: 네, 여기 있습니다 (주문 내용)\n  B->>S: 9999번 주문 보여 주세요\n  S-->>B: 그런 주문은 없습니다"
               },
               {
-                "type": "pre",
-                "text": "GET /me/orders HTTP/1.1          ← 받는 곳과 용건\nHost: api.shop.test              ← 어느 사이트\nAccept: application/json         ← 이런 형식으로 주세요\nAuthorization: Bearer eyJ...     ← 나는 user42입니다\n\nHTTP/1.1 200 OK                  ← 결과\nContent-Type: application/json   ← 본문은 JSON입니다\nCache-Control: no-cache          ← 쓸 때마다 확인하세요\n                                 ← 빈 줄\n[{\"id\":1024,\"status\":\"SHIPPED\"}] ← 내용물"
+                "type": "prose",
+                "text": "- 손님이 하는 말이 **요청[Request]**, 점원의 답이 **응답[Response]** 이다.\n- 요청 하나에 응답 하나다. 서버가 먼저 말을 걸지 않는다.\n- 서버는 앞의 대화를 기억하지 않는다. 필요한 정보는 요청할 때마다 다시 말한다."
               }
             ],
             "relatedLinks": [
@@ -366,6 +340,194 @@ export const noteTracks: NoteTrack[] = [
             ]
           },
           {
+            "id": "knowledge-notes-http-response__가장-짧은-대화-사람-말과-http",
+            "title": "가장 짧은 대화 — 사람 말과 HTTP",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "위의 첫 대화를 HTTP로 쓰면 이렇다. 요청은 두 줄이면 된다."
+              },
+              {
+                "type": "pre",
+                "text": "GET /orders/1024 HTTP/1.1\nHost: api.shop.test"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "HTTP로 쓴 것",
+                  "사람 말로"
+                ],
+                "rows": [
+                  [
+                    "`GET`",
+                    "보여 주세요"
+                  ],
+                  [
+                    "`/orders/1024`",
+                    "1024번 주문을"
+                  ],
+                  [
+                    "`HTTP/1.1`",
+                    "(이 형식으로 말합니다)"
+                  ],
+                  [
+                    "`Host: api.shop.test`",
+                    "이 가게에 하는 말입니다"
+                  ]
+                ]
+              },
+              {
+                "type": "prose",
+                "text": "서버의 답은 이렇다."
+              },
+              {
+                "type": "pre",
+                "text": "HTTP/1.1 200 OK\nContent-Type: application/json\n\n{ \"id\": 1024, \"menu\": \"커피\", \"status\": \"준비 중\" }"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "HTTP로 쓴 것",
+                  "사람 말로"
+                ],
+                "rows": [
+                  [
+                    "`200 OK`",
+                    "네, 됐습니다"
+                  ],
+                  [
+                    "`Content-Type: application/json`",
+                    "내용은 JSON이라는 형식으로 적었습니다"
+                  ],
+                  [
+                    "(빈 줄)",
+                    "여기부터 내용입니다"
+                  ],
+                  [
+                    "`{ \"id\": 1024, ... }`",
+                    "주문 내용"
+                  ]
+                ]
+              },
+              {
+                "type": "prose",
+                "text": "**JSON**은 `\"이름\": 값`을 중괄호로 묶어 적는 글자 형식이다. 프로그램끼리 데이터를 주고받을 때 가장 많이 쓴다.\n\n이 글자들을 직접 쓸 일은 거의 없다. 브라우저와 `fetch`가 대신 써 준다. 하지만 문제가 생기면 이 글자를 읽어야 원인을 찾는다."
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-http-response__내용을-담아-보내기-주문하기",
+            "title": "내용을 담아 보내기 — 주문하기",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "이번에는 새 주문을 넣는다. 보여 달라고만 할 때와 달리 **보낼 내용**이 있다."
+              },
+              {
+                "type": "pre",
+                "text": "POST /orders HTTP/1.1              ← 1) 시작줄: 주문을 새로 만들어 주세요\nHost: api.shop.test                ← 2) 헤더: 이 가게에\nContent-Type: application/json     ← 2) 헤더: 내용은 JSON입니다\n                                   ← 3) 빈 줄: 여기부터 내용\n{ \"menu\": \"커피\", \"count\": 2 }      ← 4) 본문: 커피 두 잔"
+              },
+              {
+                "type": "pre",
+                "text": "HTTP/1.1 201 Created               ← 1) 시작줄: 새로 만들었습니다\nLocation: /orders/1025             ← 2) 헤더: 새 주문은 여기 있습니다\nContent-Type: application/json     ← 2) 헤더: 내용은 JSON입니다\n                                   ← 3) 빈 줄\n{ \"id\": 1025, \"status\": \"접수\" }    ← 4) 본문: 만든 주문"
+              },
+              {
+                "type": "prose",
+                "text": "요청이든 응답이든 **늘 이 네 부분**이다. 편지에 비유하면 기억하기 쉽다."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "부분",
+                  "편지로 치면",
+                  "요청에는",
+                  "응답에는"
+                ],
+                "rows": [
+                  [
+                    "1) 시작줄",
+                    "용건 한 줄",
+                    "무엇을 해 달라",
+                    "됐다 / 안 됐다"
+                  ],
+                  [
+                    "2) 헤더",
+                    "봉투 겉의 메모",
+                    "내용의 형식, 내가 누구인지",
+                    "내용의 형식, 다음에 할 일"
+                  ],
+                  [
+                    "3) 빈 줄",
+                    "봉투와 편지지의 경계",
+                    "메모 끝",
+                    "메모 끝"
+                  ],
+                  [
+                    "4) 본문",
+                    "편지 내용",
+                    "보낼 데이터 (`GET`에는 보통 없다)",
+                    "받을 데이터 (없을 수도 있다)"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-http-response__직접-해-보기-브라우저에서-3분",
+            "title": "직접 해 보기 — 브라우저에서 3분",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "설치할 것은 없다. 연습용으로 공개된 서버에 진짜 요청을 보내 본다.\n\n1. 지금 이 페이지에서 `F12`를 누르고 **Network** 탭을 연다.\n2. 옆의 **Console** 탭으로 가서 아래 세 묶음을 **하나씩** 붙여 넣고 Enter를 누른다. 붙여넣기를 막는 경고가 나오면 안내대로 허용 문구를 직접 친다.\n3. Network 탭으로 돌아가 방금 생긴 줄을 눌러 본다."
+              },
+              {
+                "type": "pre",
+                "text": "// 1) 있는 것을 달라고 하기 → 200\nawait fetch('https://jsonplaceholder.typicode.com/todos/1').then((res) => res.json())"
+              },
+              {
+                "type": "pre",
+                "text": "// 2) 없는 것을 달라고 하기 → 404\nawait fetch('https://jsonplaceholder.typicode.com/todos/9999').then((res) => res.status)"
+              },
+              {
+                "type": "pre",
+                "text": "// 3) 새로 만들기 → 201 (연습용이라 실제로 저장되지는 않는다)\nawait fetch('https://jsonplaceholder.typicode.com/todos', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ title: '커피 사기' }),\n}).then((res) => res.status)"
+              },
+              {
+                "type": "prose",
+                "text": "Network 탭에서 찾아볼 것:"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "배운 것",
+                  "어디에 있나"
+                ],
+                "rows": [
+                  [
+                    "시작줄 (메서드 · 주소 · 상태 코드)",
+                    "Headers 칸의 General"
+                  ],
+                  [
+                    "요청 헤더 / 응답 헤더",
+                    "Headers 칸의 Request Headers / Response Headers"
+                  ],
+                  [
+                    "보낸 본문",
+                    "Payload 칸 (3번에만 있다)"
+                  ],
+                  [
+                    "받은 본문",
+                    "Response 칸"
+                  ]
+                ]
+              },
+              {
+                "type": "prose",
+                "text": "3번을 보내면 `todos`가 두 줄 보일 수 있다. 하나는 브라우저가 먼저 \"보내도 되나요?\"라고 물어본 것이다. REST 노트의 CORS에서 다룬다."
+              }
+            ]
+          },
+          {
             "id": "knowledge-notes-http-response__주소-url-읽는-법",
             "title": "주소(URL) 읽는 법",
             "blocks": [
@@ -419,49 +581,326 @@ export const noteTracks: NoteTrack[] = [
             "title": "메서드 — 무엇을 해 달라는지",
             "blocks": [
               {
+                "type": "prose",
+                "text": "시작줄의 첫 단어다. 주소가 \"무엇을\"이면 메서드는 \"**어떻게 해 달라**\"다. 같은 주소라도 메서드가 다르면 다른 일이 된다."
+              },
+              {
                 "type": "table",
                 "headers": [
                   "메서드",
-                  "뜻",
-                  "예",
-                  "여러 번 보내면"
+                  "사람 말로",
+                  "예"
                 ],
                 "rows": [
                   [
                     "`GET`",
-                    "조회",
-                    "`GET /orders/1024`",
-                    "결과가 같다. 데이터를 바꾸지 않는다"
+                    "보여 주세요",
+                    "`GET /orders/1024` 주문 보기"
                   ],
                   [
                     "`POST`",
-                    "새로 만들기",
-                    "`POST /orders`",
-                    "**주문이 여러 개 생길 수 있다**"
-                  ],
-                  [
-                    "`PUT`",
-                    "전체 바꾸기",
-                    "`PUT /orders/1024`",
-                    "결과가 같다"
+                    "새로 만들어 주세요",
+                    "`POST /orders` 주문하기"
                   ],
                   [
                     "`PATCH`",
-                    "일부만 바꾸기",
-                    "`PATCH /orders/1024`",
-                    "만들기에 따라 다르다"
+                    "이 부분만 고쳐 주세요",
+                    "`PATCH /orders/1024` 배송지만 변경"
+                  ],
+                  [
+                    "`PUT`",
+                    "통째로 바꿔 주세요",
+                    "`PUT /orders/1024` 전체 교체"
                   ],
                   [
                     "`DELETE`",
-                    "삭제",
-                    "`DELETE /orders/1024`",
-                    "결과가 같다 (이미 없음)"
+                    "지워 주세요",
+                    "`DELETE /orders/1024` 주문 삭제"
                   ]
                 ]
               },
               {
                 "type": "prose",
-                "text": "여러 번 보내도 결과가 같은 성질을 **멱등성[Idempotency]** 이라고 한다.\n`POST`는 멱등하지 않으므로, 주문 버튼은 한 번 누르면 잠그는 처리가 필요하다."
+                "text": "처음에는 `GET`과 `POST`만 확실히 알면 된다. 주소창에 주소를 치는 것은 언제나 `GET`이다.\n\n**같은 요청이 두 번 가면?** 인터넷이 느려 버튼을 두 번 누르는 일은 흔하다.\n- `GET`을 두 번 보내면 두 번 보여 줄 뿐이다. 괜찮다.\n- `DELETE`를 두 번 보내도 결국 지워진 상태다. 괜찮다.\n- `POST`를 두 번 보내면 **주문이 두 개 생길 수 있다.** 그래서 주문 버튼은 한 번 누르면 잠근다.\n\n여러 번 보내도 결과가 같은 성질을 **멱등성[Idempotency]** 이라고 한다. 말은 어렵지만 위의 이야기가 전부다."
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-http-response__상태-코드-첫-자리만-봐도-누구-문제인지-안다",
+            "title": "상태 코드 첫 자리만 봐도 누구 문제인지 안다",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "응답의 시작줄에 있는 세 자리 숫자다. **첫 자리만** 먼저 본다."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "첫 자리",
+                  "점원의 말",
+                  "누구 문제",
+                  "먼저 볼 곳"
+                ],
+                "rows": [
+                  [
+                    "2xx",
+                    "됐습니다",
+                    "문제 없음",
+                    "받은 내용"
+                  ],
+                  [
+                    "3xx",
+                    "다른 데로 가세요 / 갖고 계신 것 그대로예요",
+                    "문제 없음",
+                    "브라우저가 알아서 처리한다"
+                  ],
+                  [
+                    "4xx",
+                    "손님, **말씀하신 게** 이상해요",
+                    "요청한 쪽",
+                    "주소, 로그인, 보낸 값"
+                  ],
+                  [
+                    "5xx",
+                    "죄송합니다, **저희 쪽** 문제예요",
+                    "서버",
+                    "서버 로그"
+                  ]
+                ]
+              },
+              {
+                "type": "prose",
+                "text": "화면이 안 될 때 이 숫자부터 보면 내 코드를 볼지, 서버 담당자에게 물을지 바로 정할 수 있다."
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-http-response__자주-만나는-상태-코드",
+            "title": "자주 만나는 상태 코드",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "먼저 이 여섯 개만 안다."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "코드",
+                  "뜻",
+                  "주문 화면에서는"
+                ],
+                "rows": [
+                  [
+                    "200",
+                    "됐다",
+                    "주문을 보여 준다"
+                  ],
+                  [
+                    "201",
+                    "새로 만들었다",
+                    "주문이 접수됐다"
+                  ],
+                  [
+                    "400",
+                    "보낸 값이 잘못됐다",
+                    "수량에 글자를 넣었다"
+                  ],
+                  [
+                    "401",
+                    "**누구세요?**",
+                    "로그인하지 않았거나 로그인이 풀렸다"
+                  ],
+                  [
+                    "404",
+                    "그런 것 없다",
+                    "주문 번호나 주소가 틀렸다"
+                  ],
+                  [
+                    "500",
+                    "서버 코드에서 오류가 났다",
+                    "서버 로그를 봐야 한다"
+                  ]
+                ]
+              },
+              {
+                "type": "prose",
+                "text": "나머지는 만났을 때 찾아본다."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "코드",
+                  "뜻",
+                  "주문 화면에서는"
+                ],
+                "rows": [
+                  [
+                    "204",
+                    "됐고, 돌려줄 내용은 없다",
+                    "주문을 지웠다. 본문이 없으니 `res.json()`을 부르면 오류가 난다"
+                  ],
+                  [
+                    "304",
+                    "갖고 있는 것 그대로 쓰면 된다",
+                    "브라우저가 저장해 둔 사본을 쓴다"
+                  ],
+                  [
+                    "403",
+                    "**누군지는 알지만 안 됩니다**",
+                    "일반 회원이 관리자 화면을 열었다"
+                  ],
+                  [
+                    "409",
+                    "지금 상태와 부딪힌다",
+                    "이미 취소한 주문을 또 취소했다"
+                  ],
+                  [
+                    "415",
+                    "그 형식은 못 읽는다",
+                    "`Content-Type`을 빼먹었다"
+                  ],
+                  [
+                    "422",
+                    "형식은 맞지만 규칙에 어긋난다",
+                    "수량이 -1이다"
+                  ],
+                  [
+                    "429",
+                    "너무 자주 보냈다",
+                    "잠시 뒤 다시 보낸다"
+                  ],
+                  [
+                    "502 · 504",
+                    "뒤쪽 서버가 이상한 답을 했다 · 답이 없다",
+                    "뒤쪽 서버가 죽었거나 느리다"
+                  ],
+                  [
+                    "503",
+                    "지금은 받을 수 없다",
+                    "점검 중이거나 손님이 너무 많다"
+                  ]
+                ]
+              },
+              {
+                "type": "prose",
+                "text": "**401과 403**: 401은 신분증을 안 보여 준 것이라 로그인하면 풀린다. 403은 직원 전용 문이라 로그인해도 못 들어간다. 그래서 401은 로그인 화면으로 보내고, 403은 \"권한이 없습니다\"를 보여 준다."
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-http-response__헤더가-왜-필요한가",
+            "title": "헤더가 왜 필요한가",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "본문만으로는 알 수 없는 것이 있다. 헤더는 그것을 적는 메모다. 메모가 없으면 이런 일이 생긴다."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "빠진 메모",
+                  "생기는 일"
+                ],
+                "rows": [
+                  [
+                    "내용의 형식 (`Content-Type`)",
+                    "서버가 JSON인지 몰라 본문을 읽지 못한다 → 400이나 415"
+                  ],
+                  [
+                    "내가 누구인지 (`Authorization` · `Cookie`)",
+                    "내 주문을 달라고 해도 누구 것인지 모른다 → 401"
+                  ]
+                ]
+              },
+              {
+                "type": "prose",
+                "text": "모양은 늘 `이름: 값` 한 줄이다."
+              },
+              {
+                "type": "pre",
+                "text": "GET /me/orders HTTP/1.1\nHost: api.shop.test\nAuthorization: Bearer eyJhbGci...   ← 로그인할 때 받은 출입증을 보여 준다"
+              },
+              {
+                "type": "prose",
+                "text": "`/me/orders`는 \"내 주문 목록\"이다. \"나\"가 누구인지는 주소가 아니라 `Authorization` 메모가 알려 준다."
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-http-response__먼저-외울-헤더-6개",
+            "title": "먼저 외울 헤더 6개",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [
+                  "헤더",
+                  "누가 쓰나",
+                  "사람 말로"
+                ],
+                "rows": [
+                  [
+                    "`Content-Type`",
+                    "둘 다",
+                    "내용은 이 형식입니다"
+                  ],
+                  [
+                    "`Accept`",
+                    "요청",
+                    "이 형식으로 주세요"
+                  ],
+                  [
+                    "`Authorization`",
+                    "요청",
+                    "제 출입증입니다"
+                  ],
+                  [
+                    "`Set-Cookie`",
+                    "응답",
+                    "이 번호표를 갖고 계세요"
+                  ],
+                  [
+                    "`Cookie`",
+                    "요청",
+                    "아까 받은 번호표입니다"
+                  ],
+                  [
+                    "`Cache-Control`",
+                    "응답",
+                    "이 답은 이만큼 저장해 두고 다시 쓰세요"
+                  ]
+                ]
+              },
+              {
+                "type": "prose",
+                "text": "`fetch`를 쓸 때 직접 적는 것은 보통 `Content-Type`과 `Authorization` 두 개다. `Cookie`는 브라우저가 알아서 붙인다."
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-http-response__스스로-확인하기",
+            "title": "스스로 확인하기",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "아래 응답을 보고 답을 떠올린 다음 밑의 풀이와 맞춰 본다."
+              },
+              {
+                "type": "pre",
+                "text": "POST /orders HTTP/1.1\nHost: api.shop.test\nContent-Type: application/json\n\n{ \"menu\": \"커피\", \"count\": 2 }\n\nHTTP/1.1 401 Unauthorized\nContent-Type: application/json\n\n{ \"message\": \"로그인이 필요합니다\" }"
+              },
+              {
+                "type": "prose",
+                "text": "1. 무엇을 해 달라는 요청인가?\n2. 보낸 데이터는 무엇인가?\n3. 성공했나? 누구 쪽 문제인가?\n4. 요청에 무엇을 더하면 될까?\n\n**풀이**\n- 1번: 새 주문을 만들어 달라는 요청이다. `POST`와 `/orders`를 보면 안다.\n- 2번: 커피 두 잔. 빈 줄 아래가 본문이다.\n- 3번: 실패했다. 4로 시작하니 요청한 쪽 문제다.\n- 4번: 로그인하고 받은 출입증을 `Authorization` 헤더에 넣는다. 쿠키로 로그인하는 서비스라면 쿠키가 실렸는지 본다."
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-http-response__여기부터는-나중에",
+            "title": "여기부터는 나중에",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "위의 내용만 알아도 화면을 만들고 오류를 찾는 데 충분하다.\n아래 카드 세 장은 모르는 헤더를 만났을 때 찾아보는 자료다. 지금 읽고 이해되지 않아도 괜찮다.\n\n다음에 읽을 것은 **REST 통신 필수 패턴** 노트다. 직접 쳐 보려면 언어 탭의 **HTTP** 트랙으로 간다. 요청을 한 줄씩 치면 옆 칸의 응답이 바뀐다."
               }
             ]
           },
@@ -475,57 +914,7 @@ export const noteTracks: NoteTrack[] = [
               },
               {
                 "type": "prose",
-                "text": "CDN은 사용자와 가까운 곳에 사본을 두고 대신 답하는 서버다. 작은 서비스에는 없을 수도 있다."
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-http-response__먼저-외울-헤더-6개",
-            "title": "먼저 외울 헤더 6개",
-            "blocks": [
-              {
-                "type": "table",
-                "headers": [
-                  "헤더",
-                  "어디에",
-                  "쉬운 말로"
-                ],
-                "rows": [
-                  [
-                    "`Content-Type`",
-                    "요청 · 응답",
-                    "내용물은 이 형식입니다 (`application/json`)"
-                  ],
-                  [
-                    "`Accept`",
-                    "요청",
-                    "이 형식으로 주세요"
-                  ],
-                  [
-                    "`Authorization`",
-                    "요청",
-                    "제 출입증입니다 (`Bearer 토큰`)"
-                  ],
-                  [
-                    "`Set-Cookie`",
-                    "응답",
-                    "이 값을 보관했다가 다음에 가져오세요"
-                  ],
-                  [
-                    "`Cookie`",
-                    "요청",
-                    "지난번에 맡기신 값입니다 (브라우저가 자동으로 붙임)"
-                  ],
-                  [
-                    "`Cache-Control`",
-                    "응답",
-                    "사본을 이만큼 보관해도 됩니다"
-                  ]
-                ]
-              },
-              {
-                "type": "prose",
-                "text": "가장 흔한 실수는 JSON을 보내면서 `Content-Type: application/json`을 빼먹는 것이다. 서버가 본문을 읽지 못해 400이나 415가 난다."
+                "text": "헤더 이름을 외울 필요는 없다. **지나가는 곳마다 자기에게 필요한 메모만 읽는다**는 점만 보면 된다.\nCDN은 사용자와 가까운 곳에 사본을 두고 대신 답하는 서버다. 작은 서비스에는 없을 수도 있다."
               }
             ]
           },
@@ -535,7 +924,7 @@ export const noteTracks: NoteTrack[] = [
             "blocks": [
               {
                 "type": "prose",
-                "text": "요청이 묻고(왼쪽) 응답이 답한다(오른쪽). 짝으로 기억하면 헤더 이름이 왜 있는지 보인다.\n처음에는 위의 6개면 충분하다. 아래 표는 모르는 헤더를 만났을 때 찾아본다."
+                "text": "요청이 묻고(왼쪽) 응답이 답한다(오른쪽). 짝으로 기억하면 헤더 이름이 왜 있는지 보인다.\n외우는 표가 아니다. 모르는 헤더를 만났을 때 찾아본다."
               },
               {
                 "type": "table",
@@ -610,138 +999,12 @@ export const noteTracks: NoteTrack[] = [
             ]
           },
           {
-            "id": "knowledge-notes-http-response__상태-코드-첫-자리만-봐도-누구-문제인지-안다",
-            "title": "상태 코드 첫 자리만 봐도 누구 문제인지 안다",
-            "blocks": [
-              {
-                "type": "table",
-                "headers": [
-                  "첫 자리",
-                  "뜻",
-                  "먼저 볼 곳"
-                ],
-                "rows": [
-                  [
-                    "2xx",
-                    "됐다",
-                    "본문"
-                  ],
-                  [
-                    "3xx",
-                    "다른 곳 · 가진 것 그대로 (301 `Location`, 304)",
-                    "`Location`, 캐시"
-                  ],
-                  [
-                    "4xx",
-                    "**요청**에 문제 (400 · 401 · 403 · 404 · 415 · 429)",
-                    "내가 실은 헤더 · 본문"
-                  ],
-                  [
-                    "5xx",
-                    "**서버**에 문제 (500 · 502 · 503)",
-                    "서버 로그 (`X-Request-Id`로 찾기)"
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "id": "knowledge-notes-http-response__자주-만나는-상태-코드",
-            "title": "자주 만나는 상태 코드",
-            "blocks": [
-              {
-                "type": "table",
-                "headers": [
-                  "코드",
-                  "뜻",
-                  "주문 화면에서는"
-                ],
-                "rows": [
-                  [
-                    "200 OK",
-                    "성공",
-                    "주문 목록을 받았다"
-                  ],
-                  [
-                    "201 Created",
-                    "새로 만들었다",
-                    "주문이 생겼다"
-                  ],
-                  [
-                    "204 No Content",
-                    "성공, 돌려줄 내용 없음",
-                    "주문을 지웠다. 본문이 없으니 `res.json()`을 부르면 오류가 난다"
-                  ],
-                  [
-                    "400 Bad Request",
-                    "보낸 값이 잘못됐다",
-                    "수량에 글자를 넣었다"
-                  ],
-                  [
-                    "401 Unauthorized",
-                    "**누구인지 모른다**",
-                    "로그인하지 않았거나 만료됐다"
-                  ],
-                  [
-                    "403 Forbidden",
-                    "**누구인지는 알지만 권한이 없다**",
-                    "일반 회원이 관리자 화면을 열었다"
-                  ],
-                  [
-                    "404 Not Found",
-                    "없다",
-                    "주문 번호나 주소가 틀렸다"
-                  ],
-                  [
-                    "409 Conflict",
-                    "지금 상태와 부딪힌다",
-                    "이미 취소한 주문을 또 취소했다"
-                  ],
-                  [
-                    "422 Unprocessable Content",
-                    "형식은 맞지만 규칙에 어긋난다",
-                    "수량이 -1이다"
-                  ],
-                  [
-                    "429 Too Many Requests",
-                    "너무 자주 보냈다",
-                    "잠시 뒤 다시 시도한다"
-                  ],
-                  [
-                    "500 Internal Server Error",
-                    "서버 코드에서 오류가 났다",
-                    "서버 로그를 본다"
-                  ],
-                  [
-                    "502 Bad Gateway",
-                    "앞 서버가 뒤 서버에서 이상한 답을 받았다",
-                    "뒤쪽 앱이 죽었는지 본다"
-                  ],
-                  [
-                    "503 Service Unavailable",
-                    "지금은 처리할 수 없다",
-                    "점검 중이거나 과부하다"
-                  ],
-                  [
-                    "504 Gateway Timeout",
-                    "뒤 서버가 제때 답하지 않았다",
-                    "느린 쿼리나 외부 호출을 본다"
-                  ]
-                ]
-              },
-              {
-                "type": "prose",
-                "text": "**401과 403**: 401은 다시 로그인하면 풀릴 수 있다. 403은 다시 로그인해도 그대로다. 그래서 401은 로그인 화면으로 보내고, 403은 \"권한이 없습니다\"를 보여 준다.\n400과 422는 팀마다 나누는 기준이 다르다. 한 가지로 정해 두고 지키면 된다."
-              }
-            ]
-          },
-          {
             "id": "knowledge-notes-http-response__실제로-읽어-보기-curl-i",
             "title": "실제로 읽어 보기 — curl -I",
             "blocks": [
               {
                 "type": "prose",
-                "text": "`curl -I`는 본문 없이 응답의 첫 줄과 헤더만 받는다. `-v`는 내가 보낸 요청 헤더(`>`)와 받은 응답 헤더(`<`)를 같이 보여 준다."
+                "text": "`curl`은 터미널에서 요청을 보내는 명령이다.\n`curl -I`는 본문 없이 응답의 첫 줄과 헤더만 받는다. `-v`는 내가 보낸 요청 헤더(`>`)와 받은 응답 헤더(`<`)를 같이 보여 준다."
               },
               {
                 "type": "pre",
@@ -753,7 +1016,7 @@ export const noteTracks: NoteTrack[] = [
               },
               {
                 "type": "prose",
-                "text": "읽는 법:\n- 첫 줄 `404 Not Found`: 4xx라서 요청 쪽 문제다. 경로(파일 이름)부터 의심한다.\n- `access-control-allow-origin: *`: 어느 출처의 화면이든 이 응답을 JS로 읽을 수 있다.\n- `access-control-expose-headers`: 브라우저 JS가 읽을 수 있게 따로 열어 준 헤더(요청 횟수 제한 정보)다. 기본으로 열려 있는 몇 개를 빼면, 여기 없는 헤더는 JS에서 보이지 않는다.\n- `content-type: application/json`: 404여도 에러 본문은 JSON이다.\n- `Connection: keep-alive` / `Keep-Alive: timeout=5`: 연결을 5초 동안 다음 요청에 다시 쓴다.\n\n직접 쳐 보기: 언어 탭 **HTTP** 트랙. 요청 원문을 한 줄씩 치면 옆 칸의 응답이 바뀐다."
+                "text": "읽는 법:\n- 첫 줄 `404 Not Found`: 4xx라서 요청 쪽 문제다. 경로(파일 이름)부터 의심한다.\n- `access-control-allow-origin: *`: 어느 출처의 화면이든 이 응답을 JS로 읽을 수 있다.\n- `access-control-expose-headers`: 브라우저 JS가 읽을 수 있게 따로 열어 준 헤더(요청 횟수 제한 정보)다. 기본으로 열려 있는 몇 개를 빼면, 여기 없는 헤더는 JS에서 보이지 않는다.\n- `content-type: application/json`: 404여도 에러 본문은 JSON이다.\n- `Connection: keep-alive` / `Keep-Alive: timeout=5`: 연결을 5초 동안 다음 요청에 다시 쓴다."
               }
             ]
           }
