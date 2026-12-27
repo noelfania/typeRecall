@@ -597,6 +597,49 @@ button {
   fill: none;
 }
 
+.typingSize {
+  display: flex;
+  align-items: center;
+}
+
+.typingSize .iconButton:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.typingSizeSmall {
+  font-size: 0.75rem;
+}
+
+.typingSizeLarge {
+  font-size: 1.0625rem;
+}
+
+.typingSizeValue {
+  min-width: 2.5rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.drawerTypingSize {
+  justify-content: center;
+}
+
+/* 좁은 화면은 헤더 자리가 없어 드로어에서 조절한다 */
+@media (max-width: 639px) {
+  .headerTypingSize {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .drawerTypingSize {
+    display: none;
+  }
+}
+
 .themeToggle .sunIcon {
   display: block;
 }
@@ -919,8 +962,8 @@ html.dark .themeToggle .moonIcon {
 
 /* 치는 코드는 격자 칸 안 — 카드 가장자리용 큰 여백을 줄여 옆 칸과 맞춘다 */
 .quadCode .practiceText {
+  --typing-size: calc(1rem * var(--typing-scale, 1));
   padding: 0.25rem 0 1rem;
-  font-size: 1rem;
 }
 
 .quadCode .visualCode {
@@ -1998,20 +2041,21 @@ html.dark .themeToggle .moonIcon {
 
 
 .practiceText {
+  --typing-size: calc(1.0625rem * var(--typing-scale, 1));
   margin: 0;
   padding: 1.25rem 1rem;
   white-space: pre-wrap;
   word-break: keep-all;
   overflow-wrap: anywhere;
   font-family: ui-monospace, "Cascadia Code", "Consolas", "Noto Sans KR", monospace;
-  font-size: 1.0625rem;
+  font-size: var(--typing-size);
   line-height: 1.85;
 }
 
 @media (min-width: 640px) {
   .practiceText {
+    --typing-size: calc(1.125rem * var(--typing-scale, 1));
     padding: 1.5rem;
-    font-size: 1.125rem;
   }
 }
 
@@ -2041,10 +2085,11 @@ html.dark .themeToggle .moonIcon {
 .codeNote {
   margin-top: -0.15em;
   margin-bottom: 0.45em;
-  /* 고정폭 글꼴 한 칸(약 0.6em)만큼 코드 들여쓰기에 맞춘다 */
-  padding-left: calc(var(--note-indent, 0) * 0.6em * 1.3);
+  /* 고정폭 글꼴 한 칸(코드 글자의 약 0.6배)만큼 코드 들여쓰기에 맞춘다 */
+  padding-left: calc(var(--note-indent, 0) * 0.6 * var(--typing-size));
   font-family: "Segoe UI", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.8125rem;
+  /* 코드와 함께 줄이되 읽을 수 있는 크기 아래로는 내려가지 않는다 */
+  font-size: max(0.6875rem, calc(0.8125rem * var(--typing-scale, 1)));
   line-height: 1.5;
   color: var(--muted);
   word-break: keep-all;
@@ -2368,7 +2413,7 @@ html.dark .btnPrimary {
 
 
   .practiceText {
-    font-size: 1rem;
+    --typing-size: calc(1rem * var(--typing-scale, 1));
   }
 }
 

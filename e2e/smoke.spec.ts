@@ -126,6 +126,54 @@ test.describe("개발 예문 타이핑 연습", () => {
     await expect(page.locator("html")).not.toHaveClass(/dark/);
   });
 
+  test("타이핑 글자 크기를 60~100%로 조절하고 새로고침 뒤에도 유지한다", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+
+    const code = page.locator(".typingCard.isActive .practiceText");
+    const fontSize = () =>
+      code.evaluate((el) => Number.parseFloat(getComputedStyle(el).fontSize));
+    const smaller = page.getByRole("button", { name: "타이핑 글자 작게" });
+    const larger = page.getByRole("button", { name: "타이핑 글자 크게" });
+    const base = await fontSize();
+
+    await expect(larger).toBeDisabled();
+    for (const size of [90, 80, 70, 60]) {
+      await smaller.click();
+      await expect(page.locator(".headerTypingSize output")).toHaveText(`${size}%`);
+      expect(await fontSize()).toBeCloseTo((base * size) / 100, 1);
+    }
+    await expect(smaller).toBeDisabled();
+
+    await page.reload();
+    await expect(page.locator(".headerTypingSize output")).toHaveText("60%");
+    expect(await fontSize()).toBeCloseTo(base * 0.6, 1);
+
+    await larger.click();
+    await expect(page.locator(".headerTypingSize output")).toHaveText("70%");
+  });
+
+  test("좁은 화면에서는 메뉴 안에서 글자 크기를 조절한다", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "메뉴 열기" }).click();
+    await page.getByRole("button", { name: "타이핑 글자 작게" }).click();
+    await expect(page.locator(".drawerTypingSize output")).toHaveText("90%");
+  });
+
+  test("레슨을 옮겨도 웹 제목은 typeRecall 그대로다", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    await expect(page).toHaveTitle("typeRecall");
+
+    await page.getByRole("tab", { name: "용어" }).click();
+    await expect(page.getByLabel("용어 카드")).toBeVisible();
+    await expect(page).toHaveTitle("typeRecall");
+  });
+
   test("언어·용어 탭을 전환하고 용어 카드를 표시한다", async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/");

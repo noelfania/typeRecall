@@ -68,16 +68,26 @@ export async function expectQuadLayout(card: Locator) {
   const quad = card.locator(".quad").first();
   await expect(quad).toBeVisible();
   await expect(quad.locator("details")).toHaveCount(0);
-  const box = async (selector: string) =>
-    (await quad.locator(`:scope > ${selector}`).boundingBox())!;
-  const hasSource = (await quad.locator(":scope > .quadSource").count()) > 0;
-  const target = await box(".quadTarget");
-  const code = await box(".quadCode");
-  const live = await box(".quadLive");
-  const cardBox = (await card.boundingBox())!;
+  // 스크롤 중에도 칸끼리 비교할 수 있게 모든 위치를 한 시점에 잰다
+  const boxes = await card.evaluate((cardEl) => {
+    const quadEl = cardEl.querySelector(".quad")!;
+    const rect = (el: Element | null) => {
+      if (!el) return null;
+      const { x, y, width, height } = el.getBoundingClientRect();
+      return { x, y, width, height };
+    };
+    const cell = (name: string) => rect(quadEl.querySelector(`:scope > .${name}`));
+    return {
+      card: rect(cardEl)!,
+      source: cell("quadSource"),
+      target: cell("quadTarget")!,
+      code: cell("quadCode")!,
+      live: cell("quadLive")!,
+    };
+  });
+  const { card: cardBox, source, target, code, live } = boxes;
   const cells = [target, code, live];
-  if (hasSource) {
-    const source = await box(".quadSource");
+  if (source) {
     expect(Math.abs(source.y - target.y)).toBeLessThan(2);
     expect(source.x + source.width).toBeLessThanOrEqual(target.x + 1);
     expect(Math.abs(source.width - target.width)).toBeLessThan(2);

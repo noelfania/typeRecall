@@ -43,6 +43,9 @@ import type { NoteBlock, NotePart, NoteScenario } from "./data/noteLessonTypes";
 import type { VisualPart } from "./data/visualLessonTypes";
 
 const THEME_STORAGE_KEY = "gmtl-type-recall-theme";
+const TYPING_SIZE_STORAGE_KEY = "gmtl-type-recall-typing-size";
+const TYPING_SIZES = [60, 70, 80, 90, 100];
+const DEFAULT_TYPING_SIZE = 100;
 const POSITION_STORAGE_KEY = "gmtl-type-recall-position";
 const NARROW_LAYOUT_MQ = "(max-width: 1023px)";
 
@@ -135,6 +138,18 @@ function readStoredTheme(): ThemeMode {
     // localStorage 접근 불가 시 라이트 기본값
   }
   return "light";
+}
+
+function readStoredTypingSize(): number {
+  try {
+    const stored = Number(localStorage.getItem(TYPING_SIZE_STORAGE_KEY));
+    if (TYPING_SIZES.includes(stored)) {
+      return stored;
+    }
+  } catch {
+    // localStorage 접근 불가 시 기본 크기
+  }
+  return DEFAULT_TYPING_SIZE;
 }
 
 function applyTheme(theme: ThemeMode) {
@@ -746,6 +761,41 @@ function CloseIcon() {
     <svg viewBox="0 0 10 9" fill="none" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
       <path d="m1.5 1 7 7M8.5 1l-7 7" />
     </svg>
+  );
+}
+
+function TypingSizeControl(props: {
+  size: number;
+  onChange: (size: number) => void;
+  class?: string;
+}) {
+  const index = () => TYPING_SIZES.indexOf(props.size);
+  return (
+    <div
+      class={`typingSize ${props.class ?? ""}`}
+      role="group"
+      aria-label="타이핑 글자 크기"
+    >
+      <button
+        type="button"
+        class="iconButton"
+        aria-label="타이핑 글자 작게"
+        disabled={index() <= 0}
+        onClick={() => props.onChange(TYPING_SIZES[index() - 1])}
+      >
+        <span class="typingSizeSmall" aria-hidden="true">가</span>
+      </button>
+      <output class="typingSizeValue">{props.size}%</output>
+      <button
+        type="button"
+        class="iconButton"
+        aria-label="타이핑 글자 크게"
+        disabled={index() >= TYPING_SIZES.length - 1}
+        onClick={() => props.onChange(TYPING_SIZES[index() + 1])}
+      >
+        <span class="typingSizeLarge" aria-hidden="true">가</span>
+      </button>
+    </div>
   );
 }
 
@@ -1427,6 +1477,7 @@ function App() {
   const [startedAt, setStartedAt] = createSignal(0);
   const [lastInputAt, setLastInputAt] = createSignal(0);
   const [theme, setTheme] = createSignal<ThemeMode>("light");
+  const [typingSize, setTypingSize] = createSignal(readStoredTypingSize());
   const [mobileNavOpen, setMobileNavOpen] = createSignal(false);
   const [isNarrowLayout, setIsNarrowLayout] = createSignal(false);
 
@@ -2047,6 +2098,15 @@ function App() {
     }
   };
 
+  const changeTypingSize = (next: number) => {
+    setTypingSize(next);
+    try {
+      localStorage.setItem(TYPING_SIZE_STORAGE_KEY, String(next));
+    } catch {
+      // 저장 실패해도 세션 내 크기는 유지
+    }
+  };
+
   const setCardRef = (partId: string, el: HTMLElement | undefined) => {
     const previous = cardEls.get(partId);
     if (previous) {
@@ -2076,11 +2136,6 @@ function App() {
         : appTab() === "notes"
           ? "노트·파일 선택"
           : "언어·파일 선택",
-  });
-
-  createEffect(() => {
-    const lessonTitle = selectedLesson()?.title;
-    document.title = lessonTitle ? `${lessonTitle} · Type Recall` : "Type Recall";
   });
 
   // 드로어를 열면 안으로 포커스를 옮기고, 닫으면 메뉴 버튼으로 돌려준다
@@ -2147,6 +2202,7 @@ function App() {
     <div
       class="appShell"
       classList={{ hasRightToc: !isNarrowLayout() }}
+      style={{ "--typing-scale": typingSize() / 100 }}
       onClick={(event) => {
         if (isNotesTab() || mobileNavOpen()) {
           return;
@@ -2231,6 +2287,13 @@ function App() {
               </Show>
             </span>
           </Show>
+          <Show when={!isNotesTab()}>
+            <TypingSizeControl
+              class="headerTypingSize"
+              size={typingSize()}
+              onChange={changeTypingSize}
+            />
+          </Show>
           <button
             type="button"
             class="iconButton themeToggle"
@@ -2267,6 +2330,13 @@ function App() {
             appTab={appTab()}
             onSelect={selectTab}
           />
+          <Show when={!isNotesTab()}>
+            <TypingSizeControl
+              class="drawerTypingSize"
+              size={typingSize()}
+              onChange={changeTypingSize}
+            />
+          </Show>
           <LessonNavigation
             {...lessonNavProps({
               onNavigate: () => setMobileNavOpen(false),
