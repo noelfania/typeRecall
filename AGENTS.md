@@ -21,6 +21,7 @@ Type Recall은 **타이핑으로 손에 익히는** 정적 웹앱이다. 이 파
 | 문법 예문 추가·수정 | `docs/rules/syntax-authoring.md` |
 | 용어·노트·시나리오·CSS 시각 자료 | `docs/rules/knowledge-authoring.md` |
 | raw YAML 구조 | `assets/raw/README.md` |
+| 로컬에서 켜고 내장 브라우저로 보기 | `.claude/skills/local-run/SKILL.md` |
 | 배포 | `docs/rules/deploy.md` |
 | 서비스 방향성 점검 | `.claude/skills/type-recall-direction/SKILL.md` |
 
