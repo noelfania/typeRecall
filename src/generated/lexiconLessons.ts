@@ -1860,6 +1860,138 @@ export const lexiconTracks: LexiconTrack[] = [
             "aliases": [],
             "example": "예: CI에서도 그래들 래퍼[Gradle Wrapper]로 같은 버전을 쓴다.",
             "relatedDrills": []
+          },
+          {
+            "id": "dev-k8s-cluster",
+            "title": "클러스터",
+            "section": "쿠버네티스",
+            "prompt": "여러 서버를 묶어 하나처럼 쓰는 쿠버네티스 전체.",
+            "answer": "Cluster",
+            "displayAnswer": "클러스터[Cluster]",
+            "aliases": [],
+            "example": "예: 개발용과 운영용 클러스터[Cluster]가 따로 있다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "dev-k8s-node",
+            "title": "노드",
+            "section": "쿠버네티스",
+            "prompt": "클러스터를 이루는 서버 한 대. 파드가 이 위에서 돈다.",
+            "answer": "Node",
+            "displayAnswer": "노드[Node]",
+            "aliases": [],
+            "example": "예: 노드[Node]에 남은 메모리가 없어 파드가 뜨지 못했다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "dev-k8s-pod",
+            "title": "파드",
+            "section": "쿠버네티스",
+            "prompt": "컨테이너를 담아 실행하는 쿠버네티스의 가장 작은 단위.",
+            "answer": "Pod",
+            "displayAnswer": "파드[Pod]",
+            "aliases": [],
+            "example": "예: 주문 서버 파드[Pod] 하나가 계속 재시작된다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "dev-k8s-deployment",
+            "title": "디플로이먼트",
+            "section": "쿠버네티스",
+            "prompt": "파드를 몇 개, 어떤 버전으로 띄울지 적어 두면 그대로 유지하는 쿠버네티스 설정.",
+            "answer": "Deployment",
+            "displayAnswer": "디플로이먼트[Deployment]",
+            "aliases": [],
+            "example": "예: 디플로이먼트[Deployment]의 이미지 버전만 바꿔 배포했다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "dev-k8s-service",
+            "title": "쿠버네티스 서비스",
+            "section": "쿠버네티스",
+            "prompt": "바뀌는 파드들 앞에 두는 고정 이름. 요청을 파드에 나눠 준다.",
+            "answer": "Service",
+            "displayAnswer": "쿠버네티스 서비스[Service]",
+            "aliases": [],
+            "example": "예: 다른 앱은 파드 IP가 아니라 서비스[Service] 이름으로 부른다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "dev-k8s-ingress",
+            "title": "인그레스",
+            "section": "쿠버네티스",
+            "prompt": "클러스터 밖에서 온 요청을 도메인과 경로에 따라 서비스로 보내는 입구.",
+            "answer": "Ingress",
+            "displayAnswer": "인그레스[Ingress]",
+            "aliases": [],
+            "example": "예: 인그레스[Ingress]에 /api 경로를 추가했다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "dev-k8s-configmap",
+            "title": "컨피그맵",
+            "section": "쿠버네티스",
+            "prompt": "비밀이 아닌 설정값을 앱과 따로 담아 두는 쿠버네티스 자원.",
+            "answer": "ConfigMap",
+            "displayAnswer": "컨피그맵[ConfigMap]",
+            "aliases": [],
+            "example": "예: 로그 레벨은 컨피그맵[ConfigMap]에서 바꾼다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "dev-k8s-secret",
+            "title": "시크릿",
+            "section": "쿠버네티스",
+            "prompt": "비밀번호나 키를 담는 쿠버네티스 자원. 값은 base64로 적을 뿐 암호화한 것이 아니다.",
+            "answer": "Secret",
+            "displayAnswer": "시크릿[Secret]",
+            "aliases": [],
+            "example": "예: DB 비밀번호는 시크릿[Secret]에서 읽어 온다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "dev-k8s-namespace",
+            "title": "네임스페이스",
+            "section": "쿠버네티스",
+            "prompt": "클러스터 안을 팀이나 용도별로 나눈 칸.",
+            "answer": "Namespace",
+            "displayAnswer": "네임스페이스[Namespace]",
+            "aliases": [],
+            "example": "예: 네임스페이스[Namespace]를 안 적어서 빈 목록이 나왔다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "dev-k8s-replica",
+            "title": "레플리카",
+            "section": "쿠버네티스",
+            "prompt": "똑같이 띄워 둔 파드 하나하나. 개수를 늘려 요청을 나눠 받는다.",
+            "answer": "Replica",
+            "displayAnswer": "레플리카[Replica]",
+            "aliases": [],
+            "example": "예: 행사 전에 레플리카[Replica]를 3개에서 5개로 늘렸다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "dev-k8s-rolling-update",
+            "title": "롤링 업데이트",
+            "section": "쿠버네티스",
+            "prompt": "새 버전을 조금씩 띄우고 옛 버전을 내려, 멈추지 않고 교체하는 배포 방식.",
+            "answer": "Rolling Update",
+            "displayAnswer": "롤링 업데이트[Rolling Update]",
+            "aliases": [],
+            "example": "예: 롤링 업데이트[Rolling Update] 중에는 두 버전이 함께 돈다.",
+            "relatedDrills": []
+          },
+          {
+            "id": "dev-k8s-helm",
+            "title": "헬름",
+            "section": "쿠버네티스",
+            "prompt": "쿠버네티스 YAML 묶음에 값을 끼워 설치하고 버전을 관리하는 도구.",
+            "answer": "Helm",
+            "displayAnswer": "헬름[Helm]",
+            "aliases": [],
+            "example": "예: 모니터링 도구는 헬름[Helm]으로 설치했다.",
+            "relatedDrills": []
           }
         ]
       }

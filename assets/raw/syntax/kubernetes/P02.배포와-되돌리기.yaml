@@ -1,0 +1,90 @@
+id: language-kubernetes-p02
+category: syntax
+kind: command
+language: shell
+track:
+  id: kubernetes
+  label: Kubernetes
+title: P02.배포와-되돌리기
+source:
+  origin: 쿠버네티스 필수·고빈도 2026-12-31
+  note: 적용·새 버전·재시작·되돌리기·개수·비밀값·삭제.
+parts:
+  - id: language-kubernetes-p02-part-1
+    title: 바뀔 내용 보고 적용[diff / apply]
+    sketch: |2
+        k8s/*.yaml  -- diff -->   바뀔 줄만 보여 줌 (적용 안 함)
+        k8s/*.yaml  -- apply -->  cluster
+
+      apply는 여러 번 실행해도 파일에 적힌 상태로 맞춘다
+    display: |-
+      # 바뀔 내용 보고 적용[diff / apply]
+      kubectl diff -f k8s/ # 지금 클러스터와 다른 줄만 보여 줌. 적용하지 않음
+      kubectl apply -f k8s/ # 폴더 안 YAML을 모두 적용. 없으면 만들고 있으면 고침
+    typing: |-
+      kubectl diff -f k8s/
+      kubectl apply -f k8s/
+  - id: language-kubernetes-p02-part-2
+    title: 새 버전 배포[set image / rollout status]
+    sketch: |2
+        old  [v1][v1][v1]
+             [v1][v1][v1][v2]   새 Pod를 먼저 띄우고
+             [v1][v1][v2]       준비되면 옛 Pod를 내린다
+        new  [v2][v2][v2]
+    display: |-
+      # 새 버전 배포[set image / rollout status]
+      kubectl set image deploy/shop-api app=registry.example.com/shop-api:1.1.0 # 컨테이너 이름=새 이미지. YAML 파일은 안 바뀌니 파일도 고쳐 둠
+      kubectl rollout status deploy/shop-api --timeout=120s # 교체가 끝날 때까지 기다림. 2분을 넘기면 실패로 끝남
+    typing: |-
+      kubectl set image deploy/shop-api app=registry.example.com/shop-api:1.1.0
+      kubectl rollout status deploy/shop-api --timeout=120s
+  - id: language-kubernetes-p02-part-3
+    title: 다시 시작[rollout restart]
+    display: |-
+      # 다시 시작[rollout restart]
+      kubectl rollout restart deploy/shop-api # 하나씩 새로 띄움. 환경 변수로 넣은 설정값은 이렇게 해야 반영됨
+    typing: kubectl rollout restart deploy/shop-api
+  - id: language-kubernetes-p02-part-4
+    title: 이전 버전으로 되돌리기[rollout undo]
+    display: |-
+      # 이전 버전으로 되돌리기[rollout undo]
+      kubectl rollout history deploy/shop-api # 배포 기록과 번호 확인
+      kubectl rollout undo deploy/shop-api # 바로 앞 버전으로. YAML 파일도 되돌려야 다음 apply 때 다시 안 바뀜
+      kubectl rollout undo deploy/shop-api --to-revision=2 # 기록에서 고른 번호로
+    typing: |-
+      kubectl rollout history deploy/shop-api
+      kubectl rollout undo deploy/shop-api
+      kubectl rollout undo deploy/shop-api --to-revision=2
+  - id: language-kubernetes-p02-part-5
+    title: 개수 바꾸기[kubectl scale]
+    display: |-
+      # 개수 바꾸기[kubectl scale]
+      kubectl scale deploy/shop-api --replicas=5 # 바로 5개로. 파일의 replicas가 3이면 다음 apply 때 3으로 돌아감
+      kubectl scale deploy/shop-api --replicas=0 # 설정은 남기고 모두 끔. 서비스가 멈추니 운영에서는 주의
+    typing: |-
+      kubectl scale deploy/shop-api --replicas=5
+      kubectl scale deploy/shop-api --replicas=0
+  - id: language-kubernetes-p02-part-6
+    title: 비밀값 만들기[create secret]
+    sketch: |2
+        .env.dev                     Secret: shop-api-secret
+        DB_PASSWORD=pass1234  --->   DB_PASSWORD: cGFzczEyMzQ=
+
+      cGFz... 는 base64로 바꿔 적은 것일 뿐 암호화가 아니다
+      누구나 되돌려 읽을 수 있으니 Git에 올리지 않는다
+    display: |-
+      # 비밀값 만들기[create secret]
+      kubectl create secret generic shop-api-secret --from-env-file=.env.dev # 파일의 이름=값을 그대로 담음. 명령 기록에 값이 안 남음
+      kubectl get secret shop-api-secret -o jsonpath='{.data.DB_PASSWORD}' | base64 -d # 저장된 값 하나를 원래 글자로 되돌려 확인
+    typing: |-
+      kubectl create secret generic shop-api-secret --from-env-file=.env.dev
+      kubectl get secret shop-api-secret -o jsonpath='{.data.DB_PASSWORD}' | base64 -d
+  - id: language-kubernetes-p02-part-7
+    title: 지우기[kubectl delete]
+    display: |-
+      # 지우기[kubectl delete]
+      kubectl delete pod shop-api-7d9f-x2k4q # 하나만 지움. Deployment가 곧바로 새로 띄움
+      kubectl delete -f k8s/ # 파일에 적힌 것을 모두 지움. 되돌릴 수 없으니 접속 대상부터 확인
+    typing: |-
+      kubectl delete pod shop-api-7d9f-x2k4q
+      kubectl delete -f k8s/

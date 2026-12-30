@@ -1,0 +1,149 @@
+id: language-kubernetes-p01
+category: syntax
+kind: command
+language: shell
+track:
+  id: kubernetes
+  label: Kubernetes
+title: P01.확인하기
+source:
+  origin: 쿠버네티스 필수·고빈도 2026-12-31
+  note: 앱을 올린 개발자가 상태와 로그를 보는 명령. 노드 관리·RBAC·저장소 제외.
+parts:
+  - id: language-kubernetes-p01-part-1
+    title: 접속 대상 확인[context]
+    sketch: |2
+        my PC                      clusters
+        +---------+           +-------------+
+        | kubectl |---------->| dev      *  |  <- 지금 붙어 있는 곳
+        +---------+     \     +-------------+
+                         \    +-------------+
+                          - - | prod        |
+                              +-------------+
+
+      kubectl은 * 표시가 있는 클러스터에 명령을 보낸다
+      운영에 잘못 보내지 않도록 먼저 확인한다
+    display: |-
+      # 접속 대상 확인[context]
+      kubectl config get-contexts # 접속할 수 있는 클러스터 목록. 지금 대상에 * 표시
+      kubectl config use-context dev # 이제부터 dev 클러스터에 명령을 보냄
+    typing: |-
+      kubectl config get-contexts
+      kubectl config use-context dev
+  - id: language-kubernetes-p01-part-2
+    title: 네임스페이스 고르기[namespace]
+    sketch: |2
+        cluster: dev
+        +----------------+  +----------------+
+        | default        |  | shop           |
+        | (empty)        |  | shop-api  x3   |
+        +----------------+  +----------------+
+
+      네임스페이스 = 클러스터 안의 폴더
+      안 적으면 default를 본다. 앱이 안 보이면 여기부터 확인한다
+    display: |-
+      # 네임스페이스 고르기[namespace]
+      kubectl get pods -n shop # 이번 명령만 shop 네임스페이스에서
+      kubectl get pods -A # 모든 네임스페이스. 어디에 있는지 모를 때
+      kubectl config set-context --current --namespace=shop # 기본값을 shop으로 바꿔 -n을 생략
+    typing: |-
+      kubectl get pods -n shop
+      kubectl get pods -A
+      kubectl config set-context --current --namespace=shop
+  - id: language-kubernetes-p01-part-3
+    title: 목록 보기[kubectl get]
+    sketch: |2
+        NAME                  READY   STATUS    RESTARTS   AGE
+        shop-api-7d9f-x2k4q   1/1     Running   0          5m
+
+      READY 1/1 = 컨테이너 1개 중 1개가 요청을 받을 준비가 됨
+      RESTARTS가 계속 늘면 앱이 죽고 다시 뜨는 중이다
+    display: |-
+      # 목록 보기[kubectl get]
+      kubectl get pods # 앱이 실제로 돌고 있는 Pod 목록
+      kubectl get deploy,svc,ingress # 여러 종류를 쉼표로 이어 한 번에
+    typing: |-
+      kubectl get pods
+      kubectl get deploy,svc,ingress
+  - id: language-kubernetes-p01-part-4
+    title: 골라서 자세히 보기[-l / -o wide / -w]
+    display: |-
+      # 골라서 자세히 보기[-l / -o wide / -w]
+      kubectl get pods -l app=shop-api # 라벨이 app=shop-api인 것만
+      kubectl get pods -o wide # 할당된 IP와 어느 서버(노드)에 있는지까지
+      kubectl get pods -w # 바뀔 때마다 이어서 출력. 끝내려면 Ctrl+C
+      kubectl get deploy shop-api -o yaml # 클러스터에 실제로 적용된 설정 전체
+    typing: |-
+      kubectl get pods -l app=shop-api
+      kubectl get pods -o wide
+      kubectl get pods -w
+      kubectl get deploy shop-api -o yaml
+  - id: language-kubernetes-p01-part-5
+    title: 원인 살펴보기[kubectl describe]
+    sketch: |2
+        kubectl describe pod ...
+        +---------------------------+
+        | Containers:  image, env   |
+        | Last State:  exit code    |
+        | Events:                   |  <- 맨 아래. 여기부터 읽는다
+        |   Failed to pull image    |
+        +---------------------------+
+    display: |-
+      # 원인 살펴보기[kubectl describe]
+      kubectl describe pod shop-api-7d9f-x2k4q # 이름은 get pods에서 복사. 맨 아래 Events에 실패 이유가 나옴
+      kubectl describe pod -l app=shop-api # 이름 대신 라벨로 찾아 모두 보기
+    typing: |-
+      kubectl describe pod shop-api-7d9f-x2k4q
+      kubectl describe pod -l app=shop-api
+  - id: language-kubernetes-p01-part-6
+    title: 로그 보기[kubectl logs]
+    display: |-
+      # 로그 보기[kubectl logs]
+      kubectl logs -f deploy/shop-api # 실시간으로 이어 보기. Pod가 여러 개면 그중 하나만 나옴
+      kubectl logs deploy/shop-api --tail=100 # 마지막 100줄만
+      kubectl logs deploy/shop-api --since=10m # 최근 10분 것만
+      kubectl logs -l app=shop-api --prefix --tail=50 # 라벨이 맞는 모든 Pod. --prefix는 줄 앞에 Pod 이름 표시
+    typing: |-
+      kubectl logs -f deploy/shop-api
+      kubectl logs deploy/shop-api --tail=100
+      kubectl logs deploy/shop-api --since=10m
+      kubectl logs -l app=shop-api --prefix --tail=50
+  - id: language-kubernetes-p01-part-7
+    title: 죽기 전 로그[--previous]
+    sketch: |2
+        container #1            container #2
+        [start ... crash]  -->  [start ...]
+              ^                      ^
+        logs --previous            logs
+
+      다시 뜬 컨테이너의 로그에는 죽은 이유가 없다
+    display: |-
+      # 죽기 전 로그[--previous]
+      kubectl logs shop-api-7d9f-x2k4q --previous # 바로 앞에 죽은 컨테이너의 로그. 재시작이 반복될 때 먼저 봄
+    typing: kubectl logs shop-api-7d9f-x2k4q --previous
+  - id: language-kubernetes-p01-part-8
+    title: 컨테이너 안에서 실행[kubectl exec]
+    display: |-
+      # 컨테이너 안에서 실행[kubectl exec]
+      kubectl exec -it deploy/shop-api -- sh # 안으로 들어가기. -- 뒤가 컨테이너에서 실행할 명령
+      kubectl exec deploy/shop-api -- env # 들어가지 않고 환경 변수만 확인. 비밀번호도 보이니 공유 주의
+    typing: |-
+      kubectl exec -it deploy/shop-api -- sh
+      kubectl exec deploy/shop-api -- env
+  - id: language-kubernetes-p01-part-9
+    title: 내 PC에서 접속[port-forward]
+    sketch: |2
+        my PC                       cluster
+        +----------------+         +-----------------+
+        | localhost:8080 |-------->| shop-api  :8080 |
+        +----------------+         +-----------------+
+
+      밖에 공개하지 않은 앱을 내 PC에서만 열어 본다
+      명령을 켜 둔 동안만 연결된다
+    display: |-
+      # 내 PC에서 접속[port-forward]
+      kubectl port-forward deploy/shop-api 8080:8080 # 내 PC 포트:앱 포트. localhost:8080으로 열어 봄
+      kubectl port-forward svc/shop-api 8080:80 # 서비스[Service] 포트로 연결할 때
+    typing: |-
+      kubectl port-forward deploy/shop-api 8080:8080
+      kubectl port-forward svc/shop-api 8080:80

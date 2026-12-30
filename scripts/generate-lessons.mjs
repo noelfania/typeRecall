@@ -338,6 +338,7 @@ const NOTE_LESSON_ORDER = [
   'knowledge-notes-vscode-search',
   'knowledge-notes-windows-search',
   'knowledge-notes-project-structure',
+  'knowledge-notes-kubernetes-basics',
   'knowledge-notes-architecture-boundary-map',
   'knowledge-notes-architecture-scenarios',
 ];

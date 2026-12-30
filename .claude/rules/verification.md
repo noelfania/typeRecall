@@ -12,3 +12,7 @@
 ```bash
 npx playwright test e2e/note-mermaid.spec.ts e2e/track-layout.spec.ts e2e/architecture-drill.spec.ts e2e/content-integrity.spec.ts
 ```
+
+## 푸시한 뒤
+
+배포·Verify가 끝나기를 기다리거나 지켜보지 않는다. 푸시했다고 알리고 끝낸다. 결과는 사용자가 물을 때만 확인한다.

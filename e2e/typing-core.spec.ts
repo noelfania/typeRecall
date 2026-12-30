@@ -144,6 +144,8 @@ test.describe("표시와 판정 일치", () => {
     "language-gradle-p01-part-4",
     "language-gradle-p02-part-2",
     "language-yaml-p01-part-6",
+    "language-kubernetes-p02-part-6",
+    "language-kubernetes-p03-part-1",
   ]) {
     test(`보강 예문을 끝까지 칠 수 있다: ${partId}`, async ({ page }) => {
       const found = languageTracks

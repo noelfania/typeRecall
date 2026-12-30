@@ -792,3 +792,87 @@ terms:
     answer: Gradle Wrapper
     answerDisplay: 그래들 래퍼[Gradle Wrapper]
     example: CI에서도 그래들 래퍼[Gradle Wrapper]로 같은 버전을 쓴다.
+  - id: dev-k8s-cluster
+    section: 쿠버네티스
+    title: 클러스터
+    prompt: 여러 서버를 묶어 하나처럼 쓰는 쿠버네티스 전체.
+    answer: Cluster
+    answerDisplay: 클러스터[Cluster]
+    example: 개발용과 운영용 클러스터[Cluster]가 따로 있다.
+  - id: dev-k8s-node
+    section: 쿠버네티스
+    title: 노드
+    prompt: 클러스터를 이루는 서버 한 대. 파드가 이 위에서 돈다.
+    answer: Node
+    answerDisplay: 노드[Node]
+    example: 노드[Node]에 남은 메모리가 없어 파드가 뜨지 못했다.
+  - id: dev-k8s-pod
+    section: 쿠버네티스
+    title: 파드
+    prompt: 컨테이너를 담아 실행하는 쿠버네티스의 가장 작은 단위.
+    answer: Pod
+    answerDisplay: 파드[Pod]
+    example: 주문 서버 파드[Pod] 하나가 계속 재시작된다.
+  - id: dev-k8s-deployment
+    section: 쿠버네티스
+    title: 디플로이먼트
+    prompt: 파드를 몇 개, 어떤 버전으로 띄울지 적어 두면 그대로 유지하는 쿠버네티스 설정.
+    answer: Deployment
+    answerDisplay: 디플로이먼트[Deployment]
+    example: 디플로이먼트[Deployment]의 이미지 버전만 바꿔 배포했다.
+  - id: dev-k8s-service
+    section: 쿠버네티스
+    title: 쿠버네티스 서비스
+    prompt: 바뀌는 파드들 앞에 두는 고정 이름. 요청을 파드에 나눠 준다.
+    answer: Service
+    answerDisplay: 쿠버네티스 서비스[Service]
+    example: 다른 앱은 파드 IP가 아니라 서비스[Service] 이름으로 부른다.
+  - id: dev-k8s-ingress
+    section: 쿠버네티스
+    title: 인그레스
+    prompt: 클러스터 밖에서 온 요청을 도메인과 경로에 따라 서비스로 보내는 입구.
+    answer: Ingress
+    answerDisplay: 인그레스[Ingress]
+    example: 인그레스[Ingress]에 /api 경로를 추가했다.
+  - id: dev-k8s-configmap
+    section: 쿠버네티스
+    title: 컨피그맵
+    prompt: 비밀이 아닌 설정값을 앱과 따로 담아 두는 쿠버네티스 자원.
+    answer: ConfigMap
+    answerDisplay: 컨피그맵[ConfigMap]
+    example: 로그 레벨은 컨피그맵[ConfigMap]에서 바꾼다.
+  - id: dev-k8s-secret
+    section: 쿠버네티스
+    title: 시크릿
+    prompt: 비밀번호나 키를 담는 쿠버네티스 자원. 값은 base64로 적을 뿐 암호화한 것이 아니다.
+    answer: Secret
+    answerDisplay: 시크릿[Secret]
+    example: DB 비밀번호는 시크릿[Secret]에서 읽어 온다.
+  - id: dev-k8s-namespace
+    section: 쿠버네티스
+    title: 네임스페이스
+    prompt: 클러스터 안을 팀이나 용도별로 나눈 칸.
+    answer: Namespace
+    answerDisplay: 네임스페이스[Namespace]
+    example: 네임스페이스[Namespace]를 안 적어서 빈 목록이 나왔다.
+  - id: dev-k8s-replica
+    section: 쿠버네티스
+    title: 레플리카
+    prompt: 똑같이 띄워 둔 파드 하나하나. 개수를 늘려 요청을 나눠 받는다.
+    answer: Replica
+    answerDisplay: 레플리카[Replica]
+    example: 행사 전에 레플리카[Replica]를 3개에서 5개로 늘렸다.
+  - id: dev-k8s-rolling-update
+    section: 쿠버네티스
+    title: 롤링 업데이트
+    prompt: 새 버전을 조금씩 띄우고 옛 버전을 내려, 멈추지 않고 교체하는 배포 방식.
+    answer: Rolling Update
+    answerDisplay: 롤링 업데이트[Rolling Update]
+    example: 롤링 업데이트[Rolling Update] 중에는 두 버전이 함께 돈다.
+  - id: dev-k8s-helm
+    section: 쿠버네티스
+    title: 헬름
+    prompt: 쿠버네티스 YAML 묶음에 값을 끼워 설치하고 버전을 관리하는 도구.
+    answer: Helm
+    answerDisplay: 헬름[Helm]
+    example: 모니터링 도구는 헬름[Helm]으로 설치했다.

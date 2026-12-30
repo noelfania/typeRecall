@@ -1,0 +1,102 @@
+id: language-kubernetes-p05
+category: syntax
+kind: command
+language: shell
+track:
+  id: kubernetes
+  label: Kubernetes
+title: P05.Kustomize-Helm
+source:
+  origin: 쿠버네티스 필수·고빈도 2026-12-31
+  note: 환경별 설정을 나누는 도구. 차트 만들기·템플릿 문법 제외.
+parts:
+  - id: language-kubernetes-p05-part-1
+    title: 공통 파일 묶기[Kustomize base]
+    sketch: |2
+        k8s/
+         +- base/                 공통
+         |   +- kustomization.yaml
+         |   +- deployment.yaml
+         |   +- service.yaml
+         +- overlays/
+             +- dev/              환경마다 다른 값만
+             +- prod/
+    display: |-
+      # 공통 파일 묶기[Kustomize base]
+      resources: # base/kustomization.yaml. 함께 적용할 파일 목록
+        - deployment.yaml # 앱 띄우기
+        - service.yaml # 고정 주소
+    typing: |-
+      resources:
+        - deployment.yaml
+        - service.yaml
+  - id: language-kubernetes-p05-part-2
+    title: 운영 값만 덮어쓰기[Kustomize overlay]
+    display: |-
+      # 운영 값만 덮어쓰기[Kustomize overlay]
+      resources: # overlays/prod/kustomization.yaml. 바탕이 될 것
+        - ../../base # 공통 파일을 그대로 가져옴
+      namespace: shop-prod # 모두 이 네임스페이스에 넣음
+      images: # 이미지 태그 바꾸기
+        - name: registry.example.com/shop-api # 원본에 적힌 이미지 이름
+          newTag: 1.1.0 # 운영에 올릴 버전
+      replicas: # 개수 바꾸기
+        - name: shop-api # 대상 Deployment 이름
+          count: 5 # 운영은 5개
+    typing: |-
+      resources:
+        - ../../base
+      namespace: shop-prod
+      images:
+        - name: registry.example.com/shop-api
+          newTag: 1.1.0
+      replicas:
+        - name: shop-api
+          count: 5
+  - id: language-kubernetes-p05-part-3
+    title: 합쳐 보고 적용[kubectl apply -k]
+    display: |-
+      # 합쳐 보고 적용[kubectl apply -k]
+      kubectl kustomize overlays/prod # 합친 결과 YAML만 출력. 적용하지 않음
+      kubectl diff -k overlays/prod # 지금 클러스터와 다른 줄 확인
+      kubectl apply -k overlays/prod # 적용. -f가 아니라 -k
+    typing: |-
+      kubectl kustomize overlays/prod
+      kubectl diff -k overlays/prod
+      kubectl apply -k overlays/prod
+  - id: language-kubernetes-p05-part-4
+    title: 차트로 설치·수정[helm upgrade --install]
+    sketch: |2
+        chart (YAML 틀)  +  values-prod.yaml (값)
+                    \          /
+                     v        v
+                   release: shop-api  (revision 1, 2, 3 ...)
+
+      Helm = YAML 묶음에 값을 끼워 한 번에 설치하는 도구
+    display: |-
+      # 차트로 설치·수정[helm upgrade --install]
+      helm upgrade --install shop-api ./chart -n shop -f values-prod.yaml # 없으면 설치, 있으면 수정. -f 환경별 값 파일
+      helm upgrade --install shop-api ./chart -n shop -f values-prod.yaml --set image.tag=1.1.0 # 값 하나만 덮어쓰기. 파일보다 --set이 우선
+    typing: |-
+      helm upgrade --install shop-api ./chart -n shop -f values-prod.yaml
+      helm upgrade --install shop-api ./chart -n shop -f values-prod.yaml --set image.tag=1.1.0
+  - id: language-kubernetes-p05-part-5
+    title: 적용 전 결과 보기[helm template]
+    display: |-
+      # 적용 전 결과 보기[helm template]
+      helm template shop-api ./chart -f values-prod.yaml # 값을 끼운 최종 YAML만 출력. 적용하지 않음
+      helm lint ./chart -f values-prod.yaml # 차트에 틀린 곳이 있는지 검사
+    typing: |-
+      helm template shop-api ./chart -f values-prod.yaml
+      helm lint ./chart -f values-prod.yaml
+  - id: language-kubernetes-p05-part-6
+    title: 기록 보고 되돌리기[helm rollback]
+    display: |-
+      # 기록 보고 되돌리기[helm rollback]
+      helm list -n shop # 설치된 것과 지금 상태
+      helm history shop-api -n shop # 배포 번호와 성공·실패 기록
+      helm rollback shop-api 2 -n shop # 배포 번호 2의 상태로 되돌림
+    typing: |-
+      helm list -n shop
+      helm history shop-api -n shop
+      helm rollback shop-api 2 -n shop

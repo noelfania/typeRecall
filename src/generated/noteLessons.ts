@@ -3240,6 +3240,424 @@ export const noteTracks: NoteTrack[] = [
         ]
       },
       {
+        "id": "knowledge-notes-kubernetes-basics",
+        "title": "쿠버네티스 한 장 (앱을 대신 지켜 주는 관리자)",
+        "fileName": "kubernetes-basics.yaml",
+        "sourcePath": "assets/raw/knowledge/notes/kubernetes-basics.yaml",
+        "parts": [
+          {
+            "id": "knowledge-notes-kubernetes-basics__쿠버네티스-한-장-앱을-대신-지켜-주는-관리자",
+            "title": "쿠버네티스 한 장 (앱을 대신 지켜 주는 관리자)",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "쇼핑몰 주문 서버를 켜 두었는데 새벽 3시에 죽었다. **누가 다시 켜나?**\n\n쿠버네티스에는 이렇게 적어 둔다. \"주문 서버를 **늘 3개** 켜 둬.\" 그러면 쿠버네티스가 계속 세어 보다가, 하나가 죽으면 새로 하나를 켠다."
+              },
+              {
+                "type": "mermaid",
+                "code": "flowchart LR\n  W[\"적어 둔 것<br/>주문 서버 3개\"] --> K{\"지금<br/>몇 개?\"}\n  K -->|3개| OK[\"그대로 둔다\"]\n  K -->|2개| UP[\"하나 더 켠다\"]\n  OK --> K\n  UP --> K"
+              },
+              {
+                "type": "prose",
+                "text": "이것이 핵심이다. \"켜라, 꺼라\" 하고 시키는 것이 아니라 **원하는 상태를 적어 두면 그 상태로 맞춰 준다**. 이름이 길어서 K와 s 사이 여덟 글자를 줄여 k8s라고도 쓴다."
+              }
+            ],
+            "relatedLinks": [
+              {
+                "kind": "note",
+                "trackId": "notes-rest",
+                "lessonId": "knowledge-notes-web-request-journey",
+                "partId": "knowledge-notes-web-request-journey__웹-요청의-여정-주소-입력부터-화면까지",
+                "title": "웹 요청의 여정 (주소 입력부터 화면까지)"
+              },
+              {
+                "kind": "note",
+                "trackId": "notes-architecture",
+                "lessonId": "knowledge-notes-project-structure",
+                "partId": "knowledge-notes-project-structure__개요",
+                "title": "백엔드·프론트엔드 프로젝트 폴더 구조"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-dev",
+                "lessonId": "rule-dev-terms-readme-terms-dev",
+                "partId": "dev-ops-docker",
+                "title": "도커"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-dev",
+                "lessonId": "rule-dev-terms-readme-terms-dev",
+                "partId": "dev-ops-kubernetes",
+                "title": "쿠버네티스"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-dev",
+                "lessonId": "rule-dev-terms-readme-terms-dev",
+                "partId": "dev-k8s-cluster",
+                "title": "클러스터"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-dev",
+                "lessonId": "rule-dev-terms-readme-terms-dev",
+                "partId": "dev-k8s-node",
+                "title": "노드"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-dev",
+                "lessonId": "rule-dev-terms-readme-terms-dev",
+                "partId": "dev-k8s-pod",
+                "title": "파드"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-dev",
+                "lessonId": "rule-dev-terms-readme-terms-dev",
+                "partId": "dev-k8s-deployment",
+                "title": "디플로이먼트"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-dev",
+                "lessonId": "rule-dev-terms-readme-terms-dev",
+                "partId": "dev-k8s-service",
+                "title": "쿠버네티스 서비스"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-dev",
+                "lessonId": "rule-dev-terms-readme-terms-dev",
+                "partId": "dev-k8s-ingress",
+                "title": "인그레스"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-dev",
+                "lessonId": "rule-dev-terms-readme-terms-dev",
+                "partId": "dev-k8s-configmap",
+                "title": "컨피그맵"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-dev",
+                "lessonId": "rule-dev-terms-readme-terms-dev",
+                "partId": "dev-k8s-secret",
+                "title": "시크릿"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-dev",
+                "lessonId": "rule-dev-terms-readme-terms-dev",
+                "partId": "dev-k8s-namespace",
+                "title": "네임스페이스"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-dev",
+                "lessonId": "rule-dev-terms-readme-terms-dev",
+                "partId": "dev-k8s-replica",
+                "title": "레플리카"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-dev",
+                "lessonId": "rule-dev-terms-readme-terms-dev",
+                "partId": "dev-k8s-rolling-update",
+                "title": "롤링 업데이트"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-dev",
+                "lessonId": "rule-dev-terms-readme-terms-dev",
+                "partId": "dev-k8s-helm",
+                "title": "헬름"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-dev",
+                "lessonId": "rule-dev-terms-readme-terms-dev",
+                "partId": "dev-ops-rollback",
+                "title": "롤백"
+              },
+              {
+                "kind": "lexicon",
+                "trackId": "terms-dev",
+                "lessonId": "rule-dev-terms-readme-terms-dev",
+                "partId": "dev-ops-health-check",
+                "title": "헬스 체크"
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-kubernetes-basics__꼭-써야-하나",
+            "title": "꼭 써야 하나",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "아니다. 작은 서비스에는 짐이 될 수 있다."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "상황",
+                  "고르기"
+                ],
+                "rows": [
+                  [
+                    "서버 한 대로 충분하다",
+                    "Docker Compose"
+                  ],
+                  [
+                    "서버 관리를 하고 싶지 않다",
+                    "클라우드가 컨테이너를 대신 돌려 주는 서비스"
+                  ],
+                  [
+                    "앱이 많고 서버도 여러 대다. 멈추지 않고 자주 배포한다",
+                    "쿠버네티스"
+                  ],
+                  [
+                    "회사가 이미 쿠버네티스를 쓴다",
+                    "쿠버네티스. 이 노트 범위만 알아도 일할 수 있다"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-kubernetes-basics__요청이-앱까지-오는-길",
+            "title": "요청이 앱까지 오는 길",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "손님이 주문 목록을 열면 요청은 세 곳을 거친다."
+              },
+              {
+                "type": "mermaid",
+                "code": "flowchart LR\n  U([손님]) --> I[\"Ingress<br/>건물 입구\"]\n  I --> S[\"Service<br/>대표 번호\"]\n  S --> P1[\"Pod 1\"]\n  S --> P2[\"Pod 2\"]\n  S --> P3[\"Pod 3\"]\n  D[\"Deployment<br/>늘 3개 유지\"] -.-> P1\n  D -.-> P2\n  D -.-> P3"
+              },
+              {
+                "type": "prose",
+                "text": "1. **Ingress**가 주소를 보고 어디로 보낼지 정한다. `/api`로 시작하면 주문 서버로 보낸다.\n2. **Service**가 켜져 있는 Pod 중 하나에 넘긴다.\n3. **Pod** 안에서 앱이 요청을 처리한다.\n\n**Service는 왜 필요한가**: Pod는 새로 뜰 때마다 주소가 바뀐다. 직원이 바뀌어도 대표 번호는 그대로인 것처럼, Service는 바뀌지 않는 이름을 준다.\n\nIngress 대신 **Gateway API**라는 새 방식을 쓰는 곳도 있다. 밖에서 온 요청을 나눠 주는 역할은 같다."
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-kubernetes-basics__자주-나오는-이름",
+            "title": "자주 나오는 이름",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "먼저 위의 네 개만 알면 된다."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "이름",
+                  "쉬운 말로"
+                ],
+                "rows": [
+                  [
+                    "Pod",
+                    "앱이 실제로 돌고 있는 상자. 언제든 지워지고 새로 생긴다"
+                  ],
+                  [
+                    "Deployment",
+                    "\"이 앱을 3개 켜 둬\"라고 적은 것. Pod는 여기서 만들어진다"
+                  ],
+                  [
+                    "Service",
+                    "여러 Pod를 대표하는 고정 이름"
+                  ],
+                  [
+                    "Ingress",
+                    "밖에서 들어오는 문"
+                  ],
+                  [
+                    "ConfigMap",
+                    "비밀이 아닌 설정값 묶음"
+                  ],
+                  [
+                    "Secret",
+                    "비밀번호나 키를 따로 담는 곳"
+                  ],
+                  [
+                    "Namespace",
+                    "이름이 섞이지 않게 나눈 칸. 폴더와 비슷하다"
+                  ],
+                  [
+                    "Node",
+                    "Pod가 올라가는 서버 한 대"
+                  ],
+                  [
+                    "Cluster",
+                    "Node를 모은 전체"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-kubernetes-basics__docker를-안다면",
+            "title": "Docker를 안다면",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [
+                  "Docker로 하던 일",
+                  "쿠버네티스에서는"
+                ],
+                "rows": [
+                  [
+                    "`docker run`",
+                    "Deployment를 적고 `kubectl apply`"
+                  ],
+                  [
+                    "`docker run -p 8080:80`",
+                    "Service와 Ingress. 잠깐 볼 때는 `kubectl port-forward`"
+                  ],
+                  [
+                    "`docker run -e LOG_LEVEL=info`",
+                    "ConfigMap, 비밀값은 Secret"
+                  ],
+                  [
+                    "`docker ps`",
+                    "`kubectl get pods`"
+                  ],
+                  [
+                    "`docker logs -f`",
+                    "`kubectl logs -f`"
+                  ],
+                  [
+                    "`docker exec -it`",
+                    "`kubectl exec -it`"
+                  ],
+                  [
+                    "`compose.yaml`",
+                    "여러 개의 YAML 파일"
+                  ]
+                ]
+              },
+              {
+                "type": "prose",
+                "text": "이미지를 만드는 일은 그대로 Docker로 한다. 쿠버네티스는 만들어진 이미지를 받아서 돌린다."
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-kubernetes-basics__새-버전을-올리면",
+            "title": "새 버전을 올리면",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "서비스를 멈추지 않으려고 하나씩 바꾼다. 이것을 **Rolling Update**라고 한다."
+              },
+              {
+                "type": "mermaid",
+                "code": "sequenceDiagram\n  participant D as 개발자\n  participant K as 쿠버네티스\n  participant N as 새 Pod\n  participant O as 옛 Pod\n  D->>K: 새 버전으로 바꿔 줘\n  K->>N: 하나 켠다\n  K->>N: 준비됐나?\n  N-->>K: 네\n  K->>O: 하나 끈다\n  Note over K,O: 모두 바뀔 때까지 반복"
+              },
+              {
+                "type": "prose",
+                "text": "- \"준비됐나?\"를 묻는 것이 **readinessProbe**다. 적어 두지 않으면 앱이 아직 켜지는 중인데도 손님을 보낸다.\n- 새 Pod가 준비되지 못하면 옛 Pod를 남겨 둔 채 멈춘다. 그래서 잘못된 버전을 올려도 서비스가 바로 끊기지 않는다.\n- 문제가 보이면 `kubectl rollout undo`로 되돌리고, 원인은 그다음에 찾는다."
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-kubernetes-basics__안-뜰-때-찾는-순서",
+            "title": "안 뜰 때 찾는 순서",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "`get`으로 상태를 보고, `describe`로 이유를 보고, `logs`로 앱의 말을 듣는다."
+              },
+              {
+                "type": "mermaid",
+                "code": "flowchart LR\n  G[\"kubectl<br/>get pods\"] --> S1[\"Pending<br/>ImagePullBackOff<br/>CreateContainer<br/>ConfigError\"]\n  G --> S2[\"CrashLoop<br/>BackOff\"]\n  G --> S3[\"Running<br/>0/1\"]\n  G --> S4[\"Running<br/>1/1\"]\n  S1 --> A[\"켜지기 전<br/>describe의 Events\"]\n  S2 --> B[\"켜졌다가 죽음<br/>logs --previous\"]\n  S3 --> C[\"준비 검사 실패<br/>describe와 logs\"]\n  S4 --> E[\"앱은 정상<br/>Service·Ingress\"]"
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "보이는 말",
+                  "뜻과 흔한 원인"
+                ],
+                "rows": [
+                  [
+                    "`Pending`",
+                    "올라갈 서버를 못 찾았다. 요청한 CPU·메모리가 너무 클 때가 많다"
+                  ],
+                  [
+                    "`ImagePullBackOff`",
+                    "이미지를 못 받았다. 태그 오타이거나 저장소 로그인 정보가 없다"
+                  ],
+                  [
+                    "`CreateContainerConfigError`",
+                    "설정을 못 찾았다. Secret이나 ConfigMap 이름이 틀렸다"
+                  ],
+                  [
+                    "`CrashLoopBackOff`",
+                    "켜지면 죽기를 되풀이한다. 환경 변수 누락이나 DB 접속 실패가 흔하다"
+                  ],
+                  [
+                    "`OOMKilled`",
+                    "메모리를 너무 써서 강제로 꺼졌다. 최대치가 작거나 메모리가 새고 있다"
+                  ]
+                ]
+              },
+              {
+                "type": "prose",
+                "text": "앱이 켜진 적이 없으면 로그도 없다. 그때는 `logs`가 아니라 `describe`를 본다."
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-kubernetes-basics__자주-하는-실수",
+            "title": "자주 하는 실수",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "- **운영에 잘못 적용한다.** 명령은 지금 연결된 클러스터로 간다. 먼저 `kubectl config get-contexts`로 확인한다.\n- **앱이 없다고 놀란다.** 다른 Namespace를 보고 있을 때가 많다. `-n shop`처럼 붙인다.\n- **이미지 태그를 latest로 쓴다.** 어떤 버전이 떠 있는지 알 수 없고 되돌리기도 어렵다. `1.1.0`처럼 적는다.\n- **Secret을 Git에 올린다.** Secret 파일의 값은 글자를 바꿔 적은 것(base64)일 뿐 암호화가 아니다. 누구나 원래 값으로 되돌린다.\n- **ConfigMap만 고치고 기다린다.** 환경 변수로 넣은 값은 앱이 켜질 때 한 번 읽는다. `kubectl rollout restart`로 다시 켠다.\n- **명령으로만 고치고 파일은 그대로 둔다.** 다음에 파일을 적용하면 옛 값으로 돌아간다. 급하게 명령으로 고쳤다면 파일도 고친다.\n- **Pod 안에 파일을 저장한다.** Pod가 새로 뜨면 사라진다. 남길 것은 DB나 파일 저장소에 둔다."
+              }
+            ]
+          },
+          {
+            "id": "knowledge-notes-kubernetes-basics__여기부터는-나중에-kustomize와-helm",
+            "title": "여기부터는 나중에 — Kustomize와 Helm",
+            "blocks": [
+              {
+                "type": "prose",
+                "text": "개발용은 1개, 운영용은 5개처럼 환경마다 값이 다르다. YAML을 통째로 복사하면 한쪽만 고치는 실수가 생긴다. 그래서 도구를 쓴다."
+              },
+              {
+                "type": "table",
+                "headers": [
+                  "도구",
+                  "하는 일",
+                  "어울리는 때"
+                ],
+                "rows": [
+                  [
+                    "Kustomize",
+                    "공통 파일 위에 다른 값만 덮어쓴다",
+                    "우리 앱을 환경별로 나눌 때. `kubectl`에 들어 있다"
+                  ],
+                  [
+                    "Helm",
+                    "YAML 틀에 값을 끼워 넣고 설치 기록을 남긴다",
+                    "남이 만든 것을 설치할 때, 앱 여러 개가 같은 틀을 쓸 때"
+                  ]
+                ]
+              },
+              {
+                "type": "prose",
+                "text": "처음에는 YAML 파일만으로 시작하고, 환경이 둘 이상이 되면 Kustomize를 붙인다. 회사에 이미 정해진 도구가 있으면 그것을 따른다.\n\n**Argo CD** 같은 도구를 쓰는 회사도 있다. 이때는 직접 `apply`하지 않고 Git에 올리면 도구가 대신 적용한다. 명령으로 고친 값은 도구가 Git 내용으로 되돌릴 수 있다."
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "knowledge-notes-architecture-boundary-map",
         "title": "연동 경계 한눈에 (BFF·Gateway·조회)",
         "fileName": "architecture-boundary-map.yaml",

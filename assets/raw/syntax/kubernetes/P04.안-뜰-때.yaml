@@ -1,0 +1,99 @@
+id: language-kubernetes-p04
+category: syntax
+kind: command
+language: shell
+track:
+  id: kubernetes
+  label: Kubernetes
+title: P04.안-뜰-때
+source:
+  origin: 쿠버네티스 필수·고빈도 2026-12-31
+  note: STATUS에 자주 보이는 상태별로 원인을 찾고 고치는 명령.
+parts:
+  - id: language-kubernetes-p04-part-1
+    title: 최근 사건 보기[events]
+    display: |-
+      # 최근 사건 보기[events]
+      kubectl get events --sort-by=.lastTimestamp # 시간순으로 정렬. 맨 아래가 가장 최근
+      kubectl events --types=Warning # 경고만 골라 보기
+    typing: |-
+      kubectl get events --sort-by=.lastTimestamp
+      kubectl events --types=Warning
+  - id: language-kubernetes-p04-part-2
+    title: 이미지를 못 받음[ImagePullBackOff]
+    sketch: |2
+        registry  -- X -->  node
+
+      1) 이미지 이름이나 태그가 틀렸다
+      2) 비공개 저장소인데 로그인 정보가 없다
+    display: |-
+      # 이미지를 못 받음[ImagePullBackOff]
+      kubectl describe pod -l app=shop-api | grep -A 10 Events # not found면 이름·태그, unauthorized·denied면 로그인 문제
+      kubectl get deploy shop-api -o jsonpath='{.spec.template.spec.containers[*].image}' # 적용된 이미지 이름만 뽑아 오타 확인
+      kubectl create secret docker-registry regcred --docker-server=registry.example.com --docker-username=deploy --docker-password="$REGISTRY_TOKEN" # 로그인 정보 저장. YAML의 imagePullSecrets에 regcred를 적어야 쓰임
+    typing: |-
+      kubectl describe pod -l app=shop-api | grep -A 10 Events
+      kubectl get deploy shop-api -o jsonpath='{.spec.template.spec.containers[*].image}'
+      kubectl create secret docker-registry regcred --docker-server=registry.example.com --docker-username=deploy --docker-password="$REGISTRY_TOKEN"
+  - id: language-kubernetes-p04-part-3
+    title: 켜지자마자 죽음[CrashLoopBackOff]
+    sketch: |2
+        start --> crash --> wait 10s --> start --> crash --> wait 20s ...
+
+      기다리는 시간이 점점 길어진다 (최대 5분)
+      앱이 스스로 끝난 것이라 답은 대부분 로그에 있다
+    display: |-
+      # 켜지자마자 죽음[CrashLoopBackOff]
+      kubectl logs shop-api-7d9f-x2k4q --previous # 죽기 직전 로그. 환경 변수 누락이나 DB 접속 실패가 흔함
+      kubectl describe pod shop-api-7d9f-x2k4q | grep -A 5 "Last State" # 종료 코드 확인. 1은 앱 오류, 137은 강제 종료
+    typing: |-
+      kubectl logs shop-api-7d9f-x2k4q --previous
+      kubectl describe pod shop-api-7d9f-x2k4q | grep -A 5 "Last State"
+  - id: language-kubernetes-p04-part-4
+    title: 설정을 못 찾음[CreateContainerConfigError]
+    display: |-
+      # 설정을 못 찾음[CreateContainerConfigError]
+      kubectl describe pod -l app=shop-api | grep "not found" # 없는 ConfigMap·Secret 이름이 나옴
+      kubectl get configmap,secret # 같은 네임스페이스에 있는지, 이름이 맞는지 비교
+    typing: |-
+      kubectl describe pod -l app=shop-api | grep "not found"
+      kubectl get configmap,secret
+  - id: language-kubernetes-p04-part-5
+    title: 자리를 못 잡음[Pending]
+    display: |-
+      # 자리를 못 잡음[Pending]
+      kubectl get events --field-selector reason=FailedScheduling # 배치하지 못한 이유. Insufficient memory면 자리 부족
+      kubectl set resources deploy/shop-api --requests=cpu=100m,memory=256Mi # 요청량을 줄여 다시 배치. YAML 파일도 같이 고침
+    typing: |-
+      kubectl get events --field-selector reason=FailedScheduling
+      kubectl set resources deploy/shop-api --requests=cpu=100m,memory=256Mi
+  - id: language-kubernetes-p04-part-6
+    title: 메모리 초과로 종료[OOMKilled]
+    display: |-
+      # 메모리 초과로 종료[OOMKilled]
+      kubectl describe pod -l app=shop-api | grep OOMKilled # 나오면 메모리 최대치를 넘어 종료된 것
+      kubectl top pod -l app=shop-api # 지금 쓰는 CPU·메모리. metrics-server가 설치돼 있어야 함
+      kubectl set resources deploy/shop-api --limits=memory=1Gi # 최대치를 올림. 계속 늘어나면 앱의 메모리 누수를 의심
+    typing: |-
+      kubectl describe pod -l app=shop-api | grep OOMKilled
+      kubectl top pod -l app=shop-api
+      kubectl set resources deploy/shop-api --limits=memory=1Gi
+  - id: language-kubernetes-p04-part-7
+    title: 떴는데 접속이 안 됨[endpointslices]
+    sketch: |2
+        Service                       Pod
+        selector: app=shop-api   X    labels: app=shop
+                  (이름이 다르면 연결되지 않는다)
+
+      READY가 0/1인 Pod에도 요청을 보내지 않는다
+    display: |-
+      # 떴는데 접속이 안 됨[endpointslices]
+      kubectl get endpointslices -l kubernetes.io/service-name=shop-api # 연결된 Pod 주소. 비어 있으면 라벨이 안 맞음
+      kubectl get svc shop-api -o wide # 서비스가 찾는 라벨(SELECTOR) 확인
+      kubectl get pods --show-labels # 실제 라벨과 비교. READY가 0/1인지도 같이 봄
+      kubectl describe pod -l app=shop-api | grep "probe failed" # 준비 검사가 실패한 이유
+    typing: |-
+      kubectl get endpointslices -l kubernetes.io/service-name=shop-api
+      kubectl get svc shop-api -o wide
+      kubectl get pods --show-labels
+      kubectl describe pod -l app=shop-api | grep "probe failed"

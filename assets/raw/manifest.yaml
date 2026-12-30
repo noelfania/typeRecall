@@ -2,7 +2,7 @@
 # 검증: npm run validate:raw
 
 version: 2
-updated: 2026-12-28
+updated: 2026-12-31
 
 categories:
   syntax:
@@ -25,6 +25,7 @@ syntax:
     - { id: go, label: Go, kind: code-snippet, lessons: 3 }             # P01기본·P02실무·P03동시성/에러/JSON (필수·고빈도만)
     - { id: java, label: Java, kind: code-snippet, lessons: 3 }         # P01기본·P02실무·P03모던 (필수 문법만)
     - { id: javascript, label: JavaScript, kind: code-snippet, lessons: 11 } # P11=모듈·브라우저 API (ES6 트랙 통합)
+    - { id: kubernetes, label: Kubernetes, kind: command, lessons: 5 }     # P01확인·P02배포/되돌리기·P03YAML·P04안 뜰 때·P05Kustomize/Helm (개발자 범위)
     - { id: lodash, label: Lodash, kind: code-snippet, lessons: 2, parent: javascript }         # P01핵심메서드·P02체인변환 (필수·고빈도만)
     - { id: python, label: Python, kind: code-snippet, lessons: 3 }         # P01기본·P02실무·P03문자열/파일/비동기 (실무형 패턴만)
     - { id: react, label: React, kind: code-snippet, lessons: 2, parent: javascript }           # P01.immer-상태업데이트·P02.훅-컴포넌트
@@ -67,6 +68,7 @@ knowledge:
     - { file: notes/vscode-search.yaml, topic: tools, title: VS Code 참조·검색 치트시트 }   # 2026-12-07 syntax/vscode 트랙에서 옮김
     - { file: notes/spring-boot-layers.yaml, topic: architecture, title: 스프링 부트 계층, placement: java/Spring Boot }   # 언어 탭에 놓임
     - { file: notes/project-structure.yaml, topic: architecture, title: 백엔드·프론트엔드 프로젝트 폴더 구조 }
+    - { file: notes/kubernetes-basics.yaml, topic: architecture, title: 쿠버네티스 한 장 (앱을 대신 지켜 주는 관리자) }
     - { file: notes/architecture-boundary-map.yaml, topic: architecture, title: 연동 경계 한눈에 }
     - { file: notes/architecture-scenarios.yaml, topic: architecture, title: 아키텍처 판단 시나리오 }
 

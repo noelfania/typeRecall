@@ -1,0 +1,282 @@
+id: language-kubernetes-p03
+category: syntax
+kind: command
+language: shell
+track:
+  id: kubernetes
+  label: Kubernetes
+title: P03.YAML-쓰기
+source:
+  origin: 쿠버네티스 필수·고빈도 2026-12-31
+  note: 앱 하나를 올리는 데 필요한 YAML. StatefulSet·저장소·RBAC 제외.
+parts:
+  - id: language-kubernetes-p03-part-1
+    title: 앱 띄우기[Deployment]
+    sketch: |2
+        Deployment: shop-api   (replicas: 3)
+             |
+             +--> Pod  [app :8080]
+             +--> Pod  [app :8080]
+             +--> Pod  [app :8080]
+
+      하나가 죽으면 새로 띄워 늘 3개를 맞춘다
+    display: |-
+      # 앱 띄우기[Deployment]
+      apiVersion: apps/v1 # 종류마다 정해진 값. Deployment는 apps/v1
+      kind: Deployment # 무엇을 만들지
+      metadata: # 이름표
+        name: shop-api # 명령에서 deploy/shop-api로 부르는 이름
+      spec: # 원하는 상태
+        replicas: 3 # 늘 3개를 켜 둠
+        selector: # 내가 관리할 Pod를 찾는 조건
+          matchLabels: # 이 라벨이 붙은 Pod
+            app: shop-api # 아래 template의 라벨과 같아야 함
+        template: # 여기부터 Pod의 모양
+          metadata: # 만들어질 Pod의 이름표
+            labels: # 찾을 때 쓰는 꼬리표
+              app: shop-api # 위 selector와 같은 값
+          spec: # Pod 안의 내용
+            containers: # 실행할 컨테이너 목록
+              - name: app # 컨테이너 이름
+                image: registry.example.com/shop-api:1.0.0 # 버전을 꼭 적음. latest는 무엇이 떴는지 알 수 없음
+                ports: # 앱이 듣는 포트
+                  - containerPort: 8080 # 알림용 표시. 실제 연결은 Service가 함
+    typing: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: shop-api
+      spec:
+        replicas: 3
+        selector:
+          matchLabels:
+            app: shop-api
+        template:
+          metadata:
+            labels:
+              app: shop-api
+          spec:
+            containers:
+              - name: app
+                image: registry.example.com/shop-api:1.0.0
+                ports:
+                  - containerPort: 8080
+  - id: language-kubernetes-p03-part-2
+    title: 고정 주소 만들기[Service]
+    sketch: |2
+                              selector: app=shop-api
+        http://shop-api:80 --> [Service] --+--> Pod :8080
+                                           +--> Pod :8080
+                                           +--> Pod :8080
+
+      Pod는 새로 뜰 때마다 IP가 바뀐다
+      Service는 바뀌지 않는 이름으로 요청을 나눠 준다
+    display: |-
+      # 고정 주소 만들기[Service]
+      apiVersion: v1 # 서비스는 v1
+      kind: Service # 요청을 Pod로 나눠 주는 고정 주소
+      metadata: # 이름표
+        name: shop-api # 클러스터 안에서 http://shop-api로 부르는 이름
+      spec: # 원하는 상태
+        selector: # 요청을 보낼 Pod 찾기
+          app: shop-api # Pod의 라벨과 다르면 아무 데도 연결되지 않음
+        ports: # 포트 연결
+          - port: 80 # 서비스가 받는 포트
+            targetPort: 8080 # 앱이 실제로 듣는 포트
+    typing: |-
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: shop-api
+      spec:
+        selector:
+          app: shop-api
+        ports:
+          - port: 80
+            targetPort: 8080
+  - id: language-kubernetes-p03-part-3
+    title: 밖에서 들어오는 길[Ingress]
+    sketch: |2
+        https://shop.example.com/api/orders
+               |
+               v
+          [Ingress]  /api --> [Service shop-api:80] --> Pod
+
+      도메인과 경로를 보고 어느 Service로 보낼지 정한다
+    display: |-
+      # 밖에서 들어오는 길[Ingress]
+      apiVersion: networking.k8s.io/v1 # 인그레스에 정해진 값
+      kind: Ingress # 도메인·경로로 요청을 나누는 입구
+      metadata: # 이름표
+        name: shop # 입구 이름
+      spec: # 원하는 상태
+        ingressClassName: nginx # 실제로 처리할 프로그램. 클러스터마다 이름이 다름
+        rules: # 나누는 규칙
+          - host: shop.example.com # 이 도메인으로 온 요청 중
+            http: # 경로 규칙
+              paths: # 위에서 아래로 여러 개를 둘 수 있음
+                - path: /api # 이 경로로 시작하면
+                  pathType: Prefix # 앞부분이 같으면 맞는 것으로 봄
+                  backend: # 보낼 곳
+                    service: # 서비스로 보냄
+                      name: shop-api # 서비스 이름
+                      port: # 서비스의 포트
+                        number: 80 # targetPort가 아니라 port 값
+    typing: |-
+      apiVersion: networking.k8s.io/v1
+      kind: Ingress
+      metadata:
+        name: shop
+      spec:
+        ingressClassName: nginx
+        rules:
+          - host: shop.example.com
+            http:
+              paths:
+                - path: /api
+                  pathType: Prefix
+                  backend:
+                    service:
+                      name: shop-api
+                      port:
+                        number: 80
+  - id: language-kubernetes-p03-part-4
+    title: 설정값 담기[ConfigMap]
+    display: |-
+      # 설정값 담기[ConfigMap]
+      apiVersion: v1 # 컨피그맵은 v1
+      kind: ConfigMap # 비밀이 아닌 설정값 묶음
+      metadata: # 이름표
+        name: shop-api-config # 앱에서 불러올 때 쓰는 이름
+      data: # 이름: 값 목록
+        LOG_LEVEL: info # 로그를 얼마나 자세히 남길지
+        CACHE_TTL: "300" # 숫자와 true/false는 따옴표로 감쌈. 없으면 적용이 거부됨
+    typing: |-
+      apiVersion: v1
+      kind: ConfigMap
+      metadata:
+        name: shop-api-config
+      data:
+        LOG_LEVEL: info
+        CACHE_TTL: "300"
+  - id: language-kubernetes-p03-part-5
+    title: 환경 변수로 넣기[envFrom / secretKeyRef]
+    sketch: |2
+        ConfigMap shop-api-config  --- 전부 ------+
+                                                  +--> env in container
+        Secret    shop-api-secret  --- 하나만 ----+
+    display: |-
+      # 환경 변수로 넣기[envFrom / secretKeyRef]
+      containers: # Deployment의 template.spec 안
+        - name: app # 컨테이너 이름
+          image: registry.example.com/shop-api:1.0.0 # 실행할 이미지
+          envFrom: # 묶음을 통째로 환경 변수로
+            - configMapRef: # 컨피그맵에서
+                name: shop-api-config # 안의 값이 모두 들어옴
+          env: # 하나씩 골라 넣기
+            - name: DB_PASSWORD # 앱이 읽을 환경 변수 이름
+              valueFrom: # 값을 다른 곳에서 가져옴
+                secretKeyRef: # 시크릿에서
+                  name: shop-api-secret # 시크릿 이름. 없으면 컨테이너가 뜨지 않음
+                  key: DB_PASSWORD # 그 안의 키 이름
+    typing: |-
+      containers:
+        - name: app
+          image: registry.example.com/shop-api:1.0.0
+          envFrom:
+            - configMapRef:
+                name: shop-api-config
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: shop-api-secret
+                  key: DB_PASSWORD
+  - id: language-kubernetes-p03-part-6
+    title: 상태 검사[readiness / liveness]
+    sketch: |2
+        readiness 실패 --> 요청을 보내지 않는다 (Pod는 그대로)
+        liveness  실패 --> 컨테이너를 다시 시작한다
+    display: |-
+      # 상태 검사[readiness / liveness]
+      containers: # Deployment의 template.spec 안
+        - name: app # 컨테이너 이름
+          image: registry.example.com/shop-api:1.0.0 # 실행할 이미지
+          readinessProbe: # 요청을 받을 준비가 됐는지. 없으면 뜨는 중에도 요청이 들어옴
+            httpGet: # 주소를 불러 200번대·300번대면 통과
+              path: /health/ready # 앱이 만들어 둔 준비 확인 주소
+              port: 8080 # 앱이 듣는 포트
+            periodSeconds: 5 # 5초마다 검사
+          livenessProbe: # 멈춰 버렸는지. 실패가 이어지면 다시 시작
+            httpGet: # 같은 방식으로 확인
+              path: /health/live # 여기서 DB까지 검사하면 DB 장애 때 앱이 모두 재시작됨
+              port: 8080 # 앱이 듣는 포트
+            periodSeconds: 10 # 10초마다 검사
+            failureThreshold: 3 # 연달아 3번 실패하면
+    typing: |-
+      containers:
+        - name: app
+          image: registry.example.com/shop-api:1.0.0
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 8080
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 8080
+            periodSeconds: 10
+            failureThreshold: 3
+  - id: language-kubernetes-p03-part-7
+    title: 늦게 뜨는 앱 기다리기[startupProbe]
+    display: |-
+      # 늦게 뜨는 앱 기다리기[startupProbe]
+      containers: # Deployment의 template.spec 안
+        - name: app # 컨테이너 이름
+          image: registry.example.com/shop-api:1.0.0 # 실행할 이미지
+          startupProbe: # 통과할 때까지 다른 두 검사를 미룸. 뜨는 중에 재시작되는 문제를 막음
+            httpGet: # 주소를 불러 확인
+              path: /health/live # 살아 있는지 확인 주소
+              port: 8080 # 앱이 듣는 포트
+            periodSeconds: 5 # 5초마다
+            failureThreshold: 24 # 24번까지, 곧 최대 2분을 기다림
+    typing: |-
+      containers:
+        - name: app
+          image: registry.example.com/shop-api:1.0.0
+          startupProbe:
+            httpGet:
+              path: /health/live
+              port: 8080
+            periodSeconds: 5
+            failureThreshold: 24
+  - id: language-kubernetes-p03-part-8
+    title: 메모리와 CPU 정하기[requests / limits]
+    sketch: |2
+        requests = 자리를 잡을 때 보장받는 양
+        limits   = 넘으면 안 되는 양
+
+        memory  0 ----- 256Mi ----------- 512Mi --> 넘으면 강제 종료
+                        requests          limits
+    display: |-
+      # 메모리와 CPU 정하기[requests / limits]
+      containers: # Deployment의 template.spec 안
+        - name: app # 컨테이너 이름
+          image: registry.example.com/shop-api:1.0.0 # 실행할 이미지
+          resources: # 쓸 자원
+            requests: # 최소한 이만큼 비어 있는 서버에 배치
+              cpu: 100m # 천분의 100, 곧 CPU 0.1개
+              memory: 256Mi # 약 256MB
+            limits: # 최대치
+              memory: 512Mi # 넘으면 OOMKilled로 강제 종료
+    typing: |-
+      containers:
+        - name: app
+          image: registry.example.com/shop-api:1.0.0
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 512Mi
