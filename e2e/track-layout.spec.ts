@@ -12,7 +12,7 @@ test("언어 탭: 하위 트랙은 부모 아래 소제목으로 묶인다", asy
   await page.getByRole("tab", { name: "언어" }).click();
   const nav = page.getByRole("navigation", { name: "언어·파일 선택" });
   const titles = await nav.locator(".navGroupTitle").allTextContents();
-  for (const gone of ["TypeScript", "React", "Lodash", "Yup", "RegEx for JavaScript", "PostgreSQL", "Spring Boot", "Gradle", "VS Code"]) {
+  for (const gone of ["TypeScript", "React", "Lodash", "Yup", "RegEx for JavaScript", "PostgreSQL", "Spring Boot", "Gradle", "VS Code", "Docker", "Kubernetes"]) {
     expect(titles).not.toContain(gone);
   }
   const sectionsOf = (label: string) =>
@@ -20,6 +20,7 @@ test("언어 탭: 하위 트랙은 부모 아래 소제목으로 묶인다", asy
   await expect(sectionsOf("JavaScript")).toHaveText(["TypeScript", "React", "Lodash", "Yup", "RegEx"]);
   await expect(sectionsOf("SQL \\(PostgreSQL\\)")).toHaveText(["다른 DB에서는"]);
   await expect(sectionsOf("Java")).toHaveText(["Spring Boot", "Gradle"]);
+  await expect(sectionsOf("컨테이너")).toHaveText(["Docker", "Kubernetes"]);
 });
 
 test("언어 탭 JavaScript › RegEx 끝의 정규식 참고표는 노트 표로 열린다", async ({ page }) => {
@@ -76,4 +77,21 @@ test("옛 저장 위치(묶이기 전 typescript 트랙)로 열어도 그 레슨
   await page.goto("/");
   await expect(page.locator(".navLink.isActive")).toContainText("실무 패턴");
   await expect(page.locator(".typingCard.isActive")).toHaveAttribute("data-part-id", "language-typescript-p02-part-1");
+});
+
+test("옛 저장 위치(묶이기 전 kubernetes 트랙)로 열어도 그 레슨이 열린다", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "gmtl-type-recall-position",
+      JSON.stringify({
+        tab: "language",
+        trackId: "kubernetes",
+        lessonId: "language-kubernetes-p02",
+        partId: "language-kubernetes-p02-part-1",
+      }),
+    );
+  });
+  await page.goto("/");
+  await expect(page.locator(".navLink.isActive")).toContainText("배포와 되돌리기");
+  await expect(page.locator(".typingCard.isActive")).toHaveAttribute("data-part-id", "language-kubernetes-p02-part-1");
 });

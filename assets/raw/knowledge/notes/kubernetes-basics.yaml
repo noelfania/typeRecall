@@ -7,7 +7,7 @@ source:
   origin: 쿠버네티스 필수·고빈도 2026-12-31
   note: |
     앱을 올리고, 확인하고, 안 뜰 때 원인을 찾고, 되돌리는 개발자 범위.
-    직접 쳐 보는 연습은 언어 탭 Kubernetes 트랙(syntax/kubernetes).
+    직접 쳐 보는 연습은 언어 탭 컨테이너 › Kubernetes(syntax/kubernetes).
 relatedNoteIds:
   - knowledge-notes-web-request-journey
   - knowledge-notes-project-structure

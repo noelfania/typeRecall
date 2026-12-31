@@ -14,9 +14,10 @@ categories:
 
 syntax:
   # parent: 그 언어의 라이브러리·프레임워크·방언·도구 — 언어 탭에서 부모 트랙 아래 소제목으로 묶인다 (2026-12-07)
+  # parent: container는 이어지는 도구를 묶는 주제 이름(컨테이너)이다. 자기 레슨은 없다
   tracks:
     - { id: bash-shell, label: Bash / Shell, kind: command, lessons: 4 }   # P01파일탐색·P02권한/네트워크·P03스크립트·P04원격/텍스트
-    - { id: docker, label: Docker, kind: command, lessons: 3 }             # P01컨테이너/이미지·P02접속/볼륨/네트워크/compose·P03Dockerfile/Compose
+    - { id: docker, label: Docker, kind: command, lessons: 3, parent: container }             # P01컨테이너/이미지·P02접속/볼륨/네트워크/compose·P03Dockerfile/Compose
     - { id: http, label: HTTP, kind: code-snippet, lessons: 2 }             # P01요청·응답 기본·P02캐시·쿠키·CORS (요청을 치면 응답이 바뀌는 2×2, 2026-12-07)
     - { id: html, label: HTML, kind: code-snippet, lessons: 1 }             # P01문서·시맨틱·폼
     - { id: css, label: CSS, kind: code-snippet, lessons: 3 }              # P01·P02·P03 (P02·P03은 실시간 미리보기, 시각 자료는 knowledge/visual)
@@ -25,7 +26,7 @@ syntax:
     - { id: go, label: Go, kind: code-snippet, lessons: 3 }             # P01기본·P02실무·P03동시성/에러/JSON (필수·고빈도만)
     - { id: java, label: Java, kind: code-snippet, lessons: 3 }         # P01기본·P02실무·P03모던 (필수 문법만)
     - { id: javascript, label: JavaScript, kind: code-snippet, lessons: 11 } # P11=모듈·브라우저 API (ES6 트랙 통합)
-    - { id: kubernetes, label: Kubernetes, kind: command, lessons: 5 }     # P01확인·P02배포/되돌리기·P03YAML·P04안 뜰 때·P05Kustomize/Helm (개발자 범위)
+    - { id: kubernetes, label: Kubernetes, kind: command, lessons: 5, parent: container }     # P01확인·P02배포/되돌리기·P03YAML·P04안 뜰 때·P05Kustomize/Helm (개발자 범위)
     - { id: lodash, label: Lodash, kind: code-snippet, lessons: 2, parent: javascript }         # P01핵심메서드·P02체인변환 (필수·고빈도만)
     - { id: python, label: Python, kind: code-snippet, lessons: 3 }         # P01기본·P02실무·P03문자열/파일/비동기 (실무형 패턴만)
     - { id: react, label: React, kind: code-snippet, lessons: 2, parent: javascript }           # P01.immer-상태업데이트·P02.훅-컴포넌트

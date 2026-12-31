@@ -905,250 +905,6 @@ export const languageTracks: LanguageTrack[] = [
     ]
   },
   {
-    "id": "docker",
-    "label": "Docker",
-    "folderName": "docker",
-    "lessons": [
-      {
-        "id": "language-docker-p01",
-        "title": "컨테이너 이미지 기본",
-        "fileName": "P01.컨테이너-이미지-기본.yaml",
-        "sourcePath": "assets/raw/syntax/docker/P01.컨테이너-이미지-기본.yaml",
-        "language": "shell",
-        "parts": [
-          {
-            "id": "language-docker-p01-part-1",
-            "title": "실행[docker run]",
-            "content": "docker run -d -p 8080:80 --name web nginx",
-            "displayContent": "# 실행[docker run]\n# -d 백그라운드, -p 호스트:컨테이너 포트\ndocker run -d -p 8080:80 --name web nginx",
-            "sketch": "   my PC (host)              container: web\n  +-------------+           +------------------+\n  | :8080       |---------->| :80   nginx      |\n  +-------------+           +------------------+\n\n-p 8080:80 = 내 PC 8080번 → 컨테이너 80번\n브라우저에서 localhost:8080 으로 접속한다\n-d = 뒤에서 실행, --name web = 이름 붙이기"
-          },
-          {
-            "id": "language-docker-p01-part-9",
-            "title": "환경 변수 넘기기[-e / --env-file]",
-            "content": "docker run -d -e POSTGRES_PASSWORD=secret -p 5432:5432 --name db postgres:16\ndocker run -d --env-file .env --name api my-app:1.0",
-            "displayContent": "# 환경 변수 넘기기[-e / --env-file]\ndocker run -d -e POSTGRES_PASSWORD=secret -p 5432:5432 --name db postgres:16 # -e 이름=값, 여러 번 쓸 수 있음\ndocker run -d --env-file .env --name api my-app:1.0 # 파일에 적은 값을 한꺼번에"
-          },
-          {
-            "id": "language-docker-p01-part-10",
-            "title": "쓰고 버리기[--rm]",
-            "content": "docker run --rm -it node:22-alpine sh\ndocker run --rm -v \"$PWD\":/app -w /app node:22-alpine npm test",
-            "displayContent": "# 쓰고 버리기[--rm]\ndocker run --rm -it node:22-alpine sh # 나가면 컨테이너가 자동 삭제. 버전 시험이나 일회성 명령에\ndocker run --rm -v \"$PWD\":/app -w /app node:22-alpine npm test # 현재 폴더를 연결해 그 안에서 실행, -w 작업 폴더"
-          },
-          {
-            "id": "language-docker-p01-part-2",
-            "title": "목록[docker ps]",
-            "content": "docker ps\ndocker ps -a",
-            "displayContent": "# 목록[docker ps]\ndocker ps # 실행 중인 컨테이너만 (-a는 전체)\ndocker ps -a # -a 멈춘 컨테이너까지"
-          },
-          {
-            "id": "language-docker-p01-part-3",
-            "title": "중지·시작·재시작[stop start restart]",
-            "content": "docker stop web\ndocker start web\ndocker restart web",
-            "displayContent": "# 중지·시작·재시작[stop start restart]\ndocker stop web # 정상 종료 요청 후 대기\ndocker start web # 멈춘 컨테이너 재실행. 새로 만들지 않음\ndocker restart web # 중지 후 다시 시작",
-            "sketch": "            stop\n  running --------> exited\n     ^                 |\n     +-----------------+\n            start\n\nrestart = stop 후 start\nexited 상태도 docker ps -a 에는 보인다"
-          },
-          {
-            "id": "language-docker-p01-part-4",
-            "title": "삭제[docker rm]",
-            "content": "docker rm web\ndocker rm -f web",
-            "displayContent": "# 삭제[docker rm]\n# 중지된 컨테이너만 삭제 가능 (-f 강제)\ndocker rm web\ndocker rm -f web # -f = 실행 중이어도 강제로 중지 후 삭제",
-            "sketch": "  running --stop--> exited --rm--> (없음)\n  running ------- rm -f -------->  (없음)\n\nrm은 멈춘 컨테이너만 지운다. -f = 돌고 있어도 강제로\n이미지(nginx)는 그대로 남는다"
-          },
-          {
-            "id": "language-docker-p01-part-5",
-            "title": "이미지 받기[docker pull]",
-            "content": "docker pull nginx\ndocker pull nginx:1.27",
-            "displayContent": "# 이미지 받기[docker pull]\ndocker pull nginx # 태그 생략 시 nginx:latest\ndocker pull nginx:1.27 # 태그로 버전 고정. 없으면 latest",
-            "sketch": "  Docker Hub                      my PC\n  nginx:latest   ---- pull ---->  nginx:latest\n  nginx:1.27     ---- pull ---->  nginx:1.27\n\n태그를 안 쓰면 :latest\n운영에서는 1.27처럼 버전을 고정하는 편이 안전하다"
-          },
-          {
-            "id": "language-docker-p01-part-6",
-            "title": "이미지 목록[docker images]",
-            "content": "docker images",
-            "displayContent": "# 이미지 목록[docker images]\ndocker images # 내려받은 이미지와 크기 목록"
-          },
-          {
-            "id": "language-docker-p01-part-7",
-            "title": "이미지 삭제[docker rmi]",
-            "content": "docker rmi nginx\ndocker rmi nginx:1.27",
-            "displayContent": "# 이미지 삭제[docker rmi]\ndocker rmi nginx # 그 이미지로 만든 컨테이너가 있으면 실패\ndocker rmi nginx:1.27 # 사용 중인 컨테이너가 있으면 먼저 지워야 함",
-            "sketch": "  image nginx  <---- container web (exited)\n\n컨테이너가 쓰고 있는 이미지는 rmi가 거절된다\n먼저 docker rm web → 그다음 docker rmi nginx"
-          },
-          {
-            "id": "language-docker-p01-part-8",
-            "title": "이미지 빌드[docker build]",
-            "content": "docker build -t my-app:1.0 .",
-            "displayContent": "# 이미지 빌드[docker build]\n# -t 태그, . 는 Dockerfile 있는 현재 디렉터리\ndocker build -t my-app:1.0 .",
-            "sketch": "  Dockerfile, ./  ---- build ---->  image my-app:1.0\n                                        |\n                                        |  docker run\n                                        v\n                                    container\n\n이미지 = 실행 설계도(읽기 전용), 컨테이너 = 그걸 띄운 것\n마지막 . (./) = 빌드할 폴더(컨텍스트)"
-          }
-        ]
-      },
-      {
-        "id": "language-docker-p02",
-        "title": "접속 볼륨 네트워크 compose",
-        "fileName": "P02.접속-볼륨-네트워크-compose.yaml",
-        "sourcePath": "assets/raw/syntax/docker/P02.접속-볼륨-네트워크-compose.yaml",
-        "language": "shell",
-        "parts": [
-          {
-            "id": "language-docker-p02-part-1",
-            "title": "접속[docker exec]",
-            "content": "docker exec -it web bash",
-            "displayContent": "# 접속[docker exec]\n# -it 대화형 터미널\ndocker exec -it web bash",
-            "sketch": "  my terminal                        container: web\n  $ docker exec -it web bash  -----> root@web:/# ls\n\n이미 돌고 있는 컨테이너 안에서 명령을 실행한다\n-it = 키보드 입력을 받는 터미널로 붙기, 나갈 땐 exit"
-          },
-          {
-            "id": "language-docker-p02-part-12",
-            "title": "bash가 없을 때[sh]",
-            "content": "docker exec -it web sh\ndocker exec web env",
-            "displayContent": "# bash가 없을 때[sh]\n# alpine 이미지에서 \"bash\": executable file not found 오류가 나면\ndocker exec -it web sh # 작은 이미지에는 sh만 있음\ndocker exec web env # 접속하지 않고 명령 하나만. 환경 변수 확인"
-          },
-          {
-            "id": "language-docker-p02-part-2",
-            "title": "로그 따라보기[docker logs]",
-            "content": "docker logs -f web",
-            "displayContent": "# 로그 따라보기[docker logs]\ndocker logs -f web # -f 새 로그를 계속 출력"
-          },
-          {
-            "id": "language-docker-p02-part-13",
-            "title": "최근 로그만[--tail / --since]",
-            "content": "docker logs --tail 100 -f web\ndocker logs --since 10m web",
-            "displayContent": "# 최근 로그만[--tail / --since]\ndocker logs --tail 100 -f web # 마지막 100줄부터 따라보기\ndocker logs --since 10m web # 최근 10분만"
-          },
-          {
-            "id": "language-docker-p02-part-3",
-            "title": "볼륨 마운트[-v]",
-            "content": "docker run -d -v /data/html:/usr/share/nginx/html --name web nginx",
-            "displayContent": "# 볼륨 마운트[-v]\n# 호스트 경로:컨테이너 경로\ndocker run -d -v /data/html:/usr/share/nginx/html --name web nginx",
-            "sketch": "  my PC                         container: web\n  /data/html/   <=========>     /usr/share/nginx/html/\n    index.html                    index.html\n\n-v 내 폴더:컨테이너 폴더 = 같은 폴더를 양쪽에서 본다\n내 PC에서 고치면 바로 반영, 컨테이너를 지워도 파일은 남는다"
-          },
-          {
-            "id": "language-docker-p02-part-4",
-            "title": "볼륨 관리[volume]",
-            "content": "docker volume create app-data\ndocker volume ls",
-            "displayContent": "# 볼륨 관리[volume]\ndocker volume create app-data # 컨테이너를 지워도 남는 저장 공간\ndocker volume ls # 볼륨 목록",
-            "sketch": "  docker volume: app-data   <=====>   container: db\n                                      /var/lib/postgresql/data\n\n볼륨 = Docker가 관리하는 저장 공간. 경로 대신 이름으로 쓴다\n컨테이너를 지우고 다시 만들어도 데이터가 남는다"
-          },
-          {
-            "id": "language-docker-p02-part-5",
-            "title": "네트워크[network]",
-            "content": "docker network ls\ndocker network create app-net",
-            "displayContent": "# 네트워크[network]\ndocker network ls # 네트워크 목록 (bridge가 기본)\ndocker network create app-net # 같은 네트워크 컨테이너끼리 이름으로 통신",
-            "sketch": "  network: app-net\n  +----------------------------------------+\n  |  [web]  -- http://api:3000 -->  [api]  |\n  +----------------------------------------+\n\n같은 네트워크에 붙은 컨테이너끼리는 이름으로 찾는다\nnetwork create = 이런 네트워크를 새로 만든다"
-          },
-          {
-            "id": "language-docker-p02-part-6",
-            "title": "네트워크 연결[--network]",
-            "content": "docker run -d --network app-net --name web nginx",
-            "displayContent": "# 네트워크 연결[--network]\ndocker run -d --network app-net --name web nginx # -d 백그라운드, --name 이름, --network 연결할 네트워크",
-            "sketch": "  network: app-net\n  +---------------------------+\n  |  [web]  <-------->  [db]  |\n  +---------------------------+\n\n--network app-net = 이 네트워크에 붙여 실행\nweb 안에서 db라는 이름으로 접속할 수 있다"
-          },
-          {
-            "id": "language-docker-p02-part-7",
-            "title": "Compose 기동[compose up]",
-            "content": "docker compose up -d",
-            "displayContent": "# Compose 기동[compose up]\ndocker compose up -d # -d 백그라운드. compose 파일의 서비스를 모두 띄움",
-            "sketch": "  compose.yaml           docker compose up -d\n  services:            --------------------->\n    web                     [web]   [db]\n    db                      network, volume 자동 생성\n\n파일 하나로 여러 컨테이너를 한 번에 띄운다\ndown = 한 번에 내린다 (볼륨은 남김)"
-          },
-          {
-            "id": "language-docker-p02-part-14",
-            "title": "코드 변경 반영[compose up --build]",
-            "content": "docker compose up -d --build\ndocker compose build --no-cache web",
-            "displayContent": "# 코드 변경 반영[compose up --build]\n# up -d만 하면 예전 이미지를 그대로 쓴다\ndocker compose up -d --build # 이미지를 다시 만들고 바뀐 서비스만 교체\ndocker compose build --no-cache web # 캐시 때문에 안 바뀔 때 처음부터"
-          },
-          {
-            "id": "language-docker-p02-part-8",
-            "title": "Compose 종료·로그[compose down logs]",
-            "content": "docker compose down\ndocker compose logs -f",
-            "displayContent": "# Compose 종료·로그[compose down logs]\ndocker compose down # 컨테이너·네트워크 제거. 볼륨은 남음(-v면 삭제)\ndocker compose logs -f # 모든 서비스 로그를 계속 출력"
-          },
-          {
-            "id": "language-docker-p02-part-15",
-            "title": "서비스 상태·접속[compose ps / exec]",
-            "content": "docker compose ps\ndocker compose exec db psql -U postgres\ndocker compose restart web",
-            "displayContent": "# 서비스 상태·접속[compose ps / exec]\ndocker compose ps # 이 프로젝트의 서비스와 상태\ndocker compose exec db psql -U postgres # 컨테이너 이름 대신 서비스 이름으로 접속\ndocker compose restart web # 한 서비스만 재시작. 환경 변수 변경은 up -d로 반영"
-          },
-          {
-            "id": "language-docker-p02-part-9",
-            "title": "상세 정보[docker inspect]",
-            "content": "docker inspect web",
-            "displayContent": "# 상세 정보[docker inspect]\ndocker inspect web # IP, 마운트, 환경 변수 등 전체 설정을 JSON으로"
-          },
-          {
-            "id": "language-docker-p02-part-10",
-            "title": "자원 사용[docker stats]",
-            "content": "docker stats",
-            "displayContent": "# 자원 사용[docker stats]\ndocker stats # 컨테이너별 CPU·메모리 실시간 사용량"
-          },
-          {
-            "id": "language-docker-p02-part-11",
-            "title": "디스크·정리[system df prune]",
-            "content": "docker system df\ndocker system prune",
-            "displayContent": "# 디스크·정리[system df prune]\ndocker system df # 이미지·컨테이너·볼륨이 쓰는 용량\ndocker system prune # 멈춘 컨테이너, 안 쓰는 네트워크·이미지 삭제",
-            "sketch": "  prune이 지우는 것\n  - 멈춘 컨테이너\n  - 안 쓰는 네트워크\n  - 이름 없는 이미지 (<none>)\n  - 빌드 캐시\n\n볼륨은 지우지 않는다 (지우려면 --volumes)\nsystem df = 무엇이 용량을 쓰는지 먼저 확인"
-          }
-        ]
-      },
-      {
-        "id": "language-docker-p03",
-        "title": "Dockerfile Compose",
-        "fileName": "P03.Dockerfile-Compose.yaml",
-        "sourcePath": "assets/raw/syntax/docker/P03.Dockerfile-Compose.yaml",
-        "language": "shell",
-        "parts": [
-          {
-            "id": "language-docker-p03-part-1",
-            "title": "Dockerfile 기본[Dockerfile]",
-            "content": "FROM node:22-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]",
-            "displayContent": "# Dockerfile 기본[Dockerfile]\nFROM node:22-alpine # 기반 이미지. alpine은 크기가 작다\nWORKDIR /app # 이후 명령의 작업 폴더 (없으면 생성)\nCOPY package*.json ./ # 의존성 파일 먼저 복사하면 코드만 바뀔 때 설치 캐시 재사용\nRUN npm ci # RUN은 빌드 때 실행\nCOPY . . # 나머지 소스 전체를 /app으로\nEXPOSE 3000 # 문서용 표시. 실제 공개는 run -p\nCMD [\"node\", \"server.js\"] # 컨테이너 시작 때 실행",
-            "sketch": "  +-----------------------------+\n  | CMD node server.js          |  <- 실행 명령 (레이어 아님)\n  | COPY . .                    |  <- 소스가 바뀌면 여기부터 다시\n  | RUN npm ci                  |  <- package.json이 같으면 캐시\n  | COPY package*.json ./       |\n  | WORKDIR /app                |\n  | FROM node:22-alpine         |  <- 바탕 이미지\n  +-----------------------------+\n\n아래부터 한 줄씩 레이어가 쌓인다\n자주 바뀌는 소스 복사를 나중에 두면 npm ci를 캐시로 건너뛴다"
-          },
-          {
-            "id": "language-docker-p03-part-2",
-            "title": "멀티 스테이지 빌드[multi-stage]",
-            "content": "FROM node:22-alpine AS builder\nWORKDIR /app\nCOPY . .\nRUN npm ci && npm run build\n\nFROM nginx:alpine\nCOPY --from=builder /app/dist /usr/share/nginx/html",
-            "displayContent": "# 멀티 스테이지 빌드[multi-stage]\nFROM node:22-alpine AS builder # AS 이 단계에 이름 붙이기\nWORKDIR /app # 작업 폴더\nCOPY . . # 소스 복사\nRUN npm ci && npm run build # 설치 후 빌드 → dist 생성\n\nFROM nginx:alpine # 두 번째 단계만 최종 이미지가 됨\nCOPY --from=builder /app/dist /usr/share/nginx/html # 빌드 결과만 가져와 이미지 크기를 줄임",
-            "sketch": "  [builder: node:22-alpine]          [final: nginx:alpine]\n   src + node_modules + dist  ---->  /usr/share/nginx/html\n                      COPY --from=builder\n\n빌드 도구는 builder 단계에만 있고 최종 이미지엔 결과물만 담긴다\n→ 이미지가 훨씬 작아진다"
-          },
-          {
-            "id": "language-docker-p03-part-3",
-            "title": "빌드 제외[.dockerignore]",
-            "content": "node_modules\ndist\n.git\n.env",
-            "displayContent": "# 빌드 제외[.dockerignore]\nnode_modules # 빌드 컨텍스트에서 제외해 빌드를 빠르게\ndist # 빌드 결과물은 이미지 안에서 새로 만듦\n.git # 이력은 이미지에 불필요\n.env # 비밀값이 이미지에 들어가지 않게"
-          },
-          {
-            "id": "language-docker-p03-part-4",
-            "title": "Compose 파일[compose.yaml]",
-            "content": "services:\n  web:\n    build: .\n    ports:\n      - \"3000:3000\"\n    depends_on:\n      - db\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: example\n    volumes:\n      - db-data:/var/lib/postgresql/data\n\nvolumes:\n  db-data:",
-            "displayContent": "# Compose 파일[compose.yaml]\nservices: # 실행할 컨테이너 목록\n  web: # 서비스 이름 = 다른 서비스가 부를 호스트명\n    build: . # 현재 폴더 Dockerfile로 이미지 빌드\n    ports: # 호스트:컨테이너 포트 연결\n      - \"3000:3000\" # 호스트:컨테이너 포트\n    depends_on: # db를 먼저 시작 (준비 완료까지는 아님)\n      - db # 시작 순서만 보장. 준비 완료까지 기다리지는 않음\n  db: # DB 서비스, web에서 db:5432로 접속\n    image: postgres:16 # 빌드 없이 이미지 사용\n    environment: # 컨테이너 환경 변수\n      POSTGRES_PASSWORD: example # postgres 이미지 필수 값\n    volumes: # 데이터 보관 위치 연결\n      - db-data:/var/lib/postgresql/data # 이름 있는 볼륨으로 DB 데이터 보존\n\nvolumes:\n  db-data: # 이름 있는 볼륨 선언",
-            "sketch": "  [web] --build .     :3000 ----> 내 PC :3000\n    |\n    | depends_on (db를 먼저 띄움)\n    v\n  [db] postgres:16  <====>  volume db-data\n\nweb 안에서는 db라는 이름으로 접속한다"
-          },
-          {
-            "id": "language-docker-p03-part-7",
-            "title": "준비될 때까지 기다리기[healthcheck]",
-            "content": "services:\n  web:\n    build: .\n    depends_on:\n      db:\n        condition: service_healthy\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: example\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"]\n      interval: 5s\n      retries: 10",
-            "displayContent": "# 준비될 때까지 기다리기[healthcheck]\nservices: # 실행할 컨테이너 목록\n  web: # DB가 필요한 앱\n    build: . # 현재 폴더로 빌드\n    depends_on: # 시작 조건\n      db: # 이 서비스가\n        condition: service_healthy # 정상 판정을 받은 뒤 시작. 순서만 적으면 DB가 뜨는 중에 접속해 실패\n  db: # DB 서비스\n    image: postgres:16 # 공식 이미지\n    environment: # 컨테이너 환경 변수\n      POSTGRES_PASSWORD: example # 필수 값\n    healthcheck: # 상태를 스스로 검사\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"] # 접속을 받을 수 있는지 확인하는 명령\n      interval: 5s # 5초마다\n      retries: 10 # 10번 실패하면 unhealthy"
-          },
-          {
-            "id": "language-docker-p03-part-5",
-            "title": "이미지 태그[docker tag]",
-            "content": "docker tag my-app:latest registry.example.com/my-app:1.0.0",
-            "displayContent": "# 이미지 태그[docker tag]\ndocker tag my-app:latest registry.example.com/my-app:1.0.0 # 복사가 아니라 같은 이미지에 이름 추가",
-            "sketch": "  my-app:latest  ---- tag ---->  registry.example.com/my-app:1.0.0\n        \\                                   /\n         +------ same image (same ID) -----+\n\ntag = 복사가 아니라 같은 이미지에 이름표를 하나 더 붙인다\n올릴 저장소 주소를 이름 앞에 붙여야 push할 수 있다"
-          },
-          {
-            "id": "language-docker-p03-part-6",
-            "title": "이미지 올리기[docker push]",
-            "content": "docker login registry.example.com\ndocker push registry.example.com/my-app:1.0.0",
-            "displayContent": "# 이미지 올리기[docker push]\ndocker login registry.example.com # push 전에 레지스트리 로그인\ndocker push registry.example.com/my-app:1.0.0 # 레지스트리 주소가 든 태그여야 그곳으로 올라감",
-            "sketch": "  my PC                                                registry.example.com\n  registry.example.com/my-app:1.0.0  ---- push ---->   my-app:1.0.0\n\nlogin으로 인증한 뒤 올린다\n다른 서버에서는 docker pull 로 같은 이미지를 받는다"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "excel",
     "label": "Excel",
     "folderName": "excel",
@@ -6010,300 +5766,6 @@ export const languageTracks: LanguageTrack[] = [
     ]
   },
   {
-    "id": "kubernetes",
-    "label": "Kubernetes",
-    "folderName": "kubernetes",
-    "lessons": [
-      {
-        "id": "language-kubernetes-p01",
-        "title": "확인하기",
-        "fileName": "P01.확인하기.yaml",
-        "sourcePath": "assets/raw/syntax/kubernetes/P01.확인하기.yaml",
-        "language": "shell",
-        "parts": [
-          {
-            "id": "language-kubernetes-p01-part-1",
-            "title": "접속 대상 확인[context]",
-            "content": "kubectl config get-contexts\nkubectl config use-context dev",
-            "displayContent": "# 접속 대상 확인[context]\nkubectl config get-contexts # 접속할 수 있는 클러스터 목록. 지금 대상에 * 표시\nkubectl config use-context dev # 이제부터 dev 클러스터에 명령을 보냄",
-            "sketch": "  my PC                      clusters\n  +---------+           +-------------+\n  | kubectl |---------->| dev      *  |  <- 지금 붙어 있는 곳\n  +---------+     \\     +-------------+\n                   \\    +-------------+\n                    - - | prod        |\n                        +-------------+\n\nkubectl은 * 표시가 있는 클러스터에 명령을 보낸다\n운영에 잘못 보내지 않도록 먼저 확인한다"
-          },
-          {
-            "id": "language-kubernetes-p01-part-2",
-            "title": "네임스페이스 고르기[namespace]",
-            "content": "kubectl get pods -n shop\nkubectl get pods -A\nkubectl config set-context --current --namespace=shop",
-            "displayContent": "# 네임스페이스 고르기[namespace]\nkubectl get pods -n shop # 이번 명령만 shop 네임스페이스에서\nkubectl get pods -A # 모든 네임스페이스. 어디에 있는지 모를 때\nkubectl config set-context --current --namespace=shop # 기본값을 shop으로 바꿔 -n을 생략",
-            "sketch": "  cluster: dev\n  +----------------+  +----------------+\n  | default        |  | shop           |\n  | (empty)        |  | shop-api  x3   |\n  +----------------+  +----------------+\n\n네임스페이스 = 클러스터 안의 폴더\n안 적으면 default를 본다. 앱이 안 보이면 여기부터 확인한다"
-          },
-          {
-            "id": "language-kubernetes-p01-part-3",
-            "title": "목록 보기[kubectl get]",
-            "content": "kubectl get pods\nkubectl get deploy,svc,ingress",
-            "displayContent": "# 목록 보기[kubectl get]\nkubectl get pods # 앱이 실제로 돌고 있는 Pod 목록\nkubectl get deploy,svc,ingress # 여러 종류를 쉼표로 이어 한 번에",
-            "sketch": "  NAME                  READY   STATUS    RESTARTS   AGE\n  shop-api-7d9f-x2k4q   1/1     Running   0          5m\n\nREADY 1/1 = 컨테이너 1개 중 1개가 요청을 받을 준비가 됨\nRESTARTS가 계속 늘면 앱이 죽고 다시 뜨는 중이다"
-          },
-          {
-            "id": "language-kubernetes-p01-part-4",
-            "title": "골라서 자세히 보기[-l / -o wide / -w]",
-            "content": "kubectl get pods -l app=shop-api\nkubectl get pods -o wide\nkubectl get pods -w\nkubectl get deploy shop-api -o yaml",
-            "displayContent": "# 골라서 자세히 보기[-l / -o wide / -w]\nkubectl get pods -l app=shop-api # 라벨이 app=shop-api인 것만\nkubectl get pods -o wide # 할당된 IP와 어느 서버(노드)에 있는지까지\nkubectl get pods -w # 바뀔 때마다 이어서 출력. 끝내려면 Ctrl+C\nkubectl get deploy shop-api -o yaml # 클러스터에 실제로 적용된 설정 전체"
-          },
-          {
-            "id": "language-kubernetes-p01-part-5",
-            "title": "원인 살펴보기[kubectl describe]",
-            "content": "kubectl describe pod shop-api-7d9f-x2k4q\nkubectl describe pod -l app=shop-api",
-            "displayContent": "# 원인 살펴보기[kubectl describe]\nkubectl describe pod shop-api-7d9f-x2k4q # 이름은 get pods에서 복사. 맨 아래 Events에 실패 이유가 나옴\nkubectl describe pod -l app=shop-api # 이름 대신 라벨로 찾아 모두 보기",
-            "sketch": "  kubectl describe pod ...\n  +---------------------------+\n  | Containers:  image, env   |\n  | Last State:  exit code    |\n  | Events:                   |  <- 맨 아래. 여기부터 읽는다\n  |   Failed to pull image    |\n  +---------------------------+"
-          },
-          {
-            "id": "language-kubernetes-p01-part-6",
-            "title": "로그 보기[kubectl logs]",
-            "content": "kubectl logs -f deploy/shop-api\nkubectl logs deploy/shop-api --tail=100\nkubectl logs deploy/shop-api --since=10m\nkubectl logs -l app=shop-api --prefix --tail=50",
-            "displayContent": "# 로그 보기[kubectl logs]\nkubectl logs -f deploy/shop-api # 실시간으로 이어 보기. Pod가 여러 개면 그중 하나만 나옴\nkubectl logs deploy/shop-api --tail=100 # 마지막 100줄만\nkubectl logs deploy/shop-api --since=10m # 최근 10분 것만\nkubectl logs -l app=shop-api --prefix --tail=50 # 라벨이 맞는 모든 Pod. --prefix는 줄 앞에 Pod 이름 표시"
-          },
-          {
-            "id": "language-kubernetes-p01-part-7",
-            "title": "죽기 전 로그[--previous]",
-            "content": "kubectl logs shop-api-7d9f-x2k4q --previous",
-            "displayContent": "# 죽기 전 로그[--previous]\nkubectl logs shop-api-7d9f-x2k4q --previous # 바로 앞에 죽은 컨테이너의 로그. 재시작이 반복될 때 먼저 봄",
-            "sketch": "  container #1            container #2\n  [start ... crash]  -->  [start ...]\n        ^                      ^\n  logs --previous            logs\n\n다시 뜬 컨테이너의 로그에는 죽은 이유가 없다"
-          },
-          {
-            "id": "language-kubernetes-p01-part-8",
-            "title": "컨테이너 안에서 실행[kubectl exec]",
-            "content": "kubectl exec -it deploy/shop-api -- sh\nkubectl exec deploy/shop-api -- env",
-            "displayContent": "# 컨테이너 안에서 실행[kubectl exec]\nkubectl exec -it deploy/shop-api -- sh # 안으로 들어가기. -- 뒤가 컨테이너에서 실행할 명령\nkubectl exec deploy/shop-api -- env # 들어가지 않고 환경 변수만 확인. 비밀번호도 보이니 공유 주의"
-          },
-          {
-            "id": "language-kubernetes-p01-part-9",
-            "title": "내 PC에서 접속[port-forward]",
-            "content": "kubectl port-forward deploy/shop-api 8080:8080\nkubectl port-forward svc/shop-api 8080:80",
-            "displayContent": "# 내 PC에서 접속[port-forward]\nkubectl port-forward deploy/shop-api 8080:8080 # 내 PC 포트:앱 포트. localhost:8080으로 열어 봄\nkubectl port-forward svc/shop-api 8080:80 # 서비스[Service] 포트로 연결할 때",
-            "sketch": "  my PC                       cluster\n  +----------------+         +-----------------+\n  | localhost:8080 |-------->| shop-api  :8080 |\n  +----------------+         +-----------------+\n\n밖에 공개하지 않은 앱을 내 PC에서만 열어 본다\n명령을 켜 둔 동안만 연결된다"
-          }
-        ]
-      },
-      {
-        "id": "language-kubernetes-p02",
-        "title": "배포와 되돌리기",
-        "fileName": "P02.배포와-되돌리기.yaml",
-        "sourcePath": "assets/raw/syntax/kubernetes/P02.배포와-되돌리기.yaml",
-        "language": "shell",
-        "parts": [
-          {
-            "id": "language-kubernetes-p02-part-1",
-            "title": "바뀔 내용 보고 적용[diff / apply]",
-            "content": "kubectl diff -f k8s/\nkubectl apply -f k8s/",
-            "displayContent": "# 바뀔 내용 보고 적용[diff / apply]\nkubectl diff -f k8s/ # 지금 클러스터와 다른 줄만 보여 줌. 적용하지 않음\nkubectl apply -f k8s/ # 폴더 안 YAML을 모두 적용. 없으면 만들고 있으면 고침",
-            "sketch": "  k8s/*.yaml  -- diff -->   바뀔 줄만 보여 줌 (적용 안 함)\n  k8s/*.yaml  -- apply -->  cluster\n\napply는 여러 번 실행해도 파일에 적힌 상태로 맞춘다"
-          },
-          {
-            "id": "language-kubernetes-p02-part-2",
-            "title": "새 버전 배포[set image / rollout status]",
-            "content": "kubectl set image deploy/shop-api app=registry.example.com/shop-api:1.1.0\nkubectl rollout status deploy/shop-api --timeout=120s",
-            "displayContent": "# 새 버전 배포[set image / rollout status]\nkubectl set image deploy/shop-api app=registry.example.com/shop-api:1.1.0 # 컨테이너 이름=새 이미지. YAML 파일은 안 바뀌니 파일도 고쳐 둠\nkubectl rollout status deploy/shop-api --timeout=120s # 교체가 끝날 때까지 기다림. 2분을 넘기면 실패로 끝남",
-            "sketch": "  old  [v1][v1][v1]\n       [v1][v1][v1][v2]   새 Pod를 먼저 띄우고\n       [v1][v1][v2]       준비되면 옛 Pod를 내린다\n  new  [v2][v2][v2]"
-          },
-          {
-            "id": "language-kubernetes-p02-part-3",
-            "title": "다시 시작[rollout restart]",
-            "content": "kubectl rollout restart deploy/shop-api",
-            "displayContent": "# 다시 시작[rollout restart]\nkubectl rollout restart deploy/shop-api # 하나씩 새로 띄움. 환경 변수로 넣은 설정값은 이렇게 해야 반영됨"
-          },
-          {
-            "id": "language-kubernetes-p02-part-4",
-            "title": "이전 버전으로 되돌리기[rollout undo]",
-            "content": "kubectl rollout history deploy/shop-api\nkubectl rollout undo deploy/shop-api\nkubectl rollout undo deploy/shop-api --to-revision=2",
-            "displayContent": "# 이전 버전으로 되돌리기[rollout undo]\nkubectl rollout history deploy/shop-api # 배포 기록과 번호 확인\nkubectl rollout undo deploy/shop-api # 바로 앞 버전으로. YAML 파일도 되돌려야 다음 apply 때 다시 안 바뀜\nkubectl rollout undo deploy/shop-api --to-revision=2 # 기록에서 고른 번호로"
-          },
-          {
-            "id": "language-kubernetes-p02-part-5",
-            "title": "개수 바꾸기[kubectl scale]",
-            "content": "kubectl scale deploy/shop-api --replicas=5\nkubectl scale deploy/shop-api --replicas=0",
-            "displayContent": "# 개수 바꾸기[kubectl scale]\nkubectl scale deploy/shop-api --replicas=5 # 바로 5개로. 파일의 replicas가 3이면 다음 apply 때 3으로 돌아감\nkubectl scale deploy/shop-api --replicas=0 # 설정은 남기고 모두 끔. 서비스가 멈추니 운영에서는 주의"
-          },
-          {
-            "id": "language-kubernetes-p02-part-6",
-            "title": "비밀값 만들기[create secret]",
-            "content": "kubectl create secret generic shop-api-secret --from-env-file=.env.dev\nkubectl get secret shop-api-secret -o jsonpath='{.data.DB_PASSWORD}' | base64 -d",
-            "displayContent": "# 비밀값 만들기[create secret]\nkubectl create secret generic shop-api-secret --from-env-file=.env.dev # 파일의 이름=값을 그대로 담음. 명령 기록에 값이 안 남음\nkubectl get secret shop-api-secret -o jsonpath='{.data.DB_PASSWORD}' | base64 -d # 저장된 값 하나를 원래 글자로 되돌려 확인",
-            "sketch": "  .env.dev                     Secret: shop-api-secret\n  DB_PASSWORD=pass1234  --->   DB_PASSWORD: cGFzczEyMzQ=\n\ncGFz... 는 base64로 바꿔 적은 것일 뿐 암호화가 아니다\n누구나 되돌려 읽을 수 있으니 Git에 올리지 않는다"
-          },
-          {
-            "id": "language-kubernetes-p02-part-7",
-            "title": "지우기[kubectl delete]",
-            "content": "kubectl delete pod shop-api-7d9f-x2k4q\nkubectl delete -f k8s/",
-            "displayContent": "# 지우기[kubectl delete]\nkubectl delete pod shop-api-7d9f-x2k4q # 하나만 지움. Deployment가 곧바로 새로 띄움\nkubectl delete -f k8s/ # 파일에 적힌 것을 모두 지움. 되돌릴 수 없으니 접속 대상부터 확인"
-          }
-        ]
-      },
-      {
-        "id": "language-kubernetes-p03",
-        "title": "YAML 쓰기",
-        "fileName": "P03.YAML-쓰기.yaml",
-        "sourcePath": "assets/raw/syntax/kubernetes/P03.YAML-쓰기.yaml",
-        "language": "shell",
-        "parts": [
-          {
-            "id": "language-kubernetes-p03-part-1",
-            "title": "앱 띄우기[Deployment]",
-            "content": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: shop-api\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: shop-api\n  template:\n    metadata:\n      labels:\n        app: shop-api\n    spec:\n      containers:\n        - name: app\n          image: registry.example.com/shop-api:1.0.0\n          ports:\n            - containerPort: 8080",
-            "displayContent": "# 앱 띄우기[Deployment]\napiVersion: apps/v1 # 종류마다 정해진 값. Deployment는 apps/v1\nkind: Deployment # 무엇을 만들지\nmetadata: # 이름표\n  name: shop-api # 명령에서 deploy/shop-api로 부르는 이름\nspec: # 원하는 상태\n  replicas: 3 # 늘 3개를 켜 둠\n  selector: # 내가 관리할 Pod를 찾는 조건\n    matchLabels: # 이 라벨이 붙은 Pod\n      app: shop-api # 아래 template의 라벨과 같아야 함\n  template: # 여기부터 Pod의 모양\n    metadata: # 만들어질 Pod의 이름표\n      labels: # 찾을 때 쓰는 꼬리표\n        app: shop-api # 위 selector와 같은 값\n    spec: # Pod 안의 내용\n      containers: # 실행할 컨테이너 목록\n        - name: app # 컨테이너 이름\n          image: registry.example.com/shop-api:1.0.0 # 버전을 꼭 적음. latest는 무엇이 떴는지 알 수 없음\n          ports: # 앱이 듣는 포트\n            - containerPort: 8080 # 알림용 표시. 실제 연결은 Service가 함",
-            "sketch": "  Deployment: shop-api   (replicas: 3)\n       |\n       +--> Pod  [app :8080]\n       +--> Pod  [app :8080]\n       +--> Pod  [app :8080]\n\n하나가 죽으면 새로 띄워 늘 3개를 맞춘다"
-          },
-          {
-            "id": "language-kubernetes-p03-part-2",
-            "title": "고정 주소 만들기[Service]",
-            "content": "apiVersion: v1\nkind: Service\nmetadata:\n  name: shop-api\nspec:\n  selector:\n    app: shop-api\n  ports:\n    - port: 80\n      targetPort: 8080",
-            "displayContent": "# 고정 주소 만들기[Service]\napiVersion: v1 # 서비스는 v1\nkind: Service # 요청을 Pod로 나눠 주는 고정 주소\nmetadata: # 이름표\n  name: shop-api # 클러스터 안에서 http://shop-api로 부르는 이름\nspec: # 원하는 상태\n  selector: # 요청을 보낼 Pod 찾기\n    app: shop-api # Pod의 라벨과 다르면 아무 데도 연결되지 않음\n  ports: # 포트 연결\n    - port: 80 # 서비스가 받는 포트\n      targetPort: 8080 # 앱이 실제로 듣는 포트",
-            "sketch": "                        selector: app=shop-api\n  http://shop-api:80 --> [Service] --+--> Pod :8080\n                                     +--> Pod :8080\n                                     +--> Pod :8080\n\nPod는 새로 뜰 때마다 IP가 바뀐다\nService는 바뀌지 않는 이름으로 요청을 나눠 준다"
-          },
-          {
-            "id": "language-kubernetes-p03-part-3",
-            "title": "밖에서 들어오는 길[Ingress]",
-            "content": "apiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: shop\nspec:\n  ingressClassName: nginx\n  rules:\n    - host: shop.example.com\n      http:\n        paths:\n          - path: /api\n            pathType: Prefix\n            backend:\n              service:\n                name: shop-api\n                port:\n                  number: 80",
-            "displayContent": "# 밖에서 들어오는 길[Ingress]\napiVersion: networking.k8s.io/v1 # 인그레스에 정해진 값\nkind: Ingress # 도메인·경로로 요청을 나누는 입구\nmetadata: # 이름표\n  name: shop # 입구 이름\nspec: # 원하는 상태\n  ingressClassName: nginx # 실제로 처리할 프로그램. 클러스터마다 이름이 다름\n  rules: # 나누는 규칙\n    - host: shop.example.com # 이 도메인으로 온 요청 중\n      http: # 경로 규칙\n        paths: # 위에서 아래로 여러 개를 둘 수 있음\n          - path: /api # 이 경로로 시작하면\n            pathType: Prefix # 앞부분이 같으면 맞는 것으로 봄\n            backend: # 보낼 곳\n              service: # 서비스로 보냄\n                name: shop-api # 서비스 이름\n                port: # 서비스의 포트\n                  number: 80 # targetPort가 아니라 port 값",
-            "sketch": "  https://shop.example.com/api/orders\n         |\n         v\n    [Ingress]  /api --> [Service shop-api:80] --> Pod\n\n도메인과 경로를 보고 어느 Service로 보낼지 정한다"
-          },
-          {
-            "id": "language-kubernetes-p03-part-4",
-            "title": "설정값 담기[ConfigMap]",
-            "content": "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: shop-api-config\ndata:\n  LOG_LEVEL: info\n  CACHE_TTL: \"300\"",
-            "displayContent": "# 설정값 담기[ConfigMap]\napiVersion: v1 # 컨피그맵은 v1\nkind: ConfigMap # 비밀이 아닌 설정값 묶음\nmetadata: # 이름표\n  name: shop-api-config # 앱에서 불러올 때 쓰는 이름\ndata: # 이름: 값 목록\n  LOG_LEVEL: info # 로그를 얼마나 자세히 남길지\n  CACHE_TTL: \"300\" # 숫자와 true/false는 따옴표로 감쌈. 없으면 적용이 거부됨"
-          },
-          {
-            "id": "language-kubernetes-p03-part-5",
-            "title": "환경 변수로 넣기[envFrom / secretKeyRef]",
-            "content": "containers:\n  - name: app\n    image: registry.example.com/shop-api:1.0.0\n    envFrom:\n      - configMapRef:\n          name: shop-api-config\n    env:\n      - name: DB_PASSWORD\n        valueFrom:\n          secretKeyRef:\n            name: shop-api-secret\n            key: DB_PASSWORD",
-            "displayContent": "# 환경 변수로 넣기[envFrom / secretKeyRef]\ncontainers: # Deployment의 template.spec 안\n  - name: app # 컨테이너 이름\n    image: registry.example.com/shop-api:1.0.0 # 실행할 이미지\n    envFrom: # 묶음을 통째로 환경 변수로\n      - configMapRef: # 컨피그맵에서\n          name: shop-api-config # 안의 값이 모두 들어옴\n    env: # 하나씩 골라 넣기\n      - name: DB_PASSWORD # 앱이 읽을 환경 변수 이름\n        valueFrom: # 값을 다른 곳에서 가져옴\n          secretKeyRef: # 시크릿에서\n            name: shop-api-secret # 시크릿 이름. 없으면 컨테이너가 뜨지 않음\n            key: DB_PASSWORD # 그 안의 키 이름",
-            "sketch": "  ConfigMap shop-api-config  --- 전부 ------+\n                                            +--> env in container\n  Secret    shop-api-secret  --- 하나만 ----+"
-          },
-          {
-            "id": "language-kubernetes-p03-part-6",
-            "title": "상태 검사[readiness / liveness]",
-            "content": "containers:\n  - name: app\n    image: registry.example.com/shop-api:1.0.0\n    readinessProbe:\n      httpGet:\n        path: /health/ready\n        port: 8080\n      periodSeconds: 5\n    livenessProbe:\n      httpGet:\n        path: /health/live\n        port: 8080\n      periodSeconds: 10\n      failureThreshold: 3",
-            "displayContent": "# 상태 검사[readiness / liveness]\ncontainers: # Deployment의 template.spec 안\n  - name: app # 컨테이너 이름\n    image: registry.example.com/shop-api:1.0.0 # 실행할 이미지\n    readinessProbe: # 요청을 받을 준비가 됐는지. 없으면 뜨는 중에도 요청이 들어옴\n      httpGet: # 주소를 불러 200번대·300번대면 통과\n        path: /health/ready # 앱이 만들어 둔 준비 확인 주소\n        port: 8080 # 앱이 듣는 포트\n      periodSeconds: 5 # 5초마다 검사\n    livenessProbe: # 멈춰 버렸는지. 실패가 이어지면 다시 시작\n      httpGet: # 같은 방식으로 확인\n        path: /health/live # 여기서 DB까지 검사하면 DB 장애 때 앱이 모두 재시작됨\n        port: 8080 # 앱이 듣는 포트\n      periodSeconds: 10 # 10초마다 검사\n      failureThreshold: 3 # 연달아 3번 실패하면",
-            "sketch": "  readiness 실패 --> 요청을 보내지 않는다 (Pod는 그대로)\n  liveness  실패 --> 컨테이너를 다시 시작한다"
-          },
-          {
-            "id": "language-kubernetes-p03-part-7",
-            "title": "늦게 뜨는 앱 기다리기[startupProbe]",
-            "content": "containers:\n  - name: app\n    image: registry.example.com/shop-api:1.0.0\n    startupProbe:\n      httpGet:\n        path: /health/live\n        port: 8080\n      periodSeconds: 5\n      failureThreshold: 24",
-            "displayContent": "# 늦게 뜨는 앱 기다리기[startupProbe]\ncontainers: # Deployment의 template.spec 안\n  - name: app # 컨테이너 이름\n    image: registry.example.com/shop-api:1.0.0 # 실행할 이미지\n    startupProbe: # 통과할 때까지 다른 두 검사를 미룸. 뜨는 중에 재시작되는 문제를 막음\n      httpGet: # 주소를 불러 확인\n        path: /health/live # 살아 있는지 확인 주소\n        port: 8080 # 앱이 듣는 포트\n      periodSeconds: 5 # 5초마다\n      failureThreshold: 24 # 24번까지, 곧 최대 2분을 기다림"
-          },
-          {
-            "id": "language-kubernetes-p03-part-8",
-            "title": "메모리와 CPU 정하기[requests / limits]",
-            "content": "containers:\n  - name: app\n    image: registry.example.com/shop-api:1.0.0\n    resources:\n      requests:\n        cpu: 100m\n        memory: 256Mi\n      limits:\n        memory: 512Mi",
-            "displayContent": "# 메모리와 CPU 정하기[requests / limits]\ncontainers: # Deployment의 template.spec 안\n  - name: app # 컨테이너 이름\n    image: registry.example.com/shop-api:1.0.0 # 실행할 이미지\n    resources: # 쓸 자원\n      requests: # 최소한 이만큼 비어 있는 서버에 배치\n        cpu: 100m # 천분의 100, 곧 CPU 0.1개\n        memory: 256Mi # 약 256MB\n      limits: # 최대치\n        memory: 512Mi # 넘으면 OOMKilled로 강제 종료",
-            "sketch": "  requests = 자리를 잡을 때 보장받는 양\n  limits   = 넘으면 안 되는 양\n\n  memory  0 ----- 256Mi ----------- 512Mi --> 넘으면 강제 종료\n                  requests          limits"
-          }
-        ]
-      },
-      {
-        "id": "language-kubernetes-p04",
-        "title": "안 뜰 때",
-        "fileName": "P04.안-뜰-때.yaml",
-        "sourcePath": "assets/raw/syntax/kubernetes/P04.안-뜰-때.yaml",
-        "language": "shell",
-        "parts": [
-          {
-            "id": "language-kubernetes-p04-part-1",
-            "title": "최근 사건 보기[events]",
-            "content": "kubectl get events --sort-by=.lastTimestamp\nkubectl events --types=Warning",
-            "displayContent": "# 최근 사건 보기[events]\nkubectl get events --sort-by=.lastTimestamp # 시간순으로 정렬. 맨 아래가 가장 최근\nkubectl events --types=Warning # 경고만 골라 보기"
-          },
-          {
-            "id": "language-kubernetes-p04-part-2",
-            "title": "이미지를 못 받음[ImagePullBackOff]",
-            "content": "kubectl describe pod -l app=shop-api | grep -A 10 Events\nkubectl get deploy shop-api -o jsonpath='{.spec.template.spec.containers[*].image}'\nkubectl create secret docker-registry regcred --docker-server=registry.example.com --docker-username=deploy --docker-password=\"$REGISTRY_TOKEN\"",
-            "displayContent": "# 이미지를 못 받음[ImagePullBackOff]\nkubectl describe pod -l app=shop-api | grep -A 10 Events # not found면 이름·태그, unauthorized·denied면 로그인 문제\nkubectl get deploy shop-api -o jsonpath='{.spec.template.spec.containers[*].image}' # 적용된 이미지 이름만 뽑아 오타 확인\nkubectl create secret docker-registry regcred --docker-server=registry.example.com --docker-username=deploy --docker-password=\"$REGISTRY_TOKEN\" # 로그인 정보 저장. YAML의 imagePullSecrets에 regcred를 적어야 쓰임",
-            "sketch": "  registry  -- X -->  node\n\n1) 이미지 이름이나 태그가 틀렸다\n2) 비공개 저장소인데 로그인 정보가 없다"
-          },
-          {
-            "id": "language-kubernetes-p04-part-3",
-            "title": "켜지자마자 죽음[CrashLoopBackOff]",
-            "content": "kubectl logs shop-api-7d9f-x2k4q --previous\nkubectl describe pod shop-api-7d9f-x2k4q | grep -A 5 \"Last State\"",
-            "displayContent": "# 켜지자마자 죽음[CrashLoopBackOff]\nkubectl logs shop-api-7d9f-x2k4q --previous # 죽기 직전 로그. 환경 변수 누락이나 DB 접속 실패가 흔함\nkubectl describe pod shop-api-7d9f-x2k4q | grep -A 5 \"Last State\" # 종료 코드 확인. 1은 앱 오류, 137은 강제 종료",
-            "sketch": "  start --> crash --> wait 10s --> start --> crash --> wait 20s ...\n\n기다리는 시간이 점점 길어진다 (최대 5분)\n앱이 스스로 끝난 것이라 답은 대부분 로그에 있다"
-          },
-          {
-            "id": "language-kubernetes-p04-part-4",
-            "title": "설정을 못 찾음[CreateContainerConfigError]",
-            "content": "kubectl describe pod -l app=shop-api | grep \"not found\"\nkubectl get configmap,secret",
-            "displayContent": "# 설정을 못 찾음[CreateContainerConfigError]\nkubectl describe pod -l app=shop-api | grep \"not found\" # 없는 ConfigMap·Secret 이름이 나옴\nkubectl get configmap,secret # 같은 네임스페이스에 있는지, 이름이 맞는지 비교"
-          },
-          {
-            "id": "language-kubernetes-p04-part-5",
-            "title": "자리를 못 잡음[Pending]",
-            "content": "kubectl get events --field-selector reason=FailedScheduling\nkubectl set resources deploy/shop-api --requests=cpu=100m,memory=256Mi",
-            "displayContent": "# 자리를 못 잡음[Pending]\nkubectl get events --field-selector reason=FailedScheduling # 배치하지 못한 이유. Insufficient memory면 자리 부족\nkubectl set resources deploy/shop-api --requests=cpu=100m,memory=256Mi # 요청량을 줄여 다시 배치. YAML 파일도 같이 고침"
-          },
-          {
-            "id": "language-kubernetes-p04-part-6",
-            "title": "메모리 초과로 종료[OOMKilled]",
-            "content": "kubectl describe pod -l app=shop-api | grep OOMKilled\nkubectl top pod -l app=shop-api\nkubectl set resources deploy/shop-api --limits=memory=1Gi",
-            "displayContent": "# 메모리 초과로 종료[OOMKilled]\nkubectl describe pod -l app=shop-api | grep OOMKilled # 나오면 메모리 최대치를 넘어 종료된 것\nkubectl top pod -l app=shop-api # 지금 쓰는 CPU·메모리. metrics-server가 설치돼 있어야 함\nkubectl set resources deploy/shop-api --limits=memory=1Gi # 최대치를 올림. 계속 늘어나면 앱의 메모리 누수를 의심"
-          },
-          {
-            "id": "language-kubernetes-p04-part-7",
-            "title": "떴는데 접속이 안 됨[endpointslices]",
-            "content": "kubectl get endpointslices -l kubernetes.io/service-name=shop-api\nkubectl get svc shop-api -o wide\nkubectl get pods --show-labels\nkubectl describe pod -l app=shop-api | grep \"probe failed\"",
-            "displayContent": "# 떴는데 접속이 안 됨[endpointslices]\nkubectl get endpointslices -l kubernetes.io/service-name=shop-api # 연결된 Pod 주소. 비어 있으면 라벨이 안 맞음\nkubectl get svc shop-api -o wide # 서비스가 찾는 라벨(SELECTOR) 확인\nkubectl get pods --show-labels # 실제 라벨과 비교. READY가 0/1인지도 같이 봄\nkubectl describe pod -l app=shop-api | grep \"probe failed\" # 준비 검사가 실패한 이유",
-            "sketch": "  Service                       Pod\n  selector: app=shop-api   X    labels: app=shop\n            (이름이 다르면 연결되지 않는다)\n\nREADY가 0/1인 Pod에도 요청을 보내지 않는다"
-          }
-        ]
-      },
-      {
-        "id": "language-kubernetes-p05",
-        "title": "Kustomize Helm",
-        "fileName": "P05.Kustomize-Helm.yaml",
-        "sourcePath": "assets/raw/syntax/kubernetes/P05.Kustomize-Helm.yaml",
-        "language": "shell",
-        "parts": [
-          {
-            "id": "language-kubernetes-p05-part-1",
-            "title": "공통 파일 묶기[Kustomize base]",
-            "content": "resources:\n  - deployment.yaml\n  - service.yaml",
-            "displayContent": "# 공통 파일 묶기[Kustomize base]\nresources: # base/kustomization.yaml. 함께 적용할 파일 목록\n  - deployment.yaml # 앱 띄우기\n  - service.yaml # 고정 주소",
-            "sketch": "  k8s/\n   +- base/                 공통\n   |   +- kustomization.yaml\n   |   +- deployment.yaml\n   |   +- service.yaml\n   +- overlays/\n       +- dev/              환경마다 다른 값만\n       +- prod/"
-          },
-          {
-            "id": "language-kubernetes-p05-part-2",
-            "title": "운영 값만 덮어쓰기[Kustomize overlay]",
-            "content": "resources:\n  - ../../base\nnamespace: shop-prod\nimages:\n  - name: registry.example.com/shop-api\n    newTag: 1.1.0\nreplicas:\n  - name: shop-api\n    count: 5",
-            "displayContent": "# 운영 값만 덮어쓰기[Kustomize overlay]\nresources: # overlays/prod/kustomization.yaml. 바탕이 될 것\n  - ../../base # 공통 파일을 그대로 가져옴\nnamespace: shop-prod # 모두 이 네임스페이스에 넣음\nimages: # 이미지 태그 바꾸기\n  - name: registry.example.com/shop-api # 원본에 적힌 이미지 이름\n    newTag: 1.1.0 # 운영에 올릴 버전\nreplicas: # 개수 바꾸기\n  - name: shop-api # 대상 Deployment 이름\n    count: 5 # 운영은 5개"
-          },
-          {
-            "id": "language-kubernetes-p05-part-3",
-            "title": "합쳐 보고 적용[kubectl apply -k]",
-            "content": "kubectl kustomize overlays/prod\nkubectl diff -k overlays/prod\nkubectl apply -k overlays/prod",
-            "displayContent": "# 합쳐 보고 적용[kubectl apply -k]\nkubectl kustomize overlays/prod # 합친 결과 YAML만 출력. 적용하지 않음\nkubectl diff -k overlays/prod # 지금 클러스터와 다른 줄 확인\nkubectl apply -k overlays/prod # 적용. -f가 아니라 -k"
-          },
-          {
-            "id": "language-kubernetes-p05-part-4",
-            "title": "차트로 설치·수정[helm upgrade --install]",
-            "content": "helm upgrade --install shop-api ./chart -n shop -f values-prod.yaml\nhelm upgrade --install shop-api ./chart -n shop -f values-prod.yaml --set image.tag=1.1.0",
-            "displayContent": "# 차트로 설치·수정[helm upgrade --install]\nhelm upgrade --install shop-api ./chart -n shop -f values-prod.yaml # 없으면 설치, 있으면 수정. -f 환경별 값 파일\nhelm upgrade --install shop-api ./chart -n shop -f values-prod.yaml --set image.tag=1.1.0 # 값 하나만 덮어쓰기. 파일보다 --set이 우선",
-            "sketch": "  chart (YAML 틀)  +  values-prod.yaml (값)\n              \\          /\n               v        v\n             release: shop-api  (revision 1, 2, 3 ...)\n\nHelm = YAML 묶음에 값을 끼워 한 번에 설치하는 도구"
-          },
-          {
-            "id": "language-kubernetes-p05-part-5",
-            "title": "적용 전 결과 보기[helm template]",
-            "content": "helm template shop-api ./chart -f values-prod.yaml\nhelm lint ./chart -f values-prod.yaml",
-            "displayContent": "# 적용 전 결과 보기[helm template]\nhelm template shop-api ./chart -f values-prod.yaml # 값을 끼운 최종 YAML만 출력. 적용하지 않음\nhelm lint ./chart -f values-prod.yaml # 차트에 틀린 곳이 있는지 검사"
-          },
-          {
-            "id": "language-kubernetes-p05-part-6",
-            "title": "기록 보고 되돌리기[helm rollback]",
-            "content": "helm list -n shop\nhelm history shop-api -n shop\nhelm rollback shop-api 2 -n shop",
-            "displayContent": "# 기록 보고 되돌리기[helm rollback]\nhelm list -n shop # 설치된 것과 지금 상태\nhelm history shop-api -n shop # 배포 번호와 성공·실패 기록\nhelm rollback shop-api 2 -n shop # 배포 번호 2의 상태로 되돌림"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "python",
     "label": "Python",
     "folderName": "python",
@@ -10417,6 +9879,545 @@ export const languageTracks: LanguageTrack[] = [
             "title": "문서 구분[document separator]",
             "content": "spring:\n  config:\n    activate:\n      on-profile: local\n---\nspring:\n  config:\n    activate:\n      on-profile: prod",
             "displayContent": "# 문서 구분[document separator]\nspring: # 첫 번째 문서\n  config: # 설정 파일 처리\n    activate: # 적용 조건\n      on-profile: local # local일 때 이 문서 적용\n--- # 한 파일에 여러 문서. 프로필별 설정이나 쿠버네티스 매니페스트에서 사용\nspring: # 두 번째 문서 (같은 키를 다시 써도 됨)\n  config: # 같은 구조\n    activate: # 적용 조건\n      on-profile: prod # prod일 때 이 문서 적용"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "container",
+    "label": "컨테이너",
+    "folderName": "container",
+    "lessons": [
+      {
+        "id": "language-docker-p01",
+        "title": "컨테이너 이미지 기본",
+        "fileName": "P01.컨테이너-이미지-기본.yaml",
+        "sourcePath": "assets/raw/syntax/docker/P01.컨테이너-이미지-기본.yaml",
+        "language": "shell",
+        "section": "Docker",
+        "parts": [
+          {
+            "id": "language-docker-p01-part-1",
+            "title": "실행[docker run]",
+            "content": "docker run -d -p 8080:80 --name web nginx",
+            "displayContent": "# 실행[docker run]\n# -d 백그라운드, -p 호스트:컨테이너 포트\ndocker run -d -p 8080:80 --name web nginx",
+            "sketch": "   my PC (host)              container: web\n  +-------------+           +------------------+\n  | :8080       |---------->| :80   nginx      |\n  +-------------+           +------------------+\n\n-p 8080:80 = 내 PC 8080번 → 컨테이너 80번\n브라우저에서 localhost:8080 으로 접속한다\n-d = 뒤에서 실행, --name web = 이름 붙이기"
+          },
+          {
+            "id": "language-docker-p01-part-9",
+            "title": "환경 변수 넘기기[-e / --env-file]",
+            "content": "docker run -d -e POSTGRES_PASSWORD=secret -p 5432:5432 --name db postgres:16\ndocker run -d --env-file .env --name api my-app:1.0",
+            "displayContent": "# 환경 변수 넘기기[-e / --env-file]\ndocker run -d -e POSTGRES_PASSWORD=secret -p 5432:5432 --name db postgres:16 # -e 이름=값, 여러 번 쓸 수 있음\ndocker run -d --env-file .env --name api my-app:1.0 # 파일에 적은 값을 한꺼번에"
+          },
+          {
+            "id": "language-docker-p01-part-10",
+            "title": "쓰고 버리기[--rm]",
+            "content": "docker run --rm -it node:22-alpine sh\ndocker run --rm -v \"$PWD\":/app -w /app node:22-alpine npm test",
+            "displayContent": "# 쓰고 버리기[--rm]\ndocker run --rm -it node:22-alpine sh # 나가면 컨테이너가 자동 삭제. 버전 시험이나 일회성 명령에\ndocker run --rm -v \"$PWD\":/app -w /app node:22-alpine npm test # 현재 폴더를 연결해 그 안에서 실행, -w 작업 폴더"
+          },
+          {
+            "id": "language-docker-p01-part-2",
+            "title": "목록[docker ps]",
+            "content": "docker ps\ndocker ps -a",
+            "displayContent": "# 목록[docker ps]\ndocker ps # 실행 중인 컨테이너만 (-a는 전체)\ndocker ps -a # -a 멈춘 컨테이너까지"
+          },
+          {
+            "id": "language-docker-p01-part-3",
+            "title": "중지·시작·재시작[stop start restart]",
+            "content": "docker stop web\ndocker start web\ndocker restart web",
+            "displayContent": "# 중지·시작·재시작[stop start restart]\ndocker stop web # 정상 종료 요청 후 대기\ndocker start web # 멈춘 컨테이너 재실행. 새로 만들지 않음\ndocker restart web # 중지 후 다시 시작",
+            "sketch": "            stop\n  running --------> exited\n     ^                 |\n     +-----------------+\n            start\n\nrestart = stop 후 start\nexited 상태도 docker ps -a 에는 보인다"
+          },
+          {
+            "id": "language-docker-p01-part-4",
+            "title": "삭제[docker rm]",
+            "content": "docker rm web\ndocker rm -f web",
+            "displayContent": "# 삭제[docker rm]\n# 중지된 컨테이너만 삭제 가능 (-f 강제)\ndocker rm web\ndocker rm -f web # -f = 실행 중이어도 강제로 중지 후 삭제",
+            "sketch": "  running --stop--> exited --rm--> (없음)\n  running ------- rm -f -------->  (없음)\n\nrm은 멈춘 컨테이너만 지운다. -f = 돌고 있어도 강제로\n이미지(nginx)는 그대로 남는다"
+          },
+          {
+            "id": "language-docker-p01-part-5",
+            "title": "이미지 받기[docker pull]",
+            "content": "docker pull nginx\ndocker pull nginx:1.27",
+            "displayContent": "# 이미지 받기[docker pull]\ndocker pull nginx # 태그 생략 시 nginx:latest\ndocker pull nginx:1.27 # 태그로 버전 고정. 없으면 latest",
+            "sketch": "  Docker Hub                      my PC\n  nginx:latest   ---- pull ---->  nginx:latest\n  nginx:1.27     ---- pull ---->  nginx:1.27\n\n태그를 안 쓰면 :latest\n운영에서는 1.27처럼 버전을 고정하는 편이 안전하다"
+          },
+          {
+            "id": "language-docker-p01-part-6",
+            "title": "이미지 목록[docker images]",
+            "content": "docker images",
+            "displayContent": "# 이미지 목록[docker images]\ndocker images # 내려받은 이미지와 크기 목록"
+          },
+          {
+            "id": "language-docker-p01-part-7",
+            "title": "이미지 삭제[docker rmi]",
+            "content": "docker rmi nginx\ndocker rmi nginx:1.27",
+            "displayContent": "# 이미지 삭제[docker rmi]\ndocker rmi nginx # 그 이미지로 만든 컨테이너가 있으면 실패\ndocker rmi nginx:1.27 # 사용 중인 컨테이너가 있으면 먼저 지워야 함",
+            "sketch": "  image nginx  <---- container web (exited)\n\n컨테이너가 쓰고 있는 이미지는 rmi가 거절된다\n먼저 docker rm web → 그다음 docker rmi nginx"
+          },
+          {
+            "id": "language-docker-p01-part-8",
+            "title": "이미지 빌드[docker build]",
+            "content": "docker build -t my-app:1.0 .",
+            "displayContent": "# 이미지 빌드[docker build]\n# -t 태그, . 는 Dockerfile 있는 현재 디렉터리\ndocker build -t my-app:1.0 .",
+            "sketch": "  Dockerfile, ./  ---- build ---->  image my-app:1.0\n                                        |\n                                        |  docker run\n                                        v\n                                    container\n\n이미지 = 실행 설계도(읽기 전용), 컨테이너 = 그걸 띄운 것\n마지막 . (./) = 빌드할 폴더(컨텍스트)"
+          }
+        ]
+      },
+      {
+        "id": "language-docker-p02",
+        "title": "접속 볼륨 네트워크 compose",
+        "fileName": "P02.접속-볼륨-네트워크-compose.yaml",
+        "sourcePath": "assets/raw/syntax/docker/P02.접속-볼륨-네트워크-compose.yaml",
+        "language": "shell",
+        "section": "Docker",
+        "parts": [
+          {
+            "id": "language-docker-p02-part-1",
+            "title": "접속[docker exec]",
+            "content": "docker exec -it web bash",
+            "displayContent": "# 접속[docker exec]\n# -it 대화형 터미널\ndocker exec -it web bash",
+            "sketch": "  my terminal                        container: web\n  $ docker exec -it web bash  -----> root@web:/# ls\n\n이미 돌고 있는 컨테이너 안에서 명령을 실행한다\n-it = 키보드 입력을 받는 터미널로 붙기, 나갈 땐 exit"
+          },
+          {
+            "id": "language-docker-p02-part-12",
+            "title": "bash가 없을 때[sh]",
+            "content": "docker exec -it web sh\ndocker exec web env",
+            "displayContent": "# bash가 없을 때[sh]\n# alpine 이미지에서 \"bash\": executable file not found 오류가 나면\ndocker exec -it web sh # 작은 이미지에는 sh만 있음\ndocker exec web env # 접속하지 않고 명령 하나만. 환경 변수 확인"
+          },
+          {
+            "id": "language-docker-p02-part-2",
+            "title": "로그 따라보기[docker logs]",
+            "content": "docker logs -f web",
+            "displayContent": "# 로그 따라보기[docker logs]\ndocker logs -f web # -f 새 로그를 계속 출력"
+          },
+          {
+            "id": "language-docker-p02-part-13",
+            "title": "최근 로그만[--tail / --since]",
+            "content": "docker logs --tail 100 -f web\ndocker logs --since 10m web",
+            "displayContent": "# 최근 로그만[--tail / --since]\ndocker logs --tail 100 -f web # 마지막 100줄부터 따라보기\ndocker logs --since 10m web # 최근 10분만"
+          },
+          {
+            "id": "language-docker-p02-part-3",
+            "title": "볼륨 마운트[-v]",
+            "content": "docker run -d -v /data/html:/usr/share/nginx/html --name web nginx",
+            "displayContent": "# 볼륨 마운트[-v]\n# 호스트 경로:컨테이너 경로\ndocker run -d -v /data/html:/usr/share/nginx/html --name web nginx",
+            "sketch": "  my PC                         container: web\n  /data/html/   <=========>     /usr/share/nginx/html/\n    index.html                    index.html\n\n-v 내 폴더:컨테이너 폴더 = 같은 폴더를 양쪽에서 본다\n내 PC에서 고치면 바로 반영, 컨테이너를 지워도 파일은 남는다"
+          },
+          {
+            "id": "language-docker-p02-part-4",
+            "title": "볼륨 관리[volume]",
+            "content": "docker volume create app-data\ndocker volume ls",
+            "displayContent": "# 볼륨 관리[volume]\ndocker volume create app-data # 컨테이너를 지워도 남는 저장 공간\ndocker volume ls # 볼륨 목록",
+            "sketch": "  docker volume: app-data   <=====>   container: db\n                                      /var/lib/postgresql/data\n\n볼륨 = Docker가 관리하는 저장 공간. 경로 대신 이름으로 쓴다\n컨테이너를 지우고 다시 만들어도 데이터가 남는다"
+          },
+          {
+            "id": "language-docker-p02-part-5",
+            "title": "네트워크[network]",
+            "content": "docker network ls\ndocker network create app-net",
+            "displayContent": "# 네트워크[network]\ndocker network ls # 네트워크 목록 (bridge가 기본)\ndocker network create app-net # 같은 네트워크 컨테이너끼리 이름으로 통신",
+            "sketch": "  network: app-net\n  +----------------------------------------+\n  |  [web]  -- http://api:3000 -->  [api]  |\n  +----------------------------------------+\n\n같은 네트워크에 붙은 컨테이너끼리는 이름으로 찾는다\nnetwork create = 이런 네트워크를 새로 만든다"
+          },
+          {
+            "id": "language-docker-p02-part-6",
+            "title": "네트워크 연결[--network]",
+            "content": "docker run -d --network app-net --name web nginx",
+            "displayContent": "# 네트워크 연결[--network]\ndocker run -d --network app-net --name web nginx # -d 백그라운드, --name 이름, --network 연결할 네트워크",
+            "sketch": "  network: app-net\n  +---------------------------+\n  |  [web]  <-------->  [db]  |\n  +---------------------------+\n\n--network app-net = 이 네트워크에 붙여 실행\nweb 안에서 db라는 이름으로 접속할 수 있다"
+          },
+          {
+            "id": "language-docker-p02-part-7",
+            "title": "Compose 기동[compose up]",
+            "content": "docker compose up -d",
+            "displayContent": "# Compose 기동[compose up]\ndocker compose up -d # -d 백그라운드. compose 파일의 서비스를 모두 띄움",
+            "sketch": "  compose.yaml           docker compose up -d\n  services:            --------------------->\n    web                     [web]   [db]\n    db                      network, volume 자동 생성\n\n파일 하나로 여러 컨테이너를 한 번에 띄운다\ndown = 한 번에 내린다 (볼륨은 남김)"
+          },
+          {
+            "id": "language-docker-p02-part-14",
+            "title": "코드 변경 반영[compose up --build]",
+            "content": "docker compose up -d --build\ndocker compose build --no-cache web",
+            "displayContent": "# 코드 변경 반영[compose up --build]\n# up -d만 하면 예전 이미지를 그대로 쓴다\ndocker compose up -d --build # 이미지를 다시 만들고 바뀐 서비스만 교체\ndocker compose build --no-cache web # 캐시 때문에 안 바뀔 때 처음부터"
+          },
+          {
+            "id": "language-docker-p02-part-8",
+            "title": "Compose 종료·로그[compose down logs]",
+            "content": "docker compose down\ndocker compose logs -f",
+            "displayContent": "# Compose 종료·로그[compose down logs]\ndocker compose down # 컨테이너·네트워크 제거. 볼륨은 남음(-v면 삭제)\ndocker compose logs -f # 모든 서비스 로그를 계속 출력"
+          },
+          {
+            "id": "language-docker-p02-part-15",
+            "title": "서비스 상태·접속[compose ps / exec]",
+            "content": "docker compose ps\ndocker compose exec db psql -U postgres\ndocker compose restart web",
+            "displayContent": "# 서비스 상태·접속[compose ps / exec]\ndocker compose ps # 이 프로젝트의 서비스와 상태\ndocker compose exec db psql -U postgres # 컨테이너 이름 대신 서비스 이름으로 접속\ndocker compose restart web # 한 서비스만 재시작. 환경 변수 변경은 up -d로 반영"
+          },
+          {
+            "id": "language-docker-p02-part-9",
+            "title": "상세 정보[docker inspect]",
+            "content": "docker inspect web",
+            "displayContent": "# 상세 정보[docker inspect]\ndocker inspect web # IP, 마운트, 환경 변수 등 전체 설정을 JSON으로"
+          },
+          {
+            "id": "language-docker-p02-part-10",
+            "title": "자원 사용[docker stats]",
+            "content": "docker stats",
+            "displayContent": "# 자원 사용[docker stats]\ndocker stats # 컨테이너별 CPU·메모리 실시간 사용량"
+          },
+          {
+            "id": "language-docker-p02-part-11",
+            "title": "디스크·정리[system df prune]",
+            "content": "docker system df\ndocker system prune",
+            "displayContent": "# 디스크·정리[system df prune]\ndocker system df # 이미지·컨테이너·볼륨이 쓰는 용량\ndocker system prune # 멈춘 컨테이너, 안 쓰는 네트워크·이미지 삭제",
+            "sketch": "  prune이 지우는 것\n  - 멈춘 컨테이너\n  - 안 쓰는 네트워크\n  - 이름 없는 이미지 (<none>)\n  - 빌드 캐시\n\n볼륨은 지우지 않는다 (지우려면 --volumes)\nsystem df = 무엇이 용량을 쓰는지 먼저 확인"
+          }
+        ]
+      },
+      {
+        "id": "language-docker-p03",
+        "title": "Dockerfile Compose",
+        "fileName": "P03.Dockerfile-Compose.yaml",
+        "sourcePath": "assets/raw/syntax/docker/P03.Dockerfile-Compose.yaml",
+        "language": "shell",
+        "section": "Docker",
+        "parts": [
+          {
+            "id": "language-docker-p03-part-1",
+            "title": "Dockerfile 기본[Dockerfile]",
+            "content": "FROM node:22-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]",
+            "displayContent": "# Dockerfile 기본[Dockerfile]\nFROM node:22-alpine # 기반 이미지. alpine은 크기가 작다\nWORKDIR /app # 이후 명령의 작업 폴더 (없으면 생성)\nCOPY package*.json ./ # 의존성 파일 먼저 복사하면 코드만 바뀔 때 설치 캐시 재사용\nRUN npm ci # RUN은 빌드 때 실행\nCOPY . . # 나머지 소스 전체를 /app으로\nEXPOSE 3000 # 문서용 표시. 실제 공개는 run -p\nCMD [\"node\", \"server.js\"] # 컨테이너 시작 때 실행",
+            "sketch": "  +-----------------------------+\n  | CMD node server.js          |  <- 실행 명령 (레이어 아님)\n  | COPY . .                    |  <- 소스가 바뀌면 여기부터 다시\n  | RUN npm ci                  |  <- package.json이 같으면 캐시\n  | COPY package*.json ./       |\n  | WORKDIR /app                |\n  | FROM node:22-alpine         |  <- 바탕 이미지\n  +-----------------------------+\n\n아래부터 한 줄씩 레이어가 쌓인다\n자주 바뀌는 소스 복사를 나중에 두면 npm ci를 캐시로 건너뛴다"
+          },
+          {
+            "id": "language-docker-p03-part-2",
+            "title": "멀티 스테이지 빌드[multi-stage]",
+            "content": "FROM node:22-alpine AS builder\nWORKDIR /app\nCOPY . .\nRUN npm ci && npm run build\n\nFROM nginx:alpine\nCOPY --from=builder /app/dist /usr/share/nginx/html",
+            "displayContent": "# 멀티 스테이지 빌드[multi-stage]\nFROM node:22-alpine AS builder # AS 이 단계에 이름 붙이기\nWORKDIR /app # 작업 폴더\nCOPY . . # 소스 복사\nRUN npm ci && npm run build # 설치 후 빌드 → dist 생성\n\nFROM nginx:alpine # 두 번째 단계만 최종 이미지가 됨\nCOPY --from=builder /app/dist /usr/share/nginx/html # 빌드 결과만 가져와 이미지 크기를 줄임",
+            "sketch": "  [builder: node:22-alpine]          [final: nginx:alpine]\n   src + node_modules + dist  ---->  /usr/share/nginx/html\n                      COPY --from=builder\n\n빌드 도구는 builder 단계에만 있고 최종 이미지엔 결과물만 담긴다\n→ 이미지가 훨씬 작아진다"
+          },
+          {
+            "id": "language-docker-p03-part-3",
+            "title": "빌드 제외[.dockerignore]",
+            "content": "node_modules\ndist\n.git\n.env",
+            "displayContent": "# 빌드 제외[.dockerignore]\nnode_modules # 빌드 컨텍스트에서 제외해 빌드를 빠르게\ndist # 빌드 결과물은 이미지 안에서 새로 만듦\n.git # 이력은 이미지에 불필요\n.env # 비밀값이 이미지에 들어가지 않게"
+          },
+          {
+            "id": "language-docker-p03-part-4",
+            "title": "Compose 파일[compose.yaml]",
+            "content": "services:\n  web:\n    build: .\n    ports:\n      - \"3000:3000\"\n    depends_on:\n      - db\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: example\n    volumes:\n      - db-data:/var/lib/postgresql/data\n\nvolumes:\n  db-data:",
+            "displayContent": "# Compose 파일[compose.yaml]\nservices: # 실행할 컨테이너 목록\n  web: # 서비스 이름 = 다른 서비스가 부를 호스트명\n    build: . # 현재 폴더 Dockerfile로 이미지 빌드\n    ports: # 호스트:컨테이너 포트 연결\n      - \"3000:3000\" # 호스트:컨테이너 포트\n    depends_on: # db를 먼저 시작 (준비 완료까지는 아님)\n      - db # 시작 순서만 보장. 준비 완료까지 기다리지는 않음\n  db: # DB 서비스, web에서 db:5432로 접속\n    image: postgres:16 # 빌드 없이 이미지 사용\n    environment: # 컨테이너 환경 변수\n      POSTGRES_PASSWORD: example # postgres 이미지 필수 값\n    volumes: # 데이터 보관 위치 연결\n      - db-data:/var/lib/postgresql/data # 이름 있는 볼륨으로 DB 데이터 보존\n\nvolumes:\n  db-data: # 이름 있는 볼륨 선언",
+            "sketch": "  [web] --build .     :3000 ----> 내 PC :3000\n    |\n    | depends_on (db를 먼저 띄움)\n    v\n  [db] postgres:16  <====>  volume db-data\n\nweb 안에서는 db라는 이름으로 접속한다"
+          },
+          {
+            "id": "language-docker-p03-part-7",
+            "title": "준비될 때까지 기다리기[healthcheck]",
+            "content": "services:\n  web:\n    build: .\n    depends_on:\n      db:\n        condition: service_healthy\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: example\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"]\n      interval: 5s\n      retries: 10",
+            "displayContent": "# 준비될 때까지 기다리기[healthcheck]\nservices: # 실행할 컨테이너 목록\n  web: # DB가 필요한 앱\n    build: . # 현재 폴더로 빌드\n    depends_on: # 시작 조건\n      db: # 이 서비스가\n        condition: service_healthy # 정상 판정을 받은 뒤 시작. 순서만 적으면 DB가 뜨는 중에 접속해 실패\n  db: # DB 서비스\n    image: postgres:16 # 공식 이미지\n    environment: # 컨테이너 환경 변수\n      POSTGRES_PASSWORD: example # 필수 값\n    healthcheck: # 상태를 스스로 검사\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"] # 접속을 받을 수 있는지 확인하는 명령\n      interval: 5s # 5초마다\n      retries: 10 # 10번 실패하면 unhealthy"
+          },
+          {
+            "id": "language-docker-p03-part-5",
+            "title": "이미지 태그[docker tag]",
+            "content": "docker tag my-app:latest registry.example.com/my-app:1.0.0",
+            "displayContent": "# 이미지 태그[docker tag]\ndocker tag my-app:latest registry.example.com/my-app:1.0.0 # 복사가 아니라 같은 이미지에 이름 추가",
+            "sketch": "  my-app:latest  ---- tag ---->  registry.example.com/my-app:1.0.0\n        \\                                   /\n         +------ same image (same ID) -----+\n\ntag = 복사가 아니라 같은 이미지에 이름표를 하나 더 붙인다\n올릴 저장소 주소를 이름 앞에 붙여야 push할 수 있다"
+          },
+          {
+            "id": "language-docker-p03-part-6",
+            "title": "이미지 올리기[docker push]",
+            "content": "docker login registry.example.com\ndocker push registry.example.com/my-app:1.0.0",
+            "displayContent": "# 이미지 올리기[docker push]\ndocker login registry.example.com # push 전에 레지스트리 로그인\ndocker push registry.example.com/my-app:1.0.0 # 레지스트리 주소가 든 태그여야 그곳으로 올라감",
+            "sketch": "  my PC                                                registry.example.com\n  registry.example.com/my-app:1.0.0  ---- push ---->   my-app:1.0.0\n\nlogin으로 인증한 뒤 올린다\n다른 서버에서는 docker pull 로 같은 이미지를 받는다"
+          }
+        ]
+      },
+      {
+        "id": "language-kubernetes-p01",
+        "title": "확인하기",
+        "fileName": "P01.확인하기.yaml",
+        "sourcePath": "assets/raw/syntax/kubernetes/P01.확인하기.yaml",
+        "language": "shell",
+        "section": "Kubernetes",
+        "parts": [
+          {
+            "id": "language-kubernetes-p01-part-1",
+            "title": "접속 대상 확인[context]",
+            "content": "kubectl config get-contexts\nkubectl config use-context dev",
+            "displayContent": "# 접속 대상 확인[context]\nkubectl config get-contexts # 접속할 수 있는 클러스터 목록. 지금 대상에 * 표시\nkubectl config use-context dev # 이제부터 dev 클러스터에 명령을 보냄",
+            "sketch": "  my PC                      clusters\n  +---------+           +-------------+\n  | kubectl |---------->| dev      *  |  <- 지금 붙어 있는 곳\n  +---------+     \\     +-------------+\n                   \\    +-------------+\n                    - - | prod        |\n                        +-------------+\n\nkubectl은 * 표시가 있는 클러스터에 명령을 보낸다\n운영에 잘못 보내지 않도록 먼저 확인한다"
+          },
+          {
+            "id": "language-kubernetes-p01-part-2",
+            "title": "네임스페이스 고르기[namespace]",
+            "content": "kubectl get pods -n shop\nkubectl get pods -A\nkubectl config set-context --current --namespace=shop",
+            "displayContent": "# 네임스페이스 고르기[namespace]\nkubectl get pods -n shop # 이번 명령만 shop 네임스페이스에서\nkubectl get pods -A # 모든 네임스페이스. 어디에 있는지 모를 때\nkubectl config set-context --current --namespace=shop # 기본값을 shop으로 바꿔 -n을 생략",
+            "sketch": "  cluster: dev\n  +----------------+  +----------------+\n  | default        |  | shop           |\n  | (empty)        |  | shop-api  x3   |\n  +----------------+  +----------------+\n\n네임스페이스 = 클러스터 안의 폴더\n안 적으면 default를 본다. 앱이 안 보이면 여기부터 확인한다"
+          },
+          {
+            "id": "language-kubernetes-p01-part-3",
+            "title": "목록 보기[kubectl get]",
+            "content": "kubectl get pods\nkubectl get deploy,svc,ingress",
+            "displayContent": "# 목록 보기[kubectl get]\nkubectl get pods # 앱이 실제로 돌고 있는 Pod 목록\nkubectl get deploy,svc,ingress # 여러 종류를 쉼표로 이어 한 번에",
+            "sketch": "  NAME                  READY   STATUS    RESTARTS   AGE\n  shop-api-7d9f-x2k4q   1/1     Running   0          5m\n\nREADY 1/1 = 컨테이너 1개 중 1개가 요청을 받을 준비가 됨\nRESTARTS가 계속 늘면 앱이 죽고 다시 뜨는 중이다"
+          },
+          {
+            "id": "language-kubernetes-p01-part-4",
+            "title": "골라서 자세히 보기[-l / -o wide / -w]",
+            "content": "kubectl get pods -l app=shop-api\nkubectl get pods -o wide\nkubectl get pods -w\nkubectl get deploy shop-api -o yaml",
+            "displayContent": "# 골라서 자세히 보기[-l / -o wide / -w]\nkubectl get pods -l app=shop-api # 라벨이 app=shop-api인 것만\nkubectl get pods -o wide # 할당된 IP와 어느 서버(노드)에 있는지까지\nkubectl get pods -w # 바뀔 때마다 이어서 출력. 끝내려면 Ctrl+C\nkubectl get deploy shop-api -o yaml # 클러스터에 실제로 적용된 설정 전체"
+          },
+          {
+            "id": "language-kubernetes-p01-part-5",
+            "title": "원인 살펴보기[kubectl describe]",
+            "content": "kubectl describe pod shop-api-7d9f-x2k4q\nkubectl describe pod -l app=shop-api",
+            "displayContent": "# 원인 살펴보기[kubectl describe]\nkubectl describe pod shop-api-7d9f-x2k4q # 이름은 get pods에서 복사. 맨 아래 Events에 실패 이유가 나옴\nkubectl describe pod -l app=shop-api # 이름 대신 라벨로 찾아 모두 보기",
+            "sketch": "  kubectl describe pod ...\n  +---------------------------+\n  | Containers:  image, env   |\n  | Last State:  exit code    |\n  | Events:                   |  <- 맨 아래. 여기부터 읽는다\n  |   Failed to pull image    |\n  +---------------------------+"
+          },
+          {
+            "id": "language-kubernetes-p01-part-6",
+            "title": "로그 보기[kubectl logs]",
+            "content": "kubectl logs -f deploy/shop-api\nkubectl logs deploy/shop-api --tail=100\nkubectl logs deploy/shop-api --since=10m\nkubectl logs -l app=shop-api --prefix --tail=50",
+            "displayContent": "# 로그 보기[kubectl logs]\nkubectl logs -f deploy/shop-api # 실시간으로 이어 보기. Pod가 여러 개면 그중 하나만 나옴\nkubectl logs deploy/shop-api --tail=100 # 마지막 100줄만\nkubectl logs deploy/shop-api --since=10m # 최근 10분 것만\nkubectl logs -l app=shop-api --prefix --tail=50 # 라벨이 맞는 모든 Pod. --prefix는 줄 앞에 Pod 이름 표시"
+          },
+          {
+            "id": "language-kubernetes-p01-part-7",
+            "title": "죽기 전 로그[--previous]",
+            "content": "kubectl logs shop-api-7d9f-x2k4q --previous",
+            "displayContent": "# 죽기 전 로그[--previous]\nkubectl logs shop-api-7d9f-x2k4q --previous # 바로 앞에 죽은 컨테이너의 로그. 재시작이 반복될 때 먼저 봄",
+            "sketch": "  container #1            container #2\n  [start ... crash]  -->  [start ...]\n        ^                      ^\n  logs --previous            logs\n\n다시 뜬 컨테이너의 로그에는 죽은 이유가 없다"
+          },
+          {
+            "id": "language-kubernetes-p01-part-8",
+            "title": "컨테이너 안에서 실행[kubectl exec]",
+            "content": "kubectl exec -it deploy/shop-api -- sh\nkubectl exec deploy/shop-api -- env",
+            "displayContent": "# 컨테이너 안에서 실행[kubectl exec]\nkubectl exec -it deploy/shop-api -- sh # 안으로 들어가기. -- 뒤가 컨테이너에서 실행할 명령\nkubectl exec deploy/shop-api -- env # 들어가지 않고 환경 변수만 확인. 비밀번호도 보이니 공유 주의"
+          },
+          {
+            "id": "language-kubernetes-p01-part-9",
+            "title": "내 PC에서 접속[port-forward]",
+            "content": "kubectl port-forward deploy/shop-api 8080:8080\nkubectl port-forward svc/shop-api 8080:80",
+            "displayContent": "# 내 PC에서 접속[port-forward]\nkubectl port-forward deploy/shop-api 8080:8080 # 내 PC 포트:앱 포트. localhost:8080으로 열어 봄\nkubectl port-forward svc/shop-api 8080:80 # 서비스[Service] 포트로 연결할 때",
+            "sketch": "  my PC                       cluster\n  +----------------+         +-----------------+\n  | localhost:8080 |-------->| shop-api  :8080 |\n  +----------------+         +-----------------+\n\n밖에 공개하지 않은 앱을 내 PC에서만 열어 본다\n명령을 켜 둔 동안만 연결된다"
+          }
+        ]
+      },
+      {
+        "id": "language-kubernetes-p02",
+        "title": "배포와 되돌리기",
+        "fileName": "P02.배포와-되돌리기.yaml",
+        "sourcePath": "assets/raw/syntax/kubernetes/P02.배포와-되돌리기.yaml",
+        "language": "shell",
+        "section": "Kubernetes",
+        "parts": [
+          {
+            "id": "language-kubernetes-p02-part-1",
+            "title": "바뀔 내용 보고 적용[diff / apply]",
+            "content": "kubectl diff -f k8s/\nkubectl apply -f k8s/",
+            "displayContent": "# 바뀔 내용 보고 적용[diff / apply]\nkubectl diff -f k8s/ # 지금 클러스터와 다른 줄만 보여 줌. 적용하지 않음\nkubectl apply -f k8s/ # 폴더 안 YAML을 모두 적용. 없으면 만들고 있으면 고침",
+            "sketch": "  k8s/*.yaml  -- diff -->   바뀔 줄만 보여 줌 (적용 안 함)\n  k8s/*.yaml  -- apply -->  cluster\n\napply는 여러 번 실행해도 파일에 적힌 상태로 맞춘다"
+          },
+          {
+            "id": "language-kubernetes-p02-part-2",
+            "title": "새 버전 배포[set image / rollout status]",
+            "content": "kubectl set image deploy/shop-api app=registry.example.com/shop-api:1.1.0\nkubectl rollout status deploy/shop-api --timeout=120s",
+            "displayContent": "# 새 버전 배포[set image / rollout status]\nkubectl set image deploy/shop-api app=registry.example.com/shop-api:1.1.0 # 컨테이너 이름=새 이미지. YAML 파일은 안 바뀌니 파일도 고쳐 둠\nkubectl rollout status deploy/shop-api --timeout=120s # 교체가 끝날 때까지 기다림. 2분을 넘기면 실패로 끝남",
+            "sketch": "  old  [v1][v1][v1]\n       [v1][v1][v1][v2]   새 Pod를 먼저 띄우고\n       [v1][v1][v2]       준비되면 옛 Pod를 내린다\n  new  [v2][v2][v2]"
+          },
+          {
+            "id": "language-kubernetes-p02-part-3",
+            "title": "다시 시작[rollout restart]",
+            "content": "kubectl rollout restart deploy/shop-api",
+            "displayContent": "# 다시 시작[rollout restart]\nkubectl rollout restart deploy/shop-api # 하나씩 새로 띄움. 환경 변수로 넣은 설정값은 이렇게 해야 반영됨"
+          },
+          {
+            "id": "language-kubernetes-p02-part-4",
+            "title": "이전 버전으로 되돌리기[rollout undo]",
+            "content": "kubectl rollout history deploy/shop-api\nkubectl rollout undo deploy/shop-api\nkubectl rollout undo deploy/shop-api --to-revision=2",
+            "displayContent": "# 이전 버전으로 되돌리기[rollout undo]\nkubectl rollout history deploy/shop-api # 배포 기록과 번호 확인\nkubectl rollout undo deploy/shop-api # 바로 앞 버전으로. YAML 파일도 되돌려야 다음 apply 때 다시 안 바뀜\nkubectl rollout undo deploy/shop-api --to-revision=2 # 기록에서 고른 번호로"
+          },
+          {
+            "id": "language-kubernetes-p02-part-5",
+            "title": "개수 바꾸기[kubectl scale]",
+            "content": "kubectl scale deploy/shop-api --replicas=5\nkubectl scale deploy/shop-api --replicas=0",
+            "displayContent": "# 개수 바꾸기[kubectl scale]\nkubectl scale deploy/shop-api --replicas=5 # 바로 5개로. 파일의 replicas가 3이면 다음 apply 때 3으로 돌아감\nkubectl scale deploy/shop-api --replicas=0 # 설정은 남기고 모두 끔. 서비스가 멈추니 운영에서는 주의"
+          },
+          {
+            "id": "language-kubernetes-p02-part-6",
+            "title": "비밀값 만들기[create secret]",
+            "content": "kubectl create secret generic shop-api-secret --from-env-file=.env.dev\nkubectl get secret shop-api-secret -o jsonpath='{.data.DB_PASSWORD}' | base64 -d",
+            "displayContent": "# 비밀값 만들기[create secret]\nkubectl create secret generic shop-api-secret --from-env-file=.env.dev # 파일의 이름=값을 그대로 담음. 명령 기록에 값이 안 남음\nkubectl get secret shop-api-secret -o jsonpath='{.data.DB_PASSWORD}' | base64 -d # 저장된 값 하나를 원래 글자로 되돌려 확인",
+            "sketch": "  .env.dev                     Secret: shop-api-secret\n  DB_PASSWORD=pass1234  --->   DB_PASSWORD: cGFzczEyMzQ=\n\ncGFz... 는 base64로 바꿔 적은 것일 뿐 암호화가 아니다\n누구나 되돌려 읽을 수 있으니 Git에 올리지 않는다"
+          },
+          {
+            "id": "language-kubernetes-p02-part-7",
+            "title": "지우기[kubectl delete]",
+            "content": "kubectl delete pod shop-api-7d9f-x2k4q\nkubectl delete -f k8s/",
+            "displayContent": "# 지우기[kubectl delete]\nkubectl delete pod shop-api-7d9f-x2k4q # 하나만 지움. Deployment가 곧바로 새로 띄움\nkubectl delete -f k8s/ # 파일에 적힌 것을 모두 지움. 되돌릴 수 없으니 접속 대상부터 확인"
+          }
+        ]
+      },
+      {
+        "id": "language-kubernetes-p03",
+        "title": "YAML 쓰기",
+        "fileName": "P03.YAML-쓰기.yaml",
+        "sourcePath": "assets/raw/syntax/kubernetes/P03.YAML-쓰기.yaml",
+        "language": "shell",
+        "section": "Kubernetes",
+        "parts": [
+          {
+            "id": "language-kubernetes-p03-part-1",
+            "title": "앱 띄우기[Deployment]",
+            "content": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: shop-api\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: shop-api\n  template:\n    metadata:\n      labels:\n        app: shop-api\n    spec:\n      containers:\n        - name: app\n          image: registry.example.com/shop-api:1.0.0\n          ports:\n            - containerPort: 8080",
+            "displayContent": "# 앱 띄우기[Deployment]\napiVersion: apps/v1 # 종류마다 정해진 값. Deployment는 apps/v1\nkind: Deployment # 무엇을 만들지\nmetadata: # 이름표\n  name: shop-api # 명령에서 deploy/shop-api로 부르는 이름\nspec: # 원하는 상태\n  replicas: 3 # 늘 3개를 켜 둠\n  selector: # 내가 관리할 Pod를 찾는 조건\n    matchLabels: # 이 라벨이 붙은 Pod\n      app: shop-api # 아래 template의 라벨과 같아야 함\n  template: # 여기부터 Pod의 모양\n    metadata: # 만들어질 Pod의 이름표\n      labels: # 찾을 때 쓰는 꼬리표\n        app: shop-api # 위 selector와 같은 값\n    spec: # Pod 안의 내용\n      containers: # 실행할 컨테이너 목록\n        - name: app # 컨테이너 이름\n          image: registry.example.com/shop-api:1.0.0 # 버전을 꼭 적음. latest는 무엇이 떴는지 알 수 없음\n          ports: # 앱이 듣는 포트\n            - containerPort: 8080 # 알림용 표시. 실제 연결은 Service가 함",
+            "sketch": "  Deployment: shop-api   (replicas: 3)\n       |\n       +--> Pod  [app :8080]\n       +--> Pod  [app :8080]\n       +--> Pod  [app :8080]\n\n하나가 죽으면 새로 띄워 늘 3개를 맞춘다"
+          },
+          {
+            "id": "language-kubernetes-p03-part-2",
+            "title": "고정 주소 만들기[Service]",
+            "content": "apiVersion: v1\nkind: Service\nmetadata:\n  name: shop-api\nspec:\n  selector:\n    app: shop-api\n  ports:\n    - port: 80\n      targetPort: 8080",
+            "displayContent": "# 고정 주소 만들기[Service]\napiVersion: v1 # 서비스는 v1\nkind: Service # 요청을 Pod로 나눠 주는 고정 주소\nmetadata: # 이름표\n  name: shop-api # 클러스터 안에서 http://shop-api로 부르는 이름\nspec: # 원하는 상태\n  selector: # 요청을 보낼 Pod 찾기\n    app: shop-api # Pod의 라벨과 다르면 아무 데도 연결되지 않음\n  ports: # 포트 연결\n    - port: 80 # 서비스가 받는 포트\n      targetPort: 8080 # 앱이 실제로 듣는 포트",
+            "sketch": "                        selector: app=shop-api\n  http://shop-api:80 --> [Service] --+--> Pod :8080\n                                     +--> Pod :8080\n                                     +--> Pod :8080\n\nPod는 새로 뜰 때마다 IP가 바뀐다\nService는 바뀌지 않는 이름으로 요청을 나눠 준다"
+          },
+          {
+            "id": "language-kubernetes-p03-part-3",
+            "title": "밖에서 들어오는 길[Ingress]",
+            "content": "apiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: shop\nspec:\n  ingressClassName: nginx\n  rules:\n    - host: shop.example.com\n      http:\n        paths:\n          - path: /api\n            pathType: Prefix\n            backend:\n              service:\n                name: shop-api\n                port:\n                  number: 80",
+            "displayContent": "# 밖에서 들어오는 길[Ingress]\napiVersion: networking.k8s.io/v1 # 인그레스에 정해진 값\nkind: Ingress # 도메인·경로로 요청을 나누는 입구\nmetadata: # 이름표\n  name: shop # 입구 이름\nspec: # 원하는 상태\n  ingressClassName: nginx # 실제로 처리할 프로그램. 클러스터마다 이름이 다름\n  rules: # 나누는 규칙\n    - host: shop.example.com # 이 도메인으로 온 요청 중\n      http: # 경로 규칙\n        paths: # 위에서 아래로 여러 개를 둘 수 있음\n          - path: /api # 이 경로로 시작하면\n            pathType: Prefix # 앞부분이 같으면 맞는 것으로 봄\n            backend: # 보낼 곳\n              service: # 서비스로 보냄\n                name: shop-api # 서비스 이름\n                port: # 서비스의 포트\n                  number: 80 # targetPort가 아니라 port 값",
+            "sketch": "  https://shop.example.com/api/orders\n         |\n         v\n    [Ingress]  /api --> [Service shop-api:80] --> Pod\n\n도메인과 경로를 보고 어느 Service로 보낼지 정한다"
+          },
+          {
+            "id": "language-kubernetes-p03-part-4",
+            "title": "설정값 담기[ConfigMap]",
+            "content": "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: shop-api-config\ndata:\n  LOG_LEVEL: info\n  CACHE_TTL: \"300\"",
+            "displayContent": "# 설정값 담기[ConfigMap]\napiVersion: v1 # 컨피그맵은 v1\nkind: ConfigMap # 비밀이 아닌 설정값 묶음\nmetadata: # 이름표\n  name: shop-api-config # 앱에서 불러올 때 쓰는 이름\ndata: # 이름: 값 목록\n  LOG_LEVEL: info # 로그를 얼마나 자세히 남길지\n  CACHE_TTL: \"300\" # 숫자와 true/false는 따옴표로 감쌈. 없으면 적용이 거부됨"
+          },
+          {
+            "id": "language-kubernetes-p03-part-5",
+            "title": "환경 변수로 넣기[envFrom / secretKeyRef]",
+            "content": "containers:\n  - name: app\n    image: registry.example.com/shop-api:1.0.0\n    envFrom:\n      - configMapRef:\n          name: shop-api-config\n    env:\n      - name: DB_PASSWORD\n        valueFrom:\n          secretKeyRef:\n            name: shop-api-secret\n            key: DB_PASSWORD",
+            "displayContent": "# 환경 변수로 넣기[envFrom / secretKeyRef]\ncontainers: # Deployment의 template.spec 안\n  - name: app # 컨테이너 이름\n    image: registry.example.com/shop-api:1.0.0 # 실행할 이미지\n    envFrom: # 묶음을 통째로 환경 변수로\n      - configMapRef: # 컨피그맵에서\n          name: shop-api-config # 안의 값이 모두 들어옴\n    env: # 하나씩 골라 넣기\n      - name: DB_PASSWORD # 앱이 읽을 환경 변수 이름\n        valueFrom: # 값을 다른 곳에서 가져옴\n          secretKeyRef: # 시크릿에서\n            name: shop-api-secret # 시크릿 이름. 없으면 컨테이너가 뜨지 않음\n            key: DB_PASSWORD # 그 안의 키 이름",
+            "sketch": "  ConfigMap shop-api-config  --- 전부 ------+\n                                            +--> env in container\n  Secret    shop-api-secret  --- 하나만 ----+"
+          },
+          {
+            "id": "language-kubernetes-p03-part-6",
+            "title": "상태 검사[readiness / liveness]",
+            "content": "containers:\n  - name: app\n    image: registry.example.com/shop-api:1.0.0\n    readinessProbe:\n      httpGet:\n        path: /health/ready\n        port: 8080\n      periodSeconds: 5\n    livenessProbe:\n      httpGet:\n        path: /health/live\n        port: 8080\n      periodSeconds: 10\n      failureThreshold: 3",
+            "displayContent": "# 상태 검사[readiness / liveness]\ncontainers: # Deployment의 template.spec 안\n  - name: app # 컨테이너 이름\n    image: registry.example.com/shop-api:1.0.0 # 실행할 이미지\n    readinessProbe: # 요청을 받을 준비가 됐는지. 없으면 뜨는 중에도 요청이 들어옴\n      httpGet: # 주소를 불러 200번대·300번대면 통과\n        path: /health/ready # 앱이 만들어 둔 준비 확인 주소\n        port: 8080 # 앱이 듣는 포트\n      periodSeconds: 5 # 5초마다 검사\n    livenessProbe: # 멈춰 버렸는지. 실패가 이어지면 다시 시작\n      httpGet: # 같은 방식으로 확인\n        path: /health/live # 여기서 DB까지 검사하면 DB 장애 때 앱이 모두 재시작됨\n        port: 8080 # 앱이 듣는 포트\n      periodSeconds: 10 # 10초마다 검사\n      failureThreshold: 3 # 연달아 3번 실패하면",
+            "sketch": "  readiness 실패 --> 요청을 보내지 않는다 (Pod는 그대로)\n  liveness  실패 --> 컨테이너를 다시 시작한다"
+          },
+          {
+            "id": "language-kubernetes-p03-part-7",
+            "title": "늦게 뜨는 앱 기다리기[startupProbe]",
+            "content": "containers:\n  - name: app\n    image: registry.example.com/shop-api:1.0.0\n    startupProbe:\n      httpGet:\n        path: /health/live\n        port: 8080\n      periodSeconds: 5\n      failureThreshold: 24",
+            "displayContent": "# 늦게 뜨는 앱 기다리기[startupProbe]\ncontainers: # Deployment의 template.spec 안\n  - name: app # 컨테이너 이름\n    image: registry.example.com/shop-api:1.0.0 # 실행할 이미지\n    startupProbe: # 통과할 때까지 다른 두 검사를 미룸. 뜨는 중에 재시작되는 문제를 막음\n      httpGet: # 주소를 불러 확인\n        path: /health/live # 살아 있는지 확인 주소\n        port: 8080 # 앱이 듣는 포트\n      periodSeconds: 5 # 5초마다\n      failureThreshold: 24 # 24번까지, 곧 최대 2분을 기다림"
+          },
+          {
+            "id": "language-kubernetes-p03-part-8",
+            "title": "메모리와 CPU 정하기[requests / limits]",
+            "content": "containers:\n  - name: app\n    image: registry.example.com/shop-api:1.0.0\n    resources:\n      requests:\n        cpu: 100m\n        memory: 256Mi\n      limits:\n        memory: 512Mi",
+            "displayContent": "# 메모리와 CPU 정하기[requests / limits]\ncontainers: # Deployment의 template.spec 안\n  - name: app # 컨테이너 이름\n    image: registry.example.com/shop-api:1.0.0 # 실행할 이미지\n    resources: # 쓸 자원\n      requests: # 최소한 이만큼 비어 있는 서버에 배치\n        cpu: 100m # 천분의 100, 곧 CPU 0.1개\n        memory: 256Mi # 약 256MB\n      limits: # 최대치\n        memory: 512Mi # 넘으면 OOMKilled로 강제 종료",
+            "sketch": "  requests = 자리를 잡을 때 보장받는 양\n  limits   = 넘으면 안 되는 양\n\n  memory  0 ----- 256Mi ----------- 512Mi --> 넘으면 강제 종료\n                  requests          limits"
+          }
+        ]
+      },
+      {
+        "id": "language-kubernetes-p04",
+        "title": "안 뜰 때",
+        "fileName": "P04.안-뜰-때.yaml",
+        "sourcePath": "assets/raw/syntax/kubernetes/P04.안-뜰-때.yaml",
+        "language": "shell",
+        "section": "Kubernetes",
+        "parts": [
+          {
+            "id": "language-kubernetes-p04-part-1",
+            "title": "최근 사건 보기[events]",
+            "content": "kubectl get events --sort-by=.lastTimestamp\nkubectl events --types=Warning",
+            "displayContent": "# 최근 사건 보기[events]\nkubectl get events --sort-by=.lastTimestamp # 시간순으로 정렬. 맨 아래가 가장 최근\nkubectl events --types=Warning # 경고만 골라 보기"
+          },
+          {
+            "id": "language-kubernetes-p04-part-2",
+            "title": "이미지를 못 받음[ImagePullBackOff]",
+            "content": "kubectl describe pod -l app=shop-api | grep -A 10 Events\nkubectl get deploy shop-api -o jsonpath='{.spec.template.spec.containers[*].image}'\nkubectl create secret docker-registry regcred --docker-server=registry.example.com --docker-username=deploy --docker-password=\"$REGISTRY_TOKEN\"",
+            "displayContent": "# 이미지를 못 받음[ImagePullBackOff]\nkubectl describe pod -l app=shop-api | grep -A 10 Events # not found면 이름·태그, unauthorized·denied면 로그인 문제\nkubectl get deploy shop-api -o jsonpath='{.spec.template.spec.containers[*].image}' # 적용된 이미지 이름만 뽑아 오타 확인\nkubectl create secret docker-registry regcred --docker-server=registry.example.com --docker-username=deploy --docker-password=\"$REGISTRY_TOKEN\" # 로그인 정보 저장. YAML의 imagePullSecrets에 regcred를 적어야 쓰임",
+            "sketch": "  registry  -- X -->  node\n\n1) 이미지 이름이나 태그가 틀렸다\n2) 비공개 저장소인데 로그인 정보가 없다"
+          },
+          {
+            "id": "language-kubernetes-p04-part-3",
+            "title": "켜지자마자 죽음[CrashLoopBackOff]",
+            "content": "kubectl logs shop-api-7d9f-x2k4q --previous\nkubectl describe pod shop-api-7d9f-x2k4q | grep -A 5 \"Last State\"",
+            "displayContent": "# 켜지자마자 죽음[CrashLoopBackOff]\nkubectl logs shop-api-7d9f-x2k4q --previous # 죽기 직전 로그. 환경 변수 누락이나 DB 접속 실패가 흔함\nkubectl describe pod shop-api-7d9f-x2k4q | grep -A 5 \"Last State\" # 종료 코드 확인. 1은 앱 오류, 137은 강제 종료",
+            "sketch": "  start --> crash --> wait 10s --> start --> crash --> wait 20s ...\n\n기다리는 시간이 점점 길어진다 (최대 5분)\n앱이 스스로 끝난 것이라 답은 대부분 로그에 있다"
+          },
+          {
+            "id": "language-kubernetes-p04-part-4",
+            "title": "설정을 못 찾음[CreateContainerConfigError]",
+            "content": "kubectl describe pod -l app=shop-api | grep \"not found\"\nkubectl get configmap,secret",
+            "displayContent": "# 설정을 못 찾음[CreateContainerConfigError]\nkubectl describe pod -l app=shop-api | grep \"not found\" # 없는 ConfigMap·Secret 이름이 나옴\nkubectl get configmap,secret # 같은 네임스페이스에 있는지, 이름이 맞는지 비교"
+          },
+          {
+            "id": "language-kubernetes-p04-part-5",
+            "title": "자리를 못 잡음[Pending]",
+            "content": "kubectl get events --field-selector reason=FailedScheduling\nkubectl set resources deploy/shop-api --requests=cpu=100m,memory=256Mi",
+            "displayContent": "# 자리를 못 잡음[Pending]\nkubectl get events --field-selector reason=FailedScheduling # 배치하지 못한 이유. Insufficient memory면 자리 부족\nkubectl set resources deploy/shop-api --requests=cpu=100m,memory=256Mi # 요청량을 줄여 다시 배치. YAML 파일도 같이 고침"
+          },
+          {
+            "id": "language-kubernetes-p04-part-6",
+            "title": "메모리 초과로 종료[OOMKilled]",
+            "content": "kubectl describe pod -l app=shop-api | grep OOMKilled\nkubectl top pod -l app=shop-api\nkubectl set resources deploy/shop-api --limits=memory=1Gi",
+            "displayContent": "# 메모리 초과로 종료[OOMKilled]\nkubectl describe pod -l app=shop-api | grep OOMKilled # 나오면 메모리 최대치를 넘어 종료된 것\nkubectl top pod -l app=shop-api # 지금 쓰는 CPU·메모리. metrics-server가 설치돼 있어야 함\nkubectl set resources deploy/shop-api --limits=memory=1Gi # 최대치를 올림. 계속 늘어나면 앱의 메모리 누수를 의심"
+          },
+          {
+            "id": "language-kubernetes-p04-part-7",
+            "title": "떴는데 접속이 안 됨[endpointslices]",
+            "content": "kubectl get endpointslices -l kubernetes.io/service-name=shop-api\nkubectl get svc shop-api -o wide\nkubectl get pods --show-labels\nkubectl describe pod -l app=shop-api | grep \"probe failed\"",
+            "displayContent": "# 떴는데 접속이 안 됨[endpointslices]\nkubectl get endpointslices -l kubernetes.io/service-name=shop-api # 연결된 Pod 주소. 비어 있으면 라벨이 안 맞음\nkubectl get svc shop-api -o wide # 서비스가 찾는 라벨(SELECTOR) 확인\nkubectl get pods --show-labels # 실제 라벨과 비교. READY가 0/1인지도 같이 봄\nkubectl describe pod -l app=shop-api | grep \"probe failed\" # 준비 검사가 실패한 이유",
+            "sketch": "  Service                       Pod\n  selector: app=shop-api   X    labels: app=shop\n            (이름이 다르면 연결되지 않는다)\n\nREADY가 0/1인 Pod에도 요청을 보내지 않는다"
+          }
+        ]
+      },
+      {
+        "id": "language-kubernetes-p05",
+        "title": "Kustomize Helm",
+        "fileName": "P05.Kustomize-Helm.yaml",
+        "sourcePath": "assets/raw/syntax/kubernetes/P05.Kustomize-Helm.yaml",
+        "language": "shell",
+        "section": "Kubernetes",
+        "parts": [
+          {
+            "id": "language-kubernetes-p05-part-1",
+            "title": "공통 파일 묶기[Kustomize base]",
+            "content": "resources:\n  - deployment.yaml\n  - service.yaml",
+            "displayContent": "# 공통 파일 묶기[Kustomize base]\nresources: # base/kustomization.yaml. 함께 적용할 파일 목록\n  - deployment.yaml # 앱 띄우기\n  - service.yaml # 고정 주소",
+            "sketch": "  k8s/\n   +- base/                 공통\n   |   +- kustomization.yaml\n   |   +- deployment.yaml\n   |   +- service.yaml\n   +- overlays/\n       +- dev/              환경마다 다른 값만\n       +- prod/"
+          },
+          {
+            "id": "language-kubernetes-p05-part-2",
+            "title": "운영 값만 덮어쓰기[Kustomize overlay]",
+            "content": "resources:\n  - ../../base\nnamespace: shop-prod\nimages:\n  - name: registry.example.com/shop-api\n    newTag: 1.1.0\nreplicas:\n  - name: shop-api\n    count: 5",
+            "displayContent": "# 운영 값만 덮어쓰기[Kustomize overlay]\nresources: # overlays/prod/kustomization.yaml. 바탕이 될 것\n  - ../../base # 공통 파일을 그대로 가져옴\nnamespace: shop-prod # 모두 이 네임스페이스에 넣음\nimages: # 이미지 태그 바꾸기\n  - name: registry.example.com/shop-api # 원본에 적힌 이미지 이름\n    newTag: 1.1.0 # 운영에 올릴 버전\nreplicas: # 개수 바꾸기\n  - name: shop-api # 대상 Deployment 이름\n    count: 5 # 운영은 5개"
+          },
+          {
+            "id": "language-kubernetes-p05-part-3",
+            "title": "합쳐 보고 적용[kubectl apply -k]",
+            "content": "kubectl kustomize overlays/prod\nkubectl diff -k overlays/prod\nkubectl apply -k overlays/prod",
+            "displayContent": "# 합쳐 보고 적용[kubectl apply -k]\nkubectl kustomize overlays/prod # 합친 결과 YAML만 출력. 적용하지 않음\nkubectl diff -k overlays/prod # 지금 클러스터와 다른 줄 확인\nkubectl apply -k overlays/prod # 적용. -f가 아니라 -k"
+          },
+          {
+            "id": "language-kubernetes-p05-part-4",
+            "title": "차트로 설치·수정[helm upgrade --install]",
+            "content": "helm upgrade --install shop-api ./chart -n shop -f values-prod.yaml\nhelm upgrade --install shop-api ./chart -n shop -f values-prod.yaml --set image.tag=1.1.0",
+            "displayContent": "# 차트로 설치·수정[helm upgrade --install]\nhelm upgrade --install shop-api ./chart -n shop -f values-prod.yaml # 없으면 설치, 있으면 수정. -f 환경별 값 파일\nhelm upgrade --install shop-api ./chart -n shop -f values-prod.yaml --set image.tag=1.1.0 # 값 하나만 덮어쓰기. 파일보다 --set이 우선",
+            "sketch": "  chart (YAML 틀)  +  values-prod.yaml (값)\n              \\          /\n               v        v\n             release: shop-api  (revision 1, 2, 3 ...)\n\nHelm = YAML 묶음에 값을 끼워 한 번에 설치하는 도구"
+          },
+          {
+            "id": "language-kubernetes-p05-part-5",
+            "title": "적용 전 결과 보기[helm template]",
+            "content": "helm template shop-api ./chart -f values-prod.yaml\nhelm lint ./chart -f values-prod.yaml",
+            "displayContent": "# 적용 전 결과 보기[helm template]\nhelm template shop-api ./chart -f values-prod.yaml # 값을 끼운 최종 YAML만 출력. 적용하지 않음\nhelm lint ./chart -f values-prod.yaml # 차트에 틀린 곳이 있는지 검사"
+          },
+          {
+            "id": "language-kubernetes-p05-part-6",
+            "title": "기록 보고 되돌리기[helm rollback]",
+            "content": "helm list -n shop\nhelm history shop-api -n shop\nhelm rollback shop-api 2 -n shop",
+            "displayContent": "# 기록 보고 되돌리기[helm rollback]\nhelm list -n shop # 설치된 것과 지금 상태\nhelm history shop-api -n shop # 배포 번호와 성공·실패 기록\nhelm rollback shop-api 2 -n shop # 배포 번호 2의 상태로 되돌림"
           }
         ]
       }

@@ -34,6 +34,7 @@ function relPath(filePath) {
 // ---- syntax → languageLessons ----
 
 // 어떤 언어의 라이브러리·프레임워크·방언·도구는 그 언어 트랙 아래 소제목(section)으로 묶는다
+// 언어에 속하지 않아도 이어지는 도구는 주제 이름(컨테이너) 아래 소제목으로 묶는다
 const TRACK_PARENT = {
   typescript: 'javascript',
   react: 'javascript',
@@ -42,10 +43,12 @@ const TRACK_PARENT = {
   'regex-for-javascript': 'javascript',
   'spring-boot': 'java',
   gradle: 'java',
+  docker: 'container',
+  kubernetes: 'container',
 };
 const SECTION_LABEL = { 'regex-for-javascript': 'RegEx' };
 // SQL은 PostgreSQL 하나로 배운다 — RETURNING·ILIKE·upsert·jsonb도 본 레슨 안에 (표 보기도 실제 PostgreSQL로 계산)
-const PARENT_LABEL = { javascript: 'JavaScript', sql: 'SQL (PostgreSQL)', java: 'Java' };
+const PARENT_LABEL = { javascript: 'JavaScript', sql: 'SQL (PostgreSQL)', java: 'Java', container: '컨테이너' };
 
 async function buildLanguageTracks() {
   const files = await collectYamlFiles(path.join(rawDir, 'syntax'));

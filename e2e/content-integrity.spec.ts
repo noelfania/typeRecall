@@ -11,7 +11,8 @@ import { typingTarget } from "./helpers";
 const KEYBOARD_ONLY =
   /^[\x21-\x7eᄀ-ᇿ぀-ヿ㄰-㆏㐀-鿿가-힣]+$/;
 
-const COMMAND_TRACKS = new Set(["bash-shell", "git", "docker", "excel"]);
+// 원본 폴더(assets/raw/syntax/<폴더>) 이름. 묶음 트랙 안에서도 도구별로 가린다
+const COMMAND_FOLDERS = new Set(["bash-shell", "git", "docker", "excel"]);
 
 // 설명이 없어도 되는 자명한 줄: 닫는 괄호, 여는 중괄호, import류, 닫는 태그, 셸 블록 끝
 const TRIVIAL_LINE =
@@ -206,8 +207,8 @@ test.describe("콘텐츠 무결성", () => {
   test("예문의 의미 있는 코드 줄에 설명이 달려 있다", () => {
     const failures: string[] = [];
     for (const track of languageTracks) {
-      const isCommandTrack = COMMAND_TRACKS.has(track.id);
       for (const lesson of track.lessons) {
+        const isCommandLesson = COMMAND_FOLDERS.has(lesson.sourcePath.split("/")[3]);
         for (const part of lesson.parts) {
           const lines = annotateCode(part.displayContent || part.content, lesson.language, part.title).map(
             (line) => ({ text: line.chars.map((item) => item.char).join(""), noted: line.notes.length > 0 }),
@@ -219,8 +220,8 @@ test.describe("콘텐츠 무결성", () => {
           if (meaningful.length === 0) continue;
           const notedCount = meaningful.filter((line) => line.noted).length;
 
-          // 명령어 트랙은 한 줄이 곧 파트라 설명 하나 이상이면 된다
-          if (isCommandTrack) {
+          // 명령어 레슨은 한 줄이 곧 파트라 설명 하나 이상이면 된다
+          if (isCommandLesson) {
             if (notedCount === 0) failures.push(`${part.id}: 설명 없음`);
             continue;
           }
